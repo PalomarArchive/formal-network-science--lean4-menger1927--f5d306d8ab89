@@ -27,13 +27,13 @@ theorem theorem_I_leg (hX : IsRegularCurve X) {p : X} {n : ℕ} (hp : HasOrder p
     ∃ L : Fin n → Set X, IsLeg p L := by
   sorry
 
-/-- **Theorem** (`thm:I`, p. 98), second sentence: at every point of increasing order, a regular
+/-- **Theorem** (`thm:I-omega`, p. 98), second sentence: at every point of increasing order, a regular
 curve has countably many arcs ending in it, otherwise disjoint, with diameters tending to `0`. -/
 theorem theorem_I_omega (hX : IsRegularCurve X) {p : X} (hp : HasOrderOmega p) :
     ∃ L : ℕ → Set X, IsLeg p L ∧ Tendsto (fun i => Metric.diam (L i)) atTop (𝓝 0) := by
   sorry
 
-/-- **Theorem** (`thm:I`, p. 98), third sentence: the order of a point of a regular curve is the
+/-- **Theorem** (`thm:I-order`, p. 98), third sentence: the order of a point of a regular curve is the
 largest `n` such that the curve has an `n`-leg at `p`. Stated for every `m`: the curve has an
 `m`-leg at `p` exactly when `p` is of order at most no number below `m` (for a point of order `n`,
 exactly when `m ≤ n`; for a point of increasing order, for every `m`). -/

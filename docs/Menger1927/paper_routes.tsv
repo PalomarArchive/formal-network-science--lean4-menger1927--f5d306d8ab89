@@ -1,0 +1,40 @@
+# label	environment	proved	cited statements
+# Menger 1927 has no TeX source and no labels: the labels are the formalization's, one per claim,
+# named after the part (intro, I, II, III), the Satz (satz:alpha, ...) or the theorem (thm:I, ...),
+# and the claim. A claim stated without an argument ("offenbar", "man sieht leicht", recalled from
+# the literature) has proved = 0. Cited results of other works have labels ext:<source>-<claim>.
+#
+# Introduction
+intro:zero-dim	claim	0
+intro:one-dim	claim	0
+# Part I
+I:at-most-n	claim	0
+thm:I	theorem	1	I:setup,satz:alpha
+thm:I-omega	theorem	1	I:setup,satz:alpha
+thm:I-order	theorem	1	I:at-most-n,thm:I,thm:I-omega
+I:spiral	example	0
+I:brouwer	example	0
+I:setup	claim	0
+satz:alpha	satz	1	I:Rk-closed,I:Rk-compact,I:Rk-regular,I:Rk-components,I:Rk-conn,satz:beta
+I:Rk-closed	claim	0
+I:Rk-compact	claim	0
+I:Rk-regular	claim	0
+I:Rk-components	claim	0
+I:Rk-open-comp	claim	1	ext:hahn1921-components-open
+I:Rk-nbhd	claim	0
+I:Rk-conn	claim	1	I:Rk-open-comp,I:Rk-nbhd
+satz:beta	satz	1	beta:system,beta:closure-open,beta:Ck,beta:ordinary-sub,satz:delta,satz:epsilon,satz:gamma
+I:arcs-irreducible	remark	0
+I:arcs-reducible	remark	1	satz:beta,I:arcs-irreducible
+satz:gamma	satz	1
+satz:delta	satz	1	delta:base-ge,delta:base-eq,delta:irreducible,delta:s,delta:S
+delta:base-ge	claim	0
+delta:base-eq	claim	0
+delta:irreducible	claim	0
+delta:s	claim	0
+delta:S	claim	0
+beta:system	claim	1	ext:menger1925-decomposition
+beta:closure-open	claim	0
+beta:Ck	claim	0
+beta:ordinary-sub	claim	0
+satz:epsilon	satz	1	beta:closure-open

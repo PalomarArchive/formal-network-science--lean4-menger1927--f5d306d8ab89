@@ -6,7 +6,7 @@ public import ContinuumTheory
 
 * `satz_beta`: a compact space all of whose points are regular, `n`-point connected between finite
   sets `P` and `Q`, contains `n` pairwise disjoint arcs joining `P` and `Q`.
-* `isIrreduciblyNPointConnected_iUnion_arcs` and `exists_ssubset_nPointConnected` (`I:arcs-irreducible`):
+* `isIrreduciblyNPointConnected_iUnion_arcs` and `exists_ssubset_nPointConnected` (`I:arcs-irreducible`, `I:arcs-reducible`):
   `n` disjoint arcs are irreducibly `n`-point connected between the two `n`-tuples of their end
   points, and every other compact set of regular points, `n`-point connected between them, is
   reducible.
@@ -37,7 +37,7 @@ theorem isIrreduciblyNPointConnected_iUnion_arcs {n : ℕ} {A : Fin n → Set X}
     IsIrreduciblyNPointConnected (⋃ i, A i) (range a) (range b) n := by
   sorry
 
-/-- (`I:arcs-irreducible`, p. 100, second part) "Jede andere zwischen den beiden `n`-Tupeln
+/-- (`I:arcs-reducible`, p. 100) "Jede andere zwischen den beiden `n`-Tupeln
 `n`-punktig zusammenhängende regulär-eindimensionale Menge ist hingegen hinsichtlich dieser
 Eigenschaften reduzibel, da sie nach Satz β `n` fremde Bögen zwischen den beiden `n`-Tupeln
 enthält": a compact set `M`, all of whose points are regular in `M`, `n`-point connected between

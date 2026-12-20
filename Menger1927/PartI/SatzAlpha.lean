@@ -8,7 +8,8 @@ For the sequence of neighbourhoods `U k` of a point `p` of a regular curve (`IsM
 with frontiers `B_k` of `n k` points:
 
 * `isClosed_annulus`, `isCompact_annulus`, `annulus_isRegularPoint`,
-  `finite_connectedComponents_annulus` (`I:Rk`): `R_k = closure (U k) \ U (k + 1)` is closed,
+  `finite_connectedComponents_annulus` (`I:Rk-closed`, `I:Rk-compact`, `I:Rk-regular`,
+  `I:Rk-components`): `R_k = closure (U k) \ U (k + 1)` is closed,
   compact, regular in itself, with finitely many components;
 * `isOpen_connectedComponentIn_annulus` (`I:Rk-open-comp`): the components of `R_k - E` are open in
   `R_k` for every closed `E`;
@@ -28,23 +29,23 @@ namespace Menger1927
 
 variable {X : Type*} [MetricSpace X]
 
-/-- (`I:Rk`, p. 99) "Sie ist in `R` abgeschlossen". -/
+/-- (`I:Rk-closed`, p. 99) "Sie ist in `R` abgeschlossen". -/
 theorem isClosed_annulus (U : ℕ → Set X) (hU : ∀ k, IsOpen (U k)) (k : ℕ) :
     IsClosed (annulus U k) := by
   sorry
 
-/-- (`I:Rk`, p. 99) "... also, in sich betrachtet, ein ... kompakter Raum". -/
+/-- (`I:Rk-compact`, p. 99) "... also, in sich betrachtet, ein ... kompakter Raum". -/
 theorem isCompact_annulus [CompactSpace X] (U : ℕ → Set X) (hU : ∀ k, IsOpen (U k)) (k : ℕ) :
     IsCompact (annulus U k) := by
   sorry
 
-/-- (`I:Rk`, p. 99) "... ein regulär eindimensionaler (d. h. nur reguläre Punkte enthaltender)
+/-- (`I:Rk-regular`, p. 99) "... ein regulär eindimensionaler (d. h. nur reguläre Punkte enthaltender)
 ... Raum": every point of `R_k` is regular in `R_k`. -/
 theorem annulus_isRegularPoint (hX : IsRegularCurve X) (U : ℕ → Set X) (k : ℕ) :
     ∀ x : annulus U k, IsRegularPoint x := by
   sorry
 
-/-- (`I:Rk`, p. 99) "... und besitzt nur endlich viele Komponenten." -/
+/-- (`I:Rk-components`, p. 99) "... und besitzt nur endlich viele Komponenten." -/
 theorem finite_connectedComponents_annulus (hX : IsRegularCurve X) {p : X} {U : ℕ → Set X}
     {n : ℕ → ℕ} (hU : IsMengerSequence p U n) (k : ℕ) :
     Finite (ConnectedComponents (annulus U k)) := by
