@@ -38,17 +38,16 @@ complement in `K` of the point-like pieces. -/
 noncomputable def degree (K P Q : Set X) : ℕ :=
   Nat.card (ConnectedComponents ↥(K \ pointPieces K P Q))
 
-/-- **Satz δ** (`satz:delta`, p. 101). Satz β for ordinary one-dimensional spaces: an ordinary
-one-dimensional space `K`, `n`-point connected between the finite sets `P` and `Q`, contains `n`
-pairwise disjoint arcs, each joining a point of `P` and a point of `Q`. -/
-theorem satz_delta {K P Q : Set X} (hK : IsOrdinaryCurve K) (hP : P.Finite) (hQ : Q.Finite)
-    {n : ℕ} (h : IsNPointConnected K P Q n) :
-    ∃ A : Fin n → Set X, (∀ i, A i ⊆ K ∧ ∃ a ∈ P, ∃ b ∈ Q, IsArc (A i) a b) ∧
+/-- Satz δ for the space of a graph realized by arcs (`ArcGraph`), the vertices containing `P` and
+`Q`: the form in which Satz δ is applied to `G_k` in the proof of Satz β, whose special points may
+be isolated vertices. An ordinary space is such a space once subdivided at `P ∪ Q`
+(`IsOrdinaryCurve.exists_arcGraph`). -/
+theorem satz_delta_arcGraph (Γ : ArcGraph X) {P Q : Set X} (hPV : P ⊆ Γ.V) (hQV : Q ⊆ Γ.V)
+    {n : ℕ} (h : IsNPointConnected Γ.space P Q n) :
+    ∃ A : Fin n → Set X, (∀ i, A i ⊆ Γ.space ∧ ∃ a ∈ P, ∃ b ∈ Q, IsArc (A i) a b) ∧
       Pairwise (fun i j => Disjoint (A i) (A j)) := by
   classical
-  obtain ⟨hPK, hQK, hPQ, -, -, hsep⟩ := h
-  -- The graph of `K`: its arcs subdivided at the points of `P ∪ Q`.
-  obtain ⟨Γ, hΓK, hPQV⟩ := hK.exists_arcGraph (hP.union hQ) (union_subset hPK hQK)
+  obtain ⟨-, -, hPQ, -, -, hsep⟩ := h
   set P' : Finset Γ.V := Finset.univ.filter fun v => (v : X) ∈ P with hP'
   set Q' : Finset Γ.V := Finset.univ.filter fun v => (v : X) ∈ Q with hQ'
   have hmapP : (P'.map (Function.Embedding.subtype _) : Set X) = P := by
@@ -56,13 +55,13 @@ theorem satz_delta {K P Q : Set X} (hK : IsOrdinaryCurve K) (hP : P.Finite) (hQ 
     simp only [hP', Finset.coe_map, Finset.coe_filter, Finset.mem_univ, true_and,
       Function.Embedding.subtype_apply, mem_image, mem_setOf_eq, Subtype.exists, exists_and_right,
       exists_eq_right]
-    exact ⟨fun ⟨_, hx⟩ => hx, fun hx => ⟨hPQV (Or.inl hx), hx⟩⟩
+    exact ⟨fun ⟨_, hx⟩ => hx, fun hx => ⟨hPV hx, hx⟩⟩
   have hmapQ : (Q'.map (Function.Embedding.subtype _) : Set X) = Q := by
     ext x
     simp only [hQ', Finset.coe_map, Finset.coe_filter, Finset.mem_univ, true_and,
       Function.Embedding.subtype_apply, mem_image, mem_setOf_eq, Subtype.exists, exists_and_right,
       exists_eq_right]
-    exact ⟨fun ⟨_, hx⟩ => hx, fun hx => ⟨hPQV (Or.inr hx), hx⟩⟩
+    exact ⟨fun ⟨_, hx⟩ => hx, fun hx => ⟨hQV hx, hx⟩⟩
   have hdisj : Disjoint P' Q' := by
     refine Finset.disjoint_left.2 fun v hvP hvQ => ?_
     simp only [hP', hQ', Finset.mem_filter, Finset.mem_univ, true_and] at hvP hvQ
@@ -72,18 +71,17 @@ theorem satz_delta {K P Q : Set X} (hK : IsOrdinaryCurve K) (hP : P.Finite) (hQ 
   have hconn : IsNConnectedBetween Γ.toSimpleGraph P' Q' n := by
     intro T hT hTsep
     have := Γ.separatesIn_of_forall_walk T P' Q' hTsep
-    rw [hmapP, hmapQ, hΓK] at this
+    rw [hmapP, hmapQ] at this
     refine hsep (T.map (Function.Embedding.subtype _)) ?_ (by rwa [Finset.card_map]) this
     intro x hx
     simp only [Finset.coe_map, Function.Embedding.subtype_apply, mem_image] at hx
     obtain ⟨v, -, rfl⟩ := hx
-    rw [← hΓK]
     exact Or.inl v.2
   -- Menger's induction on the graph gives `n` disjoint paths; their arcs are the arcs of Satz δ.
   obtain ⟨u, v, w, hw, hwdisj⟩ := menger_graph Γ.toSimpleGraph hdisj hconn
   have huv : ∀ i, u i ≠ v i := fun i h => Finset.disjoint_left.1 hdisj (hw i).1 (h ▸ (hw i).2.1)
   choose A hAK hA hAsupp using fun i => Γ.exists_isArc_of_isPath (w i) (hw i).2.2 (huv i)
-  refine ⟨A, fun i => ⟨hΓK ▸ hAK i, u i, ?_, v i, ?_, hA i⟩, fun i j hij => ?_⟩
+  refine ⟨A, fun i => ⟨hAK i, u i, ?_, v i, ?_, hA i⟩, fun i j hij => ?_⟩
   · have := (hw i).1
     simp only [hP', Finset.mem_filter, Finset.mem_univ, true_and] at this
     exact this
@@ -96,6 +94,19 @@ theorem satz_delta {K P Q : Set X} (hK : IsOrdinaryCurve K) (hP : P.Finite) (hQ 
     intro x hx hx'
     exact this (List.mem_toFinset.2 (List.mem_toFinset.1 hx))
       (List.mem_toFinset.2 (List.mem_toFinset.1 hx'))
+
+
+/-- **Satz δ** (`satz:delta`, p. 101). Satz β for ordinary one-dimensional spaces: an ordinary
+one-dimensional space `K`, `n`-point connected between the finite sets `P` and `Q`, contains `n`
+pairwise disjoint arcs, each joining a point of `P` and a point of `Q`. -/
+theorem satz_delta {K P Q : Set X} (hK : IsOrdinaryCurve K) (hP : P.Finite) (hQ : Q.Finite)
+    {n : ℕ} (h : IsNPointConnected K P Q n) :
+    ∃ A : Fin n → Set X, (∀ i, A i ⊆ K ∧ ∃ a ∈ P, ∃ b ∈ Q, IsArc (A i) a b) ∧
+      Pairwise (fun i j => Disjoint (A i) (A j)) := by
+  -- The graph of `K`: its arcs subdivided at the points of `P ∪ Q`.
+  obtain ⟨Γ, hΓK, hPQV⟩ := hK.exists_arcGraph (hP.union hQ) (union_subset h.1 h.2.1)
+  subst hΓK
+  exact satz_delta_arcGraph Γ (fun x hx => hPQV (Or.inl hx)) (fun x hx => hPQV (Or.inr hx)) h
 
 /-- (`delta:base-ge`, p. 101) "Man zeigt leicht, dass der Grad jedes zwischen zwei Mengen `P` und
 `Q` `n`-punktig zusammenhängenden Raumes `≥ n` ist". -/
