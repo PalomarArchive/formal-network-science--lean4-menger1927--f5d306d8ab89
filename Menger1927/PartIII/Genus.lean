@@ -3,6 +3,8 @@ module
 public import Menger1927.PartIII.Defs
 public import Menger1927.External.Cantor1883.Rank
 public import Menger1927.External.Hurewicz1926.Fundamentalsatz
+public import ContinuumTheory.Continuum.Condensed
+public import Menger1927.PartIII.GenusCurves
 
 /-! # Part III (pp. 112-114): the genus of the points of a curve
 
@@ -132,7 +134,13 @@ theorem theorem_III_genus (hX : IsCurve X) (α : Ordinal.{u}) :
         ∀ p ∈ {p : X | (α : WithTop Ordinal.{u}) < genus p},
           ∃ C ⊆ {p : X | (α : WithTop Ordinal.{u}) < genus p},
             p ∈ C ∧ IsCompact C ∧ IsConnected C ∧ C.Nontrivial) := by
-  sorry
+  have : CompactSpace X := hX.1
+  obtain ⟨hne, hopen, h₁, h₂, hset⟩ := theorem_III_system hX α
+  -- The points to which the system does not contract are the points of genus `> α`.
+  have hset' : External.Hurewicz1926.nonContractionSet (genusSystem X α) =
+      {p : X | (α : WithTop Ordinal.{u}) < genus p} := hset
+  rw [← hset']
+  exact Or.inr (External.Hurewicz1926.fundamentalsatz (genusSystem X α) hopen hne h₁ h₂)
 
 /-- (`III:condensed`, pp. 113-114) "Aus der Existenz eines einzigen Punktes von einem Geschlecht
 `> α` folgt also die Existenz einer kondensierten Menge solcher Punkte." If a curve has a point of
@@ -141,7 +149,12 @@ point of the set. -/
 theorem theorem_III_condensed (hX : IsCurve X) (α : Ordinal.{u})
     (h : ∃ p : X, (α : WithTop Ordinal.{u}) < genus p) :
     ∃ C ⊆ {p : X | (α : WithTop Ordinal.{u}) < genus p}, C.Nonempty ∧ IsCondensedSet C := by
-  sorry
+  obtain ⟨p, hp⟩ := h
+  rcases theorem_III_genus hX α with h0 | ⟨-, hC⟩
+  · exact (eq_empty_iff_forall_notMem.1 h0 p hp).elim
+  -- A continuum with more than one point is a condensed set.
+  obtain ⟨C, hCsub, hpC, -, hCconn, hCnt⟩ := hC p hp
+  exact ⟨C, hCsub, ⟨p, hpC⟩, hCconn.isPreconnected.isCondensedSet hCnt⟩
 
 /-- (`III:genus-continuum`, p. 114) "Jeder Punkt von einem Geschlecht `> α` ist sogar in einem
 Kontinuum enthalten, das nur aus Punkten von einem Geschlecht `> α` besteht." -/
@@ -149,7 +162,9 @@ theorem theorem_III_genus_continuum (hX : IsCurve X) (α : Ordinal.{u}) {p : X}
     (hp : (α : WithTop Ordinal.{u}) < genus p) :
     ∃ C ⊆ {q : X | (α : WithTop Ordinal.{u}) < genus q},
       p ∈ C ∧ IsCompact C ∧ IsConnected C ∧ C.Nontrivial := by
-  sorry
+  rcases theorem_III_genus hX α with h0 | ⟨-, hC⟩
+  · exact (eq_empty_iff_forall_notMem.1 h0 p hp).elim
+  · exact hC p hp
 
 /-- (`III:genus-curves`, p. 114) "Die Kurven von einem Geschlecht `≦ α` sind dadurch
 charakterisiert, dass sie für jedes `ε > 0` Summe von endlich vielen Umgebungen `< ε` sind, die zu
@@ -162,7 +177,10 @@ genus `≦ α`; this statement reads `≦`, and `not_genusCurvesLiteral` states 
 is false. The "Umgebungen" are read as closed neighbourhoods (`HasGenusDecomposition`). -/
 theorem theorem_III_genus_curves (hX : IsCurve X) (α : Ordinal.{u}) :
     IsCurveOfGenusLE X α ↔ HasGenusDecomposition X α := by
-  sorry
+  have : CompactSpace X := hX.1
+  refine ⟨fun h => hasGenusDecomposition_of_forall_genusLE fun x =>
+    (genus_le_coe_iff x α).1 (h.2 x), fun h => ⟨hX, fun x =>
+    (genus_le_coe_iff x α).2 (genusLE_of_hasGenusDecomposition h x)⟩⟩
 
 /-- (`III:genus-curves-literal`, p. 114) The characterization of p. 114 as printed, with
 "Geschlecht `< α`": a curve all of whose points have genus `< α` is one with the decompositions of
@@ -176,6 +194,8 @@ characterization fails for `α = 1` on the unit interval (a regular curve, which
 decompositions with finite pairwise intersections, but whose points have genus `1`), and for
 `α = 2` on the harmonic fan (whose vertex has genus `2`). -/
 theorem not_genusCurvesLiteral : ¬ GenusCurvesLiteral := by
-  sorry
+  intro h
+  obtain ⟨hX, hdec, hlt⟩ := unitInterval_genusCurvesLiteral_counterexample
+  exact hlt ((h unitInterval hX 1).2 hdec 0)
 
 end Menger1927

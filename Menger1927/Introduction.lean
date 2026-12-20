@@ -3,6 +3,7 @@ module
 public import ContinuumTheory.Curve.Defs
 public import Mathlib.Topology.InductiveDimension.Functions
 public import Mathlib.Topology.MetricSpace.Basic
+public import Mathlib.Topology.MetricSpace.HausdorffDistance
 public import Mathlib.Topology.Separation.Regular
 public import Mathlib.Topology.Connected.TotallyDisconnected
 
@@ -85,6 +86,59 @@ theorem intro_curve_subspace {X : Type*} [MetricSpace X] {K : Set X} (hK : IsCom
     (hKc : IsConnected K) :
     IsCurve K ↔ ∀ x ∈ K, ∀ U ∈ 𝓝 x, ∃ V, IsOpen V ∧ x ∈ V ∧ V ⊆ U ∧
       IsTotallyDisconnected (frontier V ∩ K) := by
-  sorry
+  constructor
+  · rintro ⟨-, -, hcurve⟩ x hx U hU
+    obtain ⟨ε, hε, hεU⟩ := Metric.mem_nhds_iff.1 hU
+    obtain ⟨V', hV'o, hxV', hV'B, hV'fr⟩ := hcurve ⟨x, hx⟩ ((↑) ⁻¹' Metric.ball x ε)
+      (continuous_subtypeVal.continuousAt.preimage_mem_nhds (Metric.ball_mem_nhds x hε))
+    obtain ⟨O, hOo, rfl⟩ := isOpen_induced_iff.1 hV'o
+    have hxO : x ∈ O := hxV'
+    have hWB : K ∩ O ⊆ Metric.ball x ε := fun y hy =>
+      hV'B (show (⟨y, hy.1⟩ : K) ∈ ((↑) ⁻¹' O : Set K) from hy.2)
+    -- The frontier in `K` of its open set `K ∩ O`, as a set of `X`, is totally disconnected.
+    have hF : IsTotallyDisconnected (K ∩ (closure (K ∩ O) \ O)) := by
+      have h := IsEmbedding.subtypeVal.isTotallyDisconnected_image.2 hV'fr
+      refine fun t hts ht => h t (hts.trans ?_) ht
+      rintro y ⟨hyK, hyc, hyO⟩
+      refine ⟨⟨y, hyK⟩, ?_, rfl⟩
+      rw [hV'o.frontier_eq, IsEmbedding.subtypeVal.closure_eq_preimage_closure_image,
+        Subtype.image_preimage_coe]
+      exact ⟨hyc, hyO⟩
+    -- An open set `V` of `X` with `K ∩ O ⊆ V ⊆ U`, whose closure meets `K \ O` only in the closure
+    -- of `K ∩ O`: the points of the ball nearer to `K ∩ O` than to `K \ O`.
+    obtain ⟨V, hVo, hWV, hVU, hVcl⟩ : ∃ V, IsOpen V ∧ K ∩ O ⊆ V ∧ V ⊆ U ∧
+        ∀ y ∈ K, y ∈ closure V → y ∉ O → y ∈ closure (K ∩ O) := by
+      rcases (K \ O).eq_empty_or_nonempty with hC | hC
+      · exact ⟨Metric.ball x ε, Metric.isOpen_ball, hWB, hεU,
+          fun y hy _ hyO => absurd (sdiff_eq_empty.1 hC hy) hyO⟩
+      have hCcl : IsClosed (K \ O) := hK.isClosed.sdiff hOo
+      refine ⟨Metric.ball x ε ∩ {y | Metric.infDist y (K ∩ O) < Metric.infDist y (K \ O)},
+        Metric.isOpen_ball.inter
+          (isOpen_lt (Metric.continuous_infDist_pt _) (Metric.continuous_infDist_pt _)),
+        fun y hy => ⟨hWB hy, ?_⟩, inter_subset_left.trans hεU, fun y hyK hyV hyO => ?_⟩
+      · show Metric.infDist y (K ∩ O) < Metric.infDist y (K \ O)
+        rw [Metric.infDist_zero_of_mem hy]
+        exact (hCcl.notMem_iff_infDist_pos hC).1 fun h => h.2 hy.2
+      · have h1 := closure_lt_subset_le (Metric.continuous_infDist_pt _)
+          (Metric.continuous_infDist_pt _) (closure_mono inter_subset_right hyV)
+        have h1 : Metric.infDist y (K ∩ O) ≤ Metric.infDist y (K \ O) := h1
+        rw [Metric.infDist_zero_of_mem (show y ∈ K \ O from ⟨hyK, hyO⟩)] at h1
+        have hW : (K ∩ O).Nonempty := ⟨x, hx, hxO⟩
+        exact (Metric.mem_closure_iff_infDist_zero hW).2 (le_antisymm h1 Metric.infDist_nonneg)
+    refine ⟨V, hVo, hWV ⟨hx, hxO⟩, hVU, fun t hts ht => hF t (hts.trans ?_) ht⟩
+    rintro y ⟨hyfr, hyK⟩
+    rw [hVo.frontier_eq] at hyfr
+    have hyO : y ∉ O := fun hyO => hyfr.2 (hWV ⟨hyK, hyO⟩)
+    exact ⟨hyK, hVcl y hyK hyfr.1 hyO, hyO⟩
+  · intro h
+    refine ⟨isCompact_iff_compactSpace.1 hK, isConnected_iff_connectedSpace.1 hKc,
+      fun x U hU => ?_⟩
+    obtain ⟨u, hu, huU⟩ := (mem_nhds_subtype K x U).1 hU
+    obtain ⟨V, hVo, hxV, hVu, hV⟩ := h x x.2 u hu
+    refine ⟨((↑) : K → X) ⁻¹' V, hVo.preimage continuous_subtypeVal, hxV,
+      (preimage_mono hVu).trans huU,
+      IsEmbedding.subtypeVal.isTotallyDisconnected fun t hts ht => hV t (hts.trans ?_) ht⟩
+    rintro _ ⟨y, hy, rfl⟩
+    exact ⟨continuous_subtypeVal.frontier_preimage_subset V hy, y.2⟩
 
 end Menger1927

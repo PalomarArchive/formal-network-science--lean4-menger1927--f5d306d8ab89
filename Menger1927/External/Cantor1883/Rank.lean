@@ -1,5 +1,6 @@
 module
 
+public import ContinuumTheory.Order.CantorBendixson
 public import Mathlib.Topology.CantorBendixson
 public import Mathlib.SetTheory.Cardinal.Aleph
 public import Mathlib.Topology.MetricSpace.Basic
@@ -34,8 +35,8 @@ namespace External.Cantor1883
 least ordinal `α` with `A^α = ∅`, and `α < ω₁` (it is in the first or second number class). -/
 theorem exists_isLeast_iteratedDerivedSet_eq_empty {X : Type u} [MetricSpace X] [CompleteSpace X]
     [TopologicalSpace.SeparableSpace X] {A : Set X} (hA : IsClosed A) (hc : A.Countable) :
-    ∃ α : Ordinal.{u}, α < ω₁ ∧ IsLeast {β | iteratedDerivedSet A β = ∅} α := by
-  sorry
+    ∃ α : Ordinal.{u}, α < ω₁ ∧ IsLeast {β | iteratedDerivedSet A β = ∅} α :=
+  hA.exists_isLeast_iteratedDerivedSet_eq_empty hc
 
 /-- (`III:cantor-compact`, p. 111, "und zwar eine isolierte Zahl") For a compact countable set `A` of a
 metric space, the least ordinal `α` with `A^α = ∅` exists, is below `ω₁`, and is not a limit
@@ -43,8 +44,8 @@ ordinal: it is `0` (when `A = ∅`) or a successor. -/
 theorem exists_isLeast_iteratedDerivedSet_eq_empty_of_isCompact {X : Type u} [MetricSpace X]
     {A : Set X} (hA : IsCompact A) (hc : A.Countable) :
     ∃ α : Ordinal.{u}, α < ω₁ ∧ IsLeast {β | iteratedDerivedSet A β = ∅} α ∧
-      ¬ Order.IsSuccLimit α := by
-  sorry
+      ¬ Order.IsSuccLimit α :=
+  hA.exists_isLeast_iteratedDerivedSet_eq_empty hc
 
 /-- (`III:cantor-noncompact`, p. 111) The isolatedness of `III:cantor` needs compactness: in the
 separable complete space `ℝ`, the closed countable set `⋃ₙ (n + Cₙ)`, with `Cₙ ⊆ [0, 1/2]` a closed
