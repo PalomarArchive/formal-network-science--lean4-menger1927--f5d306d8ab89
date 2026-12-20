@@ -2,6 +2,7 @@ module
 
 public import Mathlib.Topology.MetricSpace.Basic
 public import Mathlib.Topology.Connected.Basic
+public import ContinuumTheory.Continuum.ClosedComponent
 
 /-! # Hurewicz 1926: the Fundamentalsatz on systems of neighbourhoods
 
@@ -30,6 +31,38 @@ diesen Punkt enthaltendes Teilkontinuum enthält."
   vacuously, and for it the conclusion fails in a one-point space, whose single point is not in
   any nondegenerate continuum.
 * `F_σ`: a countable union of closed sets, stated as such.
+
+## In Hurewicz's paper
+
+Hurewicz works with a compact set `M` of a separable metric space and a domain `𝔑` of sets. A
+point is an Unstetigkeitspunkt of `M` with respect to `𝔑` when a sequence of neighbourhoods whose
+frontiers meet `M` in sets of `𝔑` contracts to it, and a Stetigkeitspunkt otherwise (§ 5, p. 758).
+Theorem III (p. 759) says that every Stetigkeitspunkt of `M` lies in a continuum all of whose
+points are Stetigkeitspunkte. Footnote 25 extends it from Normalbereiche to every domain that
+contains the subsets of its sets and the finite unions of its sets that are closed in the union.
+The Stetigkeitspunkte form an `F_σ` by the theorem of Menger and Urysohn that Hurewicz quotes on
+p. 748 (footnote 13), whose argument applies to `𝔑` unchanged. For such a domain, the open sets
+whose frontiers are in `𝔑` form a nonempty system with Menger's conditions 1) and 2), whose points
+of non-contraction are the Stetigkeitspunkte of the whole space: Menger's statement contains
+Theorem III for `M` the whole space, with the `F_σ` part. Menger's Satz VII (1925, p. 287) has the
+same hypotheses, with the sets of empty frontier put into the system by a third condition, and
+concludes that the set of non-contraction is a condensed `F_σ` each relatively open subset of which
+contains continua; it does not give a continuum through each point.
+
+## Proof
+
+Hurewicz's argument of § 4 (pp. 751-753), which § 5 carries over to `𝔑`. The closed component of
+`x` with respect to the system is the set of the points `q` such that no set of the system contains
+`q` and has a closure missing `x`. It is closed and connected (Satz XVII); it contains `q` exactly
+when the closed component of `q` contains `x` (Satz XVI); and it is `{x}` exactly when the system
+contracts to `x` (Satz XVIII). So the closed component of a point to which the system does not
+contract is a continuum with more than one point, all of whose points are points to which the
+system does not contract (Satz XX). Where the proof of Satz XVII removes from an open set `U` the
+closures of finitely many sets of the system, the proof here adds those sets to the complement of
+the closure of `U`, an operation under which conditions 1) and 2) keep the system closed. The
+`F_σ` part is the argument of Menger that Hurewicz quotes in footnote 13: for each `n`, the points
+in no set of the system that lies in a ball of radius `1 / (n + 1)` form a closed set. The general
+lemmas are in `ContinuumTheory.Continuum.ClosedComponent` (`IsMengerSystem`, `closedComponent`).
 -/
 
 @[expose] public section
@@ -56,7 +89,8 @@ theorem fundamentalsatz {X : Type*} [MetricSpace X] [CompactSpace X] (S : Set (S
     (h₂ : ∀ U ∈ S, ∀ V : Set X, IsOpen V → frontier V ⊆ frontier U → V ∈ S) :
     (∃ T : Set (Set X), (∀ t ∈ T, IsClosed t) ∧ T.Countable ∧ nonContractionSet S = ⋃₀ T) ∧
       ∀ x ∈ nonContractionSet S, ∃ C ⊆ nonContractionSet S,
-        x ∈ C ∧ IsCompact C ∧ IsConnected C ∧ C.Nontrivial := by
-  sorry
+        x ∈ C ∧ IsCompact C ∧ IsConnected C ∧ C.Nontrivial :=
+  ⟨isFσ_setOf_not_contractsTo hS, fun _ hx =>
+    IsMengerSystem.exists_continuum_of_not_contractsTo ⟨hS, hne, h₁, h₂⟩ hx⟩
 
 end External.Hurewicz1926
