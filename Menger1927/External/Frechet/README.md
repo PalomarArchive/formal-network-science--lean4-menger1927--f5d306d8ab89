@@ -1,7 +1,8 @@
 # Fréchet: plane sets with countable dense complements
 
-Menger 1927 cites this theorem on p. 107 as "einem bekannten Satz von Fréchet zufolge", without a
-reference.
+M. Fréchet, *Les dimensions d'un ensemble abstrait*, Mathematische Annalen 68 (1910), 145-168,
+p. 158. Menger 1927 cites this theorem on p. 107 as "einem bekannten Satz von Fréchet zufolge",
+without a reference.
 
 ## The statement
 
@@ -11,6 +12,12 @@ another.
 | Lean | Statement |
 | --- | --- |
 | `External.Frechet.nonempty_homeomorph_compl_of_countable_dense` | for countable dense subsets `C₁`, `C₂` of the plane, the complements of `C₁` and `C₂` are homeomorphic |
+
+Fréchet states it (p. 158, 2°) as "Tout ensemble plan dont l'ensemble complémentaire est un ensemble
+dénombrable dense dans tout le plan est homéomorphe de Δ₂", where Δ₂ is the set of the points of the
+plane whose coordinates are not both rational, the complement of `ℚ²`. The pairwise form stated here
+is equivalent, since `ℚ²` is countable and dense in the plane. On p. 159 he extends the theorem to
+`R_n`.
 
 ## How Menger 1927 uses it
 

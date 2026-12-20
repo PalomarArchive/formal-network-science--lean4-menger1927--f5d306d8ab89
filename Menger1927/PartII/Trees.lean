@@ -18,7 +18,9 @@ The theorem of p. 108 (`thm:II-trees`), in its parts:
 * `theorem_II_trees_segments`: some of them are the union of countably many segments and of a
   zero-dimensional set of end points;
 * `theorem_II_trees_iff`: a tree curve contains a topological image of every tree curve of order `n`
-  exactly when it has a subtree in which the points of order `n` are dense.
+  exactly when it has a subtree whose branch points are all of order `n` and dense in it (for
+  `n = 2`, an arc). The condition as printed, a subtree in which the points of order `n` are dense,
+  is not sufficient for `n ≥ 4` (`TreesIffLiteral`, `not_treesIffLiteral`, `II:trees-literal`).
 
 The construction and the sketch (pp. 108-111):
 
@@ -35,7 +37,9 @@ The construction and the sketch (pp. 108-111):
   contains a copy of `B_n`;
 * `exists_universal_noOmega` and `universal_noOmega_iff` (`II:trees-no-omega`): the tree curves
   without points of order `ω` have universal members, characterized by a subtree in which, for
-  every `m`, the branch points of order greater than `m` are dense.
+  every `m`, the branch points of order greater than `m` are dense on every arc. The condition as
+  printed, their density in the subtree, is not sufficient (`UniversalNoOmegaIffLiteral`,
+  `not_universalNoOmegaIffLiteral`, `II:trees-no-omega-literal`).
 
 The plane is `EuclideanSpace ℝ (Fin 2)`, a topological image is the image of a topological
 embedding, a subtree of `Y` is a subset of `Y` that is a tree curve, and the order of a point of a
@@ -86,8 +90,22 @@ theorem theorem_II_trees_segments (n : ℕ∞) (hn : 2 ≤ n) :
 Baumkurven `n`-ter Ordnung, bzw. alle Baumkurven überhaupt topologisch enthalte, ist notwendig und
 hinreichend, dass `B` einen Teilbaum `B'` enthält, in dem die Punkte `n`-ter bzw. `ω`-ter Ordnung
 von `B'` dicht liegen": a tree curve `Y` contains a topological image of every tree curve of order
-`n` (for `n = ω`, of every tree curve) if and only if it has a subset `B'` that is a tree curve in
-which the points of order `n` (in `B'`) are dense.
+`n` (for `n = ω`, of every tree curve) if and only if it has a subset `B'` that is a tree curve
+whose branch points are all of order `n` (in `B'`) and whose points of order `n` are dense in `B'`.
+For `n ≥ 3` the points of order `n` are branch points, and the condition says that the branch
+points of `B'` are all of order `n` (for `n = ω`, of order `ω`) and dense in `B'`; for `n = 2` it
+says that `B'` is an arc.
+
+The printed condition, that the points of order `n` of `B'` be dense, is not sufficient for `n ≥ 4`
+(`not_treesIffLiteral`): attach tiny `n`-ods by tiny arcs at a dense set of points of an arc, and
+decorate every arm and every attaching arc in the same way, recursively. In the tree obtained the
+points of order `n` are dense, but every arc has a subarc inside the first arc, an arm or an
+attaching arc, on which all points are of order at most `3`, so that `B_n`, whose points of order
+`n` are dense on every arc, does not embed in it. The condition used here is the one that Menger's
+derivation on p. 111 gives: "Jeder umfassendste Baum `n`-ter Ordnung muss offenbar auch einen mit
+`B_n` homöomorphen Teil enthalten", and the branch points of `B_n` are all of order `n` and dense
+(`II:trees-B-tree`, `II:trees-B-dense`), which determines `B_n` up to homeomorphism
+(`II:trees-unique`).
 
 The statement asks `n ≥ 2`. For `n = 1` it fails: the tree curves of order at most `1` are the
 points, which every tree curve contains, while a segment has no subtree with dense end points. The
@@ -96,7 +114,26 @@ theorem theorem_II_trees_iff (n : ℕ∞) (hn : 2 ≤ n) {Y : Type*} [MetricSpac
     (hY : IsTreeCurve Y) :
     (∀ (Z : Type) [MetricSpace Z], IsTreeCurve Z → (∀ z : Z, OrderLEENat z n) →
         ∃ f : Z → Y, IsEmbedding f) ↔
-      ∃ B' : Set Y, IsTreeCurve B' ∧ Dense {z : B' | HasOrderENat z n} := by
+      ∃ B' : Set Y, IsTreeCurve B' ∧ (∀ z : B', IsBranchPoint z → HasOrderENat z n) ∧
+        Dense {z : B' | HasOrderENat z n} := by
+  sorry
+
+/-- (`II:trees-literal`, p. 108) The third part of the theorem of p. 108 as printed, for `n`: a
+tree curve contains a topological image of every tree curve of order `n` (for `n = ω`, of every
+tree curve) if and only if it has a subset `B'` that is a tree curve in which the points of order
+`n` (in `B'`) are dense. -/
+def TreesIffLiteral (n : ℕ∞) : Prop :=
+  ∀ (Y : Type) [MetricSpace Y], IsTreeCurve Y →
+    ((∀ (Z : Type) [MetricSpace Z], IsTreeCurve Z → (∀ z : Z, OrderLEENat z n) →
+        ∃ f : Z → Y, IsEmbedding f) ↔
+      ∃ B' : Set Y, IsTreeCurve B' ∧ Dense {z : B' | HasOrderENat z n})
+
+/-- (`II:trees-literal`, p. 108) The third part of the theorem of p. 108 as printed is false for
+every `n ≥ 4`, `ω` included: the tree made of tiny `n`-ods attached by tiny arcs at a dense set of
+points of an arc, with every arm and every attaching arc decorated in the same way, recursively, has
+dense points of order `n`, and contains no topological image of `B_n` (see
+`theorem_II_trees_iff`). -/
+theorem not_treesIffLiteral {n : ℕ∞} (hn : 4 ≤ n) : ¬ TreesIffLiteral n := by
   sorry
 
 /-! ## The trees `B_n` (pp. 108-109) -/
@@ -104,7 +141,9 @@ theorem theorem_II_trees_iff (n : ℕ∞) (hn : 2 ≤ n) {Y : Type*} [MetricSpac
 /-- (`II:trees-choices`, pp. 108-109) The choices that make `B_n` can be made: for every
 `n = 3, 4, …, ω` and every nondegenerate segment `[a, b]` of the plane there are segments,
 triangles and sets `T`, `T'` that satisfy the conditions of pp. 108-109, starting from `[a, b]`
-("Wir bestimmen sodann sukzessive …"). -/
+("Wir bestimmen sodann sukzessive …"), with the restrictions that `IsMSet` and `IsTreeSystem` add
+to them: the end points of each segment are not in its set `T`, each triangle meets the segment it
+is attached to only in its vertex, and the triangles of the `k`-th step shrink as `k` grows. -/
 theorem exists_isTreeSystem {n : ℕ∞} (hn : 3 ≤ n) {a b : ℝ²} (hab : a ≠ b) :
     ∃ (x y : List ℕ → ℝ²) (Δ : List ℕ → Set ℝ²) (T T' : List ℕ → Set ℝ²) (t' : List ℕ → ℝ²),
       IsTreeSystem n x y Δ T T' t' ∧ x [] = a ∧ y [] = b := by
@@ -175,7 +214,11 @@ theorem isTreeCurve_closure_components {Y : Type*} [MetricSpace Y] (hY : IsTreeC
 /-- (`II:trees-embed`, pp. 109-110) "Wir zeigen weiter, dass `B_ω` ein umfassendster Baum ist. …
 Ist `b` ein Baum `n`-ter Ordnung, so kann diese Abbildung offenbar auf einen Teil von `B_n`
 hergestellt werden": for every choice of the construction, every tree curve of order `n` (for
-`n = ω`, every tree curve) has a topological embedding into `B_n`. -/
+`n = ω`, every tree curve) has a topological embedding into `B_n`.
+
+The scan prints "Dreiecke des `n`-ten Schrittes" and "eine Strecke des `n`-ten Schrittes" (p. 110)
+for the `k`-th step. It prints "dem Baum `b_{i₁ i₁ … i_k}`" (p. 110) for `b_{i₁ i₂ … i_k}`. It
+prints "auf einen Teil von `G_n`" (p. 110) for `G_ω`. -/
 theorem treeB_universal {n : ℕ∞} (hn : 3 ≤ n) {x y : List ℕ → ℝ²}
     {Δ : List ℕ → Set ℝ²} {T T' : List ℕ → Set ℝ²} {t' : List ℕ → ℝ²}
     (h : IsTreeSystem n x y Δ T T' t') (Y : Type) [MetricSpace Y] (hY : IsTreeCurve Y)
@@ -223,14 +266,48 @@ theorem exists_universal_noOmega :
 /-- (`II:trees-no-omega`, p. 111) "Diese Bäume sind dadurch charakterisiert, dass sie einen
 Teilbaum enthalten, in dem für jedes `n` die Verzweigungspunkte von einer Ordnung `> n` dicht
 liegen": a tree curve `Y` without points of order `ω` contains a topological image of every tree
-curve without points of order `ω` if and only if it has a subset `B'` that is a tree curve in which,
-for every `m`, the branch points of order greater than `m` (in `B'`) are dense. -/
+curve without points of order `ω` if and only if it has a subset `B'` with more than one point that
+is a tree curve in which, for every `m`, the branch points of order greater than `m` (in `B'`) are
+dense on every arc of `B'`.
+
+The printed condition, that these branch points be dense in `B'`, is not sufficient
+(`not_universalNoOmegaIffLiteral`): attach tiny `m`-ods, for every `m`, by tiny arcs at a dense set
+of points of an arc, and decorate every arm and every attaching arc in the same way, recursively. In
+the tree obtained, which has no point of order `ω`, the branch points of order greater than `m` are
+dense for every `m`, but every arc has a subarc inside the first arc, an arm or an attaching arc, on
+which all points are of order at most `3`; it contains no topological image of a tree without points
+of order `ω` in which, for every `m`, the branch points of order greater than `m` are dense on every
+arc. The
+condition used here, density on every arc, is what Menger's derivation for the trees `B_n` (p. 111)
+gives in this class: a universal tree contains a topological image of such a tree. For the trees
+`B_n`, whose branch points are all of order `n`, density in the tree and density on every arc
+agree. -/
 theorem universal_noOmega_iff {Y : Type*} [MetricSpace Y] (hY : IsTreeCurve Y)
     (hYω : ∀ y : Y, ¬ HasOrderOmega y) :
     (∀ (Z : Type) [MetricSpace Z], IsTreeCurve Z → (∀ z : Z, ¬ HasOrderOmega z) →
         ∃ f : Z → Y, IsEmbedding f) ↔
+      ∃ B' : Set Y, IsTreeCurve B' ∧ B'.Nontrivial ∧
+        ∀ m : ℕ, ∀ (A : Set B') (a b : B'), IsArc A a b →
+          A ⊆ closure (A ∩ {z | IsBranchPoint z ∧ ¬ OrderLE z m}) := by
+  sorry
+
+/-- (`II:trees-no-omega-literal`, p. 111) The characterization of p. 111 as printed: a tree curve
+without points of order `ω` contains a topological image of every tree curve without points of order
+`ω` if and only if it has a subset `B'` that is a tree curve in which, for every `m`, the branch
+points of order greater than `m` (in `B'`) are dense. -/
+def UniversalNoOmegaIffLiteral : Prop :=
+  ∀ (Y : Type) [MetricSpace Y], IsTreeCurve Y → (∀ y : Y, ¬ HasOrderOmega y) →
+    ((∀ (Z : Type) [MetricSpace Z], IsTreeCurve Z → (∀ z : Z, ¬ HasOrderOmega z) →
+        ∃ f : Z → Y, IsEmbedding f) ↔
       ∃ B' : Set Y, IsTreeCurve B' ∧
-        ∀ m : ℕ, Dense {z : B' | IsBranchPoint z ∧ ¬ OrderLE z m} := by
+        ∀ m : ℕ, Dense {z : B' | IsBranchPoint z ∧ ¬ OrderLE z m})
+
+/-- (`II:trees-no-omega-literal`, p. 111) The characterization of p. 111 as printed is false: the
+tree made of tiny `m`-ods, for every `m`, attached by tiny arcs at a dense set of points of an arc,
+with every arm and every attaching arc decorated in the same way, recursively, has no point of order
+`ω` and, for every `m`, dense branch points of order greater than `m`, and it is not universal (see
+`universal_noOmega_iff`). -/
+theorem not_universalNoOmegaIffLiteral : ¬ UniversalNoOmegaIffLiteral := by
   sorry
 
 end Menger1927

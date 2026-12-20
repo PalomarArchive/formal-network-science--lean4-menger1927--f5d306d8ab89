@@ -10,10 +10,18 @@ K. Menger, *Allgemeine Räume und Cartesische Räume*, erste Mitteilung, Proc. A
 (footnote 1): every compact one-dimensional space is homeomorphic to a subset of the universal
 curve of `ℝ³` (now called the Menger sponge).
 
-The universal curve is built from the unit cube `[0, 1]³` by dividing it into `27` subcubes of side
-`1 / 3`, keeping those that meet an edge of the cube, and repeating this in every kept cube. A
-subcube, with lower corner `d / 3` for `d ∈ {0, 1, 2}³`, meets an edge of the cube when at most one
-coordinate of `d` is `1`.
+The zweite Mitteilung (p. 1125) builds the universal curve from the unit cube, divided into `27`
+subcubes of side `1 / 3`: "Sodann tilgen wir (nebst ihren Oberflächen) den innersten dieser Würfel
+(d.h. jenen, dessen Oberfläche zu der des Einheitswürfels fremd ist) und die sechs Würfel, welche
+mit dem innersten eine Fläche gemein haben. Zu jedem der zwanzig nicht getilgten Würfel nehmen wir
+seine Begrenzung, soweit sie getilgt wurde, wieder hinzu und wiederholen in ihm denselben Vorgang".
+The definitions here describe the cubes kept rather than those removed: a subcube, with lower
+corner `d / 3` for `d ∈ {0, 1, 2}³`, is kept when at most one coordinate of `d` is `1`
+(`edgeDigits`). The two descriptions agree. The innermost subcube has the digits `(1, 1, 1)`, and
+the six that share a face with it have two coordinates equal to `1` and the third equal to `0` or
+`2`; these seven are the subcubes with at least two coordinates equal to `1`. The subcubes kept are
+those that meet an edge of the cube, the description of Menger 1927, p. 106
+(`Menger1927.spongeDigits_iff`).
 -/
 
 @[expose] public section

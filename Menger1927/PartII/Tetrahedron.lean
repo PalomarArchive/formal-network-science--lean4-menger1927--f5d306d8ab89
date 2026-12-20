@@ -8,8 +8,11 @@ The paper proposes, as a candidate for a universal curve of a special kind in `�
 spatial analogue of Sierpiński's triangle curve: a regular tetrahedron with sides of length `1` is
 the union of an octahedron with sides of length `1 / 2` and of four tetrahedra with sides of length
 `1 / 2`; remove the inside of the octahedron, repeat in each of the four remaining tetrahedra, and
-so on. The set obtained is `tetrahedralCurve` (see its docstring for the reading of the
-construction).
+so on. The set obtained is `tetrahedralCurve`. The inside of the octahedron is taken relative to the
+tetrahedron, in which the construction takes place: removing it leaves exactly the four corner
+tetrahedra. Taken in `ℝ³`, it would leave the four faces of the octahedron that lie in the faces of
+the tetrahedron, and the set obtained would be two-dimensional (see the docstring of
+`tetrahedralCurve`).
 
 * `tetrahedron_eq_union` (`II:tetra-split`): the decomposition of the tetrahedron.
 * `tetrahedralCurve_order_six` (`II:tetrahedron`): the tetrahedral curve is a curve of order six.

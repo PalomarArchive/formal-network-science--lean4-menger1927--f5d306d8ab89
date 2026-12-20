@@ -6,8 +6,10 @@ public import Menger1927.External.Menger1925.OrderTwo
 
 "Nach einem Theorem der Kurventheorie existieren nur endlich viele topologische Typen von Kurven
 zweiter Ordnung und der Kreis ergibt sich als umfassendste Kurve zweiter Ordnung." The theorem
-cited is that of Menger 1925, *Kurven*, p. 303 (`External.Menger1925`): a curve of order at most `2`
-is a point, an arc or a circle.
+cited, in footnote 2, to Menger 1925, *Kurven*, p. 303, and to Urysohn's note in C. R. 175 (1922),
+is stated in Urysohn's form, his Théorème I (p. 482): a curve of order at most `2` is a point, an
+arc or a circle (`External.Menger1925.subsingleton_or_arc_or_circle_of_orderLE_two`). Satz XXIV of
+*Kurven* gives the curves of order at most `2` with two end points or none.
 
 * `order2_finitely_many_types` (`II:order2`): the curves of order at most `2` fall into finitely
   many topological types.

@@ -1,0 +1,25 @@
+# Hahn and Mazurkiewicz: the continuous images of `[0, 1]`
+
+H. Hahn, *Mengentheoretische Charakterisierung der stetigen Kurve*, Sitzungsberichte der
+Akademie der Wissenschaften in Wien, Mathematisch-naturwissenschaftliche Klasse, Abteilung IIa,
+123 (1914), 2433-2489, and S. Mazurkiewicz, *Sur les lignes de Jordan*, Fundamenta Mathematicae 1
+(1920), 166-209. Menger 1927 uses their theorem on p. 111, without a reference.
+
+## The statement
+
+A compact connected metric space is locally connected if and only if it is a continuous image of
+the unit interval.
+
+| Lean | Statement |
+| --- | --- |
+| `External.HahnMazurkiewicz.locallyConnectedSpace_iff_isIntervalImage` | a compact connected metric space is locally connected exactly when it is a continuous image of `[0, 1]` (`IsIntervalImage`) |
+
+## How Menger 1927 uses it
+
+On p. 111 the paper calls the same curves "im kleinen zusammenhängend" and "stetig durchlaufbar":
+"jede im kleinen zusammenhängende Kurve, zu deren sämtlichen Punkten beliebig kleine Umgebungen mit
+abzählbaren Begrenzungen existieren, oder, wie wir statt dessen auch sagen, jede stetig
+durchlaufbare halbreguläre Kurve". The statement of that page,
+`Menger1927.theorem_II_semicontinuum` (in `Menger1927/PartII/Semicontinuum.lean`), assumes local
+connectedness; by this theorem, the curves it covers are the semiregular curves that are continuous
+images of `[0, 1]`.

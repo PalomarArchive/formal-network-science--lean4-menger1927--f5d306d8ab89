@@ -9,7 +9,18 @@ constructs there.
 
 Every compact one-dimensional space is homeomorphic to a subset of the universal curve of `ℝ³`: the
 intersection of the sets obtained from the unit cube by dividing it into `27` subcubes of side
-`1 / 3`, keeping those that meet an edge of the cube, and repeating this in every kept cube.
+`1 / 3`, removing seven of them, and repeating this in every kept cube.
+
+The zweite Mitteilung (p. 1125) describes the cubes removed: "Sodann tilgen wir (nebst ihren
+Oberflächen) den innersten dieser Würfel (d.h. jenen, dessen Oberfläche zu der des Einheitswürfels
+fremd ist) und die sechs Würfel, welche mit dem innersten eine Fläche gemein haben. Zu jedem der
+zwanzig nicht getilgten Würfel nehmen wir seine Begrenzung, soweit sie getilgt wurde, wieder
+hinzu". The Lean definitions describe the cubes kept, by their digits: the subcube with lower
+corner `d / 3`, `d ∈ {0, 1, 2}³`, is kept when at most one coordinate of `d` is `1` (`edgeDigits`).
+The two agree: the innermost subcube has the digits `(1, 1, 1)` and the six that share a face with
+it have exactly two coordinates equal to `1`, so that the seven removed are those with at least two.
+The subcubes kept are those that meet an edge of the cube, as Menger 1927 describes them on p. 106
+(`Menger1927.spongeDigits_iff`, in `Menger1927/PartII/Sponge.lean`).
 
 | Lean | Statement |
 | --- | --- |

@@ -1,5 +1,6 @@
 module
 
+public import Menger1927.External.HahnMazurkiewicz.IntervalImage
 public import Menger1927.PartII.Defs
 public import Mathlib.Topology.InductiveDimension.Functions
 
@@ -18,7 +19,15 @@ Summe eines Semikontinuums bestehend aus abzählbar vielen Bögen und einer null
 
 The decomposition is read as: a countable family of arcs whose union is a semicontinuum, and whose
 complement has dimension at most `0`. "Nulldimensional" is read as dimension at most `0`, the
-empty set included: for an arc, the arcs of the paper's sketch may cover the whole curve.
+empty set included: for an arc, the arcs of the paper's sketch may cover the whole curve. Since
+Menger's "Summe" need not be disjoint, the exact form holds too: for nonempty `X`, the complement of
+the union of the arcs, with one point of `X` added, has dimension `0`, and its union with the
+semicontinuum is `X`.
+
+The paper's two names for the curves of `theorem_II_semicontinuum`, "im kleinen zusammenhängend"
+and "stetig durchlaufbar", agree by the Hahn–Mazurkiewicz theorem
+(`External.HahnMazurkiewicz.locallyConnectedSpace_iff_isIntervalImage`, `II:hahn-mazurkiewicz`);
+the statement uses the first.
 -/
 
 @[expose] public section

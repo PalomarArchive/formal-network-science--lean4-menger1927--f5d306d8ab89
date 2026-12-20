@@ -31,9 +31,12 @@ The general notions that Part II uses are in the package `ContinuumTheory`: `Con
 * `ternaryCube w`: the closed cube of side `3⁻ⁿ` with address `w` in the `n`-th ternary
   subdivision of the unit cube of `ℝ^d`.
 * The sponge (p. 106): `spongeDigits`, `spongeCubes n` (the cubes of the `n`-th step),
-  `spongeStep n` (Menger's `I_n`), `mengerSponge` (`∏_{n ≥ 1} I_n`), and `unitCubeEdges`.
+  `spongeStep n` (Menger's `I_n`), `mengerSponge` (`∏_{n ≥ 1} I_n`), and `unitCubeEdges`; the
+  construction as the paper describes it, by removing and adding back (`spongeStepPaper n`, with
+  `spongeAddressesPaper n`, `spongeRemoved n` and the edges `ternaryCubeEdges w` of a cube).
 * The carpet (pp. 106-107): `carpetDigits`, `carpetSquares n`, `carpetStep n`,
-  `sierpinskiCarpet`; the set `M` of p. 107 (`carpetM`), the squares removed to form it
+  `sierpinskiCarpet`; the construction as the paper describes it (`carpetStepPaper n`, with
+  `carpetAddressesPaper n`); the set `M` of p. 107 (`carpetM`), the squares removed to form it
   (`carpetRemovedSquares`), the decomposition of the open square into the points of `M` and those
   squares (`carpetDecomposition`), and the points of its decomposition space that are squares
   (`carpetSquareClasses`).
@@ -90,9 +93,43 @@ def spongeCubes (n : ℕ) : Set (Set ℝ³) :=
 
 /-- Menger's `I_n` (p. 106): the union of the cubes of the `n`-th step. Removing the seven inner
 closed cubes from a cube and adding back the parts of the boundaries of the twenty others that were
-removed leaves the union of those twenty closed cubes. -/
+removed leaves the union of those twenty closed cubes (`spongeStepPaper_eq` in
+`Menger1927.PartII.Sponge`). -/
 def spongeStep (n : ℕ) : Set ℝ³ :=
   ⋃₀ spongeCubes n
+
+/-- The edges of the cube `ternaryCube w` of `ℝ³`: its points with at least two coordinates at an
+end of the cube's side. -/
+def ternaryCubeEdges {n : ℕ} (w : Fin n → Fin 3 → Fin 3) : Set ℝ³ :=
+  {x | x ∈ ternaryCube w ∧ ∃ i j, i ≠ j ∧
+    (x i = ternaryCorner w i ∨ x i = ternaryCorner w i + (3 ^ n : ℝ)⁻¹) ∧
+    (x j = ternaryCorner w j ∨ x j = ternaryCorner w j + (3 ^ n : ℝ)⁻¹)}
+
+/-- The addresses of the cubes of the `n`-th step of the construction of p. 106, as the paper
+describes it: the unit cube at the start; at each step, each cube is divided into its `27`
+subcubes, those disjoint from its edges (*die 7 inneren Würfel*) are removed, and the others are
+the cubes of the next step. -/
+def spongeAddressesPaper : (n : ℕ) → Set (Fin n → Fin 3 → Fin 3)
+  | 0 => univ
+  | n + 1 => {v | Fin.init v ∈ spongeAddressesPaper n ∧
+      ¬ Disjoint (ternaryCube v) (ternaryCubeEdges (Fin.init v))}
+
+/-- What the step `n + 1` of the construction of p. 106 removes: the inner subcubes of the cubes of
+the `n`-th step, those disjoint from the edges of their cube, closed (*nebst ihren
+Begrenzungen*). -/
+def spongeRemoved (n : ℕ) : Set ℝ³ :=
+  ⋃ (v : Fin (n + 1) → Fin 3 → Fin 3) (_ : Fin.init v ∈ spongeAddressesPaper n)
+    (_ : Disjoint (ternaryCube v) (ternaryCubeEdges (Fin.init v))), ternaryCube v
+
+/-- Menger's `I_n` as the construction of p. 106 makes it: the unit cube `W` at the start; at the
+step `n + 1`, the inner subcubes of the cubes of the `n`-th step are removed with their boundaries
+("nebst ihren Begrenzungen tilgen wir"), and each of the other subcubes gets back its boundary as
+far as it was removed ("Zu jedem der 20 nicht getilgten Teilwürfel nehmen wir seine Begrenzung,
+soweit sie getilgt wurde, wieder hinzu"). -/
+def spongeStepPaper : ℕ → Set ℝ³
+  | 0 => {x | ∀ i, 0 ≤ x i ∧ x i ≤ 1}
+  | n + 1 => (spongeStepPaper n \ spongeRemoved n) ∪
+      ⋃ v ∈ spongeAddressesPaper (n + 1), frontier (ternaryCube v) ∩ spongeRemoved n
 
 /-- The sponge `∏_{n=1}^∞ I_n` of p. 106 (Menger's universal curve, now called the Menger sponge):
 the intersection of the sets `I_n`, `n ≥ 1`. -/
@@ -113,9 +150,30 @@ def carpetSquares (n : ℕ) : Set (Set ℝ²) :=
   {C | ∃ w : Fin n → Fin 2 → Fin 3, (∀ k, w k ∈ carpetDigits) ∧ C = ternaryCube w}
 
 /-- The union of the squares of the `n`-th step. Removing the open innermost subsquare (*ohne
-seine Begrenzung*) from a closed square leaves the union of the eight other closed subsquares. -/
+seine Begrenzung*) from a closed square leaves the union of the eight other closed subsquares
+(`carpetStepPaper_eq` in `Menger1927.PartII.Carpet`). -/
 def carpetStep (n : ℕ) : Set ℝ² :=
   ⋃₀ carpetSquares n
+
+/-- The addresses of the squares of the `n`-th step of Sierpiński's construction, as the paper
+describes it (p. 106): the unit square at the start; at each step, each square is divided into its
+`9` subsquares, the innermost, "jenes, welches zum Rand des Ausgangsquadrates fremd ist", is
+removed, and the other `8` are the squares of the next step. -/
+def carpetAddressesPaper : (n : ℕ) → Set (Fin n → Fin 2 → Fin 3)
+  | 0 => univ
+  | n + 1 => {v | Fin.init v ∈ carpetAddressesPaper n ∧
+      ¬ Disjoint (ternaryCube v) (frontier (ternaryCube (Fin.init v)))}
+
+/-- The set that Sierpiński's construction leaves after `n` steps, as the paper describes it
+(p. 106): the unit square, from which the step `n + 1` removes the innermost subsquare of each
+square of the `n`-th step without its boundary (*ohne seine Begrenzung*), that is, its
+interior. -/
+def carpetStepPaper : ℕ → Set ℝ²
+  | 0 => {x | ∀ i, 0 ≤ x i ∧ x i ≤ 1}
+  | n + 1 => carpetStepPaper n \
+      ⋃ (v : Fin (n + 1) → Fin 2 → Fin 3) (_ : Fin.init v ∈ carpetAddressesPaper n)
+        (_ : Disjoint (ternaryCube v) (frontier (ternaryCube (Fin.init v)))),
+        interior (ternaryCube v)
 
 /-- Sierpiński's curve of p. 106 (now called the Sierpiński carpet): the unit square from which the
 open innermost subsquare is removed, then the same in each of the eight remaining squares, and so
@@ -191,12 +249,15 @@ noncomputable def tetraStep (n : ℕ) : Set ℝ³ :=
   ⋃ w : Fin n → Fin 4, tetraPiece w
 
 /-- The tetrahedral curve of pp. 107-108 (now called the Sierpiński tetrahedron): the
-intersection of the sets `tetraStep n`. The paper removes from the tetrahedron the interior of the
-inscribed octahedron and repeats this in each of the four remaining tetrahedra. Read literally,
-this keeps the four faces of the octahedron that lie in the faces of the tetrahedron (they are not
-in the four corner tetrahedra, and no later step removes them), and the set left would be
-two-dimensional. The set defined here keeps, at each step, the four remaining tetrahedra only,
-which is the reading under which the result is a curve, of order six as the paper states. -/
+intersection of the sets `tetraStep n`. The paper removes from the tetrahedron "das Innere dieses
+eingeschriebenen Oktaeders" and repeats this in each of the four remaining tetrahedra. The interior
+can be read in two ways. Taken in `ℝ³`, it leaves the four faces of the octahedron that lie in the
+faces of the tetrahedron (they are not in the four corner tetrahedra, and no later step removes
+them), and the set left is two-dimensional. Taken relative to the tetrahedron, the natural reading
+for a construction inside the tetrahedron, it contains those four faces but for their edges, which
+lie in the corner tetrahedra, and removing it leaves exactly the four corner tetrahedra. The set
+defined here is that of the second reading: at each step, the union of the four corner tetrahedra
+of each tetrahedron. It is a curve, of order six as the paper states. -/
 noncomputable def tetrahedralCurve : Set ℝ³ :=
   ⋂ n : ℕ, tetraStep n
 
@@ -215,15 +276,29 @@ with it (`D = univ` when no triangle is given, which makes condition 3 void):
 * `S_k = [t k, e k]` is a segment on `g_k` ending in the point `t k` of `T`;
 * `D_k = Δ k` is a triangle with the vertex `t k` whose interior contains the other points of `S_k`,
   with 1) diameter less than `1 / k`, 2) `D_k` disjoint from every `D_m`, `m < k`, but for its
-  vertex `t k` on `S`, and 3) `D_k ⊆ D`.
+  vertex `t k` on `S`, and 3) `D_k ⊆ D`;
+* `D_k` meets `S` only in its vertex `t k` (see below).
 
 The indices `k` start at `0`, Menger's at `1`: condition 1) reads `diam D_k < 1 / (k + 1)`. The
-set `m_n(S, D)` is the union of the segments `segment ℝ (t k) (e k)`.
+set `m_n(S, D)` is the union of the segments `segment ℝ (t k) (e k)`. The scan prints "eine Strecke
+`S_k`, welche in dem zu `T` gehörigen Punkt von `g_n` endet" (p. 108) for `g_k`.
 
 The paper lets `T` be any countable dense subset of `S`; the condition here keeps the end points of
 `S` out of `T`. For finite `n`, if the end point at which `S` is attached to the previous segment
 were in `T`, it would be a branch point of `B_n` of order greater than `n`, while the paper states
-that every branch point of `B_n` is of order `n` (`II:trees-B-tree`). -/
+that every branch point of `B_n` is of order `n` (`II:trees-B-tree`). For finite `n ≥ 4`, the other
+end point of `S`, and either end point of the segment chosen at the start, would be a branch point
+of order `n - 1`. For `n = ω` all these points would be of order `ω`, and the condition is not
+needed.
+
+The condition `inter_segment`, that `D_k` meets `S` only in `t k`, is not among the paper's
+conditions, and conditions 1) to 3) do not give it: they allow a triangle `D_k` with a side along
+`S`, and then, if the triangles of the later steps inside `D_k` shrink to a point of that side,
+`B_n` contains a circle. The paper's proof that `B_n` contains no circle needs it ("dann ist `K`
+offenbar zum Innern aller anderen Dreiecke des ersten Schrittes fremd"), and so does the embedding
+of p. 110, which sends a point of the tree outside the arcs to "den Durchschnitt der entsprechenden
+Dreiecke"; both need the shrinking of the triangles (`IsTreeSystem.diam_lt_of_length`) as
+well. -/
 structure IsMSet (n : ℕ∞) (a b : ℝ²) (D : Set ℝ²) (T T' : Set ℝ²) (t t' e : ℕ → ℝ²)
     (Δ : ℕ → Set ℝ²) : Prop where
   /-- `T` consists of inner points of `S`. -/
@@ -261,6 +336,8 @@ structure IsMSet (n : ℕ∞) (a b : ℝ²) (D : Set ℝ²) (T T' : Set ℝ²) (
   inter_subset : ∀ k m, m < k → Δ k ∩ Δ m ⊆ {t k}
   /-- Condition 3): `D_k ⊆ D`. -/
   subset : ∀ k, Δ k ⊆ D
+  /-- `D_k` meets `S` only in its vertex `t k`. -/
+  inter_segment : ∀ k, Δ k ∩ segment ℝ a b = {t k}
 
 /-- The choices of pp. 108-109 that make the tree `B_n`, `n = 3, 4, …, ω`: for each address
 `w : List ℕ`, the segment `S_w = [x w, y w]` with its triangle `Δ w`, and the sets `T w`, `T' w`
@@ -278,7 +355,10 @@ conditions 1) to 3) do not give it: they bound the diameter of the first triangl
 `m_n(S_w, D_w)` only by that of `D_w`, so that along the addresses `[0]`, `[0, 0]`, … the triangles
 need not shrink. Under conditions 1) and 3), the shrinking of the nested triangles along every
 branch `D_{i₁}, D_{i₁ i₂}, …` implies `diam_lt_of_length` (by König's lemma on the addresses with
-entries below `1 / ε`). -/
+entries below `1 / ε`). The embedding of p. 110 uses it too: it sends a point of the tree outside
+the arcs to "den Durchschnitt der entsprechenden Dreiecke", which must be a single point. Both
+arguments also need the condition `IsMSet.inter_segment`, that each triangle meets the segment it is
+attached to only in its vertex. -/
 structure IsTreeSystem (n : ℕ∞) (x y : List ℕ → ℝ²) (Δ : List ℕ → Set ℝ²)
     (T T' : List ℕ → Set ℝ²) (t' : List ℕ → ℝ²) : Prop where
   /-- The segment `S` chosen at the start is not a point. -/

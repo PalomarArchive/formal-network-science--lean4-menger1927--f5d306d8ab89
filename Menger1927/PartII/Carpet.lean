@@ -28,6 +28,10 @@ proof sketch:
    (`carpetM_embedding`, `II:carpet-M-image`), so that `M` is homeomorphic to the complement of a
    countable dense subset of the plane (`carpetM_homeomorph`, `II:carpet-M-homeo`).
 
+The construction of the carpet as the paper describes it, removing the innermost subsquare of each
+square without its boundary, leaves after `n` steps the union `carpetStep n` of the closed squares
+of the `n`-th step (`carpetStepPaper_eq`, `II:carpet-construction`).
+
 The plane is `EuclideanSpace ℝ (Fin 2)`; a topological image of `A` in the carpet is a topological
 embedding of `A` into it; a set without interior point is a set with empty interior.
 -/
@@ -47,6 +51,16 @@ bridge between the paper's description of the removed square and the digits that
 carpet. -/
 theorem carpetDigits_iff (d : Fin 2 → Fin 3) :
     d ∈ carpetDigits ↔ (ternaryCube ![d] ∩ unitSquareBoundary).Nonempty := by
+  sorry
+
+/-- (`II:carpet-construction`, p. 106) "Sie entsteht dadurch, dass man ein Quadrat von der
+Seitenlänge 1 in 9 homothetische Teilquadrate der Seitenlänge `1/3` teilt, das innerste dieser
+Quadrate (d. h. jenes, welches zum Rand des Ausgangsquadrates fremd ist), ohne seine Begrenzung
+tilgt, sodann dasselbe Verfahren in jedem der restlichen 8 Quadrate anwendet und so ad infinitum
+fortfährt": the set that this construction leaves after `n` steps (`carpetStepPaper n`) is
+`carpetStep n`, the union of the closed squares of side `3⁻ⁿ` whose addresses have all their digits
+in `carpetDigits`. -/
+theorem carpetStepPaper_eq (n : ℕ) : carpetStepPaper n = carpetStep n := by
   sorry
 
 /-- (`II:carpet-bridge`, p. 106) Sierpiński's curve as the paper describes it is the carpet of

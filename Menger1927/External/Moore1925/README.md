@@ -14,12 +14,17 @@ members.
 | --- | --- |
 | `External.Moore1925.IsUpperSemicontinuous` | every open set containing a member contains every member that meets some smaller open set containing it |
 | `External.Moore1925.DecompositionSpace` | the quotient that identifies the points of each member, with the quotient topology |
-| `External.Moore1925.nonempty_decompositionSpace_homeomorph_plane` | Moore's theorem |
+| `External.Moore1925.nonempty_decompositionSpace_homeomorph_plane` | Moore's theorem, Theorem 22 (p. 425) |
 
-Moore defines upper semicontinuity with sequences: for every member `g` and every sequence of
-members whose lower limit meets `g`, the upper limit lies in `g`. For collections of bounded continua
-in the plane this is equivalent to the form above. Members may be single points, as in Menger's
-application.
+Moore defines upper semicontinuity with distances (p. 416): "A collection of continua is said to be
+an upper semi-continuous collection if for each element g of the collection G and each positive
+number e there exists a positive number d such that if x is any element of G at a lower distance
+from g less than d then the upper distance of x from g is less than e". The lower and upper
+distances of `x` from `g` are the infimum and the supremum, over the points of `x`, of their
+distances to `g`. `IsUpperSemicontinuous` transcribes this definition for compact members, such as
+the bounded continua of the plane. Theorem 22 is stated with Moore's limit elements, which for such
+a collection are the limit points of the quotient topology. Members may be single points, as in
+Menger's application.
 
 ## How Menger 1927 uses it
 

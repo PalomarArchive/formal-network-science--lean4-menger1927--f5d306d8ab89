@@ -13,14 +13,20 @@ beschränkten Kontinua ist mit der Ebene homöomorph."
 * `IsUpperSemicontinuous 𝒟`: the collection `𝒟` of subsets of a space is upper semicontinuous.
 * `DecompositionSpace 𝒟`: the space whose points are the members of `𝒟` (the quotient of the space
   that identifies the points of each member), with the quotient topology.
-* `nonempty_decompositionSpace_homeomorph_plane`: Moore's theorem.
+* `nonempty_decompositionSpace_homeomorph_plane`: Moore's theorem (Theorem 22, p. 425).
 
-Moore calls a collection `G` of disjoint closed sets upper semicontinuous when, for every member
-`g` and every sequence of members `g₁, g₂, …` whose lower limit meets `g`, the upper limit of the
-sequence lies in `g`. For collections of bounded continua in the plane, this is equivalent to the
-form used here: every open set containing a member `g` contains every member that meets some
-smaller open set containing `g`. The topology Moore gives his collection, as a space whose points
-are its members, is the quotient topology.
+Moore defines upper semicontinuity with distances (p. 416): "A collection of continua is said to be
+an upper semi-continuous collection if for each element `g` of the collection `G` and each positive
+number `e` there exists a positive number `d` such that if `x` is any element of `G` at a lower
+distance from `g` less than `d` then the upper distance of `x` from `g` is less than `e`". The lower
+distance of `x` from `g` is the infimum, and the upper distance the supremum, over the points of
+`x`, of their distances to `g`. `IsUpperSemicontinuous` transcribes this for compact members:
+every open set containing a member `g` contains every member that meets some smaller open set
+containing `g`. The two agree because, for compact `g`, every open set containing `g` contains a set
+`{p | Metric.infDist p g < e}` with `e > 0`. Theorem 22 is stated with Moore's limit elements
+(p. 416: `p` is a limit element of `K` if for every `e > 0` some element of `K` other than `p` is
+at an upper distance less than `e` from `p`), which for such a collection are the limit points of
+the quotient topology.
 -/
 
 @[expose] public section
@@ -54,11 +60,11 @@ instance (𝒟 : Set (Set X)) : TopologicalSpace (DecompositionSpace 𝒟) :=
 def DecompositionSpace.mk (𝒟 : Set (Set X)) : X → DecompositionSpace 𝒟 :=
   Quot.mk (SameMember 𝒟)
 
-/-- **Theorem** (`II:moore`, p. 107; Moore 1925). An upper semicontinuous collection `𝒟` of
-pairwise disjoint bounded continua that covers the plane, none of which separates the plane, has a
-decomposition space homeomorphic to the plane. A bounded continuum of the plane is a compact
-connected set (closed and bounded); a continuum `D` does not separate the plane when its complement
-is connected. The members may be single points. -/
+/-- **Theorem** (`II:moore`, p. 107; Moore 1925, Theorem 22, p. 425). An upper semicontinuous
+collection `𝒟` of pairwise disjoint bounded continua that covers the plane, none of which separates
+the plane, has a decomposition space homeomorphic to the plane. A bounded continuum of the plane is
+a compact connected set (closed and bounded); a continuum `D` does not separate the plane when its
+complement is connected. The members may be single points. -/
 theorem nonempty_decompositionSpace_homeomorph_plane
     (𝒟 : Set (Set (EuclideanSpace ℝ (Fin 2)))) (h_cover : ⋃₀ 𝒟 = univ)
     (h_disjoint : 𝒟.PairwiseDisjoint id) (h_continuum : ∀ D ∈ 𝒟, IsCompact D ∧ IsConnected D)
