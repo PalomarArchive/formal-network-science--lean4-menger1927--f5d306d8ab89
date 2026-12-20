@@ -1,0 +1,181 @@
+module
+
+public import Menger1927.PartIII.Defs
+public import Menger1927.External.Cantor1883.Rank
+public import Menger1927.External.Hurewicz1926.Fundamentalsatz
+
+/-! # Part III (pp. 112-114): the genus of the points of a curve
+
+The genus of a semiregular point is an ordinal of the first or second number class, the regular
+points are those of genus `1`, and a point of isolated genus `α` has arbitrarily small
+neighbourhoods whose boundaries have finite `(α - 1)`-th derived sets (p. 112). The types `(α, n)`
+are `ℵ₁` in number and totally ordered (p. 112).
+
+From Hurewicz's Fundamentalsatz (`External.Hurewicz1926.fundamentalsatz`), applied to the system of
+open sets whose boundaries have empty `α`-th derived sets, Menger derives the Theorem of p. 113: for
+every ordinal `α`, the points of genus `> α` form, if there are any, an `F_σ` that contains a
+continuum through each of its points. Hence a single point of genus `> α` gives a condensed set of
+them (pp. 113-114). The curves of genus `≦ α` are characterized by decompositions into finitely many
+small closed neighbourhoods whose pairwise intersections have empty `α`-th derived sets (p. 114).
+
+## Readings
+
+* "The curve `K`" is a metric space `X` with `IsCurve X`. The package's `IsCurve` admits a
+  one-point space, while Menger's curves are the one-dimensional continua (p. 97), which have more
+  than one point; `Nontrivial X` is added where the claim needs it (`III:genus1`).
+* "Genus `> α`" includes the points that are not semiregular, whose genus is `⊤`: these are among
+  the points to which the system of p. 113 does not contract.
+* A Teilkontinuum (Kontinuum) is a compact connected set with more than one point.
+* On p. 114 the characterization is stated for "Kurven von einem Geschlecht `< α`" right after the
+  definition of the curves of genus `≦ α`; it is read with `≦`. The literal reading is recorded as
+  `GenusCurvesLiteral`, and `not_genusCurvesLiteral` states that it is false.
+
+## References
+
+* K. Menger, *Zur allgemeinen Kurventheorie*, Fund. Math. 10 (1927), 96-115, pp. 112-114.
+-/
+
+@[expose] public section
+
+open Set Topology Ordinal Cardinal
+
+universe u
+
+namespace Menger1927
+
+variable {X : Type u} [MetricSpace X]
+
+/-- (`III:genus-countable`, p. 112) "Das Geschlecht ist also eine für jeden halbregulären Punkt
+bestimmte Ordinalzahl der ersten oder zweiten Zahlenklasse": the genus of a semiregular point of a
+curve is an ordinal below `ω₁`. -/
+theorem theorem_III_genus_countable (hX : IsCurve X) {p : X} (hp : IsSemiregularPoint p) :
+    genus p < ((ω₁ : Ordinal.{u}) : WithTop Ordinal.{u}) := by
+  sorry
+
+/-- (`III:genus1`, p. 112) "Die regulären Punkte sind die Punkte vom Geschlecht 1." In a curve
+with more than one point, a point is regular exactly when its genus is `1`. (In the one-point
+space, which the package's `IsCurve` admits, the point is regular of genus `0`.) -/
+theorem theorem_III_genus_one (hX : IsCurve X) [Nontrivial X] (p : X) :
+    IsRegularPoint p ↔ genus p = 1 := by
+  sorry
+
+/-- (`III:isolated-genus`, p. 112) "Ist das Geschlecht `α` des Punktes `p` eine isolierte Zahl,
+dann existieren beliebig kleine Umgebungen von `p`, deren Begrenzungen endliche `(α - 1)`-te
+Ableitungen besitzen." For a point of genus `β + 1` of a curve, every neighbourhood contains an open
+neighbourhood whose frontier has a finite `β`-th derived set. -/
+theorem theorem_III_isolated_genus (hX : IsCurve X) {p : X} {β : Ordinal.{u}}
+    (hp : genus p = ((β + 1 : Ordinal.{u}) : WithTop Ordinal.{u})) :
+    ∀ U ∈ 𝓝 p, ∃ V, IsOpen V ∧ p ∈ V ∧ V ⊆ U ∧ (transfiniteDerivedSet (frontier V) β).Finite := by
+  sorry
+
+/-- (`III:boundary-rank`, p. 112) "obwohl die Ordnung der ersten nicht-leeren Ableitung der
+einzelnen Umgebungsbegrenzungen stets eine isolierte Zahl ist": the frontier of an open set of a
+curve, when countable, has a least ordinal `α` with empty `α`-th derived set, below `ω₁`, and `α`
+is not a limit ordinal (`III:cantor` for compact sets).
+
+The scan has "der ersten nicht-leeren Ableitung"; the first nonempty derived set is the boundary
+itself, of order `0`, so the clause is read as the first *empty* derived set, the one that
+`III:cantor` concerns. -/
+theorem theorem_III_boundary_rank (hX : IsCurve X) {U : Set X} (hU : IsOpen U)
+    (hc : (frontier U).Countable) :
+    ∃ α : Ordinal.{u}, α < ω₁ ∧ IsLeast {β | transfiniteDerivedSet (frontier U) β = ∅} α ∧
+      ¬ Order.IsSuccLimit α := by
+  sorry
+
+/-- (`III:types`, p. 112) "Die halbregulären Punkte zerfallen also in `ℵ₁` Typen und je zwei
+Punkte sind ihrem Typus nach mit einander vergleichbar": the types `(α, n)`, `α` isolated below
+`ω₁` and `1 ≤ n ≤ ω`, are `ℵ₁` in number, and any two of them are comparable in the lexicographic
+order. -/
+theorem theorem_III_types :
+    #(typeSet.{u}) = ℵ₁ ∧ ∀ s ∈ typeSet.{u}, ∀ t ∈ typeSet.{u}, s ≤ t ∨ t ≤ s := by
+  sorry
+
+/-- (`III:type-order`, p. 112) "Wir setzen `(α, m) > (β, n)`, wenn entweder `α > β`, oder `α = β`
+und `m > n` gilt": the order on `Ordinal ×ₗ ℕ∞` is this one. -/
+theorem theorem_III_type_order (α β : Ordinal.{u}) (m n : ℕ∞) :
+    toLex (β, n) < toLex (α, m) ↔ β < α ∨ (β = α ∧ n < m) :=
+  Prod.Lex.toLex_lt_toLex
+
+/-- (`III:type-unique`, p. 112) The semiregular points of isolated genus fall into the types: a
+point of a curve of genus `β + 1` has exactly one type `(β + 1, n)`, and that type is one of the
+paper's types (`β + 1 < ω₁` and `1 ≤ n`). -/
+theorem theorem_III_type_unique (hX : IsCurve X) {p : X} {β : Ordinal.{u}}
+    (hp : genus p = ((β + 1 : Ordinal.{u}) : WithTop Ordinal.{u})) :
+    (∃! n : ℕ∞, HasType p (β + 1) n) ∧
+      ∀ n : ℕ∞, HasType p (β + 1) n → toLex (β + 1, n) ∈ typeSet.{u} := by
+  sorry
+
+/-- (`III:system`, p. 113) "Betrachten wir nun das System aller Umgebungen, deren Begrenzungen für
+eine bestimmte Ordinalzahl `α` eine leere `α`-te Ableitung haben. Das System dieser Umgebungen
+erfüllt die beiden Bedingungen des angeführten Satzes. Die Punkte, auf welche sich Umgebungen
+dieses Systems nicht zusammenziehen, sind aber die Punkte von einem Geschlecht `> α`." In a curve,
+the system of open sets whose frontiers have empty `α`-th derived sets is a nonempty system of open
+sets that satisfies conditions 1) and 2) of the Fundamentalsatz, and the points to which it does
+not contract are the points of genus `> α`. -/
+theorem theorem_III_system (hX : IsCurve X) (α : Ordinal.{u}) :
+    (genusSystem X α).Nonempty ∧ (∀ U ∈ genusSystem X α, IsOpen U) ∧
+      (∀ U₁ ∈ genusSystem X α, ∀ U₂ ∈ genusSystem X α, U₁ ∪ U₂ ∈ genusSystem X α) ∧
+      (∀ U ∈ genusSystem X α, ∀ V : Set X, IsOpen V → frontier V ⊆ frontier U →
+        V ∈ genusSystem X α) ∧
+      {p : X | ¬ ContractsTo (genusSystem X α) p} =
+        {p : X | (α : WithTop Ordinal.{u}) < genus p} := by
+  sorry
+
+/-- **Theorem** (`thm:III-genus`, p. 113) "Für jede Ordinalzahl `α` ist die Menge aller Punkte von
+einem Geschlecht `> α` entweder leer oder ein `F_σ`, das zu jedem seiner Punkte ein ihn
+enthaltendes Teilkontinuum enthält." In a curve, for every ordinal `α`, the set of points of genus
+`> α` is empty, or an `F_σ` containing, for each of its points, a continuum with more than one point
+that contains it. -/
+theorem theorem_III_genus (hX : IsCurve X) (α : Ordinal.{u}) :
+    {p : X | (α : WithTop Ordinal.{u}) < genus p} = ∅ ∨
+      (IsFσ {p : X | (α : WithTop Ordinal.{u}) < genus p} ∧
+        ∀ p ∈ {p : X | (α : WithTop Ordinal.{u}) < genus p},
+          ∃ C ⊆ {p : X | (α : WithTop Ordinal.{u}) < genus p},
+            p ∈ C ∧ IsCompact C ∧ IsConnected C ∧ C.Nontrivial) := by
+  sorry
+
+/-- (`III:condensed`, pp. 113-114) "Aus der Existenz eines einzigen Punktes von einem Geschlecht
+`> α` folgt also die Existenz einer kondensierten Menge solcher Punkte." If a curve has a point of
+genus `> α`, it has a nonempty set of points of genus `> α` every point of which is a condensation
+point of the set. -/
+theorem theorem_III_condensed (hX : IsCurve X) (α : Ordinal.{u})
+    (h : ∃ p : X, (α : WithTop Ordinal.{u}) < genus p) :
+    ∃ C ⊆ {p : X | (α : WithTop Ordinal.{u}) < genus p}, C.Nonempty ∧ IsCondensedSet C := by
+  sorry
+
+/-- (`III:genus-continuum`, p. 114) "Jeder Punkt von einem Geschlecht `> α` ist sogar in einem
+Kontinuum enthalten, das nur aus Punkten von einem Geschlecht `> α` besteht." -/
+theorem theorem_III_genus_continuum (hX : IsCurve X) (α : Ordinal.{u}) {p : X}
+    (hp : (α : WithTop Ordinal.{u}) < genus p) :
+    ∃ C ⊆ {q : X | (α : WithTop Ordinal.{u}) < genus q},
+      p ∈ C ∧ IsCompact C ∧ IsConnected C ∧ C.Nontrivial := by
+  sorry
+
+/-- (`III:genus-curves`, p. 114) "Die Kurven von einem Geschlecht `≦ α` sind dadurch
+charakterisiert, dass sie für jedes `ε > 0` Summe von endlich vielen Umgebungen `< ε` sind, die zu
+je zweien Durchschnitte haben, deren `α`-te Ableitungen leer sind." A curve has genus at most `α`
+exactly when, for every `ε > 0`, it is the union of the closures of finitely many open sets of
+diameter `< ε`, any two of which have closures whose intersection has empty `α`-th derived set.
+
+The scan reads "von einem Geschlecht `< α`", in the sentence after the definition of the curves of
+genus `≦ α`; this statement reads `≦`, and `not_genusCurvesLiteral` states that the literal reading
+is false. The "Umgebungen" are read as closed neighbourhoods (`HasGenusDecomposition`). -/
+theorem theorem_III_genus_curves (hX : IsCurve X) (α : Ordinal.{u}) :
+    IsCurveOfGenusLE X α ↔ HasGenusDecomposition X α := by
+  sorry
+
+/-- (`III:genus-curves-literal`, p. 114) The characterization of p. 114 as printed, with
+"Geschlecht `< α`": a curve all of whose points have genus `< α` is one with the decompositions of
+`HasGenusDecomposition X α`, and conversely. -/
+def GenusCurvesLiteral : Prop :=
+  ∀ (X : Type) [MetricSpace X], IsCurve X → ∀ α : Ordinal.{0},
+    ((∀ x : X, genus x < (α : WithTop Ordinal.{0})) ↔ HasGenusDecomposition X α)
+
+/-- (`III:genus-curves-literal`, p. 114) The printed "`< α`" is a misprint: the literal
+characterization fails for `α = 1` on the unit interval (a regular curve, which has the
+decompositions with finite pairwise intersections, but whose points have genus `1`), and for
+`α = 2` on the harmonic fan (whose vertex has genus `2`). -/
+theorem not_genusCurvesLiteral : ¬ GenusCurvesLiteral := by
+  sorry
+
+end Menger1927
