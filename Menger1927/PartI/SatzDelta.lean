@@ -16,7 +16,7 @@ induction on the degree.
 * `satz_delta`: an ordinary space `n`-point connected between `P` and `Q` contains `n` disjoint arcs
   joining `P` and `Q`.
 * The steps of the proof: `n_le_degree`, `eq_iUnion_arcs_of_degree_eq` (p. 101, "man zeigt
-  leicht"), `exists_irreducible` (p. 101), `exists_pointPiece_not_mem` (p. 102),
+  leicht"), `exists_irreducible_part` (p. 101), `exists_pointPiece_not_mem` (p. 102),
   `exists_separating_pointPieces` (p. 102).
 -/
 
@@ -124,17 +124,24 @@ theorem eq_iUnion_arcs_of_degree_eq {K P Q : Set X} (hK : IsOrdinaryCurve K) (hP
   sorry
 
 /-- (`delta:irreducible`, p. 101) "Man kann aus `K` offenbar einen zwischen `P` und `Q`
-irreduzibel `n`-punktig zusammenhängenden Teil herausgreifen": a part of `K`, itself an ordinary
-space, that is `n`-point connected between `P` and `Q` while no proper subset of it is. -/
-theorem exists_irreducible {K P Q : Set X} (hK : IsOrdinaryCurve K) (hP : P.Finite)
+irreduzibel `n`-punktig zusammenhängenden Teil herausgreifen": a part `K'` of `K` that is
+`n`-point connected between `P` and `Q` while no proper subset of it is. The part is the space of a
+graph realized by arcs (`ArcGraph`), which may have isolated vertices: points of `P ∪ Q` that no arc
+of an irreducible part needs stay in it as isolated points (for `n = 1`, `P` of two points and `Q`
+of one, and `K` two arcs from the points of `P` to the point of `Q`, every irreducible part is one
+arc and the other point of `P`), so it need not be an ordinary space; Menger's induction runs over
+such spaces. -/
+theorem exists_irreducible_part {K P Q : Set X} (hK : IsOrdinaryCurve K) (hP : P.Finite)
     (hQ : Q.Finite) {n : ℕ} (h : IsNPointConnected K P Q n) :
-    ∃ K' ⊆ K, IsOrdinaryCurve K' ∧ IsIrreduciblyNPointConnected K' P Q n := by
+    ∃ K' ⊆ K, (∃ Γ : ArcGraph X, Γ.space = K') ∧ IsIrreduciblyNPointConnected K' P Q n := by
   sorry
 
 /-- (`delta:s`, p. 102) "Offenbar enthält dann `K'` ein punktförmiges Stück `s`, welches in der
-Menge `P + Q` nicht enthalten ist": an irreducibly `n`-point connected ordinary space of degree
-greater than `n` has a point-like piece outside `P ∪ Q`. -/
-theorem exists_pointPiece_not_mem {K P Q : Set X} (hK : IsOrdinaryCurve K) (hP : P.Finite)
+Menge `P + Q` nicht enthalten ist": an irreducibly `n`-point connected space of degree greater
+than `n`, the space of a graph realized by arcs as the irreducible part of `delta:irreducible` is,
+has a point-like piece outside `P ∪ Q`. -/
+theorem exists_pointPiece_not_mem {K P Q : Set X} (hK : ∃ Γ : ArcGraph X, Γ.space = K)
+    (hP : P.Finite)
     (hQ : Q.Finite) {n : ℕ} (h : IsIrreduciblyNPointConnected K P Q n) (hdeg : n < degree K P Q) :
     ∃ s ∈ pointPieces K P Q, s ∉ P ∪ Q := by
   sorry
@@ -142,8 +149,10 @@ theorem exists_pointPiece_not_mem {K P Q : Set X} (hK : IsOrdinaryCurve K) (hP :
 /-- (`delta:S`, p. 102) "In `K' - s` sind `n - 1` Punkte und daher auch `n - 1` punktförmige
 Stücke `s₂, s₃, ..., sₙ` enthalten, so dass `P` und `Q` durch die Menge `S = {s, s₂, ..., sₙ}`
 getrennt sind": for a point-like piece `s` outside `P ∪ Q` of an irreducibly `n`-point connected
-ordinary space (`n ≥ 1`), a set of `n` point-like pieces containing `s` separates `P` and `Q`. -/
-theorem exists_separating_pointPieces {K P Q : Set X} (hK : IsOrdinaryCurve K) (hP : P.Finite)
+space (`n ≥ 1`), the space of a graph realized by arcs, a set of `n` point-like pieces containing
+`s` separates `P` and `Q`. -/
+theorem exists_separating_pointPieces {K P Q : Set X} (hK : ∃ Γ : ArcGraph X, Γ.space = K)
+    (hP : P.Finite)
     (hQ : Q.Finite) {n : ℕ} (hn : 1 ≤ n) (h : IsIrreduciblyNPointConnected K P Q n) {s : X}
     (hs : s ∈ pointPieces K P Q) (hsPQ : s ∉ P ∪ Q) :
     ∃ S : Finset X, s ∈ S ∧ S.card = n ∧ ↑S ⊆ pointPieces K P Q ∧ SeparatesIn K S P Q := by
