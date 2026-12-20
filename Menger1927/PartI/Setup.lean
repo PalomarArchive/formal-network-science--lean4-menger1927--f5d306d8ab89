@@ -163,10 +163,53 @@ theorem IsMengerSequence.shift {p : X} {U : ℕ → Set X} {n : ℕ → ℕ} (h 
   encard_frontier k := h.encard_frontier _
   le_encard_frontier k V := h.le_encard_frontier _ V
 
+/-- (`I:setup-order`, p. 99) "Ist `p` von der Ordnung `n`, dann bestehen fast alle `B_k` aus genau
+`n` Punkten": for every sequence of neighbourhoods as on p. 99 at a point of order `n`, all but
+finitely many frontiers have exactly `n` points. -/
+theorem IsMengerSequence.eventually_eq_of_hasOrder {p : X} {U : ℕ → Set X} {n : ℕ → ℕ}
+    (hU : IsMengerSequence p U n) {m : ℕ} (hm : HasOrder p m) : ∀ᶠ k in atTop, n k = m := by
+  -- `n k ≤ m`: the order gives a neighbourhood inside `U k` with at most `m` frontier points.
+  have hle : ∀ k, n k ≤ m := by
+    intro k
+    obtain ⟨V, hVo, hpV, hVU, hV⟩ := hm.1 (U k) ((hU.isOpen k).mem_nhds (hU.mem k))
+    exact_mod_cast (hU.le_encard_frontier k V hVo hpV hVU).trans hV
+  cases m with
+  | zero => exact Filter.Eventually.of_forall fun k => Nat.le_zero.1 (hle k)
+  | succ m =>
+    -- `m + 1 ≤ n k` eventually: `p` is not of order at most `m`.
+    have hnot := hm.2 m (Nat.lt_succ_self m)
+    simp only [OrderLE, not_forall, not_exists, not_and, not_le] at hnot
+    obtain ⟨W, hW, hWV⟩ := hnot
+    filter_upwards [hU.eventually_subset W hW] with k hk
+    have := hWV (U k) (hU.isOpen k) (hU.mem k) hk
+    rw [hU.encard_frontier] at this
+    exact le_antisymm (hle k) (by exact_mod_cast this)
+
+/-- (`I:setup-omega`, p. 99) "Ist `p` von der Ordnung `ω` (von wachsender Ordnung), so ist
+`n_{k+1} ≥ n_k`, `lim n_k = ∞`": for every sequence of neighbourhoods as on p. 99. The inequality
+holds at every point, the limit at a point of order `ω`. -/
+theorem IsMengerSequence.monotone_and_tendsto {p : X} {U : ℕ → Set X} {n : ℕ → ℕ}
+    (hU : IsMengerSequence p U n) (hp : HasOrderOmega p) :
+    Monotone n ∧ Tendsto n atTop atTop := by
+  refine ⟨monotone_nat_of_le_succ fun k => ?_, Filter.tendsto_atTop.2 fun m => ?_⟩
+  · have := hU.le_encard_frontier k (U (k + 1)) (hU.isOpen _) (hU.mem _)
+      (subset_closure.trans (hU.closure_subset k))
+    rw [hU.encard_frontier] at this
+    exact_mod_cast this
+  · have hnot := hp.2 m
+    simp only [OrderLE, not_forall, not_exists, not_and, not_le] at hnot
+    obtain ⟨W, hW, hWV⟩ := hnot
+    filter_upwards [hU.eventually_subset W hW] with k hk
+    have := hWV (U k) (hU.isOpen k) (hU.mem k) hk
+    rw [hU.encard_frontier] at this
+    exact_mod_cast this.le
+
 /-- (`I:setup`, p. 99) Every point `p` of a regular curve has a sequence of neighbourhoods as on
 p. 99. If `p` is of order `n`, the sequence may be taken with all frontiers of exactly `n` points
-("wir können daher eine Folge ... annehmen, so dass alle `B_k` genau `n` Punkte enthalten"); if `p`
-is of order `ω`, then `n k ≤ n (k + 1)` and `n k → ∞`. -/
+("wir können daher eine Folge ... annehmen, so dass alle `B_k` genau `n` Punkte enthalten",
+which follows from `IsMengerSequence.eventually_eq_of_hasOrder` by dropping the first terms); if
+`p` is of order `ω`, then `n k ≤ n (k + 1)` and `n k → ∞`, as for every such sequence
+(`IsMengerSequence.monotone_and_tendsto`). -/
 theorem exists_isMengerSequence (hX : IsRegularCurve X) (p : X) :
     ∃ (U : ℕ → Set X) (n : ℕ → ℕ), IsMengerSequence p U n ∧
       (∀ m, HasOrder p m → ∀ k, n k = m) ∧ (HasOrderOmega p → Monotone n ∧ Tendsto n atTop atTop) := by

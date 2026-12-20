@@ -469,4 +469,18 @@ theorem theorem_I_order (hX : IsRegularCurve X) (p : X) (m : ℕ) :
       obtain ⟨L, hL, -⟩ := theorem_I_omega hX ⟨hX.2 p, hex⟩
       exact ⟨L ∘ Fin.val, IsLeg.comp hL Fin.val_injective⟩
 
+/-- (`I:arc-at-p`, p. 99) "Sicherlich lässt sich zum Punkt `p` ein in ihm endender Bogen aus der
+Kurve herausgreifen": every point of a regular curve with more than one point is the end of an arc
+of the curve. The curve is locally connected (Menger 1925, Satz XXI), and two of its points are
+joined by an arc (Mazurkiewicz, Moore, Menger). -/
+theorem exists_isArc_end (hX : IsRegularCurve X) [Nontrivial X] (p : X) :
+    ∃ (A : Set X) (q : X), IsArc A q p := by
+  haveI : CompactSpace X := hX.1.1
+  haveI : ConnectedSpace X := hX.1.2.1
+  haveI : LocallyConnectedSpace X := hX.locallyConnectedSpace
+  obtain ⟨q, hq⟩ := exists_ne p
+  obtain ⟨A, -, hA⟩ := isOpen_univ.exists_isArc_of_isConnected isConnected_univ (mem_univ q)
+    (mem_univ p) hq
+  exact ⟨A, q, hA⟩
+
 end Menger1927
