@@ -430,7 +430,10 @@ both `G'` and `G''`. Each continuum with no point of `S` is put instead on the s
 points, which lie on one side since the arcs of its curve join them outside `S`; a continuum
 without special points goes to the first side. A continuum meeting `S` lies in `C(S)`. A point
 common to a continuum of each side is a boundary point of both, hence a special point of both, and
-lies on both sides; this is Menger's argument that the closures of the two sides are disjoint. -/
+lies on both sides; this is Menger's argument that the closures of the two sides are disjoint.
+The statement needs nothing of the space beyond the system of continua and the curves: it holds
+without Menger's standing assumptions (a compact space of regular points with finitely many
+components). -/
 theorem satz_epsilon {P Q : Set X} (S : MengerSystem (P ∪ Q)) (G : OrdinarySubcurves S) (k : ℕ)
     {T : Finset X} (hT : SeparatesIn (G.union k) T P Q) :
     SeparatesIn univ (⋃ s ∈ T, S.star k s) P Q := by

@@ -32,7 +32,9 @@ with finite frontiers cover the curve, and so do the closed sets
 `V_i \ closure (V_1 ∪ ... ∪ V_{i-1})` instead; the sets `D_i` cover the curve at once). Two of them
 meet inside the frontier of a `V_i`, a finite set; since they cover the curve, the frontier of each
 consists of points it shares with the others, and is finite (Satz XVI c). By Hilfssatz B (boundary
-bumping) each `D_i` has finitely many components, and these are the continua. -/
+bumping) each `D_i` has finitely many components, and these are the continua. The continua may be
+single points, which Menger's are not; for a curve with more than one point,
+`exists_finite_decomposition_of_nontrivial` drops them. -/
 theorem exists_finite_decomposition {X : Type*} [MetricSpace X] (hX : IsRegularCurve X) {ε : ℝ}
     (hε : 0 < ε) :
     ∃ (m : ℕ) (C : Fin m → Set X), (∀ i, IsCompact (C i) ∧ IsConnected (C i) ∧
@@ -133,5 +135,51 @@ theorem exists_finite_decomposition {X : Type*} [MetricSpace X] (hX : IsRegularC
 theorem locallyConnectedSpace_of_isRegularCurve {X : Type*} [MetricSpace X]
     (hX : IsRegularCurve X) : LocallyConnectedSpace X :=
   hX.locallyConnectedSpace
+
+/-- (Menger 1925, *Kurven*, Satz XX, p. 300, first half, with Menger's continua of more than one
+point) A regular curve with more than one point is, for every `ε > 0`, the union of finitely many
+continua with more than one point, of diameter less than `ε`, any two of which have a finite
+intersection. The one-point pieces of `exists_finite_decomposition` are dropped: a point lying in
+one-point pieces only would be isolated, which a connected space with two points has not. -/
+theorem exists_finite_decomposition_of_nontrivial {X : Type*} [MetricSpace X]
+    (hX : IsRegularCurve X) [Nontrivial X] {ε : ℝ} (hε : 0 < ε) :
+    ∃ (m : ℕ) (C : Fin m → Set X), (∀ i, IsCompact (C i) ∧ IsConnected (C i) ∧ (C i).Nontrivial ∧
+      Metric.diam (C i) < ε) ∧ (⋃ i, C i) = univ ∧ ∀ i j, i ≠ j → (C i ∩ C j).Finite := by
+  classical
+  obtain ⟨m, C, hC, hcov, hfin⟩ := exists_finite_decomposition hX hε
+  haveI : ConnectedSpace X := hX.1.2.1
+  -- Every point lies in a piece with more than one point.
+  have hmem : ∀ x : X, ∃ i, x ∈ C i ∧ (C i).Nontrivial := by
+    intro x
+    by_contra hx
+    push_neg at hx
+    -- The pieces not containing `x` cover everything but `x`, so `{x}` is open.
+    have hopen : IsOpen ({x} : Set X) := by
+      have : ({x} : Set X) = (⋃ (i) (_ : x ∉ C i), C i)ᶜ := by
+        ext y
+        simp only [mem_singleton_iff, mem_compl_iff, mem_iUnion, not_exists, not_and]
+        constructor
+        · rintro rfl i hi hxi
+          exact hi hxi
+        · intro hy
+          obtain ⟨i, hi⟩ := mem_iUnion.1 (hcov ▸ mem_univ y : y ∈ ⋃ i, C i)
+          by_contra hxy
+          by_cases hxi : x ∈ C i
+          · exact hxy (hx i hxi hi hxi)
+          · exact hy i hxi hi
+      rw [this]
+      exact (isClosed_iUnion_of_finite fun i =>
+        isClosed_iUnion_of_finite fun _ => (hC i).1.isClosed).isOpen_compl
+    obtain ⟨y, hy⟩ := exists_ne x
+    have := (isClopen_iff.1 ⟨isClosed_singleton, hopen⟩).resolve_left (singleton_nonempty x).ne_empty
+    exact hy (by simpa using (this ▸ mem_univ y : y ∈ ({x} : Set X)))
+  -- Index the pieces with more than one point by `Fin m'`.
+  set ι := {i : Fin m // (C i).Nontrivial}
+  let e := Fintype.equivFin ι
+  refine ⟨Fintype.card ι, fun j => C (e.symm j).1, fun j => ⟨(hC _).1, (hC _).2.1, (e.symm j).2,
+    (hC _).2.2⟩, ?_, fun j j' hjj' => hfin _ _ fun h => hjj' (e.symm.injective (Subtype.ext h))⟩
+  refine eq_univ_of_forall fun x => ?_
+  obtain ⟨i, hxi, hi⟩ := hmem x
+  exact mem_iUnion.2 ⟨e ⟨i, hi⟩, by simpa using hxi⟩
 
 end External.Menger1925

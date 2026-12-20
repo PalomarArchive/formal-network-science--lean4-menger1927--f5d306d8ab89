@@ -151,7 +151,8 @@ im kleinen von `R` und der endlichen Komponentenzahl von `R_k` nach einem bekann
 offen." Menger's two facts combine through the components of `R_k`: each is a compact connected
 space all of whose points are regular, hence locally connected, and open in `R_k` as one of finitely
 many closed components, so that `R_k` is locally connected; the known theorem (Hahn's) then applies
-in `R_k` to the open set `R_k - E`. -/
+in `R_k` to the open set `R_k - E`. The statement holds for every closed `E`, the sets `E` of the
+paper, which separate `B_k` and `B_{k+1}`, included. -/
 theorem isOpen_connectedComponentIn_annulus (hX : IsRegularCurve X) {p : X} {U : ℕ → Set X}
     {n : ℕ → ℕ} (hU : IsMengerSequence p U n) (k : ℕ) {E : Set X} (hE : IsClosed E) (x : X) :
     IsOpen ((↑) ⁻¹' connectedComponentIn (annulus U k \ E) x : Set (annulus U k)) := by
