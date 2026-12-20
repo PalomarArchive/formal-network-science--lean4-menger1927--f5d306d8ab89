@@ -1,0 +1,31 @@
+module
+
+public import ContinuumTheory
+
+/-! # Part I, the remark after Satz β (p. 100): the characterization of the arc
+
+"Dieser Satz bildet in gewissem Sinn eine Verallgemeinerung der Charakterisierung des einfachen
+Bogens zwischen zwei Punkten `a` und `b` durch die Tatsache des Zerfallens nach Tilgung eines
+beliebigen einzelnen Punktes." Menger recalls the classical characterization of the arc (N. J.
+Lennes 1911, R. L. Moore 1920): a continuum is an arc between two of its points exactly when every
+other point separates them in it.
+-/
+
+@[expose] public section
+
+open Set Topology
+
+namespace Menger1927
+
+variable {X : Type*} [MetricSpace X]
+
+/-- (`I:arc-characterization`, p. 100) The characterization of the arc that Menger recalls: a
+compact connected set `K` of a metric space is an arc from `a` to `b` exactly when `a ≠ b` are points
+of `K` and every other point of `K` separates `a` and `b` in `K` ("durch die Tatsache des Zerfallens
+nach Tilgung eines beliebigen einzelnen Punktes"). -/
+theorem isArc_iff_separatesIn {K : Set X} (hK : IsCompact K) (hKc : IsConnected K) {a b : X} :
+    IsArc K a b ↔ a ∈ K ∧ b ∈ K ∧ a ≠ b ∧
+      ∀ x ∈ K, x ≠ a → x ≠ b → SeparatesIn K {x} {a} {b} := by
+  sorry
+
+end Menger1927

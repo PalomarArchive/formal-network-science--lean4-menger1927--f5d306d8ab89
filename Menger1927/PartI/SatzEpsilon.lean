@@ -41,7 +41,9 @@ of the paper are `C k`, indexed by `Fin (m k)`. Menger's conditions:
    at most one point of `F`;
 2) each continuum of step `k` is the union of the continua of step `k + 1` whose parent it is, and
    any two continua of step `k + 1` meet in a finite set;
-3) the largest diameter of the continua of step `k` tends to `0`. -/
+3) the largest diameter of the continua of step `k` tends to `0`.
+The continua are compact connected sets, a single point allowed: a component of the space may be a
+point, while Menger's continua have more than one point. -/
 structure MengerSystem (F : Set X) where
   /-- The number of continua of each step. -/
   m : ℕ → ℕ
@@ -404,6 +406,20 @@ then empty), and the point is taken into `G_k` all the same. -/
 def OrdinarySubcurves.union {F : Set X} {S : MengerSystem F} (G : OrdinarySubcurves S) (k : ℕ) :
     Set X :=
   ⋃ i, (G.G k i ∪ S.bd k i ∪ (F ∩ S.C k i))
+
+/-- (`beta:Ck-continuum`, p. 103) "ein Kontinuum `C_k(p)`": the union of the continua of step `k`
+containing `p` is compact and connected. -/
+theorem MengerSystem.isCompact_star {F : Set X} (S : MengerSystem F) (k : ℕ) (p : X) :
+    IsCompact (S.star k p) ∧ IsConnected (S.star k p) := by
+  obtain ⟨i, hi⟩ : ∃ i, p ∈ S.C k i := by
+    have : p ∈ ⋃ i, S.C k i := by rw [S.iUnion_eq_univ k]; exact mem_univ p
+    simpa using this
+  have hstar : S.star k p = ⋃ j : {i // p ∈ S.C k i}, S.C k j.1 := by
+    ext x
+    simp [MengerSystem.star]
+  rw [hstar]
+  refine ⟨isCompact_iUnion fun j => S.isCompact k j.1, ⟨p, mem_iUnion.2 ⟨⟨i, hi⟩, hi⟩⟩, ?_⟩
+  exact isPreconnected_iUnion ⟨p, mem_iInter.2 fun j => j.2⟩ fun j => (S.isConnected k j.1).2
 
 /-- **Satz ε** (`satz:epsilon`, p. 103). "Ist `S = {s₁, s₂, ..., s_r}` eine endliche Menge, welche
 `P` und `Q` in `G_k` trennt, dann ist ... `C(S) = Σ C_k(s_i)` eine `P` und `Q` in `K` trennende

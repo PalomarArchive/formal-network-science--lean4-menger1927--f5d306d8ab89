@@ -76,4 +76,15 @@ theorem intro_one_dim (X : Type*) [MetricSpace X] [CompactSpace X] [ConnectedSpa
         exact this
     exact_mod_cast smallInductiveDimension_eq 1 hle hnot0
 
+/-- (`intro:curve-subspace`, p. 96, footnote 2) "Ein Teilkontinuum `K` irgend eines Raumes, z. B.
+eines `R_n`, heisst demgemäss Kurve, wenn zu jedem Punkt von `K` beliebig kleine Umgebungen
+existieren, deren Begrenzungen mit `K` zusammenhangslose Durchschnitte haben": for a compact
+connected set `K` of a metric space, this condition, on neighbourhoods taken in the whole space, is
+equivalent to `K` being a curve in itself. -/
+theorem intro_curve_subspace {X : Type*} [MetricSpace X] {K : Set X} (hK : IsCompact K)
+    (hKc : IsConnected K) :
+    IsCurve K ↔ ∀ x ∈ K, ∀ U ∈ 𝓝 x, ∃ V, IsOpen V ∧ x ∈ V ∧ V ⊆ U ∧
+      IsTotallyDisconnected (frontier V ∩ K) := by
+  sorry
+
 end Menger1927

@@ -68,7 +68,9 @@ def HasOrderOmega {X : Type*} [TopologicalSpace X] (x : X) : Prop :=
   IsRegularPoint x ∧ ∀ n : ℕ, ¬ OrderLE x n
 
 /-- A curve: a compact connected space in which every neighbourhood of every point contains an open
-neighbourhood of that point whose frontier is totally disconnected. -/
+neighbourhood of that point whose frontier is totally disconnected. The one-point space is a curve
+in this sense; Menger's curves, the `1`-dimensional continua, have more than one point, and the
+statements that need it say so. -/
 def IsCurve (X : Type*) [TopologicalSpace X] : Prop :=
   CompactSpace X ∧ ConnectedSpace X ∧
     ∀ x : X, ∀ U ∈ 𝓝 x, ∃ V, IsOpen V ∧ x ∈ V ∧ V ⊆ U ∧ IsTotallyDisconnected (frontier V)
