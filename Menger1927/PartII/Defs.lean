@@ -6,6 +6,7 @@ public import ContinuumTheory.Order.Semiregular
 public import ContinuumTheory.Dendrite.Defs
 public import ContinuumTheory.Continuum.Defs
 public import ContinuumTheory.Order.Defs
+public import Menger1927.Defs
 public import Menger1927.External.Moore1925.Decomposition
 public import Mathlib.Analysis.Complex.Circle
 public import Mathlib.Analysis.Convex.Hull
@@ -28,14 +29,22 @@ The general notions that Part II uses are in the package `ContinuumTheory`: `Con
 
 ## The paper's objects (namespace `Menger1927`)
 
-* `ternaryCube w`: the closed cube of side `3⁻ⁿ` with address `w` in the `n`-th ternary
-  subdivision of the unit cube of `ℝ^d`.
+The objects that the Challenge's statements use are defined in `Menger1927.Defs`, which the
+Challenge copies:
+
+* `ternaryCorner` and `ternaryCube w`: the closed cube of side `3⁻ⁿ` with address `w` in the
+  `n`-th ternary subdivision of the unit cube of `ℝ^d`.
 * The sponge (p. 106): `spongeDigits`, `spongeCubes n` (the cubes of the `n`-th step),
-  `spongeStep n` (Menger's `I_n`), `mengerSponge` (`∏_{n ≥ 1} I_n`), and `unitCubeEdges`; the
-  construction as the paper describes it, by removing and adding back (`spongeStepPaper n`, with
-  `spongeAddressesPaper n`, `spongeRemoved n` and the edges `ternaryCubeEdges w` of a cube).
-* The carpet (pp. 106-107): `carpetDigits`, `carpetSquares n`, `carpetStep n`,
-  `sierpinskiCarpet`; the construction as the paper describes it (`carpetStepPaper n`, with
+  `spongeStep n` (Menger's `I_n`) and `mengerSponge` (`∏_{n ≥ 1} I_n`).
+* The carpet (pp. 106-107): `carpetDigits`, `carpetSquares n`, `carpetStep n` and
+  `sierpinskiCarpet`.
+
+This module defines the others:
+
+* The sponge (p. 106): the edges `unitCubeEdges` of the unit cube; the construction as the paper
+  describes it, by removing and adding back (`spongeStepPaper n`, with `spongeAddressesPaper n`,
+  `spongeRemoved n` and the edges `ternaryCubeEdges w` of a cube).
+* The carpet (pp. 106-107): the construction as the paper describes it (`carpetStepPaper n`, with
   `carpetAddressesPaper n`); the set `M` of p. 107 (`carpetM`), the squares removed to form it
   (`carpetRemovedSquares`), the decomposition of the open square into the points of `M` and those
   squares (`carpetDecomposition`), and the points of its decomposition space that are squares
@@ -56,47 +65,12 @@ local notation "ℝ³" => EuclideanSpace ℝ (Fin 3)
 
 namespace Menger1927
 
-/-! ## The ternary subdivision of the unit cube (pp. 106-107) -/
-
-/-- The coordinate `i` of the lower corner of the cube with address `w` in the `n`-th ternary
-subdivision of the unit cube of `ℝ^d`: `∑_{k < n} w k i / 3^(k+1)`. -/
-noncomputable def ternaryCorner {d n : ℕ} (w : Fin n → Fin d → Fin 3) (i : Fin d) : ℝ :=
-  ∑ k : Fin n, ((w k i : ℕ) : ℝ) / 3 ^ ((k : ℕ) + 1)
-
-/-- The closed cube of side `3⁻ⁿ` with address `w` in the `n`-th ternary subdivision of the unit
-cube `[0, 1]^d`: the product of the intervals `[c i, c i + 3⁻ⁿ]`, `c = ternaryCorner w`. The entry
-`w k ∈ {0, 1, 2}^d` of the address chooses one of the `3^d` subcubes of side `3^-(k+1)` of the cube
-of the address `w 0, …, w (k - 1)`; the empty address gives the unit cube. -/
-def ternaryCube {d n : ℕ} (w : Fin n → Fin d → Fin 3) : Set (EuclideanSpace ℝ (Fin d)) :=
-  {x | ∀ i, ternaryCorner w i ≤ x i ∧ x i ≤ ternaryCorner w i + (3 ^ n : ℝ)⁻¹}
-
 /-! ## The sponge (p. 106) -/
-
-/-- The digits of the subcubes kept at each step of the construction of p. 106: the triples
-`d ∈ {0, 1, 2}³` with at most one coordinate equal to `1`. The subcube `ternaryCube ![d]` of the
-unit cube meets an edge of the unit cube exactly when at most one coordinate of `d` is `1`
-(`spongeDigits_iff` in `Menger1927.PartII.Sponge`): the subcubes removed, Menger's seven inner
-cubes, are those disjoint from the edges. The same rule applied inside each kept cube is the
-repetition of the construction in it. -/
-def spongeDigits : Finset (Fin 3 → Fin 3) :=
-  Finset.univ.filter fun d => (Finset.univ.filter fun i => d i = 1).card ≤ 1
 
 /-- The edges of the unit cube `[0, 1]³`: its points with at least two coordinates equal to `0`
 or `1`. -/
 def unitCubeEdges : Set ℝ³ :=
   {x | (∀ i, 0 ≤ x i ∧ x i ≤ 1) ∧ ∃ i j, i ≠ j ∧ (x i = 0 ∨ x i = 1) ∧ (x j = 0 ∨ x j = 1)}
-
-/-- The cubes of the `n`-th step of the construction of p. 106: the cubes of side `3⁻ⁿ` whose
-address has all its digits in `spongeDigits`. -/
-def spongeCubes (n : ℕ) : Set (Set ℝ³) :=
-  {C | ∃ w : Fin n → Fin 3 → Fin 3, (∀ k, w k ∈ spongeDigits) ∧ C = ternaryCube w}
-
-/-- Menger's `I_n` (p. 106): the union of the cubes of the `n`-th step. Removing the seven inner
-closed cubes from a cube and adding back the parts of the boundaries of the twenty others that were
-removed leaves the union of those twenty closed cubes (`spongeStepPaper_eq` in
-`Menger1927.PartII.Sponge`). -/
-def spongeStep (n : ℕ) : Set ℝ³ :=
-  ⋃₀ spongeCubes n
 
 /-- The edges of the cube `ternaryCube w` of `ℝ³`: its points with at least two coordinates at an
 end of the cube's side. -/
@@ -131,29 +105,7 @@ def spongeStepPaper : ℕ → Set ℝ³
   | n + 1 => (spongeStepPaper n \ spongeRemoved n) ∪
       ⋃ v ∈ spongeAddressesPaper (n + 1), frontier (ternaryCube v) ∩ spongeRemoved n
 
-/-- The sponge `∏_{n=1}^∞ I_n` of p. 106 (Menger's universal curve, now called the Menger sponge):
-the intersection of the sets `I_n`, `n ≥ 1`. -/
-def mengerSponge : Set ℝ³ :=
-  ⋂ n : ℕ, spongeStep (n + 1)
-
 /-! ## The carpet and the set `M` (pp. 106-107) -/
-
-/-- The digits of the squares kept at each step of Sierpiński's construction (p. 106): every
-`d ∈ {0, 1, 2}²` but `(1, 1)`, the digits of the innermost of the nine subsquares, the one
-disjoint from the boundary of the square. -/
-def carpetDigits : Finset (Fin 2 → Fin 3) :=
-  Finset.univ.filter fun d => d ≠ fun _ => 1
-
-/-- The squares of the `n`-th step of Sierpiński's construction: the closed squares of side `3⁻ⁿ`
-whose address has all its digits in `carpetDigits`. -/
-def carpetSquares (n : ℕ) : Set (Set ℝ²) :=
-  {C | ∃ w : Fin n → Fin 2 → Fin 3, (∀ k, w k ∈ carpetDigits) ∧ C = ternaryCube w}
-
-/-- The union of the squares of the `n`-th step. Removing the open innermost subsquare (*ohne
-seine Begrenzung*) from a closed square leaves the union of the eight other closed subsquares
-(`carpetStepPaper_eq` in `Menger1927.PartII.Carpet`). -/
-def carpetStep (n : ℕ) : Set ℝ² :=
-  ⋃₀ carpetSquares n
 
 /-- The addresses of the squares of the `n`-th step of Sierpiński's construction, as the paper
 describes it (p. 106): the unit square at the start; at each step, each square is divided into its
@@ -174,12 +126,6 @@ def carpetStepPaper : ℕ → Set ℝ²
       ⋃ (v : Fin (n + 1) → Fin 2 → Fin 3) (_ : Fin.init v ∈ carpetAddressesPaper n)
         (_ : Disjoint (ternaryCube v) (frontier (ternaryCube (Fin.init v)))),
         interior (ternaryCube v)
-
-/-- Sierpiński's curve of p. 106 (now called the Sierpiński carpet): the unit square from which the
-open innermost subsquare is removed, then the same in each of the eight remaining squares, and so
-on; the intersection of the sets `carpetStep n`, `n ≥ 1`. -/
-def sierpinskiCarpet : Set ℝ² :=
-  ⋂ n : ℕ, carpetStep (n + 1)
 
 /-- The boundary of the unit square `[0, 1]²`: its points with a coordinate equal to `0` or `1`. -/
 def unitSquareBoundary : Set ℝ² :=

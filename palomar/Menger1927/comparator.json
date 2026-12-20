@@ -1,0 +1,27 @@
+{
+  "challenge_module": "Menger1927.Challenge",
+  "solution_module": "Menger1927.Solution",
+  "theorem_names": [
+    "Menger1927Challenge.intro_one_dim",
+    "Menger1927Challenge.theorem_I_leg",
+    "Menger1927Challenge.theorem_I_omega",
+    "Menger1927Challenge.theorem_I_order",
+    "Menger1927Challenge.satz_beta",
+    "Menger1927Challenge.satz_delta",
+    "Menger1927Challenge.mengerSponge_universal",
+    "Menger1927Challenge.ncard_spongeCubes",
+    "Menger1927Challenge.theorem_II_carpet",
+    "Menger1927Challenge.theorem_II_trees_universal",
+    "Menger1927Challenge.theorem_II_trees_iff",
+    "Menger1927Challenge.theorem_III_genus_one",
+    "Menger1927Challenge.theorem_III_genus",
+    "Menger1927Challenge.theorem_III_type"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
