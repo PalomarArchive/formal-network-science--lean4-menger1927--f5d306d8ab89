@@ -123,10 +123,13 @@ structure OrdinarySubcurves {F : Set X} (S : MengerSystem F) where
   joins : ∀ k i, ∀ a ∈ S.bd k i ∪ (F ∩ S.C k i), ∀ b ∈ S.bd k i ∪ (F ∩ S.C k i), a ≠ b →
     ∃ A ⊆ G k i, IsArc A a b
 
-/-- `G_k`: the union of the ordinary curves of step `k`. -/
+/-- `G_k`: the union of the ordinary curves of step `k`, together with the boundary points of the
+continua of step `k` and the points of `F`. A continuum with two such points or more has them on
+the arcs of its curve; a continuum with a single one may have an empty curve (Menger's condition is
+then empty), and the point is taken into `G_k` all the same. -/
 def OrdinarySubcurves.union {F : Set X} {S : MengerSystem F} (G : OrdinarySubcurves S) (k : ℕ) :
     Set X :=
-  ⋃ i, G.G k i
+  ⋃ i, (G.G k i ∪ S.bd k i ∪ (F ∩ S.C k i))
 
 /-- **Satz ε** (`satz:epsilon`, p. 103). "Ist `S = {s₁, s₂, ..., s_r}` eine endliche Menge, welche
 `P` und `Q` in `G_k` trennt, dann ist ... `C(S) = Σ C_k(s_i)` eine `P` und `Q` in `K` trennende

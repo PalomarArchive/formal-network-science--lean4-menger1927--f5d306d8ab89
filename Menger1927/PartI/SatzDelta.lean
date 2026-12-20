@@ -1,6 +1,7 @@
 module
 
 public import ContinuumTheory
+public import Menger1927.PartI.Delta.Graph
 
 /-! # Part I, Satz δ: Satz β for ordinary one-dimensional spaces (pp. 101-102)
 
@@ -44,7 +45,57 @@ theorem satz_delta {K P Q : Set X} (hK : IsOrdinaryCurve K) (hP : P.Finite) (hQ 
     {n : ℕ} (h : IsNPointConnected K P Q n) :
     ∃ A : Fin n → Set X, (∀ i, A i ⊆ K ∧ ∃ a ∈ P, ∃ b ∈ Q, IsArc (A i) a b) ∧
       Pairwise (fun i j => Disjoint (A i) (A j)) := by
-  sorry
+  classical
+  obtain ⟨hPK, hQK, hPQ, -, -, hsep⟩ := h
+  -- The graph of `K`: its arcs subdivided at the points of `P ∪ Q`.
+  obtain ⟨Γ, hΓK, hPQV⟩ := hK.exists_arcGraph (hP.union hQ) (union_subset hPK hQK)
+  set P' : Finset Γ.V := Finset.univ.filter fun v => (v : X) ∈ P with hP'
+  set Q' : Finset Γ.V := Finset.univ.filter fun v => (v : X) ∈ Q with hQ'
+  have hmapP : (P'.map (Function.Embedding.subtype _) : Set X) = P := by
+    ext x
+    simp only [hP', Finset.coe_map, Finset.coe_filter, Finset.mem_univ, true_and,
+      Function.Embedding.subtype_apply, mem_image, mem_setOf_eq, Subtype.exists, exists_and_right,
+      exists_eq_right]
+    exact ⟨fun ⟨_, hx⟩ => hx, fun hx => ⟨hPQV (Or.inl hx), hx⟩⟩
+  have hmapQ : (Q'.map (Function.Embedding.subtype _) : Set X) = Q := by
+    ext x
+    simp only [hQ', Finset.coe_map, Finset.coe_filter, Finset.mem_univ, true_and,
+      Function.Embedding.subtype_apply, mem_image, mem_setOf_eq, Subtype.exists, exists_and_right,
+      exists_eq_right]
+    exact ⟨fun ⟨_, hx⟩ => hx, fun hx => ⟨hPQV (Or.inr hx), hx⟩⟩
+  have hdisj : Disjoint P' Q' := by
+    refine Finset.disjoint_left.2 fun v hvP hvQ => ?_
+    simp only [hP', hQ', Finset.mem_filter, Finset.mem_univ, true_and] at hvP hvQ
+    exact disjoint_left.1 hPQ hvP hvQ
+  -- A set of fewer than `n` vertices separating `P` and `Q` in the graph would separate them in
+  -- `K`: the graph is `n`-connected between `P` and `Q`.
+  have hconn : IsNConnectedBetween Γ.toSimpleGraph P' Q' n := by
+    intro T hT hTsep
+    have := Γ.separatesIn_of_forall_walk T P' Q' hTsep
+    rw [hmapP, hmapQ, hΓK] at this
+    refine hsep (T.map (Function.Embedding.subtype _)) ?_ (by rwa [Finset.card_map]) this
+    intro x hx
+    simp only [Finset.coe_map, Function.Embedding.subtype_apply, mem_image] at hx
+    obtain ⟨v, -, rfl⟩ := hx
+    rw [← hΓK]
+    exact Or.inl v.2
+  -- Menger's induction on the graph gives `n` disjoint paths; their arcs are the arcs of Satz δ.
+  obtain ⟨u, v, w, hw, hwdisj⟩ := menger_graph Γ.toSimpleGraph hdisj hconn
+  have huv : ∀ i, u i ≠ v i := fun i h => Finset.disjoint_left.1 hdisj (hw i).1 (h ▸ (hw i).2.1)
+  choose A hAK hA hAsupp using fun i => Γ.exists_isArc_of_isPath (w i) (hw i).2.2 (huv i)
+  refine ⟨A, fun i => ⟨hΓK ▸ hAK i, u i, ?_, v i, ?_, hA i⟩, fun i j hij => ?_⟩
+  · have := (hw i).1
+    simp only [hP', Finset.mem_filter, Finset.mem_univ, true_and] at this
+    exact this
+  · have := (hw i).2.1
+    simp only [hQ', Finset.mem_filter, Finset.mem_univ, true_and] at this
+    exact this
+  · refine Γ.disjoint_of_isPath (w i) (w j) ?_ (hAsupp i) (hAsupp j)
+    have := hwdisj i j hij
+    rw [Finset.disjoint_left] at this ⊢
+    intro x hx hx'
+    exact this (List.mem_toFinset.2 (List.mem_toFinset.1 hx))
+      (List.mem_toFinset.2 (List.mem_toFinset.1 hx'))
 
 /-- (`delta:base-ge`, p. 101) "Man zeigt leicht, dass der Grad jedes zwischen zwei Mengen `P` und
 `Q` `n`-punktig zusammenhängenden Raumes `≥ n` ist". -/
