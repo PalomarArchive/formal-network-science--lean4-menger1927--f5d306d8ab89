@@ -1,6 +1,8 @@
 module
 
 public import ContinuumTheory.Curve.Defs
+public import ContinuumTheory.Order.Genus
+public import ContinuumTheory.Continuum.Defs
 public import Mathlib.Topology.CantorBendixson
 public import Mathlib.SetTheory.Cardinal.Aleph
 public import Mathlib.Order.ConditionallyCompleteLattice.WithTop
@@ -47,10 +49,10 @@ is no such `n`. Types are ordered lexicographically.
 
 ## General notions
 
-The notions that do not depend on the paper's objects are in the root namespace, named as Mathlib
-would name them: `transfiniteDerivedSet`, `IsSemiregularPoint`, `HasOrderAleph0`, `GenusLE`,
-`genus`, `DerivedFrontierLE`, `HasType`, `IsCurveOfGenusLE`, `ContractsTo`, `IsFσ`,
-`IsCondensedSet`.
+The general notions are in the package `ContinuumTheory`: `transfiniteDerivedSet`, `GenusLE`,
+`genus`, `DerivedFrontierLE`, `HasType`, `IsCurveOfGenusLE` (`ContinuumTheory.Order.Genus`),
+`IsSemiregularPoint`, `HasOrderAleph0` (`ContinuumTheory.Order.Semiregular`), `ContractsTo`, `IsFσ`,
+`IsCondensedSet` (`ContinuumTheory.Continuum.Defs`).
 
 ## References
 
@@ -62,127 +64,6 @@ would name them: `transfiniteDerivedSet`, `IsSemiregularPoint`, `HasOrderAleph0`
 open Set Topology Ordinal
 
 universe u
-
-/-! ## General notions -/
-
-section GeneralNotions
-
-variable {X : Type u} [TopologicalSpace X]
-
-/-- (`def:derived`, p. 111) The `α`-th derived set `M^α` of a set `M`: `M^0 = M`, `M^(β + 1)` is
-the derived set of `M^β` (the set of its accumulation points), and for a limit ordinal `γ`, `M^γ`
-is the intersection of the sets `M^β`, `β < γ`.
-
-Menger starts from `M¹`, the first derived set, and defines `M^α` for the ordinals of the first and
-second number classes; `M^0 = M` starts the recursion. For a closed set `M` the sets `M^α`,
-`α ≥ 0`, decrease, so the limit stages do not depend on whether `M^0` takes part in the
-intersection, and they agree with Mathlib's `iteratedDerivedSet`, which iterates the relative
-derived set `A ↦ derivedSet A ∩ A` (`transfiniteDerivedSet_eq_iteratedDerivedSet`). Every set that
-the paper derives is closed: frontiers, intersections of closures, and compact linear sets. -/
-noncomputable def transfiniteDerivedSet (M : Set X) (α : Ordinal.{u}) : Set X :=
-  Ordinal.limitRecOn (motive := fun _ => Set X) α M (fun _ s => derivedSet s)
-    (fun γ _ f => ⋂ (β : Ordinal.{u}) (h : β < γ), f β h)
-
-/-- On closed sets, Menger's derived sets are Mathlib's iterated (relative) derived sets. -/
-theorem transfiniteDerivedSet_eq_iteratedDerivedSet {M : Set X} (hM : IsClosed M)
-    (α : Ordinal.{u}) : transfiniteDerivedSet M α = iteratedDerivedSet M α := by
-  sorry
-
-/-- (`def:semiregular`, p. 111) `x` is semiregular (halbregulär): every neighbourhood of `x`
-contains an open neighbourhood of `x` with countable frontier. -/
-def IsSemiregularPoint (x : X) : Prop :=
-  ∀ U ∈ 𝓝 x, ∃ V, IsOpen V ∧ x ∈ V ∧ V ⊆ U ∧ (frontier V).Countable
-
-/-- (`def:semiregular`, p. 111) `x` is of order `ℵ₀`: semiregular and not regular. -/
-def HasOrderAleph0 (x : X) : Prop :=
-  IsSemiregularPoint x ∧ ¬ IsRegularPoint x
-
-/-- (`def:genus`, pp. 111-112) `x` has genus at most `α` (Geschlecht `≦ α`): every neighbourhood of
-`x` contains an open neighbourhood of `x` whose frontier has empty `α`-th derived set.
-
-Menger defines it for semiregular points. A point with this property is semiregular in a second
-countable space (a closed set with an empty derived set of some order is countable), so the
-definition does not ask for it. -/
-def GenusLE (x : X) (α : Ordinal.{u}) : Prop :=
-  ∀ U ∈ 𝓝 x, ∃ V, IsOpen V ∧ x ∈ V ∧ V ⊆ U ∧ transfiniteDerivedSet (frontier V) α = ∅
-
-/-- (`def:genus`, p. 112) The genus of `x` (Geschlecht): the least ordinal `α` such that `x` has
-genus at most `α`, and `⊤` when there is none. In a compact metric space the genus is `⊤` exactly
-at the points that are not semiregular (`genus_eq_top_iff`). -/
-noncomputable def genus (x : X) : WithTop Ordinal.{u} :=
-  ⨅ (α : Ordinal.{u}) (_ : GenusLE x α), (α : WithTop Ordinal.{u})
-
-/-- The genus is at most `α` exactly when the point has genus at most `α` in the sense of
-`GenusLE`. -/
-theorem genus_le_coe_iff (x : X) (α : Ordinal.{u}) :
-    genus x ≤ (α : WithTop Ordinal.{u}) ↔ GenusLE x α := by
-  sorry
-
-/-- A point has genus `> α` exactly when it does not have arbitrarily small neighbourhoods whose
-frontiers have empty `α`-th derived sets: the points that are not semiregular included. -/
-theorem coe_lt_genus_iff (x : X) (α : Ordinal.{u}) :
-    (α : WithTop Ordinal.{u}) < genus x ↔ ¬ GenusLE x α := by
-  sorry
-
-/-- `x` has arbitrarily small open neighbourhoods whose frontiers have `β`-th derived sets of at
-most `n` points. For `β + 1` the genus of `x`, Menger's type `(β + 1, n)` asks for the least such
-`n`. -/
-def DerivedFrontierLE (x : X) (β : Ordinal.{u}) (n : ℕ) : Prop :=
-  ∀ U ∈ 𝓝 x, ∃ V, IsOpen V ∧ x ∈ V ∧ V ⊆ U ∧ (transfiniteDerivedSet (frontier V) β).encard ≤ n
-
-/-- (`def:type`, p. 112) `x` is of type `(α, n)` (Typus): the genus of `x` is the isolated ordinal
-`α = β + 1`, and `n` is the least natural number such that `x` has arbitrarily small open
-neighbourhoods whose frontiers have `β`-th derived sets of at most `n` points, or `n = ⊤` (Menger's
-`ω`) when there is no such number. Both cases are the single condition that, for every natural
-number `m`, such neighbourhoods with at most `m` points exist exactly when `n ≤ m`.
-
-Such a point has `1 ≤ n`, since `n = 0` would give genus at most `β`. -/
-def HasType (x : X) (α : Ordinal.{u}) (n : ℕ∞) : Prop :=
-  genus x = α ∧ ∃ β : Ordinal.{u}, α = β + 1 ∧ ∀ m : ℕ, (DerivedFrontierLE x β m ↔ n ≤ m)
-
-/-- Menger's wording of the type: for a natural number `n`, `x` is of type `(β + 1, n)` exactly
-when its genus is `β + 1` and `n` is the least number such that `x` has arbitrarily small open
-neighbourhoods whose frontiers have `β`-th derived sets of exactly `n` points. -/
-theorem hasType_iff_exact (x : X) (β : Ordinal.{u}) (n : ℕ) :
-    HasType x (β + 1) n ↔ genus x = ((β + 1 : Ordinal.{u}) : WithTop Ordinal.{u}) ∧
-      (∀ U ∈ 𝓝 x, ∃ V, IsOpen V ∧ x ∈ V ∧ V ⊆ U ∧
-        (transfiniteDerivedSet (frontier V) β).encard = n) ∧
-      ∀ m : ℕ, m < n → ¬ ∀ U ∈ 𝓝 x, ∃ V, IsOpen V ∧ x ∈ V ∧ V ⊆ U ∧
-        (transfiniteDerivedSet (frontier V) β).encard = m := by
-  sorry
-
-/-- (p. 114) A curve of genus at most `α` (Kurve von einem Geschlecht `≦ α`): a curve all of whose
-points have genus at most `α`. -/
-def IsCurveOfGenusLE (X : Type u) [TopologicalSpace X] (α : Ordinal.{u}) : Prop :=
-  IsCurve X ∧ ∀ x : X, genus x ≤ (α : WithTop Ordinal.{u})
-
-/-- (p. 113) A system `S` of sets contracts to `x` (die Umgebungen des Systems ziehen sich auf `x`
-zusammen): every neighbourhood of `x` contains a set of `S` that contains `x`. -/
-def ContractsTo (S : Set (Set X)) (x : X) : Prop :=
-  ∀ U ∈ 𝓝 x, ∃ V ∈ S, x ∈ V ∧ V ⊆ U
-
-/-- An `F_σ` set: a countable union of closed sets. -/
-def IsFσ (s : Set X) : Prop :=
-  ∃ T : Set (Set X), (∀ t ∈ T, IsClosed t) ∧ T.Countable ∧ s = ⋃₀ T
-
-/-- A condensed set (kondensierte Menge): every point of `C` is a condensation point of `C`, that
-is, every neighbourhood of it meets `C` in uncountably many points. -/
-def IsCondensedSet (C : Set X) : Prop :=
-  ∀ x ∈ C, ∀ U ∈ 𝓝 x, ¬ (U ∩ C).Countable
-
-end GeneralNotions
-
-section GeneralMetric
-
-variable {X : Type u} [MetricSpace X]
-
-/-- In a compact metric space, the genus is `⊤` exactly at the points that are not semiregular:
-a semiregular point has a genus below `ω₁` (Cantor's theorem on countable closed sets), and a point
-with a genus is semiregular. -/
-theorem genus_eq_top_iff [CompactSpace X] (x : X) : genus x = ⊤ ↔ ¬ IsSemiregularPoint x := by
-  sorry
-
-end GeneralMetric
 
 /-! ## The paper's objects -/
 

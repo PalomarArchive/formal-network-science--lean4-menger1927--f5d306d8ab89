@@ -1,0 +1,236 @@
+module
+
+public import Menger1927.PartII.Defs
+public import Mathlib.Topology.InductiveDimension.Functions
+
+/-! # Part II (pp. 108-111): universal tree curves
+
+A tree curve (*Baumkurve*) is a regular curve containing no topological circle (`IsTreeCurve`), and
+a tree curve of order `n` one all of whose points are of order at most `n`. The orders run over
+`n ∈ ℕ ∪ {ω}`, with `ω` as `⊤ : ℕ∞`; since every point of a tree curve is regular, the tree curves
+of order `ω` are all the tree curves (`OrderLEENat`). The paper's trees `B_n`, `n = 3, 4, …, ω`, are
+built from segments and triangles in the plane (`IsTreeSystem`, `treeB`).
+
+The theorem of p. 108 (`thm:II-trees`), in its parts:
+
+* `theorem_II_trees_universal`: for every `n`, there are tree curves of order `n` in the plane that
+  contain a topological image of every tree curve of order `n` (for `n = ω`, of every tree curve);
+* `theorem_II_trees_segments`: some of them are the union of countably many segments and of a
+  zero-dimensional set of end points;
+* `theorem_II_trees_iff`: a tree curve contains a topological image of every tree curve of order `n`
+  exactly when it has a subtree in which the points of order `n` are dense.
+
+The construction and the sketch (pp. 108-111):
+
+* `exists_isTreeSystem` (`II:trees-choices`): the choices that make `B_n` exist;
+* `treeB_locallyConnected` (`II:trees-B-lc`), `treeB_not_containsCircle` (`II:trees-B-circle`),
+  `treeB_isTreeCurve` (`II:trees-B-tree`): `B_n` is a tree curve whose branch points are of order
+  `n`; `treeB_branchPoints_dense` (`II:trees-B-dense`): they are dense in `B_n`;
+* `exists_isArc_isEndPoint` (`II:trees-embed-arc`) and `isTreeCurve_closure_components`
+  (`II:trees-components`): the arc `s` and the trees `b_i` of the embedding;
+* `treeB_universal` (`II:trees-embed`): every tree curve of order `n` embeds in `B_n`;
+* `nonempty_homeomorph_of_dense_branchPoints` (`II:trees-unique`): the tree curves whose branch
+  points are all of order `n` and dense are homeomorphic to one another;
+* `treeB_embedding_of_universal` (`II:trees-universal-B`): every universal tree curve of order `n`
+  contains a copy of `B_n`;
+* `exists_universal_noOmega` and `universal_noOmega_iff` (`II:trees-no-omega`): the tree curves
+  without points of order `ω` have universal members, characterized by a subtree in which, for
+  every `m`, the branch points of order greater than `m` are dense.
+
+The plane is `EuclideanSpace ℝ (Fin 2)`, a topological image is the image of a topological
+embedding, a subtree of `Y` is a subset of `Y` that is a tree curve, and the order of a point of a
+subtree is its order in the subtree. A branch point is a point of order at least `3`
+(`IsBranchPoint`), an end point a point of order `1` (`IsEndPoint`).
+-/
+
+@[expose] public section
+
+open Set Topology
+
+local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
+
+namespace Menger1927
+
+/-! ## The theorem of p. 108 -/
+
+/-- **Theorem** (`thm:II-trees`, p. 108), first part. "Es existieren, und zwar in der Ebene,
+umfassendste Baumkurven und ferner für jedes `n` Baumkurven `n`-ter Ordnung, die von jeder
+Baumkurve `n`-ter Ordnung ein topologisches Bild als Teil enthalten": for every `n ∈ ℕ ∪ {ω}` there
+is a subset `B` of the plane that is a tree curve of order `n` and into which every tree curve of
+order `n` has a topological embedding. For `n = ω` (`⊤`), these are the universal tree curves. -/
+theorem theorem_II_trees_universal (n : ℕ∞) :
+    ∃ B : Set ℝ², IsTreeCurve B ∧ (∀ z : B, OrderLEENat z n) ∧
+      ∀ (Y : Type) [MetricSpace Y], IsTreeCurve Y → (∀ y : Y, OrderLEENat y n) →
+        ∃ f : Y → B, IsEmbedding f := by
+  sorry
+
+/-- **Theorem** (`thm:II-trees`, p. 108), second part. "Unter diesen umfassendsten Baumkurven gibt
+es solche, welche Summe von abzählbar vielen Strecken und einer nulldimensionalen Menge von
+Endpunkten sind": for every `n ∈ ℕ ∪ {ω}` with `n ≥ 2`, some of the universal tree curves of order
+`n` in the plane are the union of countably many (nondegenerate) segments and of a set `E` of
+dimension `0` all of whose points are end points of the tree curve.
+
+The statement asks `n ≥ 2`: a tree curve of order at most `1` is a point, whose order is `0`, so
+that it is not an end point and the claim fails for `n ≤ 1`. For `n = 3, 4, …, ω` the paper's
+trees `B_n` are such trees; for `n = 2`, a segment is one, with its two end points as `E`. -/
+theorem theorem_II_trees_segments (n : ℕ∞) (hn : 2 ≤ n) :
+    ∃ B : Set ℝ², (IsTreeCurve B ∧ (∀ z : B, OrderLEENat z n) ∧
+      ∀ (Y : Type) [MetricSpace Y], IsTreeCurve Y → (∀ y : Y, OrderLEENat y n) →
+        ∃ f : Y → B, IsEmbedding f) ∧
+      ∃ (𝒮 : Set (Set ℝ²)) (E : Set ℝ²), 𝒮.Countable ∧
+        (∀ S ∈ 𝒮, ∃ a b : ℝ², a ≠ b ∧ S = segment ℝ a b) ∧ B = ⋃₀ 𝒮 ∪ E ∧
+        smallInductiveDimension E = 0 ∧ ∀ z : B, (z : ℝ²) ∈ E → IsEndPoint z := by
+  sorry
+
+/-- **Theorem** (`thm:II-trees`, p. 108, and p. 111), third part. "Damit eine Baumkurve `B` alle
+Baumkurven `n`-ter Ordnung, bzw. alle Baumkurven überhaupt topologisch enthalte, ist notwendig und
+hinreichend, dass `B` einen Teilbaum `B'` enthält, in dem die Punkte `n`-ter bzw. `ω`-ter Ordnung
+von `B'` dicht liegen": a tree curve `Y` contains a topological image of every tree curve of order
+`n` (for `n = ω`, of every tree curve) if and only if it has a subset `B'` that is a tree curve in
+which the points of order `n` (in `B'`) are dense.
+
+The statement asks `n ≥ 2`. For `n = 1` it fails: the tree curves of order at most `1` are the
+points, which every tree curve contains, while a segment has no subtree with dense end points. The
+paper's `n` are those of its trees `B_n`, `n = 3, 4, …, ω`. -/
+theorem theorem_II_trees_iff (n : ℕ∞) (hn : 2 ≤ n) {Y : Type*} [MetricSpace Y]
+    (hY : IsTreeCurve Y) :
+    (∀ (Z : Type) [MetricSpace Z], IsTreeCurve Z → (∀ z : Z, OrderLEENat z n) →
+        ∃ f : Z → Y, IsEmbedding f) ↔
+      ∃ B' : Set Y, IsTreeCurve B' ∧ Dense {z : B' | HasOrderENat z n} := by
+  sorry
+
+/-! ## The trees `B_n` (pp. 108-109) -/
+
+/-- (`II:trees-choices`, pp. 108-109) The choices that make `B_n` can be made: for every
+`n = 3, 4, …, ω` and every nondegenerate segment `[a, b]` of the plane there are segments,
+triangles and sets `T`, `T'` that satisfy the conditions of pp. 108-109, starting from `[a, b]`
+("Wir bestimmen sodann sukzessive …"). -/
+theorem exists_isTreeSystem {n : ℕ∞} (hn : 3 ≤ n) {a b : ℝ²} (hab : a ≠ b) :
+    ∃ (x y : List ℕ → ℝ²) (Δ : List ℕ → Set ℝ²) (T T' : List ℕ → Set ℝ²) (t' : List ℕ → ℝ²),
+      IsTreeSystem n x y Δ T T' t' ∧ x [] = a ∧ y [] = b := by
+  sorry
+
+/-- (`II:trees-B-lc`, p. 109) "`B_n` ist sicher zusammenhängend im kleinen": for every choice of
+the construction, `B_n` is a continuum (compact and connected, as a tree curve is) and locally
+connected. -/
+theorem treeB_locallyConnected {n : ℕ∞} (hn : 3 ≤ n) {x y : List ℕ → ℝ²}
+    {Δ : List ℕ → Set ℝ²} {T T' : List ℕ → Set ℝ²} {t' : List ℕ → ℝ²}
+    (h : IsTreeSystem n x y Δ T T' t') :
+    IsCompact (treeB x y) ∧ IsConnected (treeB x y) ∧ LocallyConnectedSpace (treeB x y) := by
+  sorry
+
+/-- (`II:trees-B-circle`, p. 109) "`B_n` kann keinen topologischen Kreis als Teil enthalten": for
+every choice of the construction, `B_n` contains no topological circle. -/
+theorem treeB_not_containsCircle {n : ℕ∞} (hn : 3 ≤ n) {x y : List ℕ → ℝ²}
+    {Δ : List ℕ → Set ℝ²} {T T' : List ℕ → Set ℝ²} {t' : List ℕ → ℝ²}
+    (h : IsTreeSystem n x y Δ T T' t') :
+    ¬ ContainsCircle (treeB x y) := by
+  sorry
+
+/-- (`II:trees-B-tree`, p. 109) "Die Menge `B_n` ist ein Baum. … Man sieht ferner, dass der Baum
+`B_n` nur Verzweigungspunkte von `n`-ter Ordnung enthält (`n = 3, 4, … ω`)": for every choice of
+the construction, `B_n` is a tree curve, and each of its branch points is of order `n`. -/
+theorem treeB_isTreeCurve {n : ℕ∞} (hn : 3 ≤ n) {x y : List ℕ → ℝ²}
+    {Δ : List ℕ → Set ℝ²} {T T' : List ℕ → Set ℝ²} {t' : List ℕ → ℝ²}
+    (h : IsTreeSystem n x y Δ T T' t') :
+    IsTreeCurve (treeB x y) ∧ ∀ z : treeB x y, IsBranchPoint z → HasOrderENat z n := by
+  sorry
+
+/-- (`II:trees-B-dense`, pp. 109-111) The branch points of `B_n` are dense in `B_n`. The paper
+does not state it, but uses it: `B_n` is one of the trees "welche nur Verzweigungspunkte `n`-ter
+Ordnung enthalten und in welchen diese Verzweigungspunkte dicht liegen" of p. 110, and it is the
+subtree `B'` of the necessity in `theorem_II_trees_iff`. -/
+theorem treeB_branchPoints_dense {n : ℕ∞} (hn : 3 ≤ n) {x y : List ℕ → ℝ²}
+    {Δ : List ℕ → Set ℝ²} {T T' : List ℕ → Set ℝ²} {t' : List ℕ → ℝ²}
+    (h : IsTreeSystem n x y Δ T T' t') :
+    Dense {z : treeB x y | IsBranchPoint z} := by
+  sorry
+
+/-! ## The embedding into `B_n` (pp. 109-110) -/
+
+/-- (`II:trees-embed-arc`, p. 109) "Wir wählen irgend einen zwei Endpunkte von `b` verbindenden
+Teilbogen `s` von `b`": a tree curve with more than one point contains an arc whose end points are
+end points of the tree curve. -/
+theorem exists_isArc_isEndPoint {Y : Type*} [MetricSpace Y] (hY : IsTreeCurve Y) [Nontrivial Y] :
+    ∃ (s : Set Y) (a b : Y), IsArc s a b ∧ IsEndPoint a ∧ IsEndPoint b := by
+  sorry
+
+/-- (`II:trees-components`, p. 110) For an arc `s` of a tree curve `b` joining two end points of
+`b`: the branch points of `b` on `s` form a countable set ("die abzählbare Menge `t` der auf `s`
+gelegenen Verzweigungspunkte von `b`"); `b - s` has countably many components, with diameters
+tending to `0` (for every `ε > 0` only finitely many have diameter at least `ε`) "oder insbesondere
+nur endlich viele Komponenten"; and the closure of each component is a tree curve ("deren
+abgeschlossene Hüllen `b_i` Bäume sind") that meets `s` in one point, a branch point of `b` (the
+point of `s` "zu `b_i` gehörig"). -/
+theorem isTreeCurve_closure_components {Y : Type*} [MetricSpace Y] (hY : IsTreeCurve Y)
+    {s : Set Y} {a b : Y} (hs : IsArc s a b) (ha : IsEndPoint a) (hb : IsEndPoint b) :
+    {z ∈ s | IsBranchPoint z}.Countable ∧
+      {C : Set Y | ∃ z ∈ sᶜ, C = connectedComponentIn sᶜ z}.Countable ∧
+      (∀ ε > 0, {C : Set Y | (∃ z ∈ sᶜ, C = connectedComponentIn sᶜ z) ∧
+        ε ≤ Metric.diam C}.Finite) ∧
+      ∀ z ∈ sᶜ, IsTreeCurve (closure (connectedComponentIn sᶜ z)) ∧
+        ∃ p, closure (connectedComponentIn sᶜ z) ∩ s = {p} ∧ IsBranchPoint p := by
+  sorry
+
+/-- (`II:trees-embed`, pp. 109-110) "Wir zeigen weiter, dass `B_ω` ein umfassendster Baum ist. …
+Ist `b` ein Baum `n`-ter Ordnung, so kann diese Abbildung offenbar auf einen Teil von `B_n`
+hergestellt werden": for every choice of the construction, every tree curve of order `n` (for
+`n = ω`, every tree curve) has a topological embedding into `B_n`. -/
+theorem treeB_universal {n : ℕ∞} (hn : 3 ≤ n) {x y : List ℕ → ℝ²}
+    {Δ : List ℕ → Set ℝ²} {T T' : List ℕ → Set ℝ²} {t' : List ℕ → ℝ²}
+    (h : IsTreeSystem n x y Δ T T' t') (Y : Type) [MetricSpace Y] (hY : IsTreeCurve Y)
+    (hYn : ∀ z : Y, OrderLEENat z n) :
+    ∃ f : Y → treeB x y, IsEmbedding f := by
+  sorry
+
+/-- (`II:trees-unique`, pp. 110-111) "Zugleich ergibt die Konstruktion, dass alle Bäume, welche nur
+Verzweigungspunkte `n`-ter Ordnung enthalten und in welchen diese Verzweigungspunkte dicht liegen,
+untereinander homöomorph sind": two tree curves whose branch points are all of order `n` and dense
+are homeomorphic. Such trees exist for `n = 3, 4, …, ω` only, a branch point being of order at
+least `3`. -/
+theorem nonempty_homeomorph_of_dense_branchPoints {n : ℕ∞} {Y Z : Type*}
+    [MetricSpace Y] [MetricSpace Z] (hY : IsTreeCurve Y)
+    (hYn : ∀ y : Y, IsBranchPoint y → HasOrderENat y n) (hYd : Dense {y : Y | IsBranchPoint y})
+    (hZ : IsTreeCurve Z) (hZn : ∀ z : Z, IsBranchPoint z → HasOrderENat z n)
+    (hZd : Dense {z : Z | IsBranchPoint z}) :
+    Nonempty (Y ≃ₜ Z) := by
+  sorry
+
+/-- (`II:trees-universal-B`, p. 111) "Jeder umfassendste Baum `n`-ter Ordnung muss offenbar auch
+einen mit `B_n` homöomorphen Teil enthalten": a tree curve of order `n` into which every tree curve
+of order `n` embeds contains a topological image of `B_n`, for every choice of the construction. -/
+theorem treeB_embedding_of_universal {n : ℕ∞} (hn : 3 ≤ n) {x y : List ℕ → ℝ²}
+    {Δ : List ℕ → Set ℝ²} {T T' : List ℕ → Set ℝ²} {t' : List ℕ → ℝ²}
+    (h : IsTreeSystem n x y Δ T T' t') {Y : Type*} [MetricSpace Y] (hY : IsTreeCurve Y)
+    (hYn : ∀ z : Y, OrderLEENat z n)
+    (huniv : ∀ (Z : Type) [MetricSpace Z], IsTreeCurve Z → (∀ z : Z, OrderLEENat z n) →
+      ∃ f : Z → Y, IsEmbedding f) :
+    ∃ f : treeB x y → Y, IsEmbedding f := by
+  sorry
+
+/-! ## Trees without points of order `ω` (p. 111) -/
+
+/-- (`II:trees-no-omega`, p. 111) "Es werde noch erwähnt, dass auch Bäume ohne Punkte der Ordnung
+`ω` existieren, die alle Bäume ohne Punkte wachsender Ordnung topologisch enthalten": there is a
+tree curve without points of order `ω` into which every tree curve without points of order `ω`
+has a topological embedding. -/
+theorem exists_universal_noOmega :
+    ∃ (Y : Type) (_ : MetricSpace Y), IsTreeCurve Y ∧ (∀ y : Y, ¬ HasOrderOmega y) ∧
+      ∀ (Z : Type) [MetricSpace Z], IsTreeCurve Z → (∀ z : Z, ¬ HasOrderOmega z) →
+        ∃ f : Z → Y, IsEmbedding f := by
+  sorry
+
+/-- (`II:trees-no-omega`, p. 111) "Diese Bäume sind dadurch charakterisiert, dass sie einen
+Teilbaum enthalten, in dem für jedes `n` die Verzweigungspunkte von einer Ordnung `> n` dicht
+liegen": a tree curve `Y` without points of order `ω` contains a topological image of every tree
+curve without points of order `ω` if and only if it has a subset `B'` that is a tree curve in which,
+for every `m`, the branch points of order greater than `m` (in `B'`) are dense. -/
+theorem universal_noOmega_iff {Y : Type*} [MetricSpace Y] (hY : IsTreeCurve Y)
+    (hYω : ∀ y : Y, ¬ HasOrderOmega y) :
+    (∀ (Z : Type) [MetricSpace Z], IsTreeCurve Z → (∀ z : Z, ¬ HasOrderOmega z) →
+        ∃ f : Z → Y, IsEmbedding f) ↔
+      ∃ B' : Set Y, IsTreeCurve B' ∧
+        ∀ m : ℕ, Dense {z : B' | IsBranchPoint z ∧ ¬ OrderLE z m} := by
+  sorry
+
+end Menger1927

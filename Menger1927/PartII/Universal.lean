@@ -1,0 +1,43 @@
+module
+
+public import Mathlib.Topology.InductiveDimension.Functions
+public import Mathlib.Topology.MetricSpace.Basic
+
+/-! # Part II (p. 105): classes without a universal member
+
+A member of a class of spaces is universal (*topologisch umfassendst*) when it contains a
+topological image of every member of the class. The finite sets have no universal member, and
+neither have the finite-dimensional spaces. The classes of p. 105 that have one are those of
+`External.SierpinskiIrrationals` (the separable zero-dimensional spaces) and `External.Urysohn`
+(the separable spaces).
+
+* `finite_not_universal` (`II:finite`).
+* `finiteDimensional_not_universal` (`II:finite-dim`).
+
+Spaces are metric spaces, as in the paper, and a topological image of `Y` in `X` is a topological
+embedding `Y → X`.
+-/
+
+@[expose] public section
+
+open Topology
+
+namespace Menger1927
+
+/-- (`II:finite`, p. 105) "Unter den endlichen Mengen beispielsweise existiert sicherlich keine
+umfassendste": no finite metric space contains a topological image of every finite metric space. -/
+theorem finite_not_universal :
+    ¬ ∃ (X : Type) (_ : MetricSpace X), Finite X ∧
+      ∀ (Y : Type) [MetricSpace Y], Finite Y → ∃ f : Y → X, IsEmbedding f := by
+  sorry
+
+/-- (`II:finite-dim`, p. 105) "Ebensowenig gibt es einen endlichdimensionalen Raum, welcher alle
+endlichdimensionalen Räume topologisch enthalten würde": no metric space of finite (small
+inductive) dimension contains a topological image of every metric space of finite dimension. -/
+theorem finiteDimensional_not_universal :
+    ¬ ∃ (X : Type) (_ : MetricSpace X), (∃ d : ℕ, smallInductiveDimension X ≤ d) ∧
+      ∀ (Y : Type) [MetricSpace Y], (∃ e : ℕ, smallInductiveDimension Y ≤ e) →
+        ∃ f : Y → X, IsEmbedding f := by
+  sorry
+
+end Menger1927
