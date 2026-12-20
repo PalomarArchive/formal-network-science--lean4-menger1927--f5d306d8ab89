@@ -1,7 +1,10 @@
 module
 
 public import ContinuumTheory
+public import Menger1927.External.Menger1925.Decomposition
 public import Mathlib.Topology.MetricSpace.Bounded
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import Mathlib.Algebra.BigOperators.Fin
 
 /-! # Part I: the system of continua, the ordinary curves `G_k`, and Satz ε (pp. 102-104)
 
@@ -72,45 +75,316 @@ def bd (k : ℕ) (i : Fin (S.m k)) : Set X :=
 def star (k : ℕ) (p : X) : Set X :=
   ⋃ (i) (_ : p ∈ S.C k i), S.C k i
 
+/-- Every step covers the space: the continua of the first step do, and each continuum is the union
+of its children. -/
+theorem iUnion_eq_univ (k : ℕ) : (⋃ i, S.C k i) = univ := by
+  induction k with
+  | zero => exact S.iUnion_zero
+  | succ k ih =>
+    refine eq_univ_of_univ_subset ?_
+    rw [← ih]
+    refine iUnion_subset fun i => ?_
+    rw [S.eq_iUnion_children k i]
+    exact iUnion_subset fun j => iUnion_subset fun _ => subset_iUnion _ j
+
+theorem exists_mem (k : ℕ) (x : X) : ∃ i, x ∈ S.C k i :=
+  mem_iUnion.mp (S.iUnion_eq_univ k ▸ mem_univ x)
+
+theorem isClosed (k : ℕ) (i : Fin (S.m k)) : IsClosed (S.C k i) :=
+  (S.isCompact k i).isClosed
+
 end MengerSystem
+
+/-- (Menger 1925, Satz XX, applied to a subspace) A compact connected set all of whose points are
+regular is, for every `ε > 0`, the union of finitely many continua of diameter less than `ε`, any
+two of which meet in a finite set: the set is a regular curve as a subspace. -/
+theorem exists_finite_decomposition_of_subset {K : Set X} (hK : IsCompact K) (hKc : IsConnected K)
+    (hreg : ∀ x ∈ K, IsRegularPoint x) {ε : ℝ} (hε : 0 < ε) :
+    ∃ (m : ℕ) (C : Fin m → Set X), (∀ i, IsCompact (C i) ∧ IsConnected (C i) ∧
+      Metric.diam (C i) < ε) ∧ (⋃ i, C i) = K ∧ ∀ i j, i ≠ j → (C i ∩ C j).Finite := by
+  obtain ⟨m, C, hC, hU, hI⟩ :=
+    External.Menger1925.exists_finite_decomposition (hK.isRegularCurve_subtype hKc hreg) hε
+  refine ⟨m, fun i => Subtype.val '' C i, fun i => ⟨(hC i).1.image continuous_subtypeVal,
+    (hC i).2.1.image _ continuous_subtypeVal.continuousOn, ?_⟩, ?_, fun i j hij => ?_⟩
+  · rw [isometry_subtypeVal.diam_image]
+    exact (hC i).2.2
+  · rw [← image_iUnion, hU, image_univ, Subtype.range_coe]
+  · rw [← image_inter Subtype.val_injective]
+    exact (hI i j hij).image _
+
+/-- A finite family of continua any two of which meet in a finite set: a step of the system of
+continua under construction. -/
+private structure ContinuaFamily (X : Type*) [MetricSpace X] where
+  n : ℕ
+  A : Fin n → Set X
+  isCompact : ∀ i, IsCompact (A i)
+  isConnected : ∀ i, IsConnected (A i)
+  finite_inter : ∀ i j, i ≠ j → (A i ∩ A j).Finite
+
+/-- In a compact space all of whose points are regular, a finite family of continua meeting
+pairwise in finite sets is refined, for every `ε > 0`, by a finite family of continua of diameter
+less than `ε` meeting pairwise in finite sets: each continuum of the first family is decomposed by
+Satz XX into continua of the second, its children. -/
+private theorem ContinuaFamily.exists_refine (hreg : ∀ x : X, IsRegularPoint x)
+    (A : ContinuaFamily X) {ε : ℝ} (hε : 0 < ε) :
+    ∃ (B : ContinuaFamily X) (p : Fin B.n → Fin A.n), (∀ j, Metric.diam (B.A j) < ε) ∧
+      (∀ j, B.A j ⊆ A.A (p j)) ∧ ∀ i, A.A i = ⋃ (j) (_ : p j = i), B.A j := by
+  choose m B hB hBU hBf using fun i =>
+    exists_finite_decomposition_of_subset (A.isCompact i) (A.isConnected i) (fun x _ => hreg x) hε
+  let e : (Σ i, Fin (m i)) ≃ Fin (∑ i, m i) := finSigmaFinEquiv
+  have hBA : ∀ i a, B i a ⊆ A.A i := fun i a => hBU i ▸ subset_iUnion (B i) a
+  refine ⟨⟨∑ i, m i, fun j => B (e.symm j).1 (e.symm j).2, fun j => (hB _ _).1,
+    fun j => (hB _ _).2.1, fun j j' hjj' => ?_⟩, fun j => (e.symm j).1, fun j => (hB _ _).2.2,
+    fun j => hBA _ _, fun i => ?_⟩
+  · obtain ⟨⟨i, a⟩, rfl⟩ := e.surjective j
+    obtain ⟨⟨i', a'⟩, rfl⟩ := e.surjective j'
+    rw [Equiv.symm_apply_apply, Equiv.symm_apply_apply]
+    by_cases hii : i = i'
+    · subst hii
+      exact hBf i a a' fun h => hjj' (h ▸ rfl)
+    · exact (A.finite_inter i i' hii).subset (inter_subset_inter (hBA i a) (hBA i' a'))
+  · refine Subset.antisymm ?_ (iUnion₂_subset fun j hj => hj ▸ hBA _ _)
+    conv_lhs => rw [← hBU i]
+    refine iUnion_subset fun a => ?_
+    refine subset_iUnion₂_of_subset (e ⟨i, a⟩) (by simp) ?_
+    show B i a ⊆ B (e.symm (e ⟨i, a⟩)).1 (e.symm (e ⟨i, a⟩)).2
+    rw [Equiv.symm_apply_apply]
 
 /-- (`beta:system`, p. 102) "Nach kurventheoretischen Sätzen existiert sicher ein System ...": a
 compact space all of whose points are regular, with finitely many components, has a system of
-continua for every finite set `F`. -/
+continua for every finite set `F`. Menger cites Satz XX of *Kurven* (p. 300); the steps are built
+from it recursively. Step `0`: each component of the space, a regular curve, is decomposed into
+continua of diameter less than `1` and less than the least distance between two points of `F`;
+step `k + 1`: each continuum of step `k`, a regular curve, is decomposed into continua of diameter
+less than `1 / (k + 2)`, its children. Continua with different parents meet in finite sets because
+their parents do. -/
 theorem exists_mengerSystem [CompactSpace X] (hreg : ∀ x : X, IsRegularPoint x)
     (hcomp : Finite (ConnectedComponents X)) {F : Set X} (hF : F.Finite) :
     Nonempty (MengerSystem F) := by
-  sorry
+  -- `δ`: at most the distance between any two distinct points of `F`.
+  obtain ⟨δ, hδF, hδ⟩ : ∃ δ : ℝ, (∀ p ∈ F ×ˢ F, p.1 ≠ p.2 → δ ≤ dist p.1 p.2) ∧ 0 < δ := by
+    refine (((Filter.eventually_all_finite (hF.prod hF)).mpr fun p _ => ?_).and
+      self_mem_nhdsWithin).exists (f := 𝓝[>] (0 : ℝ))
+    by_cases hp : p.1 = p.2
+    · exact Filter.Eventually.of_forall fun _ h => absurd hp h
+    · exact ((eventually_le_nhds (dist_pos.mpr hp)).filter_mono nhdsWithin_le_nhds).mono
+        fun _ h _ => h
+  -- The components of the space, a finite family of disjoint continua.
+  have : Finite (ConnectedComponents X) := hcomp
+  let ec : Fin (Nat.card (ConnectedComponents X)) ≃ ConnectedComponents X :=
+    (Finite.equivFin _).symm
+  have hcompEq : ∀ i, ∃ x, (ConnectedComponents.mk ⁻¹' {ec i} : Set X) = connectedComponent x :=
+    fun i => by
+      obtain ⟨x, hx⟩ := ConnectedComponents.surjective_coe (ec i)
+      exact ⟨x, by rw [← hx, connectedComponents_preimage_singleton]⟩
+  let comps : ContinuaFamily X :=
+    { n := Nat.card (ConnectedComponents X)
+      A := fun i => ConnectedComponents.mk ⁻¹' {ec i}
+      isCompact := fun i => by
+        obtain ⟨x, hx⟩ := hcompEq i
+        rw [hx]
+        exact isClosed_connectedComponent.isCompact
+      isConnected := fun i => by
+        obtain ⟨x, hx⟩ := hcompEq i
+        rw [hx]
+        exact isConnected_connectedComponent
+      finite_inter := fun i j hij => by
+        convert finite_empty
+        refine eq_empty_iff_forall_notMem.mpr fun x ⟨hxi, hxj⟩ => hij (ec.injective ?_)
+        exact (mem_singleton_iff.mp hxi).symm.trans (mem_singleton_iff.mp hxj) }
+  have hcomps : (⋃ i, comps.A i) = univ :=
+    eq_univ_of_forall fun x => mem_iUnion.mpr ⟨ec.symm (ConnectedComponents.mk x), by simp [comps]⟩
+  -- Step `0`: the components decomposed into continua of diameter less than `min δ 1`; step
+  -- `k + 1`: each continuum of step `k` decomposed into continua of diameter less than
+  -- `1 / (k + 2)`.
+  obtain ⟨A₀, p₀, hdiam₀, -, hunion₀⟩ :=
+    comps.exists_refine hreg (lt_min hδ one_pos : 0 < min δ 1)
+  choose next par hdiam hsub hunion using fun (A : ContinuaFamily X) (k : ℕ) =>
+    A.exists_refine hreg (by positivity : (0 : ℝ) < 1 / ((k : ℝ) + 2))
+  let seq : ℕ → ContinuaFamily X := fun k => Nat.rec A₀ (fun k s => next s k) k
+  have hmesh : ∀ k, ⨆ i, Metric.diam ((seq k).A i) ≤ 1 / ((k : ℝ) + 1) := by
+    intro k
+    cases k with
+    | zero =>
+      refine Real.iSup_le (fun i => (hdiam₀ i).le.trans (min_le_right _ _)) zero_le_one |>.trans ?_
+      norm_num
+    | succ k =>
+      refine Real.iSup_le (fun i => (hdiam (seq k) k i).le) (by positivity) |>.trans ?_
+      push_cast
+      rw [add_assoc, one_add_one_eq_two]
+  refine ⟨{ m := fun k => (seq k).n
+            C := fun k => (seq k).A
+            parent := fun k => par (seq k) k
+            isCompact := fun k => (seq k).isCompact
+            isConnected := fun k => (seq k).isConnected
+            iUnion_zero := ?_
+            subsingleton_inter := ?_
+            finite_inter := fun k => (seq k).finite_inter
+            subset_parent := fun k => hsub (seq k) k
+            eq_iUnion_children := fun k => hunion (seq k) k
+            tendsto_diam := ?_ }⟩
+  · refine eq_univ_of_univ_subset ?_
+    rw [← hcomps]
+    refine iUnion_subset fun i => ?_
+    rw [hunion₀ i]
+    exact iUnion₂_subset fun j _ => subset_iUnion A₀.A j
+  · intro i a ha b hb
+    by_contra hab
+    have h₁ := hδF (a, b) ⟨ha.2, hb.2⟩ hab
+    have h₂ := Metric.dist_le_diam_of_mem (A₀.isCompact i).isBounded ha.1 hb.1
+    have h₃ := (hdiam₀ i).trans_le (min_le_left _ _)
+    simp only at h₁
+    linarith
+  · exact squeeze_zero (fun k => Real.iSup_nonneg fun i => Metric.diam_nonneg) hmesh
+      tendsto_one_div_add_atTop_nhds_zero_nat
 
 /-- (`beta:closure-open`, p. 103) "Jedes der Kontinua `C_{i₁ ... i_k}` ist offenbar die
 abgeschlossene Hülle einer in `K` offenen Menge, welche eine endliche Begrenzung besitzt, bestehend
 aus den endlich vielen Punkten, die das Kontinuum mit den anderen Kontinua des `k`-ten Schrittes
 gemein hat": the set `C \ bd C` of the points of `C` in no other continuum of its step is open, its
 closure is `C` and its frontier is `bd C`. Menger's continua have more than one point; for a
-one-point continuum the claim fails when another continuum of its step contains the point. -/
+one-point continuum the claim fails when another continuum of its step contains the point. Since
+every step covers the space, `C \ bd C` is the complement of the union of the other continua of
+the step, a closed set; a continuum of more than one point has no isolated point, so removing the
+finite set `bd C` leaves a set dense in `C`. -/
 theorem MengerSystem.closure_open {F : Set X} (S : MengerSystem F) (k : ℕ) (i : Fin (S.m k))
     (hi : (S.C k i).Nontrivial) :
     IsOpen (S.C k i \ S.bd k i) ∧ closure (S.C k i \ S.bd k i) = S.C k i ∧
       frontier (S.C k i \ S.bd k i) = S.bd k i ∧ (S.bd k i).Finite := by
-  sorry
+  -- The union of the other continua of the step, a closed set.
+  set U := ⋃ (j) (_ : j ≠ i), S.C k j with hU
+  have hUc : IsClosed U :=
+    isClosed_iUnion_of_finite fun j => isClosed_iUnion_of_finite fun _ => S.isClosed k j
+  have hbd : S.bd k i = S.C k i ∩ U := rfl
+  -- The step covers the space, so `C \ bd C` is the complement of `U`.
+  have hdiff : S.C k i \ S.bd k i = Uᶜ := by
+    ext x
+    simp only [Set.mem_sdiff, hbd, mem_inter_iff, not_and, mem_compl_iff]
+    constructor
+    · rintro ⟨hx, h⟩
+      exact h hx
+    · intro hx
+      obtain ⟨j, hj⟩ := S.exists_mem k x
+      by_cases hji : j = i
+      · subst hji
+        exact ⟨hj, fun _ => hx⟩
+      · exact absurd (mem_iUnion₂.mpr ⟨j, hji, hj⟩) hx
+  have hopen : IsOpen (S.C k i \ S.bd k i) := hdiff ▸ hUc.isOpen_compl
+  have hfin : (S.bd k i).Finite := by
+    rw [hbd, hU, inter_iUnion₂]
+    exact finite_iUnion fun j => finite_iUnion fun hj => S.finite_inter k i j (Ne.symm hj)
+  -- A nontrivial continuum has no isolated points, so removing the finite set `bd C` leaves a
+  -- dense subset.
+  have hcl : closure (S.C k i \ S.bd k i) = S.C k i :=
+    Subset.antisymm (closure_minimal sdiff_subset (S.isClosed k i))
+      ((S.isConnected k i).isPreconnected.subset_closure_sdiff hi hfin)
+  refine ⟨hopen, hcl, ?_, hfin⟩
+  have hbdC : S.bd k i ⊆ S.C k i := inter_subset_left
+  rw [hopen.frontier_eq, hcl, sdiff_sdiff_cancel_left hbdC]
 
 /-- (`beta:Ck`, p. 103) "Jedem Punkt von `K` ist für jede natürliche Zahl `k` ein Kontinuum
 `C_k(p)` zugeordnet, welches den Punkt `p` im Innern enthält und einen Durchmesser `< 2 d_k`
 besitzt": `C_k(p)` is a neighbourhood of `p` of diameter at most `2 d_k`. Menger writes `< 2 d_k`;
 the union of continua of diameter at most `d_k` through `p` has diameter at most `2 d_k`, and
 `< 2 d_k` fails when two continua of largest diameter meet only in `p` with their far points at
-distance `2 d_k`, so the statement reads `≤`. -/
+distance `2 d_k`, so the statement reads `≤`. The complement of `C_k(p)` lies in the union of the
+continua of step `k` not containing `p`, a closed set missing `p`. -/
 theorem MengerSystem.star_mem_nhds_and_diam_le {F : Set X} (S : MengerSystem F) (k : ℕ) (p : X) :
     S.star k p ∈ 𝓝 p ∧ Metric.diam (S.star k p) ≤ 2 * S.mesh k := by
-  sorry
+  -- The continua of the step not containing `p` form a closed set missing `p`, and the step
+  -- covers the space.
+  set N := ⋃ (i) (_ : p ∉ S.C k i), S.C k i with hN
+  have hNc : IsClosed N :=
+    isClosed_iUnion_of_finite fun i => isClosed_iUnion_of_finite fun _ => S.isClosed k i
+  have hpN : p ∉ N := fun h => by
+    obtain ⟨i, hi, hpi⟩ := mem_iUnion₂.mp h
+    exact hi hpi
+  refine ⟨Filter.mem_of_superset (hNc.isOpen_compl.mem_nhds hpN) fun x hx => ?_, ?_⟩
+  · obtain ⟨i, hi⟩ := S.exists_mem k x
+    by_cases hpi : p ∈ S.C k i
+    · exact mem_iUnion₂.mpr ⟨i, hpi, hi⟩
+    · exact absurd (mem_iUnion₂.mpr ⟨i, hpi, hi⟩) hx
+  · have hle : ∀ i, Metric.diam (S.C k i) ≤ S.mesh k := fun i => by
+      unfold MengerSystem.mesh
+      exact le_ciSup (f := fun i => Metric.diam (S.C k i)) (Set.finite_range _).bddAbove i
+    have hmesh : 0 ≤ S.mesh k := Real.iSup_nonneg fun i => Metric.diam_nonneg
+    refine Metric.diam_le_of_forall_dist_le (by linarith) fun x hx y hy => ?_
+    obtain ⟨i, hpi, hxi⟩ := mem_iUnion₂.mp hx
+    obtain ⟨j, hpj, hyj⟩ := mem_iUnion₂.mp hy
+    calc dist x y ≤ dist x p + dist p y := dist_triangle x p y
+      _ ≤ Metric.diam (S.C k i) + Metric.diam (S.C k j) :=
+          add_le_add (Metric.dist_le_diam_of_mem (S.isCompact k i).isBounded hxi hpi)
+            (Metric.dist_le_diam_of_mem (S.isCompact k j).isBounded hpj hyj)
+      _ ≤ 2 * S.mesh k := by linarith [hle i, hle j]
 
 /-- (`beta:ordinary-sub`, p. 103) "Ist nun irgend eine reguläre Kurve `R` und eine endliche
 Teilmenge `E` von `R` gegeben, so existiert stets eine gewöhnliche Kurve `G ⊆ R`, welche zu je zwei
-Punkten von `E` einen sie verbindenden Bogen enthält." -/
+Punkten von `E` einen sie verbindenden Bogen enthält." Menger gives no argument. The curve is built
+one point of `E` at a time, as the space of an arc graph any two points of which are joined by an
+arc in it: an arc from the new point to the graph (the regular curve is locally connected, so the
+arc theorem applies), cut at its first point on the graph, is added as an edge, after splitting
+the edge through that point. An arc in the space between two points of `E` lies in the union of
+the edges, the ordinary curve `G`. -/
 theorem exists_ordinaryCurve_joining (hX : IsRegularCurve X) {E : Set X} (hE : E.Finite) :
     ∃ G : Set X, IsOrdinaryCurve G ∧
       ∀ a ∈ E, ∀ b ∈ E, a ≠ b → ∃ A ⊆ G, IsArc A a b := by
-  sorry
+  have : CompactSpace X := hX.1.1
+  have : ConnectedSpace X := hX.1.2.1
+  have : LocallyConnectedSpace X := hX.locallyConnectedSpace
+  -- Any two distinct points of the regular curve are joined by an arc.
+  have harc : ∀ a b : X, a ≠ b → ∃ A, IsArc A a b := fun a b hab => by
+    obtain ⟨A, -, hA⟩ :=
+      isOpen_univ.exists_isArc_of_isConnected isConnected_univ (mem_univ a) (mem_univ b) hab
+    exact ⟨A, hA⟩
+  -- An arc graph with the points of `E` among its vertices, any two points of whose space are
+  -- joined by an arc in it; built one point of `E` at a time.
+  have key : ∃ Γ : ArcGraph X, E ⊆ Γ.V ∧
+      ∀ x ∈ Γ.space, ∀ y ∈ Γ.space, x ≠ y → ∃ A ⊆ Γ.space, IsArc A x y := by
+    refine Set.Finite.induction_on (motive := fun E _ => ∃ Γ : ArcGraph X, E ⊆ Γ.V ∧
+      ∀ x ∈ Γ.space, ∀ y ∈ Γ.space, x ≠ y → ∃ A ⊆ Γ.space, IsArc A x y) E hE ?_ ?_
+    · obtain ⟨Γ, hΓ, -⟩ := ArcGraph.exists_space_eq (∅ : Finset X)
+      refine ⟨Γ, empty_subset _, fun x hx => ?_⟩
+      rw [hΓ] at hx
+      simp at hx
+    · intro e E' _ _ ⟨Γ, hEΓ, hΓ⟩
+      by_cases he : e ∈ Γ.space
+      · -- `e` lies on the graph: make it a vertex.
+        obtain ⟨Γ', hsp, hV, heV⟩ := Γ.exists_subdivide he
+        exact ⟨Γ', insert_subset heV (hEΓ.trans hV), hsp ▸ hΓ⟩
+      obtain ⟨y, hy⟩ | hne := Γ.space.eq_empty_or_nonempty.symm
+      · -- An arc from `e` to the graph, cut at its first point `c` on the graph, which is made
+        -- a vertex; the arc is added as an edge.
+        obtain ⟨A, hA⟩ := harc e y fun h => he (h ▸ hy)
+        obtain ⟨c, hc, A', -, hA', hA'Γ⟩ :=
+          hA.exists_subarc_inter_eq_singleton Γ.isClosed_space he hy
+        obtain ⟨Γ₁, hsp₁, hV₁, hcV₁⟩ := Γ.exists_subdivide hc
+        obtain ⟨Γ₂, hsp₂, hV₂, heV₂⟩ := Γ₁.exists_addEdge hA' hcV₁ (by rw [hsp₁]; exact hA'Γ.subset)
+        refine ⟨Γ₂, insert_subset heV₂ (hEΓ.trans (hV₁.trans hV₂)), ?_⟩
+        rw [hsp₂, hsp₁]
+        exact exists_isArc_union_of_inter_eq_singleton hΓ hA' hA'Γ
+      · -- The graph is empty, and so is `E'`: the graph with the single vertex `e`.
+        obtain ⟨Γ', hΓ', heV⟩ := ArcGraph.exists_space_eq ({e} : Finset X)
+        refine ⟨Γ', ?_, ?_⟩
+        · rw [heV, Finset.coe_singleton]
+          refine insert_subset_iff.mpr ⟨mem_singleton e, fun v hv => ?_⟩
+          have : v ∈ Γ.space := Or.inl (hEΓ hv)
+          rw [hne] at this
+          exact absurd this (notMem_empty v)
+        · rw [hΓ', Finset.coe_singleton]
+          intro x hx y hy hxy
+          exact absurd ((mem_singleton_iff.mp hx).trans (mem_singleton_iff.mp hy).symm) hxy
+  obtain ⟨Γ, hEΓ, hΓ⟩ := key
+  -- `G`: the union of the edges. An arc in the space of the graph between two points lies in the
+  -- closure of its points that are not vertices, so in the union of the edges.
+  refine ⟨⋃ i, Γ.edge i, ⟨Γ.m, Γ.edge, Γ.src, Γ.tgt, Γ.isArc, rfl, Γ.inter_subset⟩, ?_⟩
+  intro a ha b hb hab
+  obtain ⟨A, hAΓ, hA⟩ := hΓ a (Or.inl (hEΓ ha)) b (Or.inl (hEΓ hb)) hab
+  refine ⟨A, ?_, hA⟩
+  have hcl : IsClosed (⋃ i, Γ.edge i) := isClosed_iUnion_of_finite fun i => (Γ.isArc i).isClosed
+  refine (hA.isConnected.isPreconnected.subset_closure_sdiff
+    ⟨a, hA.left_mem, b, hA.right_mem, hab⟩ Γ.V.finite_toSet).trans (closure_minimal ?_ hcl)
+  rintro x ⟨hxA, hxV⟩
+  exact (hAΓ hxA).resolve_left hxV
 
 /-- The ordinary curves `G_{i₁ ... i_k}` of p. 103: for each continuum `C` of step `k`, an ordinary
 curve `G ⊆ C` containing, between any two points of the boundary of `C` and of `F ∩ C`, an arc
@@ -133,10 +407,100 @@ def OrdinarySubcurves.union {F : Set X} {S : MengerSystem F} (G : OrdinarySubcur
 
 /-- **Satz ε** (`satz:epsilon`, p. 103). "Ist `S = {s₁, s₂, ..., s_r}` eine endliche Menge, welche
 `P` und `Q` in `G_k` trennt, dann ist ... `C(S) = Σ C_k(s_i)` eine `P` und `Q` in `K` trennende
-Menge." -/
+Menge." Menger takes for `K'` and `K''` the points outside `C(S)` of the continua of step `k`
+meeting `G'`, respectively `G''`; the curve of a continuum may have parts beyond the arcs joining
+its special points (its boundary points and its point of `P ∪ Q`), and such a continuum may meet
+both `G'` and `G''`. Each continuum with no point of `S` is put instead on the side of its special
+points, which lie on one side since the arcs of its curve join them outside `S`; a continuum
+without special points goes to the first side. A continuum meeting `S` lies in `C(S)`. A point
+common to a continuum of each side is a boundary point of both, hence a special point of both, and
+lies on both sides; this is Menger's argument that the closures of the two sides are disjoint. -/
 theorem satz_epsilon {P Q : Set X} (S : MengerSystem (P ∪ Q)) (G : OrdinarySubcurves S) (k : ℕ)
     {T : Finset X} (hT : SeparatesIn (G.union k) T P Q) :
     SeparatesIn univ (⋃ s ∈ T, S.star k s) P Q := by
-  sorry
+  obtain ⟨M₁, M₂, hM, h₁, h₂, hP, hQ⟩ := hT
+  set CS := ⋃ s ∈ T, S.star k s with hCS
+  -- The special points of a continuum of step `k`: its boundary points and its points of `P ∪ Q`.
+  set sp : Fin (S.m k) → Set X := fun i => S.bd k i ∪ ((P ∪ Q) ∩ S.C k i) with hsp
+  have hM₁₂ : Disjoint M₁ M₂ := h₂.mono_right subset_closure
+  have hspC : ∀ i, sp i ⊆ S.C k i := fun i =>
+    union_subset inter_subset_left inter_subset_right
+  have hspG : ∀ i, sp i ⊆ G.union k := fun i x hx => mem_iUnion.mpr ⟨i, by
+    rcases hx with hx | hx
+    · exact Or.inl (Or.inr hx)
+    · exact Or.inr hx⟩
+  -- A continuum with no point of `T` has its special points all in `M₁` or all in `M₂`: the arcs
+  -- of its ordinary curve join them and miss `T`.
+  have hside : ∀ i, Disjoint (S.C k i) (T : Set X) → sp i ⊆ M₁ ∨ sp i ⊆ M₂ := by
+    intro i hiT
+    have hsub : ∀ x ∈ sp i, x ∈ M₁ ∪ M₂ := fun x hx => by
+      rw [hM]
+      exact ⟨hspG i hx, disjoint_left.mp hiT (hspC i hx)⟩
+    by_contra hcon
+    simp only [not_or, not_subset] at hcon
+    obtain ⟨⟨a, ha, haM₁⟩, ⟨b, hb, hbM₂⟩⟩ := hcon
+    have haM₂ : a ∈ M₂ := (hsub a ha).resolve_left haM₁
+    have hbM₁ : b ∈ M₁ := (hsub b hb).resolve_right hbM₂
+    obtain ⟨A, hAG, hA⟩ := G.joins k i a ha b hb fun h => haM₁ (h ▸ hbM₁)
+    have hAM : A ⊆ M₁ ∪ M₂ := fun x hx => by
+      rw [hM]
+      exact ⟨mem_iUnion.mpr ⟨i, Or.inl (Or.inl (hAG hx))⟩,
+        disjoint_left.mp hiT (G.subset k i (hAG hx))⟩
+    rcases hA.isConnected.isPreconnected.subset_or_subset_of_separated h₁ h₂ hAM with h | h
+    · exact haM₁ (h hA.left_mem)
+    · exact hbM₂ (h hA.right_mem)
+  -- The two sides: the continua with no point of `T` whose special points lie in `M₁` (those
+  -- without special points among them), and the others with no point of `T`.
+  set I₁ : Set (Fin (S.m k)) := {i | Disjoint (S.C k i) (T : Set X) ∧ sp i ⊆ M₁} with hI₁
+  set I₂ : Set (Fin (S.m k)) := {i | Disjoint (S.C k i) (T : Set X) ∧ ¬ sp i ⊆ M₁} with hI₂
+  have hI₂M₂ : ∀ i ∈ I₂, sp i ⊆ M₂ := fun i hi => (hside i hi.1).resolve_left hi.2
+  have hTCS : ∀ s ∈ T, s ∈ CS := fun s hs => by
+    obtain ⟨i, hi⟩ := S.exists_mem k s
+    exact mem_iUnion₂.mpr ⟨s, hs, mem_iUnion₂.mpr ⟨i, hi, hi⟩⟩
+  -- A continuum containing a point outside `C(S)` has no point of `T`.
+  have hout : ∀ x, x ∉ CS → ∀ i, x ∈ S.C k i → Disjoint (S.C k i) (T : Set X) := by
+    intro x hx i hxi
+    refine disjoint_left.mpr fun s hsi hsT => hx ?_
+    exact mem_iUnion₂.mpr ⟨s, hsT, mem_iUnion₂.mpr ⟨i, hsi, hxi⟩⟩
+  have hcl : ∀ I : Set (Fin (S.m k)), closure (⋃ i ∈ I, S.C k i) = ⋃ i ∈ I, S.C k i := fun I =>
+    (I.toFinite.isClosed_biUnion fun i _ => S.isClosed k i).closure_eq
+  -- No point lies in a continuum of each side: it would be a boundary point of both, in `M₁` and
+  -- in `M₂`.
+  have hsep : ∀ x, x ∈ ⋃ i ∈ I₁, S.C k i → x ∉ ⋃ i ∈ I₂, S.C k i := by
+    intro x hx₁ hx₂
+    obtain ⟨i, hi, hxi⟩ := mem_iUnion₂.mp hx₁
+    obtain ⟨j, hj, hxj⟩ := mem_iUnion₂.mp hx₂
+    have hij : i ≠ j := fun h => hj.2 (h ▸ hi.2)
+    have hxi' : x ∈ sp i := Or.inl ⟨hxi, mem_iUnion₂.mpr ⟨j, hij.symm, hxj⟩⟩
+    have hxj' : x ∈ sp j := Or.inl ⟨hxj, mem_iUnion₂.mpr ⟨i, hij, hxi⟩⟩
+    exact disjoint_left.mp hM₁₂ (hi.2 hxi') (hI₂M₂ j hj hxj')
+  refine ⟨CSᶜ ∩ ⋃ i ∈ I₁, S.C k i, CSᶜ ∩ ⋃ i ∈ I₂, S.C k i, ?_, ?_, ?_, ?_, ?_⟩
+  · ext x
+    simp only [mem_union, Set.mem_sdiff, mem_univ, true_and, mem_inter_iff, mem_compl_iff]
+    constructor
+    · rintro (⟨hx, -⟩ | ⟨hx, -⟩) <;> exact hx
+    · intro hx
+      obtain ⟨i, hi⟩ := S.exists_mem k x
+      have hiT := hout x hx i hi
+      by_cases h : sp i ⊆ M₁
+      · exact Or.inl ⟨hx, mem_iUnion₂.mpr ⟨i, ⟨hiT, h⟩, hi⟩⟩
+      · exact Or.inr ⟨hx, mem_iUnion₂.mpr ⟨i, ⟨hiT, h⟩, hi⟩⟩
+  · refine disjoint_left.mpr fun x hx hx₂ => hsep x ?_ hx₂.2
+    exact hcl I₁ ▸ closure_mono inter_subset_right hx
+  · refine disjoint_left.mpr fun x hx₁ hx => hsep x hx₁.2 ?_
+    exact hcl I₂ ▸ closure_mono inter_subset_right hx
+  · rintro x ⟨hxP, hx⟩
+    obtain ⟨i, hi⟩ := S.exists_mem k x
+    have hiT := hout x hx i hi
+    have hxM₁ : x ∈ M₁ := hP ⟨hxP, fun h => hx (hTCS x h)⟩
+    refine ⟨hx, mem_iUnion₂.mpr ⟨i, ⟨hiT, ?_⟩, hi⟩⟩
+    refine (hside i hiT).resolve_right fun h => ?_
+    exact disjoint_left.mp hM₁₂ hxM₁ (h (Or.inr ⟨Or.inl hxP, hi⟩))
+  · rintro x ⟨hxQ, hx⟩
+    obtain ⟨i, hi⟩ := S.exists_mem k x
+    have hiT := hout x hx i hi
+    have hxM₂ : x ∈ M₂ := hQ ⟨hxQ, fun h => hx (hTCS x h)⟩
+    refine ⟨hx, mem_iUnion₂.mpr ⟨i, ⟨hiT, fun h => ?_⟩, hi⟩⟩
+    exact disjoint_left.mp hM₁₂ (h (Or.inr ⟨Or.inr hxQ, hi⟩)) hxM₂
 
 end Menger1927

@@ -24,12 +24,110 @@ namespace External.Menger1925
 /-- (Menger 1925, *Kurven*, Satz XX, p. 300, first half) Every regular curve is, for every `ε > 0`, the union of
 finitely many continua of diameter less than `ε`, any two of which have a finite intersection
 ("dass jede reguläre Kurve in endlich viele beliebig kleine Kontinua zerfällt, die zu je zweien
-endliche Durchschnitte haben", Menger 1927, p. 108). -/
+endliche Durchschnitte haben", Menger 1927, p. 108).
+
+The proof is Menger's: finitely many open neighbourhoods `V_1, ..., V_n` of diameter less than `ε`
+with finite frontiers cover the curve, and so do the closed sets
+`D_i = closure V_i \ (V_1 ∪ ... ∪ V_{i-1})` (Menger, Satz XV, takes the closures of the sets
+`V_i \ closure (V_1 ∪ ... ∪ V_{i-1})` instead; the sets `D_i` cover the curve at once). Two of them
+meet inside the frontier of a `V_i`, a finite set; since they cover the curve, the frontier of each
+consists of points it shares with the others, and is finite (Satz XVI c). By Hilfssatz B (boundary
+bumping) each `D_i` has finitely many components, and these are the continua. -/
 theorem exists_finite_decomposition {X : Type*} [MetricSpace X] (hX : IsRegularCurve X) {ε : ℝ}
     (hε : 0 < ε) :
     ∃ (m : ℕ) (C : Fin m → Set X), (∀ i, IsCompact (C i) ∧ IsConnected (C i) ∧
       Metric.diam (C i) < ε) ∧ (⋃ i, C i) = univ ∧ ∀ i j, i ≠ j → (C i ∩ C j).Finite := by
-  sorry
+  obtain ⟨⟨hcpt, hconn, -⟩, hreg⟩ := hX
+  -- Around every point, an open neighbourhood inside the ball of radius `ε / 3` with finite
+  -- frontier; finitely many of them, `W 0, ..., W (n - 1)`, cover the curve.
+  choose V hVo hxV hVb hVf using fun x : X =>
+    hreg x _ (Metric.ball_mem_nhds x (by positivity : 0 < ε / 3))
+  obtain ⟨t, ht⟩ := isCompact_univ.elim_finite_subcover V hVo
+    (fun x _ => mem_iUnion.mpr ⟨x, hxV x⟩)
+  set n := t.card
+  let e : Fin n ≃ t := t.equivFin.symm
+  set W : Fin n → Set X := fun i => V (e i) with hW
+  have hWo : ∀ i, IsOpen (W i) := fun i => hVo _
+  have hWf : ∀ i, (frontier (W i)).Finite := fun i => hVf _
+  have hWcover : ∀ x, ∃ i, x ∈ W i := fun x => by
+    obtain ⟨y, hy, hxy⟩ := mem_iUnion₂.mp (ht (mem_univ x))
+    exact ⟨t.equivFin ⟨y, hy⟩, by simpa [hW, e] using hxy⟩
+  -- The closed sets `D i = closure (W i) \ (W 0 ∪ ... ∪ W (i - 1))`.
+  set D : Fin n → Set X := fun i => closure (W i) \ ⋃ (j) (_ : j < i), W j with hD
+  have hDc : ∀ i, IsClosed (D i) := fun i =>
+    isClosed_closure.sdiff (isOpen_iUnion fun j => isOpen_iUnion fun _ => hWo j)
+  -- They cover the curve: a point lies in `D i` for the first `i` with `x ∈ W i`.
+  have hDcover : ∀ x, ∃ i, x ∈ D i := fun x => by
+    obtain ⟨i, hi, hmin⟩ := wellFounded_lt.has_min {i | x ∈ W i} (hWcover x)
+    refine ⟨i, subset_closure hi, fun hx => ?_⟩
+    obtain ⟨j, hji, hxj⟩ := mem_iUnion₂.mp hx
+    exact hmin j hxj hji
+  -- Two of them meet in a finite set, inside the frontier of the first one's `W`.
+  have hDinter : ∀ i j, i < j → D i ∩ D j ⊆ frontier (W i) := by
+    rintro i j hij x ⟨hxi, hxj⟩
+    rw [(hWo i).frontier_eq]
+    exact ⟨hxi.1, fun hx => hxj.2 (mem_iUnion₂.mpr ⟨i, hij, hx⟩)⟩
+  have hDfin : ∀ i j, i ≠ j → (D i ∩ D j).Finite := fun i j hij => by
+    rcases lt_or_gt_of_ne hij with h | h
+    · exact (hWf i).subset (hDinter i j h)
+    · exact (hWf j).subset (inter_comm (D i) (D j) ▸ hDinter j i h)
+  -- Since they cover the curve, the frontier of each consists of points it shares with the
+  -- others, and is finite (Satz XVI c).
+  have hDfront : ∀ i, (frontier (D i)).Finite := by
+    intro i
+    refine (finite_iUnion fun j => finite_iUnion fun (hj : j ≠ i) =>
+      hDfin i j (Ne.symm hj)).subset fun x hx => ?_
+    have hxD : x ∈ D i := frontier_subset_iff_isClosed.mpr (hDc i) hx
+    by_contra hxO
+    refine hx.2 (mem_interior.mpr ⟨(⋃ (j) (_ : j ≠ i), D j)ᶜ, fun y hy => ?_,
+      (isClosed_iUnion_of_finite fun j =>
+        isClosed_iUnion_of_finite fun _ => hDc j).isOpen_compl, fun h => hxO ?_⟩)
+    · obtain ⟨j, hj⟩ := hDcover y
+      by_cases hji : j = i
+      · exact hji ▸ hj
+      · exact absurd (mem_iUnion₂.mpr ⟨j, hji, hj⟩) hy
+    · obtain ⟨j, hji, hxj⟩ := mem_iUnion₂.mp h
+      exact mem_iUnion₂.mpr ⟨j, hji, hxD, hxj⟩
+  -- The pieces: the components of the `D i`, finitely many by Hilfssatz B.
+  have : CompactSpace X := hcpt
+  have : ConnectedSpace X := hconn
+  set Pc : Set (Set X) := ⋃ i, {c | ∃ x ∈ D i, connectedComponentIn (D i) x = c} with hPc
+  have hPcf : Pc.Finite := finite_iUnion fun i => (hDc i).finite_connectedComponentIn (hDfront i)
+  obtain ⟨m, f, hf⟩ := hPcf.fin_embedding
+  have hfmem : ∀ a, ∃ i, ∃ x ∈ D i, connectedComponentIn (D i) x = f a := fun a => by
+    have : f a ∈ Pc := hf ▸ mem_range_self a
+    exact mem_iUnion.mp this
+  refine ⟨m, f, fun a => ?_, ?_, fun a b hab => ?_⟩
+  · obtain ⟨i, x, hx, hfa⟩ := hfmem a
+    rw [← hfa]
+    refine ⟨((hDc i).isClosed_connectedComponentIn x).isCompact,
+      isConnected_connectedComponentIn_iff.mpr hx, ?_⟩
+    have hsub : connectedComponentIn (D i) x ⊆ Metric.closedBall (e i : X) (ε / 3) :=
+      (connectedComponentIn_subset _ _).trans (sdiff_subset.trans
+        (closure_minimal ((hVb _).trans Metric.ball_subset_closedBall) Metric.isClosed_closedBall))
+    calc Metric.diam (connectedComponentIn (D i) x)
+        ≤ Metric.diam (Metric.closedBall (e i : X) (ε / 3)) :=
+          Metric.diam_mono hsub Metric.isBounded_closedBall
+      _ ≤ 2 * (ε / 3) := Metric.diam_closedBall (by positivity)
+      _ < ε := by linarith
+  · refine eq_univ_of_forall fun x => ?_
+    obtain ⟨i, hi⟩ := hDcover x
+    have : connectedComponentIn (D i) x ∈ range f := hf ▸ mem_iUnion.mpr ⟨i, x, hi, rfl⟩
+    obtain ⟨a, ha⟩ := this
+    exact mem_iUnion.mpr ⟨a, ha ▸ mem_connectedComponentIn hi⟩
+  · obtain ⟨i, x, hx, hfa⟩ := hfmem a
+    obtain ⟨j, y, hy, hfb⟩ := hfmem b
+    have hne : f a ≠ f b := fun h => hab (f.injective h)
+    by_cases hij : i = j
+    · -- Two distinct components of one set are disjoint.
+      subst hij
+      convert finite_empty
+      refine eq_empty_iff_forall_notMem.mpr fun z ⟨hza, hzb⟩ => hne ?_
+      rw [← hfa, ← hfb] at *
+      rw [connectedComponentIn_eq hza, connectedComponentIn_eq hzb]
+    · rw [← hfa, ← hfb]
+      exact (hDfin i j hij).subset (inter_subset_inter (connectedComponentIn_subset _ _)
+        (connectedComponentIn_subset _ _))
 
 /-- (Menger 1925, *Kurven*, Satz XXI, p. 300) Every regular curve is locally connected. -/
 theorem locallyConnectedSpace_of_isRegularCurve {X : Type*} [MetricSpace X]
