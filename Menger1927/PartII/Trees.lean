@@ -68,7 +68,7 @@ theorem theorem_II_trees_universal (n : ℕ∞) :
         ∃ f : Y → B, IsEmbedding f := by
   sorry
 
-/-- **Theorem** (`thm:II-trees`, p. 108), second part. "Unter diesen umfassendsten Baumkurven gibt
+/-- **Theorem** (`thm:II-trees-segments`, p. 108), second part. "Unter diesen umfassendsten Baumkurven gibt
 es solche, welche Summe von abzählbar vielen Strecken und einer nulldimensionalen Menge von
 Endpunkten sind": for every `n ∈ ℕ ∪ {ω}` with `n ≥ 2`, some of the universal tree curves of order
 `n` in the plane are the union of countably many (nondegenerate) segments and of a set `E` of
@@ -86,7 +86,7 @@ theorem theorem_II_trees_segments (n : ℕ∞) (hn : 2 ≤ n) :
         smallInductiveDimension E = 0 ∧ ∀ z : B, (z : ℝ²) ∈ E → IsEndPoint z := by
   sorry
 
-/-- **Theorem** (`thm:II-trees`, p. 108, and p. 111), third part. "Damit eine Baumkurve `B` alle
+/-- **Theorem** (`thm:II-trees-iff`, p. 108, and p. 111), third part. "Damit eine Baumkurve `B` alle
 Baumkurven `n`-ter Ordnung, bzw. alle Baumkurven überhaupt topologisch enthalte, ist notwendig und
 hinreichend, dass `B` einen Teilbaum `B'` enthält, in dem die Punkte `n`-ter bzw. `ω`-ter Ordnung
 von `B'` dicht liegen": a tree curve `Y` contains a topological image of every tree curve of order
@@ -263,7 +263,7 @@ theorem exists_universal_noOmega :
         ∃ f : Z → Y, IsEmbedding f := by
   sorry
 
-/-- (`II:trees-no-omega`, p. 111) "Diese Bäume sind dadurch charakterisiert, dass sie einen
+/-- (`II:trees-no-omega-iff`, p. 111) "Diese Bäume sind dadurch charakterisiert, dass sie einen
 Teilbaum enthalten, in dem für jedes `n` die Verzweigungspunkte von einer Ordnung `> n` dicht
 liegen": a tree curve `Y` without points of order `ω` contains a topological image of every tree
 curve without points of order `ω` if and only if it has a subset `B'` with more than one point that

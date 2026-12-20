@@ -40,7 +40,7 @@ theorem spongeDigits_iff (d : Fin 3 → Fin 3) :
     d ∈ spongeDigits ↔ (ternaryCube ![d] ∩ unitCubeEdges).Nonempty := by
   sorry
 
-/-- (`II:sponge-inner`, p. 106) The construction removes `7` of the `27` subcubes. -/
+/-- (`II:sponge-inner-count`, p. 106) The construction removes `7` of the `27` subcubes. -/
 theorem card_compl_spongeDigits : spongeDigitsᶜ.card = 7 := by
   decide
 
@@ -69,7 +69,7 @@ theorem theorem_II_sponge :
         ∃ f : Y → K, IsEmbedding f := by
   sorry
 
-/-- **Theorem** (`thm:II-sponge`, p. 106), the curve of the proof. "Die stetig durchlaufbare
+/-- **Theorem** (`II:sponge-universal`, p. 106), the curve of the proof. "Die stetig durchlaufbare
 Kurve `∏_{n=1}^∞ I_n` ist eine umfassendste Kurve im definierten Sinn": the sponge is a curve and
 a continuous image of `[0, 1]`, and every compact metric space of dimension `1` has a topological
 embedding into it. The paper cites the embedding to Menger 1926 (`External.Menger1926`). -/

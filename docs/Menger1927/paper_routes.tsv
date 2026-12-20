@@ -44,3 +44,89 @@ beta:Ck	claim	0
 beta:Ck-continuum	claim	0
 beta:ordinary-sub	claim	0
 satz:epsilon	satz	1	beta:closure-open
+# Cited results of Part I
+ext:hahn1921-components-open	cited	0
+ext:menger1925-decomposition	cited	0
+# Part II
+II:finite	claim	0
+II:finite-dim	claim	0
+II:sierpinski-irr	cited	0
+II:urysohn	cited	0
+thm:II-sponge	theorem	1	II:sponge-universal
+II:sponge-universal	theorem	1	II:menger1926,II:sponge-bridge
+II:menger1926	cited	0
+II:sponge-inner	claim	0
+II:sponge-inner-count	claim	0
+II:sponge-count	claim	0
+II:sponge-construction	claim	0
+II:sponge-bridge	claim	0
+II:carpet-curves	cited	1	II:sierpinski1916
+II:sierpinski1916	cited	0
+II:carpet	claim	1	II:carpet-reduction,II:frechet,II:carpet-M-homeo
+II:carpet-squares	claim	0
+II:carpet-reduction	claim	0
+II:frechet	cited	0
+II:carpet-M	claim	0
+II:carpet-M-homeo	claim	1	II:carpet-moore,II:carpet-dense,II:carpet-M-image
+II:carpet-moore	claim	1	II:moore,II:carpet-usc
+II:moore	cited	0
+II:carpet-usc	claim	0
+II:carpet-dense	claim	0
+II:carpet-M-image	claim	0
+II:carpet-inner	claim	0
+II:carpet-bridge	claim	0
+II:carpet-construction	claim	0
+II:order2	cited	1	II:kurven-order2
+II:order2-circle	cited	1	II:kurven-order2
+II:kurven-order2	cited	0
+II:tetrahedron	claim	0
+II:tetra-split	claim	0
+II:tetra-decomp	claim	0
+thm:II-trees	theorem	1	II:trees-choices,II:trees-B-tree,II:trees-embed
+thm:II-trees-segments	theorem	1	II:trees-choices,II:trees-B-tree
+thm:II-trees-iff	theorem	1	II:trees-embed,II:trees-unique,II:trees-universal-B
+II:trees-choices	claim	0
+II:trees-B-tree	claim	1	II:trees-B-lc,II:trees-B-circle
+II:trees-B-lc	claim	0
+II:trees-B-circle	claim	1
+II:trees-B-dense	claim	0
+II:trees-embed	claim	1	II:trees-embed-arc,II:trees-components
+II:trees-embed-arc	claim	0
+II:trees-components	claim	0
+II:trees-unique	claim	0
+II:trees-universal-B	claim	0
+II:trees-literal	claim	0
+II:trees-no-omega	claim	0
+II:trees-no-omega-iff	claim	0
+II:trees-no-omega-literal	claim	0
+II:semicontinuum	remark	0
+II:semicontinuum-regular	remark	1	beta:system
+II:hahn-mazurkiewicz	cited	0
+# Part III
+III:cantor	cited	0
+III:cantor-compact	cited	0
+III:cantor-noncompact	claim	0
+III:genus1	claim	0
+III:isolated-genus	claim	0
+III:genus-countable	claim	0
+III:boundary-rank	claim	0
+III:type-exists	claim	1	III:type-exists-cone
+III:type-exists-cone	claim	0
+III:type-exists-omega	claim	0
+III:sine	claim	0
+III:sine-graph	claim	0
+III:limit-genus	claim	0
+III:limit-isolated	claim	0
+III:types	claim	0
+III:type-order	claim	0
+III:type-unique	claim	0
+III:fundamentalsatz	cited	0
+III:system	claim	0
+thm:III-genus	theorem	1	III:fundamentalsatz,III:system
+III:condensed	claim	1	thm:III-genus
+III:genus-continuum	claim	0
+III:genus-curves	claim	0
+III:genus-curves-literal	claim	0
+III:covering	cited	0
+thm:III-type	theorem	1	III:covering
+III:remark-type2	remark	0

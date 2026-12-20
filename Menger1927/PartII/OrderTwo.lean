@@ -35,7 +35,7 @@ theorem order2_finitely_many_types :
         ∃ i, Nonempty (Y ≃ₜ Z i) := by
   sorry
 
-/-- (`II:order2`, p. 107) "Der Kreis ergibt sich als umfassendste Kurve zweiter Ordnung": the
+/-- (`II:order2-circle`, p. 107) "Der Kreis ergibt sich als umfassendste Kurve zweiter Ordnung": the
 circle is a curve all of whose points are of order at most `2`, and every such curve has a
 topological embedding into the circle. -/
 theorem circle_universal_order2 :

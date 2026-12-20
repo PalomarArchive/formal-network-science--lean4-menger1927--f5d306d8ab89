@@ -21,7 +21,8 @@ open Set
 
 namespace External.Menger1925
 
-/-- (Menger 1925, *Kurven*, Satz XX, p. 300, first half) Every regular curve is, for every `ε > 0`, the union of
+/-- (`ext:menger1925-decomposition`, Menger 1925, *Kurven*, Satz XX, p. 300, first half) Every
+regular curve is, for every `ε > 0`, the union of
 finitely many continua of diameter less than `ε`, any two of which have a finite intersection
 ("dass jede reguläre Kurve in endlich viele beliebig kleine Kontinua zerfällt, die zu je zweien
 endliche Durchschnitte haben", Menger 1927, p. 108).
@@ -131,13 +132,14 @@ theorem exists_finite_decomposition {X : Type*} [MetricSpace X] (hX : IsRegularC
       exact (hDfin i j hij).subset (inter_subset_inter (connectedComponentIn_subset _ _)
         (connectedComponentIn_subset _ _))
 
-/-- (Menger 1925, *Kurven*, Satz XXI, p. 300) Every regular curve is locally connected. -/
+/-- (`ext:menger1925-locally-connected`, Menger 1925, *Kurven*, Satz XXI, p. 300) Every regular
+curve is locally connected. -/
 theorem locallyConnectedSpace_of_isRegularCurve {X : Type*} [MetricSpace X]
     (hX : IsRegularCurve X) : LocallyConnectedSpace X :=
   hX.locallyConnectedSpace
 
-/-- (Menger 1925, *Kurven*, Satz XX, p. 300, first half, with Menger's continua of more than one
-point) A regular curve with more than one point is, for every `ε > 0`, the union of finitely many
+/-- (`ext:menger1925-decomposition-nontrivial`, Menger 1925, *Kurven*, Satz XX, p. 300, first half,
+with Menger's continua of more than one point) A regular curve with more than one point is, for every `ε > 0`, the union of finitely many
 continua with more than one point, of diameter less than `ε`, any two of which have a finite
 intersection. The one-point pieces of `exists_finite_decomposition` are dropped: a point lying in
 one-point pieces only would be isolated, which a connected space with two points has not. -/

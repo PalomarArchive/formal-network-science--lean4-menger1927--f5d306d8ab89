@@ -37,7 +37,7 @@ theorem exists_isLeast_iteratedDerivedSet_eq_empty {X : Type u} [MetricSpace X] 
     ∃ α : Ordinal.{u}, α < ω₁ ∧ IsLeast {β | iteratedDerivedSet A β = ∅} α := by
   sorry
 
-/-- (`III:cantor`, p. 111, "und zwar eine isolierte Zahl") For a compact countable set `A` of a
+/-- (`III:cantor-compact`, p. 111, "und zwar eine isolierte Zahl") For a compact countable set `A` of a
 metric space, the least ordinal `α` with `A^α = ∅` exists, is below `ω₁`, and is not a limit
 ordinal: it is `0` (when `A = ∅`) or a successor. -/
 theorem exists_isLeast_iteratedDerivedSet_eq_empty_of_isCompact {X : Type u} [MetricSpace X]
