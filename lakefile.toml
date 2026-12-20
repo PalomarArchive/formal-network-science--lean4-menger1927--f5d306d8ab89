@@ -21,6 +21,13 @@ name = "NetSciGraphTheory"
 git = "https://github.com/formal-network-science/lean4-netsci-graph-theory"
 rev = "33a0b0661aa57febb4d1d362f7c0d523c17443cb"
 
+# The continuum theory the paper's proofs use: arcs, separation, the order of points, curves,
+# Peano continua, regular curves and finite topological graphs. Required by path while it is
+# developed; by its published commit once it is published.
+[[require]]
+name = "ContinuumTheory"
+path = "../../../../lean4-continuum-theory"
+
 [[require]]
 name = "mathlib"
 scope = "leanprover-community"
