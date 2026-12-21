@@ -16,9 +16,9 @@ Theorem I of § 15 (p. 454), which is about sets in a bounded part of the space.
 
 | Lean | Statement | Use in Menger 1927 |
 | --- | --- | --- |
-| `External.Cantor1883.exists_isLeast_iteratedDerivedSet_eq_empty` | in a separable complete metric space, a closed countable set has a least ordinal `α` with empty `α`-th derived set, and `α < ω₁` | p. 111: the genus of a semiregular point is an ordinal of the first or second number class |
-| `External.Cantor1883.exists_isLeast_iteratedDerivedSet_eq_empty_of_isCompact` | for a compact countable set, that least ordinal is moreover `0` or a successor | p. 111 ("und zwar eine isolierte Zahl"), p. 112 (the first empty derived set of each boundary is of isolated order) |
-| `External.Cantor1883.exists_isLeast_eq_omega0` | a closed countable set of real numbers whose least such ordinal is `ω` | shows that the isolatedness needs compactness |
+| [`External.Cantor1883.exists_isLeast_iteratedDerivedSet_eq_empty`](Rank.lean#L57) | in a separable complete metric space, a closed countable set has a least ordinal `α` with empty `α`-th derived set, and `α < ω₁` | p. 111: the genus of a semiregular point is an ordinal of the first or second number class |
+| [`External.Cantor1883.exists_isLeast_iteratedDerivedSet_eq_empty_of_isCompact`](Rank.lean#L65) | for a compact countable set, that least ordinal is moreover `0` or a successor | p. 111 ("und zwar eine isolierte Zahl"), p. 112 (the first empty derived set of each boundary is of isolated order) |
+| [`External.Cantor1883.exists_isLeast_eq_omega0`](Rank.lean#L75) | a closed countable set of real numbers whose least such ordinal is `ω` | shows that the isolatedness needs compactness |
 
 The derived sets are Mathlib's `iteratedDerivedSet`; on closed sets they are Cantor's, and the
 paper's `transfiniteDerivedSet` (`transfiniteDerivedSet_eq_iteratedDerivedSet`). Menger states the

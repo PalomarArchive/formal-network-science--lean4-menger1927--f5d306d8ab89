@@ -5,6 +5,6 @@ C. Kuratowski, Fundamenta Mathematicae 1 (1920), p. 43, cited by Menger 1927 on 
 
 | Lean | Statement | Argument |
 | --- | --- | --- |
-| `External.Hahn1921.isOpen_connectedComponentIn` | in a locally connected space, the components of an open set are open | Mathlib, `IsOpen.connectedComponentIn` |
+| [`External.Hahn1921.isOpen_connectedComponentIn`](ComponentsOpen.lean#L18) | in a locally connected space, the components of an open set are open | Mathlib, `IsOpen.connectedComponentIn` |
 
 Menger 1927 applies it to the set `R_k - E` of a regular curve (p. 100).

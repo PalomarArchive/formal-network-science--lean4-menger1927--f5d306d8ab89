@@ -11,7 +11,7 @@ another.
 
 | Lean | Statement |
 | --- | --- |
-| `External.Frechet.nonempty_homeomorph_compl_of_countable_dense` | for countable dense subsets `C₁`, `C₂` of the plane, the complements of `C₁` and `C₂` are homeomorphic |
+| [`External.Frechet.nonempty_homeomorph_compl_of_countable_dense`](PlaneSets.lean#L40) | for countable dense subsets `C₁`, `C₂` of the plane, the complements of `C₁` and `C₂` are homeomorphic |
 
 Fréchet states it (p. 158, 2°) as "Tout ensemble plan dont l'ensemble complémentaire est un ensemble
 dénombrable dense dans tout le plan est homéomorphe de Δ₂", where Δ₂ is the set of the points of the
@@ -32,5 +32,5 @@ which two different points of the set differ in both coordinates, comes first.
 In the proof sketch of the universality of the Sierpiński carpet (pp. 106-107): every plane set
 without interior points lies in the complement of a countable dense set, and all such complements
 are homeomorphic, so that it is enough to find in the carpet one subset homeomorphic to such a
-complement (`Menger1927.theorem_II_carpet`, from `Menger1927.carpet_reduction` and
-`Menger1927.carpetM_homeomorph`, in `Menger1927/PartII/Carpet.lean`).
+complement ([`Menger1927.theorem_II_carpet`](../../PartII/Carpet.lean#L463), from [`Menger1927.carpet_reduction`](../../PartII/Carpet.lean#L216) and
+[`Menger1927.carpetM_homeomorph`](../../PartII/Carpet.lean#L453), in [`Menger1927/PartII/Carpet.lean`](../../PartII/Carpet.lean)).

@@ -2,9 +2,9 @@
 
 The results of other works that the paper cites, or that the proofs of its claims use. One directory
 per source, `Menger1927/External/<Source>/`, with modules `Menger1927.External.<Source>.…`,
-declarations in the namespace `External.<Source>`, and a `README.md` that gives the source, the
+declarations in the namespace `External.<Source>`, and a [`README.md`](README.md) that gives the source, the
 statement, the argument that proves it, and how the paper uses it. Each result is stated in its
-source's terms and proved. These modules import Mathlib, `Menger1927/Basic/` and the libraries this
+source's terms and proved. These modules import Mathlib, [`Menger1927/Basic/`](../Basic) and the libraries this
 repository requires, never the paper's library.
 
 | Directory | Result | Where the paper uses it |

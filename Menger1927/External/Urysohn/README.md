@@ -10,7 +10,7 @@ The Hilbert space is separable, and every separable metric space embeds in it.
 
 | Lean | Statement |
 | --- | --- |
-| `External.Urysohn.hilbertSpace_universal` | `ℓ²` (Mathlib's `lp (fun _ : ℕ => ℝ) 2`) is separable, and every separable metric space has a topological embedding into it |
+| [`External.Urysohn.hilbertSpace_universal`](HilbertSpace.lean#L28) | `ℓ²` (Mathlib's `lp (fun _ : ℕ => ℝ) 2`) is separable, and every separable metric space has a topological embedding into it |
 
 The proof goes through the Hilbert cube: a separable metric space embeds in `[0, 1]^ℕ` by its
 distances to the points of a dense sequence, and `[0, 1]^ℕ` embeds in `ℓ²` by `x ↦ (xₙ / 2ⁿ)`.

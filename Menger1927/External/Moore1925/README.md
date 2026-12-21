@@ -12,9 +12,9 @@ members.
 
 | Lean | Statement |
 | --- | --- |
-| `External.Moore1925.IsUpperSemicontinuous` | every open set containing a member contains every member that meets some smaller open set containing it |
-| `External.Moore1925.DecompositionSpace` | the quotient that identifies the points of each member, with the quotient topology |
-| `External.Moore1925.nonempty_decompositionSpace_homeomorph_plane` | Moore's theorem, Theorem 22 (p. 425) |
+| [`External.Moore1925.IsUpperSemicontinuous`](Decomposition.lean#L48) | every open set containing a member contains every member that meets some smaller open set containing it |
+| [`External.Moore1925.DecompositionSpace`](Decomposition.lean#L58) | the quotient that identifies the points of each member, with the quotient topology |
+| [`External.Moore1925.nonempty_decompositionSpace_homeomorph_plane`](Decomposition.lean#L155) | Moore's theorem, Theorem 22 (p. 425) |
 
 Moore defines upper semicontinuity with distances (p. 416): "A collection of continua is said to be
 an upper semi-continuous collection if for each element g of the collection G and each positive
@@ -45,6 +45,6 @@ In the proof sketch of the universality of the Sierpiński carpet (pp. 106-107),
 of Vietoris: the points of the set `M` and the closed squares removed to form it make an upper
 semicontinuous decomposition of the open square into continua that do not separate the plane, so
 that its decomposition space is homeomorphic to the plane, and `M` is carried onto the complement of
-a countable dense set (`Menger1927.carpetDecomposition_homeomorph_plane` and the statements after
-it, in `Menger1927/PartII/Carpet.lean`). The open square is homeomorphic to the plane, which is how
+a countable dense set ([`Menger1927.carpetDecomposition_homeomorph_plane`](../../PartII/Carpet.lean#L348) and the statements after
+it, in [`Menger1927/PartII/Carpet.lean`](../../PartII/Carpet.lean)). The open square is homeomorphic to the plane, which is how
 the theorem applies to it.

@@ -13,12 +13,12 @@ plane continuum without interior points.
 
 | Lean | Statement |
 | --- | --- |
-| `External.Sierpinski1916.carpet` | the carpet, with the squares `square w` and their digits `keptDigits` |
-| `External.Sierpinski1916.carpet_universal` | the carpet is a compact connected plane set without interior points, and every compact connected plane set without interior points has a topological embedding into it |
+| [`External.Sierpinski1916.carpet`](Carpet.lean#L64) | the carpet, with the squares `square w` and their digits `keptDigits` |
+| [`External.Sierpinski1916.carpet_universal`](Carpet.lean#L398) | the carpet is a compact connected plane set without interior points, and every compact connected plane set without interior points has a topological embedding into it |
 
 ## How Menger 1927 uses it
 
 As the known result that the theorem of pp. 106-107 extends (`II:carpet-curves`, then `II:carpet`):
 the carpet contains a topological image not only of every plane curve but of every plane set
 without interior points. The carpet of the paper is this carpet
-(`Menger1927.sierpinskiCarpet_eq_carpet`, in `Menger1927/PartII/Carpet.lean`).
+([`Menger1927.sierpinskiCarpet_eq_carpet`](../../PartII/Carpet.lean#L190), in [`Menger1927/PartII/Carpet.lean`](../../PartII/Carpet.lean)).

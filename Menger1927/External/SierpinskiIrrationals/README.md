@@ -11,8 +11,8 @@ topological image of every separable zero-dimensional space.
 
 | Lean | Statement |
 | --- | --- |
-| `External.SierpinskiIrrationals.irrationalsUnitInterval` | the irrational points of `[0, 1]` |
-| `External.SierpinskiIrrationals.irrationalsUnitInterval_universal` | it has small inductive dimension `0`, and every separable metric space of small inductive dimension `0` embeds in it |
+| [`External.SierpinskiIrrationals.irrationalsUnitInterval`](Embedding.lean#L33) | the irrational points of `[0, 1]` |
+| [`External.SierpinskiIrrationals.irrationalsUnitInterval_universal`](Embedding.lean#L41) | it has small inductive dimension `0`, and every separable metric space of small inductive dimension `0` embeds in it |
 
 The proof goes through the Cantor space, which contains every separable zero-dimensional metric
 space and is contained in every uncountable Polish space, of which the irrational points of `[0, 1]`

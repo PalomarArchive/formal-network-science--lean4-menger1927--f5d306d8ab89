@@ -12,7 +12,7 @@ Status of the formalization:
 - Every mathematical claim of the introduction and of Parts I, II and III is stated and proved. The
   claims that are false as printed are proved in the closest correct form, and the printed form is
   refuted in Lean (Section 3).
-- Every result that the paper cites is proved, in Mathlib, in the packages
+- Every result that the paper's proofs cite is proved, in Mathlib, in the packages
   [ContinuumTheory](https://github.com/vltanh/lean4-continuum-theory) and
   [DimensionTheory](https://github.com/vltanh/lean4-dimension-theory), or in
   [`Menger1927/External/`](../../Menger1927/External) (Section 2).
@@ -46,7 +46,7 @@ type.
 | --- | --- | --- | --- | --- |
 | The components of an open set of a locally connected space are open | p. 100 | H. Hahn, Fund. Math. 2 (1921); C. Kuratowski, Fund. Math. 1 (1920), p. 43 | [`External.Hahn1921.isOpen_connectedComponentIn`](../../Menger1927/External/Hahn1921/ComponentsOpen.lean#L18) | Mathlib |
 | A regular curve is a finite union of small continua with finite pairwise intersections | pp. 102, 108, 111 | Menger, *Kurven*, Math. Ann. 95 (1925), Satz XX, p. 300 | [`External.Menger1925.exists_finite_decomposition`](../../Menger1927/External/Menger1925/Decomposition.lean#L39) | the source's |
-| A regular curve is locally connected | pp. 100, 104 | *Kurven*, Satz XXI, p. 300 | [`External.Menger1925.locallyConnectedSpace_of_isRegularCurve`](../../Menger1927/External/Menger1925/Decomposition.lean#L137) | the source's |
+| A regular curve is locally connected | pp. 100, 105 | *Kurven*, Satz XXI, p. 300 | [`External.Menger1925.locallyConnectedSpace_of_isRegularCurve`](../../Menger1927/External/Menger1925/Decomposition.lean#L137) | the source's |
 | A curve of order at most `2` is a point, an arc or a circle | p. 107 | P. Urysohn, C. R. 175 (1922), Théorème I, p. 482; in part *Kurven*, Satz XXIV, p. 303 | [`External.Menger1925.subsingleton_or_arc_or_circle_of_orderLE_two`](../../Menger1927/External/Menger1925/OrderTwo.lean#L42) | from the characterization of the arc: a point where a third arc leaves an arc or a circle has order at least `3` |
 | The irrationals of `[0, 1]` contain every separable zero-dimensional space | p. 105 | W. Sierpiński, Fund. Math. 2 (1921) | [`External.SierpinskiIrrationals.irrationalsUnitInterval_universal`](../../Menger1927/External/SierpinskiIrrationals/Embedding.lean#L41) | through the Cantor space |
 | The Hilbert space contains every separable metric space | p. 105 | P. Urysohn, Math. Ann. 92 (1924) | [`External.Urysohn.hilbertSpace_universal`](../../Menger1927/External/Urysohn/HilbertSpace.lean#L28) | through the Hilbert cube, by the distances to a dense sequence |
@@ -60,21 +60,23 @@ type.
 | The covering theorem | p. 114 | Menger, Wiener Ber. 133 (1924), Satz I a, p. 423 | [`External.Menger1924.exists_countable_cover`](../../Menger1927/External/Menger1924/Covering.lean#L64) | the source's, applied to the parts of the set between two distances from `A` |
 
 The page of each source, `Menger1927/External/<source>/README.md`, gives the statement, how the paper
-uses it and the argument. The theory that these proofs need is in the two packages: arcs, Peano
-continua, regular curves, dendrites, plane topology and the characterization of the sphere in
-ContinuumTheory; covering dimension, the dimension of `ℝⁿ` and Nöbeling's theorem in
-DimensionTheory.
+uses it and the argument. Hahn 1914 and 1921, Kuratowski 1920, Mazurkiewicz 1920 and Sierpiński 1921 could
+not be read: their statements are those that the paper cites or that later sources give. The theory that
+these proofs need is in the packages: arcs, Peano continua, regular curves, dendrites, plane topology and
+the characterization of the sphere in ContinuumTheory; covering dimension, the dimension of `ℝⁿ` and
+Nöbeling's theorem in DimensionTheory.
 
 ### Standard facts used without citation
 
 | Fact | Where | In the formalization |
 | --- | --- | --- |
-| Two points of a connected open subset of a locally connected continuum are joined by an arc in it | p. 101 ("folglich auch einen Teilbogen"), p. 103 | ContinuumTheory, `ContinuumTheory.Curve.ArcConnected` |
-| A closed set with finite frontier in a continuum has finitely many components | p. 99 | ContinuumTheory, `ContinuumTheory.Curve.FiniteComponents` (Hilfssatz B of *Kurven*, p. 300) |
+| Two points of a connected open subset of a locally connected continuum are joined by an arc in it | p. 101 ("folglich auch ein Teilbogen"), p. 103 | ContinuumTheory, `ContinuumTheory.PeanoContinuum.ArcConnected` |
+| A closed set with finite frontier in a continuum has finitely many components | p. 99 | ContinuumTheory, `ContinuumTheory.Curve.Regular` (Hilfssatz B of *Kurven*, p. 300) |
 | A bipartite graph in which no `n - 1` vertices meet all edges has `n` disjoint edges | p. 102, hidden in "offenbar" (E5) | [`SimpleGraph.exists_disjoint_edges_of_forall_card_lt`](../../Menger1927/Basic/Combinatorics/SimpleGraph/Konig.lean#L31), from Hall's theorem in Mathlib |
 | The dimension of `ℝⁿ` is `n` | p. 105 ("Ebensowenig gibt es einen endlichdimensionalen Raum …") | DimensionTheory, `DimensionTheory.Euclidean.Dimension` |
 | A plane curve has no interior points | p. 106 | [`interior_eq_empty_of_isCurve`](../../Menger1927/PartII/EmptyInterior.lean#L23) |
 | A continuum is an arc from `a` to `b` when it falls apart without any one of its other points | p. 100 | [`isArc_iff_not_isPreconnected_sdiff`](../../Menger1927/PartI/Remarks.lean#L43) |
+| A locally connected continuum that contains no circle is a regular curve | p. 109, for `B_n` | ContinuumTheory, `ContinuumTheory.Dendrite.LimitTreeCurve` |
 | Two countable dense subsets of an interval are order isomorphic | p. 110 | ContinuumTheory, `ContinuumTheory.Arc.Matching` |
 
 ### Does the paper use each cited result correctly?
@@ -92,8 +94,9 @@ DimensionTheory.
 | *Kurven*, p. 287, and Hurewicz 1926 | p. 113 | the statement is Hurewicz's; Satz VII of *Kurven* is weaker, as the paper's footnote says. The system must not be empty (Section 4) |
 | Menger 1924 | p. 114 | Satz I a does not contain property 2) (E15) |
 
-The citations of p. 96–98 to the general notions of curve and dimension, to P. Alexandroff and to
-Kuratowski, and the remark of p. 107 on Vietoris, give context or credit and are used in no proof.
+The citations of pp. 96–98 on the notions of curve and dimension and on earlier cases of the theorem on
+the arcs, the remark of p. 107 on Vietoris and the references to further reading (pp. 100, 102, 105, 108)
+give context or credit and are used in no proof.
 
 ## 3. Errors and gaps in the paper
 
@@ -160,16 +163,16 @@ has the same corrections (pp. 175–176), without a comment on Menger's.
 
 ### E7. The nested separating sets (p. 105)
 
-"Jede dieser Mengen `C(S_i^k)` ist ferner offenbar in irgend einer der Mengen `C(S_j^{k-1})`
-enthalten." The `S_i^k` are the sets of point-like pieces of `G_k`, with at most `n - 1` points, that
-separate `P` and `Q` in `G_k`. The curves `G_k` and `G_{k-1}` are chosen independently, and a set that
-separates `P` and `Q` in `G_k` need not do so in `G_{k-1}`. The step is false. In an example with
-`n = 2`, `K` is a circle through two points `p` and `q`, with two arcs that lead from `p` to the two
-points of `P`, two arcs that lead from `q` to the two points of `Q`, and a point `s` joined by four arcs
-to two points `a`, `a'` of one half of the circle and to two points `b`, `b'` of the other. If `G_k`
-leaves out the segments `a a'` and `b b'` of the circle, which lie with `s` in one
-continuum of step `k` that is far from `p` and `q`, then `{s}` separates `P` and `Q` in `G_k`. If `G_{k-1}` contains the circle, only `{p}` and
-`{q}` do so there, and `C_k(s)` is in neither of the sets `C_{k-1}(p)` and `C_{k-1}(q)`.
+"Jede dieser Mengen `C(S_i^k)` ist ferner offenbar in irgend einer der Mengen `C(S_j^{k-1})` enthalten." The
+`S_i^k` are the sets of point-like pieces of `G_k`, with at most `n - 1` points, that separate `P` and `Q`
+in `G_k`. The curves `G_k` and `G_{k-1}` are chosen independently, and a set that separates `P` and `Q` in
+`G_k` need not do so in `G_{k-1}`. The step is false. In an example with `n = 2`, `K` is a circle through
+two points `p` and `q`, with two arcs that lead from `p` to the two points of `P`, two arcs that lead from
+`q` to the two points of `Q`, and a point `s` joined by four arcs to two points `a`, `a'` of one half of the
+circle and to two points `b`, `b'` of the other. If `G_k` leaves out the segments `a a'` and `b b'` of the
+circle, which lie with `s` in one continuum of step `k` that is far from `p` and `q`, then `{s}` separates
+`P` and `Q` in `G_k`. If `G_{k-1}` contains the circle, only `{p}` and `{q}` do so there, and `C_k(s)` is in
+neither of the sets `C_{k-1}(p)` and `C_{k-1}(q)`.
 
 Satz β holds, and the rest of the argument works when the sets `S` range over those for which `C_k(S)`
 separates `P` and `Q` in `K` instead of those that separate them in `G_k`
@@ -187,12 +190,12 @@ necessary. It is sufficient for `n = 2` and `n = 3`, and for no `n ≥ 4`, `ω` 
 of it contains an arc whose points all have order at most `3`. Since the points of order `n` are dense on
 every arc of `B_n`, this subtree does not contain `B_n`.
 
-The theorem holds when the points of order `n` of `B'` are dense on every arc of `B'`
-([`theorem_II_trees_iff_arcs`](../../Menger1927/PartII/Trees.lean#L418), the form of the Challenge). It holds as well when the branch points of `B'`
-are all of order `n` and dense in `B'` ([`theorem_II_trees_iff`](../../Menger1927/PartII/Trees.lean#L346)), which is what the derivation on p. 111
-gives: a universal tree contains a copy of `B_n`, and `B_n` has this property. No publication was found
-that notes the error. Later definitions of the universal dendrites ask for density on every arc
-(Section 10).
+The theorem holds, for `n ≥ 2`, when `B'` has more than one point and the points of order `n` of `B'` are
+dense on every arc of `B'` ([`theorem_II_trees_iff_arcs`](../../Menger1927/PartII/Trees.lean#L418), the form of the Challenge). It holds as well when
+the branch points of `B'` are all of order `n` and dense in `B'` ([`theorem_II_trees_iff`](../../Menger1927/PartII/Trees.lean#L346)), which is what
+the derivation on p. 111 gives: a universal tree contains a copy of `B_n`, and `B_n` has this property. No
+publication was found that notes the error. Later definitions of the universal dendrites ask for density
+on every arc (Section 10).
 
 ### E9. The choices that make the trees `B_n` (pp. 108–109)
 
@@ -220,16 +223,16 @@ hairs, of lengths that tend to `0`, at points `x_1 < x_2 < …` that converge to
 along the segment to the next hair and out to its end. Then the points of `[1/2, 1]` lie on no arc and in
 the same trees, and all have the same image. The trees `b_{i₁}, b_{i₁ i₂}, …` of a branch must have only
 one common point. This can be reached by leading each arc through the first point, in a fixed sequence
-with points on every arc of `b`, that its tree contains ([`exists_isArcSystem`](../../Menger1927/PartII/Trees/UniversalSystem.lean#L85)). The embedding exists as
-stated ([`treeB_universal`](../../Menger1927/PartII/Trees.lean#L198)).
+with points on every arc of `b`, that its tree contains apart from the point of attachment
+([`exists_isArcSystem`](../../Menger1927/PartII/Trees/UniversalSystem.lean#L85)). The embedding exists as stated ([`treeB_universal`](../../Menger1927/PartII/Trees.lean#L198)).
 
 ### E11. The trees without points of order `ω` (p. 111)
 
 The trees without points of order `ω` that contain all such trees are said to be characterized by a
 subtree "in dem für jedes `n` die Verzweigungspunkte von einer Ordnung `> n` dicht liegen". The
 condition is not sufficient, for the reason of E8 ([`not_universalNoOmegaIffLiteral`](../../Menger1927/PartII/Trees.lean#L648)). It is
-when these branch points are dense on every arc of the subtree ([`universal_noOmega_iff`](../../Menger1927/PartII/Trees.lean#L600)). The
-existence of such trees holds as stated ([`exists_universal_noOmega`](../../Menger1927/PartII/Trees.lean#L567)).
+when the subtree has more than one point and these branch points are dense on every arc of it
+([`universal_noOmega_iff`](../../Menger1927/PartII/Trees.lean#L600)). The existence of such trees holds as stated ([`exists_universal_noOmega`](../../Menger1927/PartII/Trees.lean#L567)).
 
 ### E12. The order of the first empty derived set (p. 111)
 
@@ -250,11 +253,11 @@ Ableitungen leer sind." Two corrections are needed.
 
 - The sentence follows the definition of the curves of genus `≦ α`, and `≦` is meant. With `<` the claim
   fails for `α = 1` and the unit interval ([`not_genusCurvesLiteral`](../../Menger1927/PartIII/Genus.lean#L285)).
-- Umgebungen are open sets (p. 96), and with open sets no curve has the property
-  ([`not_genusCurves_open`](../../Menger1927/PartIII/Genus.lean#L294)): a connected space that is the union of finitely many smaller open sets has two
-  of them with a nonempty open intersection, and all derived sets of this intersection contain it. The
-  closures of the sets are meant. *Kurven*, p. 300, has "abgeschlossenen Umgebungen" in the corresponding
-  sentence on the regular curves.
+- Umgebungen are open sets elsewhere in the paper (on p. 99, `Ū_k - U_{k+1}` is called closed), and with
+  open sets no curve of more than one point has the property ([`not_genusCurves_open`](../../Menger1927/PartIII/Genus.lean#L295)): a connected space
+  that is the union of finitely many smaller open sets has two of them with a nonempty open intersection,
+  and all derived sets of this intersection contain it. The closures of the sets are meant. *Kurven*, p.
+  300, has "abgeschlossenen Umgebungen" in the corresponding sentence on the regular curves.
 
 With both corrections the claim holds ([`theorem_III_genus_curves`](../../Menger1927/PartIII/Genus.lean#L267)).
 
@@ -272,11 +275,11 @@ The proof assigns to each point `q` of `B(U) - A` one neighbourhood `U(q)` and s
 them by a covering theorem, "so dass … 2) in jeder Umgebung `U(A)` fast alle `U_n` liegen". Property
 2) can fail for every selection: for the segment `[0, 1]` in the place of `B(U)`, `A = {0}` and
 `U(q) = (q/2, 2q) ∪ (9/10, 1]`, infinitely many `U(q)` are needed, and each contains the point `1`. The
-cited theorem
-(Wiener Ber. 133, p. 423, Satz I a) assumes a system with arbitrarily small neighbourhoods of each point,
-and property 2) is not part of it. The proof is free to choose the `U(q)` small. When `U(q)` lies in the
-ball about `q` whose radius is the distance of `q` from `A`, and in `Z(p)`, the covering of the parts of `B(U)` between two
-distances from `A` gives 1) and 2) ([`External.Menger1924.exists_countable_cover`](../../Menger1927/External/Menger1924/Covering.lean#L64)).
+cited theorem (Wiener Ber. 133, p. 423, Satz I a) assumes a system with arbitrarily small neighbourhoods
+of each point, and property 2) is not part of it. The proof is free to choose the `U(q)` small. When `U(q)`
+lies in the ball about `q` whose radius is the distance of `q` from `A`, and in `Z(p)`, the covering of the
+parts of `B(U)` between two distances from `A` gives 1) and 2)
+([`External.Menger1924.exists_countable_cover`](../../Menger1927/External/Menger1924/Covering.lean#L64)).
 
 ### E16. The points of type `≧ (α, 2)` (p. 115)
 
@@ -332,8 +335,8 @@ Misspelled words that change nothing are on pp. 96 ("selebig"), 97 ("Ungebungen"
 | Result | Hypothesis that is not needed | Lean |
 | --- | --- | --- |
 | Satz γ | finitely many components of `R`; `A` and `B` closed | kept, as in the paper; the docstring of [`satz_gamma`](../../Menger1927/PartI/SatzGamma.lean#L27) says so |
-| Satz ε | the standing assumptions on `K` (compact, regular points, finitely many components) | dropped: [`satz_epsilon`](../../Menger1927/PartI/SatzEpsilon.lean#L463) needs only the system of continua and the curves |
-| The characterizations of the universal trees | that the ambient space is a tree curve (p. 111, the trees without points of order `ω`) | kept, as in the paper; the docstring of [`universal_noOmega_iff`](../../Menger1927/PartII/Trees.lean#L600) says so |
+| Satz ε | the standing assumptions on `K` (compact, regular points, finitely many components) | dropped: [`satz_epsilon`](../../Menger1927/PartI/SatzEpsilon.lean#L465) needs only the system of continua and the curves |
+| The characterizations of the universal trees | that the ambient space is a tree curve (pp. 108, 111), and that it has no point of order `ω` (p. 111) | kept, as in the paper: [`theorem_II_trees_iff`](../../Menger1927/PartII/Trees.lean#L346), [`universal_noOmega_iff`](../../Menger1927/PartII/Trees.lean#L600) |
 
 ## 6. How the formalization reads the paper
 
@@ -341,13 +344,14 @@ Misspelled words that change nothing are on pp. 96 ("selebig"), 97 ("Ungebungen"
   boundary is the topological frontier, and "arbitrarily small neighbourhoods with a property" means
   that every neighbourhood contains one with the property.
 - *Curves.* A curve is a compact connected space whose points have arbitrarily small neighbourhoods with
-  totally disconnected boundaries (`IsCurve`). The definition admits the one-point space, which
-  Menger's curves exclude; statements that need more than one point say so. A continuum contained in a
-  set, in the theorems of Part III, has more than one point.
+  totally disconnected boundaries (`IsCurve`). The definition admits the one-point space, as the wording of
+  p. 96 does; by *Kurven*, p. 278, a continuum has more than one point. Statements that need more than one
+  point say so, and a continuum contained in a set, in the theorems of Part III, has more than one point.
 - *Orders.* `OrderLE x n` says that `x` has arbitrarily small neighbourhoods with at most `n` boundary
   points. The order `ω` (von wachsender Ordnung) is `HasOrderOmega`. In Part II orders range over
   `ℕ ∪ {ω}`, with `ω` as the top of `ℕ∞`, so that the tree curves of order `ω` are all the tree curves.
-  "Kurve `n`-ter Ordnung" means that all points have order at most `n`.
+  "Kurve `n`-ter Ordnung" means that all points have order at most `n`. For the tetrahedral curve, that the
+  order six is attained (p. 108) is stated as well.
 - *Separation.* `n`-point connected is defined as on p. 100, for disjoint sets `A` and `B` closed in `M`.
 - *Satz δ.* The induction on the degree runs on the finite graph of the space, whose edges subdivide the
   connected pieces; the paper's claims on the spaces (`delta:base-ge`, `delta:base-eq`,
@@ -362,8 +366,9 @@ Misspelled words that change nothing are on pp. 96 ("selebig"), 97 ("Ungebungen"
 - *Finite-dimensional spaces.* "Ebensowenig gibt es einen endlichdimensionalen Raum …" (p. 105) is
   stated with a compact finite-dimensional space without image in the given one. For arbitrary metric
   spaces the claim would follow from cardinality alone.
-- *Countable derived sets.* Ordinals start at `0`, with `M^0 = M`; Menger starts at `1`. The sets
-  derived in the paper are closed, and for them the two conventions agree. Semiregular points have a
+- *Derived sets and genus.* The derived sets start at `M^0 = M`; Menger's start at the first (p. 111),
+  though his type `(1, n)` (p. 112) uses the set itself as the one of order `0`. The sets derived in the
+  paper are closed, and for them the two conventions agree. Semiregular points have a
   genus below `ω₁`; the genus of the other points is `⊤`, so that "genus `> α`" includes them, as the
   system of p. 113 requires.
 - *Type `≧ (1, n)` for a set.* This is read as the paper spells out its negation on p. 114: there are no
@@ -375,8 +380,7 @@ Misspelled words that change nothing are on pp. 96 ("selebig"), 97 ("Ungebungen"
 - *Embeddings.* A homeomorphic part (homöomorphe Teilmenge, topologisches Bild) is the range of a
   topological embedding.
 
-Statements that are corrected: E8, E11, E12, E13 and
-E16.
+Statements that are corrected: E8, E11, E12, E13 and E16.
 
 ## 7. Departures from the paper's proofs
 
@@ -400,9 +404,9 @@ Section 2.
 
 ## 8. What each result depends on
 
-The results from prior work that the formal proof of each claim uses, directly or through other claims,
-from [`scripts/Audit.lean`](../../scripts/Audit.lean). Claims without an entry in the last column use only Mathlib, the packages and
-the library.
+The results from prior work that the formal proof of each claim uses, directly or through other claims, from
+the dependencies that [`scripts/Audit.lean`](../../scripts/Audit.lean) writes. Claims without an entry in the last column use only
+Mathlib, the packages and the library.
 
 | Claim | Page | Lean | Results from prior work used |
 | --- | --- | --- | --- |
@@ -446,7 +450,7 @@ the library.
 | `beta:Ck` | 103 | [`MengerSystem.star_mem_nhds_and_diam_le`](../../Menger1927/PartI/SatzEpsilon.lean#L295) |  |
 | `beta:Ck-continuum` | 103 | [`MengerSystem.isCompact_star`](../../Menger1927/PartI/SatzEpsilon.lean#L437) |  |
 | `beta:ordinary-sub` | 103 | [`exists_ordinaryCurve_joining`](../../Menger1927/PartI/SatzEpsilon.lean#L335) |  |
-| `satz:epsilon` | 103 | [`satz_epsilon`](../../Menger1927/PartI/SatzEpsilon.lean#L463) |  |
+| `satz:epsilon` | 103 | [`satz_epsilon`](../../Menger1927/PartI/SatzEpsilon.lean#L465) |  |
 | `II:finite` | 105 | [`finite_not_universal`](../../Menger1927/PartII/Universal.lean#L33) |  |
 | `II:finite-dim` | 105 | [`finiteDimensional_not_universal`](../../Menger1927/PartII/Universal.lean#L50) |  |
 | `thm:II-sponge` | 106 | [`theorem_II_sponge`](../../Menger1927/PartII/Sponge.lean#L184) | [`External.HahnMazurkiewicz.locallyConnectedSpace_iff_isIntervalImage`](../../Menger1927/External/HahnMazurkiewicz/IntervalImage.lean#L29), [`External.Menger1926.exists_isEmbedding_universalCurve`](../../Menger1927/External/Menger1926/UniversalCurve.lean#L154) |
@@ -514,7 +518,7 @@ the library.
 | `III:condensed` | 113–114 | [`theorem_III_condensed`](../../Menger1927/PartIII/Genus.lean#L235) | [`External.Hurewicz1926.fundamentalsatz`](../../Menger1927/External/Hurewicz1926/Fundamentalsatz.lean#L87) |
 | `III:genus-continuum` | 114 | [`theorem_III_genus_continuum`](../../Menger1927/PartIII/Genus.lean#L247) | [`External.Hurewicz1926.fundamentalsatz`](../../Menger1927/External/Hurewicz1926/Fundamentalsatz.lean#L87) |
 | `III:genus-curves` | 114 | [`theorem_III_genus_curves`](../../Menger1927/PartIII/Genus.lean#L267), [`hasGenusDecomposition_of_forall_genusLE`](../../Menger1927/PartIII/GenusCurves.lean#L47), [`genusLE_of_hasGenusDecomposition`](../../Menger1927/PartIII/GenusCurves.lean#L120) |  |
-| `III:genus-curves-literal` | 114 | [`GenusCurvesLiteral`](../../Menger1927/PartIII/Genus.lean#L277), [`not_genusCurvesLiteral`](../../Menger1927/PartIII/Genus.lean#L285), [`not_genusCurves_open`](../../Menger1927/PartIII/Genus.lean#L294), [`unitInterval_genusCurvesLiteral_counterexample`](../../Menger1927/PartIII/GenusCurves.lean#L190) |  |
+| `III:genus-curves-literal` | 114 | [`GenusCurvesLiteral`](../../Menger1927/PartIII/Genus.lean#L277), [`not_genusCurvesLiteral`](../../Menger1927/PartIII/Genus.lean#L285), [`not_genusCurves_open`](../../Menger1927/PartIII/Genus.lean#L295), [`unitInterval_genusCurvesLiteral_counterexample`](../../Menger1927/PartIII/GenusCurves.lean#L190) |  |
 | `thm:III-type` | 114 | [`theorem_III_type`](../../Menger1927/PartIII/Type.lean#L206), [`theorem_III_type_omega`](../../Menger1927/PartIII/Type.lean#L233) | [`External.Menger1924.exists_countable_cover`](../../Menger1927/External/Menger1924/Covering.lean#L64) |
 | `III:remark-type2` | 115 | [`theorem_III_remark_type2`](../../Menger1927/PartIII/Type.lean#L294) |  |
 | `III:remark-type2-literal` | 115 | [`RemarkType2Literal`](../../Menger1927/PartIII/Type.lean#L347), [`not_remarkType2Literal`](../../Menger1927/PartIII/Type.lean#L357), [`remarkType2Literal_iff`](../../Menger1927/PartIII/Type.lean#L379), [`TypeExample.exists_curve`](../../Menger1927/PartIII/TypeExample/Space.lean#L896) |  |
@@ -527,7 +531,8 @@ the library.
 
 - The announcement of p. 106, footnote 1: Menger hopes to show that every separable one-dimensional
   space, compact or not, is homeomorphic to a part of the sponge ("hoffe ich … nachweisen zu
-  können"). It is true, by a compactification theorem of W. Hurewicz (1927).
+  können"). It is true: every separable metric space is a part of a compact one of the same dimension
+  (W. Hurewicz, [Proc. Akad. Amsterdam 30 (1927), 425–430](https://dwc.knaw.nl/DL/publications/PU00015464.pdf)).
 - The open questions of p. 105 on the branching order (Verzweigungsordnung), and those of
   pp. 107–108 on universal curves (Section 11).
 - The remarks on earlier work and on the scope of the theory on pp. 96–98, and the credits of the
@@ -535,18 +540,22 @@ the library.
 
 ## 10. The paper in the literature
 
-Searched on 21 December 2026: Crossref for the bibliographic records, GDZ, Numdam, EuDML, arXiv and the
-open archives of the journals for the texts, GitHub and the library sources for formalizations. zbMATH and
-MathSciNet were not available. The works marked † were not read: their content is given as the cited
-secondary source reports it. Menger's book *Kurventheorie* (1932), which treats the paper's subject again,
-could not be read either.
+Searched on 21 December 2026: Crossref for the bibliographic records, GDZ, Numdam, EuDML, arXiv and the open
+archives of the journals for the texts, GitHub and the library sources for formalizations. zbMATH and
+MathSciNet were not available. The works marked † were not read: what is said of them comes from their
+titles and abstracts or from later works that cite them. Menger's book *Kurventheorie* (1932), which treats
+the paper's subject again, could not be read either.
 
 ### Before the paper
 
 - The general notions of curve and of order of a point are due independently to Menger (*Grundzüge einer
   Theorie der Kurven*, [Math. Ann. 95 (1925), 277–306](https://doi.org/10.1007/BF01206612)) and to
-  P. Urysohn (C. R. Acad. Sci. Paris 175 (1922), 481–483; the memoir
-  on Cantorian manifolds, whose second part on curves appeared in Amsterdam in 1927).
+  P. Urysohn (C. R. Acad. Sci. Paris 175 (1922), 481–483).
+- The question of the theorem on the `n` arcs is in *Kurven*, p. 302. By p. 98 of the paper it had been
+  answered for the trees by Menger (*Über reguläre Baumkurven*, [Math. Ann. 96 (1927),
+  572–582](https://doi.org/10.1007/BF01209188)), for the curves that are locally trees also by
+  P. Alexandroff ([Math. Ann. 96 (1927), 512–554](https://doi.org/10.1007/BF01209185)), and for the points
+  of order `2` by Kuratowski.
 - T. Ważewski's [thesis](https://www.numdam.org/item/THESE_1923__37__1_0/) (1923), *Sur les courbes de
   Jordan ne renfermant aucune courbe simple fermée de Jordan*, constructs a universal dendrite, with
   infinite order at every branch point, proves that it contains every dendrite, and that any two such
@@ -556,34 +565,37 @@ could not be read either.
   (*Dimension Theory*, 1978, p. 129), he observed in 1922
   ([Fund. Math. 3, 7–13](https://doi.org/10.4064/fm-3-1-7-13)†) that compactness is not needed,
   which would be the theorem of pp. 106–107 for sets without interior points.
-- The results that the proofs use are in Section 2.
+- W. Hurewicz's paper in Math. Ann. 96, which Menger cites with the year 1926, has the Fundamentalsatz of
+  p. 113 in the form that Menger uses.
+- The other results that the proofs use are in Section 2.
 
 ### Concurrent work
 
-- D. Kőnig's theorem on bipartite graphs, the case missing in Satz δ, appeared in 1931
-  (Mat. Fiz. Lapok 38, 116–119). It cites Menger's theorem as related.
-- W. Hurewicz's paper of 1926 (Math. Ann. 96) has the Fundamentalsatz of p. 113 in the form that
-  Menger uses.
+- P. Urysohn, *Mémoire sur les multiplicités cantoriennes, II: Les lignes cantoriennes*, Verh. Akad.
+  Amsterdam, Eerste Sectie, 13, no. 4 (1927)†, studies an equivalent notion of curve independently
+  (p. 96, footnote 1). It appeared after his death.
 
 ### Since the paper
 
 The theorem on the `n` arcs:
 
+- D. Kőnig's theorem on bipartite graphs (Mat. Fiz. Lapok 38 (1931), 116–119) is the case missing in the
+  proof of Satz δ. Kőnig's article cites Menger's theorem as related and does not mention the gap.
 - D. Kőnig, *Über trennende Knotenpunkte in Graphen*, Acta Sci. Math. Szeged 6 (1933), 155–179, points out
   the gap in the proof of Satz δ and gives a complete proof; he reports that Menger's book of 1932 has
   another (E5). R. Aharoni and E. Berger, [Invent. Math. 176 (2009),
-  1–62](https://doi.org/10.1007/s00222-008-0157-3), give the same account and prove the form for infinite
-  graphs that Erdős conjectured.
+  1–62](https://doi.org/10.1007/s00222-008-0157-3), also report the gap and that Kőnig filled it, and prove
+  the form for infinite graphs that Erdős conjectured.
 - K. Menger, *On the origin of the n-arc theorem*, [J. Graph Theory 5 (1981),
   341–350](https://doi.org/10.1002/jgt.3190050402), tells the history.
-- G. Nöbeling, [Fund. Math. 18 (1932), 23–38](https://doi.org/10.4064/fm-18-1-23-38)†, extends the
-  theorem from regular curves to all locally connected continua. Later proofs and extensions: G. T.
-  Whyburn, [Trans. Amer. Math. Soc. 63 (1948),
-  452–456](https://doi.org/10.1090/S0002-9947-1948-0026327-7)†; J. H. V. Hunt, [Pacific J. Math. 36
-  (1971)](https://msp.org/pjm/1971/36-2/pjm-v36-n2-p09-p.pdf); E. D. Tymchatyn, [Pacific J. Math. 66
-  (1976)](https://msp.org/pjm/1976/66-1/pjm-v66-n1-p31-p.pdf), for regular `T₁` locally connected spaces;
-  C. Thomassen and A. Vella, [Combinatorica 28 (2008),
-  595–623](https://doi.org/10.1007/s00493-008-2342-9)†, for graph-like continua.
+- G. Nöbeling, [Fund. Math. 18 (1932), 23–38](https://doi.org/10.4064/fm-18-1-23-38)†, extends the theorem
+  from regular curves to all locally connected continua. Later proofs and extensions: G. T. Whyburn, [Trans.
+  Amer. Math. Soc. 63 (1948), 452–456](https://doi.org/10.1090/S0002-9947-1948-0026327-7)†; J. H. V. Hunt,
+  [Pacific J. Math. 36 (1971), 351–356](https://msp.org/pjm/1971/36-2/pjm-v36-n2-p09-p.pdf), with arcs that
+  start in prescribed closed sets; E. D. Tymchatyn, [Pacific J. Math. 66 (1976),
+  291–294](https://msp.org/pjm/1976/66-1/pjm-v66-n1-p31-p.pdf), for regular `T₁` locally connected spaces,
+  with disjoint connected open sets in the place of the arcs; C. Thomassen and A. Vella, [Combinatorica 28
+  (2008), 595–623](https://doi.org/10.1007/s00493-008-2342-9)†, for graph-like continua.
 - Short proofs of the theorem for finite graphs: F. Göring, [Discrete Math. 219 (2000),
   295–296](<https://doi.org/10.1016/S0012-365X(00)00088-1>)†.
 - T. Nguyen, A. Scott and P. Seymour, [arXiv:2508.14332](https://arxiv.org/abs/2508.14332) (preprint),
@@ -594,16 +606,17 @@ Universal curves:
 
 - G. Nöbeling, *Über regulär-eindimensionale Räume*, [Math. Ann. 104 (1931),
   81–91](https://doi.org/10.1007/BF01457922), answers the question of p. 107 whether there is a universal
-  regular curve: there is none (Satz 2 and footnote 7).
+  regular curve: there is none (Satz 2 and footnote 7). The same holds for the rational curves (footnote 7,
+  after H. Reschovsky†).
 - J. H. Roberts, [Fund. Math. 14 (1929), 327–333](https://doi.org/10.4064/fm-14-1-327-333)†, answers the
   question of p. 108 on decompositions in the negative.
 - The sponge and the carpet have topological characterizations: R. D. Anderson, [Ann. of Math. 67
-  (1958)](https://doi.org/10.2307/1970007)†, and G. T. Whyburn, [Fund. Math. 45 (1958),
+  (1958), 313 ff.](https://doi.org/10.2307/1970007)†, and G. T. Whyburn, [Fund. Math. 45 (1958),
   320–324](https://doi.org/10.4064/fm-45-1-320-324)†. Anderson also proves that the sponge is
   homogeneous.
 - The universal dendrites are defined today by branch points of one order that are dense on every arc
   ([J. J. Charatonik, P. Krupski and P. Pyrih, *Examples in continuum
-  theory*](https://karlin.mff.cuni.cz/~pyrih/e/e2001v2/c/ect/node12.html), who cite *Kurventheorie*, p. 322,
+  theory*](https://karlin.mff.cuni.cz/~pyrih/e/e2001v2/c/ect/node13.html), who cite *Kurventheorie*, p. 322,
   for the universality). The printed criterion of p. 108 is not among these conditions (E8).
 
 Genus and type:
@@ -617,49 +630,62 @@ Genus and type:
 
 ### Formalizations
 
-No formalization was found, in any system, of the theorem on the `n` arcs in curves, of the
-universality of the sponge or the carpet, of the universal dendrites, of Moore's theorem, of the
-characterization of the sphere, or of Part III. The search was made on GitHub and in the library sources;
-absence from it is not a proof of absence. None of the following was used here.
+No formalization was found, in any system, of the theorem on the `n` arcs that end at a point of a regular
+curve, of the universality of the sponge, of the carpet or of the trees of finite order, of Moore's
+theorem, of the characterization of the sphere by its separation properties, or of Part III. The search was
+made on GitHub, by keywords, and in the library sources; absence from it is not a proof of absence. None of
+the following was built or used here.
 
+- The theorem on `n` disjoint arcs between two disjoint closed sets, for the continuous images of an
+  interval in the plane, that is, for the locally connected continua of the plane: Lean 4,
+  `peano_menger_closed` in
+  [goldbach-verified-lean4-proofs](https://github.com/makai891124-prog/goldbach-verified-lean4-proofs/blob/main/lean/Conjectures/BrownianBuriedPoints/FrozenTargets/PeanoMenger.lean)
+  (December 2026).
+- The universal dendrite of infinite order, with a proof that it contains every dendrite: Lean 4,
+  [topology-by-example](https://github.com/DRMacIver/topology-by-example/blob/main/lean/TopologyByExample/Spaces/UniversalDendrite.lean),
+  D. R. MacIver (December 2026). The same library has the Menger curve, with a proof that its covering
+  dimension is at most one, the embedding theorem of Menger and Nöbeling, and the theorem of Hahn and
+  Mazurkiewicz.
+- Regular curves and their local connectedness, the order of the points of a dendrite, the arcs in locally
+  connected continua, the theorem of Hahn and Mazurkiewicz, the embedding theorem, the dimension of `ℝⁿ`,
+  and Hurewicz's compactification theorem (Section 9): Lean 4, `PaperLib/Topology` in
+  [formal-papers](https://github.com/google-deepmind/formal-papers/tree/main/PaperLib/Topology)
+  (December 2026).
 - The theorem for finite graphs: Isabelle/HOL ([C. Dittmann, AFP,
   2017](https://www.isa-afp.org/entries/Menger.html)); Rocq ([C. Doczkal and
-  D. Pous](https://github.com/coq-community/graph-theory)); Lean 3
+  D. Pous](https://github.com/rocq-community/graph-theory)); Lean 3
   ([V. Beffara](https://github.com/vbeffara/lean/tree/main/src/graph_theory)); Lean 4
   ([menger-hamiltonian](https://github.com/jtraverso/menger-hamiltonian) and
-  [TauCeti](https://github.com/TauCetiProject/TauCeti/pull/22086)). It is not in Mathlib.
-- The theorem of Hahn and Mazurkiewicz: HOL Light, in
+  [TauCeti](https://github.com/TauCetiProject/TauCeti/pull/22086)), also in formal-papers. It is not in
+  Mathlib.
+- The theorem of Hahn and Mazurkiewicz, also in HOL Light:
   [`Multivariate/metric.ml`](https://github.com/jrh13/hol-light/blob/master/Multivariate/metric.ml),
   since February 2026.
-- The dimension of `ℝⁿ`: HOL Light, in the same library.
+- The dimension of `ℝⁿ`, also in HOL Light, in the same library.
 - The Jordan curve theorem, which the packages prove on the way to the characterization of the sphere:
-  HOL Light, Isabelle/HOL, Mizar, and several projects in Lean 4, one of them with the
-  Schoenflies theorem ([schoenflies-lean](https://github.com/alonamaloh/schoenflies-lean)).
+  HOL Light, Isabelle/HOL, Mizar, and several projects in Lean 4, some of them with the Schoenflies
+  theorem, for example [schoenflies-lean](https://github.com/alonamaloh/schoenflies-lean).
 
 ## 11. What's next
 
 ### Open directions
 
-- *The branching order* (p. 105). Menger defines it for a point by the least number of components of the
-  boundaries of small neighbourhoods, and conjectures its relation to the arcs that end at the point.
-  No later work on it was found. A first step is to fix the definition for regular points, where Part I
-  gives the arcs, and to compare it with the order at the points of finite order.
-- *Universal curves of order `n`* (p. 107). The circle is one for `n = 2`. Whether there is one for
-  `n ≥ 3` was not settled by the literature found; S. D. Iliadis's results on families of spaces with
-  finite boundaries give containing spaces, not necessarily of order `n`.
-- *The Sierpiński triangle and the tetrahedral curve* (pp. 107–108): whether they contain all plane curves
-  of order `3`, or all curves of a similar class. No answer was found.
+- *The branching order* (p. 105). A point has branching order at most `n` when it has arbitrarily small
+  neighbourhoods whose boundaries have at most `n` components. Menger finds it plausible that at a point of
+  branching order `n` of a set with finite branching orders `n` arcs meet, and asks whether even `n` sets
+  meet there that are simply branched at the point. No later work on it was found. A first case is that of
+  the curves, where the order of Part I gives the arcs and the two orders can be compared.
+- *Universal curves of order `n`* (p. 107). The circle is one for `n = 2`. Whether there is one for `n ≥ 3`
+  was not settled by the literature found.
+- *The Sierpiński triangle and the tetrahedral curve* (pp. 107–108). Menger asks whether the triangle
+  contains all plane curves of order `3`, and proposes to examine what the tetrahedral curve contains. No
+  publication on either was found.
 - *The remark of p. 115 for plane curves.* The curves of E16 are built as abstract spaces. Whether
   the remark holds for the curves of the plane was not examined.
-- *The theorem on `n` arcs in locally connected continua* (Nöbeling 1932). Satz γ already holds without the
-  regularity of the points; what is missing is the replacement for the finite boundaries in Satz β.
 
 ### Simpler proofs
 
-- *Satz δ.* The theorem for finite graphs has proofs of half a page (Göring 2000), which need neither the
-  irreducible part nor Kőnig's theorem.
-- *Satz β for a regular curve* can be proved without the ordinary curves `G_k`: with the graph whose
-  vertices are the continua of one step, which the separating sets `C_k(S)` already describe.
+- *Satz δ.* The theorem for finite graphs has short proofs by induction, such as Göring's (2000)†.
 - *The sponge* (Menger 1926). The embedding used here is shorter than Menger's: a general position
   argument puts a compact one-dimensional space in `ℝ³` with at most one rational coordinate at each point,
   and an increasing function of one variable, applied to the coordinates, carries it into the sponge.
@@ -681,5 +707,8 @@ absence from it is not a proof of absence. None of the following was used here.
   characterization of the arc and the circle, boundary bumping, the theorem of Hahn and Mazurkiewicz,
   Janiszewski's theorems, the Jordan curve theorem and the characterization of the sphere. DimensionTheory has
   the covering dimension, the dimension of `ℝⁿ` and Nöbeling's theorem.
+- The theorem on `n` arcs in all locally connected continua (Nöbeling 1932†) would continue Part I. Satz γ is
+  proved without the regularity of the points; the finite boundaries in the proof of Satz β need a
+  replacement.
 - Nöbeling's theorem of 1931 that there is no universal regular curve, and the topological
   characterizations of the sponge and the carpet, would continue Part II.

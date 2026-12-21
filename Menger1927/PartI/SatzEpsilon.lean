@@ -454,7 +454,7 @@ with `G'`, respectively with `G''`. If the closures of `K'` and `K''` had a comm
 would be in a continuum `C'` meeting `G'` and in a continuum `C''` meeting `G''`, both with a point
 outside `C(S)`, so that their interiors miss `C(S)`. A continuum is the closure of its interior
 (`beta:closure-open`), and every point of `S` is in the interior of `C(S)` (`beta:Ck`), so `C'` and
-`C''` have no point of `S`. The curve of `C'` is connected and misses `S`, so it lies in `G'` ("nun
+`C''` have no point of `S`; a continuum of one point outside `C(S)` has none either. The curve of `C'` is connected and misses `S`, so it lies in `G'` ("nun
 ist `C' . G' = G_{i₁ ... i_k}`"), and the curve of `C''` lies in `G''`. So `C'` and `C''` are
 different, `a` is a boundary point of both, and it lies on both curves, in `G'` and in `G''`: a
 contradiction.

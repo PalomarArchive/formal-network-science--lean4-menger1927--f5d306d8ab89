@@ -10,15 +10,16 @@ Mathematicae 10, 96–115, <https://doi.org/10.4064/fm-10-1-96-115>. It belongs 
 
 A curve, for Menger, is a compact connected space whose points have arbitrarily small neighbourhoods
 with totally disconnected boundaries, and the order of a point is the number of boundary points that
-small neighbourhoods need. The paper proves that at a point of order `n` of a curve with finite orders,
-`n` arcs end that are otherwise disjoint; the step for finite graphs is the theorem known today as
-Menger's theorem. It then constructs curves that contain all others of their kind (the sponge, the
-carpet, universal trees), and classifies the points of infinite order.
+small neighbourhoods need. The paper proves that at a point of order `n` of a regular curve, one whose
+points have arbitrarily small neighbourhoods with finite boundaries, `n` arcs end that are otherwise
+disjoint; the step for finite graphs is the theorem known today as Menger's theorem. It then studies
+curves that contain all others of their kind, the sponge and Sierpiński's carpet, constructs universal
+trees, and classifies the points of infinite order.
 
 Every mathematical claim of the paper is formalized and proved, and so is every result that its
 proofs cite, among them Moore's theorem on decompositions of the plane, Hurewicz's Fundamentalsatz and
-the embedding of the compact one-dimensional spaces into the sponge. The claims that are false as printed are proved in the closest correct form, with a theorem that refutes the printed
-one.
+the embedding of the compact one-dimensional spaces into the sponge. The claims that are false as
+printed are proved in the closest correct form, with a theorem that refutes the printed one.
 
 ## Status
 
@@ -38,7 +39,8 @@ paper ([`REPORT.md`](docs/Menger1927/REPORT.md), Sections 9 and 11).
 
 The theorems marked ★ are in the Challenge,
 [`palomar/Menger1927/Challenge.lean`](palomar/Menger1927/Challenge.lean), where
-[`theorem_II_trees_iff_arcs`](Menger1927/PartII/Trees.lean#L418) has the name [`theorem_II_trees_iff`](Menger1927/PartII/Trees.lean#L346).
+[`theorem_II_trees_iff_arcs`](Menger1927/PartII/Trees.lean#L418) is [`Menger1927Challenge.theorem_II_trees_iff`](palomar/Menger1927/Challenge.lean#L466); the library's own
+[`theorem_II_trees_iff`](Menger1927/PartII/Trees.lean#L346) is the equivalent form with the branch points.
 
 | Paper | Lean | Statement |
 | --- | --- | --- |
@@ -52,11 +54,11 @@ The theorems marked ★ are in the Challenge,
 | pp. 106–107 | [`theorem_II_carpet`](Menger1927/PartII/Carpet.lean#L463) ★ | the carpet contains every plane set without interior points |
 | p. 107 | [`order2_finitely_many_types`](Menger1927/PartII/OrderTwo.lean#L36), [`circle_universal_order2`](Menger1927/PartII/OrderTwo.lean#L55) | a curve of order at most `2` is a point, an arc or a circle, and embeds in the circle |
 | pp. 107–108 | [`tetrahedralCurve_order_six`](Menger1927/PartII/Tetrahedron.lean#L131) | the tetrahedral curve is a curve of order `6` |
-| Theorem, p. 108 | [`theorem_II_trees_universal`](Menger1927/PartII/Trees.lean#L293) ★, [`theorem_II_trees_segments`](Menger1927/PartII/Trees.lean#L223) | for every `n ≤ ω`, a plane tree curve of order `n` contains all the others; it can be a union of countably many segments and a zero-dimensional set of end points |
-| Theorem, p. 108 | [`theorem_II_trees_iff_arcs`](Menger1927/PartII/Trees.lean#L418) ★, [`theorem_II_trees_iff`](Menger1927/PartII/Trees.lean#L346), [`treesIffLiteral_iff`](Menger1927/PartII/Trees.lean#L500) | the universal trees of order `n` are those with a subtree in which the points of order `n` are dense on every arc; or, equivalently, one whose branch points are all of order `n` and dense. The printed condition, that the points of order `n` are dense in the subtree, suffices for `n = 2` and `n = 3` only |
+| Theorem, p. 108 | [`theorem_II_trees_universal`](Menger1927/PartII/Trees.lean#L293) ★, [`theorem_II_trees_segments`](Menger1927/PartII/Trees.lean#L223) | for every `n ≤ ω`, a plane tree curve of order `n` contains all the others; for `n ≥ 2` it can be a union of countably many segments and a zero-dimensional set of end points |
+| Theorem, p. 108 | [`theorem_II_trees_iff_arcs`](Menger1927/PartII/Trees.lean#L418) ★, [`theorem_II_trees_iff`](Menger1927/PartII/Trees.lean#L346), [`treesIffLiteral_iff`](Menger1927/PartII/Trees.lean#L500) | for `n ≥ 2`, the universal trees of order `n` are those with a subtree of more than one point in which the points of order `n` are dense on every arc; or, equivalently, one whose branch points are all of order `n` and dense. The printed condition, that the points of order `n` are dense in the subtree, suffices for `n = 2` and `n = 3` only |
 | p. 111 | [`nonempty_homeomorph_of_dense_branchPoints`](Menger1927/PartII/Trees.lean#L252) | the trees whose branch points are all of order `n` and dense are homeomorphic |
-| p. 111 | [`theorem_II_semicontinuum`](Menger1927/PartII/Semicontinuum.lean#L94) | a locally connected curve with countable boundaries is a union of countably many arcs, connected together, and a zero-dimensional set |
-| p. 112 | [`theorem_III_genus_one`](Menger1927/PartIII/Genus.lean#L80) ★, [`theorem_III_type_exists`](Menger1927/PartIII/Examples.lean#L124) | the regular points are those of genus `1`; points of every type `(α, n)` exist |
+| p. 111 | [`theorem_II_semicontinuum`](Menger1927/PartII/Semicontinuum.lean#L94) | a locally connected curve whose points have arbitrarily small neighbourhoods with countable boundaries is a union of countably many arcs, connected together, and a zero-dimensional set |
+| p. 112 | [`theorem_III_genus_one`](Menger1927/PartIII/Genus.lean#L80) ★, [`theorem_III_type_exists`](Menger1927/PartIII/Examples.lean#L124), [`theorem_III_type_exists_omega`](Menger1927/PartIII/Examples.lean#L183) | the regular points are those of genus `1`; for every isolated `α < ω₁`, points of every type `(α, n)`, `n ≥ 1`, and `(α, ω)` exist |
 | Theorem, p. 113 | [`theorem_III_genus`](Menger1927/PartIII/Genus.lean#L217) ★ | the points of genus greater than `α` form the empty set or an `F_σ` that contains a continuum through each of its points |
 | Theorem, p. 114 | [`theorem_III_type`](Menger1927/PartIII/Type.lean#L206) ★ | at a point of type `(α, n)`, small neighbourhoods have at least `n` points of genus at least `α` on their boundaries |
 | p. 115 | [`theorem_III_remark_type2`](Menger1927/PartIII/Type.lean#L294), [`remarkType2Literal_iff`](Menger1927/PartIII/Type.lean#L379) | the sharpening of that theorem to the points of type at least `(α, 2)`, for the neighbourhoods with countably many boundary points of genus at least `α`; the printed form, for all neighbourhoods, holds for `α = 1` only |
@@ -73,7 +75,7 @@ paths join `P` and `Q`.
 
 | | Finding |
 | --- | --- |
-| E8, E11 | The characterizations of the universal trees by dense points of order `n` (p. 108), or of orders greater than every `n` (p. 111), are false as printed for `n ≥ 4`; the points must be dense on every arc of the subtree |
+| E8, E11 | The characterization of the universal trees of order `n` by dense points of order `n` (p. 108) is false as printed for every `n ≥ 4`, `ω` included, and so is that of the universal trees without points of order `ω` (p. 111); the points must be dense on every arc of the subtree |
 | E16 | The remark that ends the paper, on the points of type at least `(α, 2)`, is false for every `α > 1` |
 | E13 | The characterization of the curves of a genus (p. 114) needs "`≦ α`" for "`< α`" and closed neighbourhoods for open ones |
 | E7 | In the proof of Satz β, the separating sets of successive approximations are not nested as claimed; another choice of the sets repairs the proof |
@@ -143,9 +145,10 @@ Lean and Mathlib `v4.37.0-rc1` ([`lean-toolchain`](lean-toolchain),
 
 ## Related work and credits
 
-- The paper in the literature, and other formalizations of its theorem for finite graphs:
-  [`REPORT.md`](docs/Menger1927/REPORT.md), Section 10; what could come next: Section 11.
+- The paper in the literature, and other formalizations of its results, among them the theorem for finite
+  graphs and a universal dendrite: [`REPORT.md`](docs/Menger1927/REPORT.md), Section 10; what could come
+  next: Section 11.
 - Written by Claude Code (Claude Opus 5.5 and Claude Opus 5.6) with the
   [formalize-math-paper](https://github.com/vltanh/formalize-math-paper) skill, at the request of
-  The-Anh Vu-Le, who maintains it. Details in `CREDITS.md`.
+  The-Anh Vu-Le, who maintains it. Details in [`CREDITS.md`](docs/Menger1927/CREDITS.md).
 - License: Apache-2.0 ([`LICENSE`](LICENSE)).

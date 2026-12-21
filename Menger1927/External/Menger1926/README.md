@@ -20,13 +20,13 @@ corner `d / 3`, `d ∈ {0, 1, 2}³`, is kept when at most one coordinate of `d` 
 The two agree: the innermost subcube has the digits `(1, 1, 1)` and the six that share a face with
 it have exactly two coordinates equal to `1`, so that the seven removed are those with at least two.
 The subcubes kept are those that meet an edge of the cube, as Menger 1927 describes them on p. 106
-(`Menger1927.spongeDigits_iff`, in `Menger1927/PartII/Sponge.lean`).
+([`Menger1927.spongeDigits_iff`](../../PartII/Sponge.lean#L63), in [`Menger1927/PartII/Sponge.lean`](../../PartII/Sponge.lean)).
 
 | Lean | Statement |
 | --- | --- |
-| `External.Menger1926.universalCurve` | the universal curve, with the cubes `cube w` and their digits `edgeDigits` |
-| `External.Menger1926.mengerCurve_subset_universalCurve` | the points of the unit cube of which, at every level, at most one coordinate lies in the open middle thirds belong to the universal curve |
-| `External.Menger1926.exists_isEmbedding_universalCurve` | every compact metric space of small inductive dimension `1` has a topological embedding into the universal curve |
+| [`External.Menger1926.universalCurve`](UniversalCurve.lean#L66) | the universal curve, with the cubes `cube w` and their digits `edgeDigits` |
+| [`External.Menger1926.mengerCurve_subset_universalCurve`](UniversalCurve.lean#L140) | the points of the unit cube of which, at every level, at most one coordinate lies in the open middle thirds belong to the universal curve |
+| [`External.Menger1926.exists_isEmbedding_universalCurve`](UniversalCurve.lean#L154) | every compact metric space of small inductive dimension `1` has a topological embedding into the universal curve |
 
 ## The proof
 
@@ -50,4 +50,4 @@ it lies in the universal curve.
 
 For the theorem of p. 106 (`thm:II-sponge`): the sponge `∏ I_n` contains a homeomorphic image of
 every compact one-dimensional space. The sponge of the paper is this universal curve
-(`Menger1927.mengerSponge_eq_universalCurve`, in `Menger1927/PartII/Sponge.lean`).
+([`Menger1927.mengerSponge_eq_universalCurve`](../../PartII/Sponge.lean#L159), in [`Menger1927/PartII/Sponge.lean`](../../PartII/Sponge.lean)).
