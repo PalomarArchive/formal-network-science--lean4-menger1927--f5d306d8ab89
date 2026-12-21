@@ -25,7 +25,20 @@ The subcubes kept are those that meet an edge of the cube, as Menger 1927 descri
 | Lean | Statement |
 | --- | --- |
 | `External.Menger1926.universalCurve` | the universal curve, with the cubes `cube w` and their digits `edgeDigits` |
+| `External.Menger1926.mengerCurve_subset_universalCurve` | the points of the unit cube of which, at every level, at most one coordinate lies in the open middle thirds belong to the universal curve |
 | `External.Menger1926.exists_isEmbedding_universalCurve` | every compact metric space of small inductive dimension `1` has a topological embedding into the universal curve |
+
+## The proof
+
+The proof uses the package DimensionTheory. A compact metric space of small inductive dimension `1`
+has covering dimension at most `1` (`HasSmallInductiveDimensionLT.hasCoveringDimensionLE`). By the
+theorem of G. Nöbeling (*Über eine n-dimensionale Universalmenge im R_{2n+1}*, Math. Ann. 104
+(1931), 71-80), in the proof of W. Hurewicz by the Baire category theorem, it embeds in `ℝ³` so that
+no point of the image has two rational coordinates. An increasing function of one variable, whose
+preimages of the open middle thirds of each level are small and lie close to rational numbers,
+carries the image into the sponge (`HasCoveringDimensionLE.exists_isEmbedding_mengerCurve`). The
+sponge of the package is described by the open middle thirds; a choice of ternary digits shows that
+it lies in the universal curve.
 
 ## How Menger 1927 uses it
 
