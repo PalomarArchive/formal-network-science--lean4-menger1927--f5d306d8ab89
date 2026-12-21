@@ -13,7 +13,8 @@ public import Mathlib.Topology.UnitInterval
 
 The theorem that Menger 1927 cites on p. 105 as "einem Sierpińskischen Satz zufolge", with no
 reference: the set of the irrational points of the unit interval is zero-dimensional and contains a
-topological image of every separable zero-dimensional space.
+topological image of every separable zero-dimensional space. The theorem is attributed to
+W. Sierpiński, *Sur les ensembles connexes et non connexes*, Fund. Math. 2 (1921), 81-95.
 
 The set is zero-dimensional because the open intervals whose end points are not in it form a base
 of the line. It is an uncountable Polish space, so it contains a topological image of the Cantor

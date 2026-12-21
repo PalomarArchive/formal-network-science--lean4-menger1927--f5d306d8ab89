@@ -14,6 +14,10 @@ the unit interval.
 | --- | --- |
 | `External.HahnMazurkiewicz.locallyConnectedSpace_iff_isIntervalImage` | a compact connected metric space is locally connected exactly when it is a continuous image of `[0, 1]` (`IsIntervalImage`) |
 
+The proof is a textbook one (S. Willard, *General Topology*, Theorem 31.5): a locally connected
+continuum is a continuous image of the Cantor set, and the map extends over the gaps of the Cantor
+set by small paths; conversely, a continuous map of `[0, 1]` onto the space is a quotient map.
+
 ## How Menger 1927 uses it
 
 On p. 111 the paper calls the same curves "im kleinen zusammenhängend" and "stetig durchlaufbar":
