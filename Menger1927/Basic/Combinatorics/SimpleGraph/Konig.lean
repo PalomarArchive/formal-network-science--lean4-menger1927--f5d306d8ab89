@@ -24,11 +24,11 @@ namespace SimpleGraph
 variable {V : Type*} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]
 
 omit [Fintype V] in
-set_option linter.unusedVariables false in
 /-- **Kőnig's theorem** (1931). If every set of fewer than `n` vertices misses some edge joining
-the disjoint vertex sets `P` and `Q`, then `n` pairwise disjoint edges join `P` and `Q`: vertices
-`u i ∈ P` and `v i ∈ Q`, pairwise distinct, with `u i` adjacent to `v i`. -/
-theorem exists_disjoint_edges_of_forall_card_lt {P Q : Finset V} (hPQ : Disjoint P Q) {n : ℕ}
+the vertex sets `P` and `Q`, then there are pairwise distinct vertices `u i ∈ P` and pairwise
+distinct vertices `v i ∈ Q`, `i < n`, with `u i` adjacent to `v i`. When `P` and `Q` are disjoint,
+these are `n` pairwise disjoint edges between `P` and `Q`. -/
+theorem exists_disjoint_edges_of_forall_card_lt {P Q : Finset V} {n : ℕ}
     (h : ∀ T : Finset V, T.card < n → ∃ p ∈ P, ∃ q ∈ Q, p ∉ T ∧ q ∉ T ∧ G.Adj p q) :
     ∃ u v : Fin n → V, (∀ i, u i ∈ P ∧ v i ∈ Q ∧ G.Adj (u i) (v i)) ∧
       Function.Injective u ∧ Function.Injective v := by

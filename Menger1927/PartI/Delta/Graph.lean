@@ -461,7 +461,7 @@ theorem exists_vertex_not_mem (G : SimpleGraph V) [DecidableRel G.Adj] {P Q : Fi
     obtain ⟨p, hp, hpT, q, hq, hqT, w, hw⟩ := h.exists_walk hT
     obtain ⟨x, hpx, hx, -⟩ := exists_adj_of_ne w (hne hp hq)
     exact ⟨p, hp, x, hPQedge p x hp hpx, hpT, hw x hx, hpx⟩
-  obtain ⟨u, v, huv, hu, hv⟩ := G.exists_disjoint_edges_of_forall_card_lt hPQ hK
+  obtain ⟨u, v, huv, hu, hv⟩ := G.exists_disjoint_edges_of_forall_card_lt hK
   -- An edge `e` that is not one of these `n` edges.
   obtain ⟨e, he, heM⟩ := exists_mem_notMem_of_card_lt_card
     (s := univ.image fun i => s(u i, v i)) (t := G.edgeFinset)
