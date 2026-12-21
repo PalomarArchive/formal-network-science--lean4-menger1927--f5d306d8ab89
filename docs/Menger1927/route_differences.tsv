@@ -1,0 +1,10 @@
+# label	difference	reason
+# The differences between the routes of the paper's proofs (paper_routes.tsv) and of the formal ones
+# that scripts/route_check.py reports, each with its reason.
+#
+# Part I
+I:Rk-open-comp	+I:Rk-regular	The two reasons the paper gives (p. 100), that `R` is locally connected and that `R_k` has finitely many components, do not by themselves make `R_k` locally connected; it is so because its points are regular, by Satz XXI of *Kurven* applied to its components.
+I:Rk-open-comp	+I:Rk-compact	Satz XXI of *Kurven* is applied to the components of `R_k`, which are curves because `R_k` is compact.
+satz:gamma	+ext:hahn1921-components-open	The paper uses on p. 101 that the components of the open set `R - C` are open, without repeating the reference to Hahn that it gives on p. 100.
+satz:epsilon	-beta:closure-open	A point of two continua of a step is a boundary point of both by the definition of the boundary, so the open sets of which the continua are the closures are not needed; the finiteness of the boundary is used in the proof of Satz β, where the curves are chosen.
+satz:epsilon	-beta:Ck	The paper uses that the points of `S` are inside `C(S)` to show that the common boundary point is not in `S`; a continuum with a point outside `C(S)` contains no point of `S`, by the definition of `C(S)` alone.

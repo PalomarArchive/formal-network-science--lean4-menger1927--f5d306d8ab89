@@ -3,6 +3,7 @@ module
 public import Menger1927.PartI.Setup
 public import Menger1927.PartI.SatzBeta
 public import Menger1927.External.Hahn1921.ComponentsOpen
+public import Menger1927.External.Menger1925.Decomposition
 
 /-! # Part I, Satz α and the sets `R_k` (pp. 99-100)
 
@@ -96,9 +97,9 @@ theorem finite_connectedComponents_annulus (hX : IsRegularCurve X) {p : X} {U : 
   obtain ⟨z, hz, rfl⟩ := hyc
   exact ⟨⟨z, hyf⟩, ConnectedComponents.coe_eq_coe'.2 hz⟩
 
-/-- The components of `R_k` are open in `R_k`, and `R_k` is locally connected: each component is
-a compact connected Hausdorff space all of whose points are regular, hence locally connected, and
-there are finitely many components, each closed. -/
+/-- `R_k` is locally connected: each of its components is a regular curve, hence locally connected
+by Satz XXI of *Kurven*, and is open in `R_k`, since there are finitely many components, each
+closed. -/
 private theorem locallyConnectedSpace_annulus (hX : IsRegularCurve X) {p : X} {U : ℕ → Set X}
     {n : ℕ → ℕ} (hU : IsMengerSequence p U n) (k : ℕ) : LocallyConnectedSpace (annulus U k) := by
   have : CompactSpace X := hX.1.1
@@ -115,8 +116,9 @@ private theorem locallyConnectedSpace_annulus (hX : IsRegularCurve X) {p : X} {U
   have : ConnectedSpace (connectedComponent y) :=
     isConnected_iff_connectedSpace.mp isConnected_connectedComponent
   have hlc : LocallyConnectedSpace (connectedComponent y) :=
-    locallyConnectedSpace_of_isRegularPoint fun z =>
-      isRegularPoint_subtype (annulus_isRegularPoint hX U k z)
+    External.Menger1925.locallyConnectedSpace_of_isRegularCurve
+      (isRegularCurve_of_forall_isRegularPoint fun z =>
+        isRegularPoint_subtype (annulus_isRegularPoint hX U k z))
   obtain ⟨V, hV, hVc, hVN⟩ := locallyConnectedSpace_iff_connected_subsets.mp hlc
     (⟨y, mem_connectedComponent⟩ : connectedComponent y)
     ((Subtype.val : connectedComponent y → R) ⁻¹' N)
@@ -148,10 +150,12 @@ private theorem image_val_connectedComponentIn {Y : Type*} [TopologicalSpace Y] 
 
 /-- (`I:Rk-open-comp`, p. 100) "Die Komponenten der Menge `R_k - E` sind wegen des Zusammenhanges
 im kleinen von `R` und der endlichen Komponentenzahl von `R_k` nach einem bekannten Satz in `R_k`
-offen." Menger's two facts combine through the components of `R_k`: each is a compact connected
-space all of whose points are regular, hence locally connected, and open in `R_k` as one of finitely
-many closed components, so that `R_k` is locally connected; the known theorem (Hahn's) then applies
-in `R_k` to the open set `R_k - E`. The statement holds for every closed `E`, the sets `E` of the
+offen." The known theorem (Hahn's) needs `R_k` to be locally connected, which does not follow from
+the two reasons Menger gives alone: a closed connected subset of a square need not be locally
+connected. It follows because `R` is a regular curve: "Jede reguläre Kurve ist (so wie jede ihrer
+Teilkurven) zusammenhängend im kleinen" (Menger 1925, *Kurven*, Satz XXI, p. 300), and the
+components of `R_k` are subcurves of `R`, or points; each is open in `R_k`, as one of finitely many
+closed components, so `R_k` is locally connected. The statement holds for every closed `E`, the sets `E` of the
 paper, which separate `B_k` and `B_{k+1}`, included. -/
 theorem isOpen_connectedComponentIn_annulus (hX : IsRegularCurve X) {p : X} {U : ℕ → Set X}
     {n : ℕ → ℕ} (hU : IsMengerSequence p U n) (k : ℕ) {E : Set X} (hE : IsClosed E) (x : X) :

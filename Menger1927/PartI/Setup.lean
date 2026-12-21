@@ -4,7 +4,7 @@ public import ContinuumTheory
 
 /-! # Part I: legs at a point of order `n`, and the neighbourhoods of a regular point
 
-* `not_exists_leg_succ_of_hasOrder` (`I:at-most-n`, p. 98): at a point of order `n` there are no
+* `not_exists_leg_succ_of_hasOrder` (`I:at-most-n`, pp. 97-98): at a point of order `n` there are no
   `n + 1` arcs ending in it and otherwise disjoint.
 * `IsMengerSequence` and `exists_isMengerSequence` (`I:setup`, p. 99): a regular point `p` has a
   sequence of open neighbourhoods `U k` contracting to `p`, with `closure (U (k + 1)) ⊆ U k`, whose
@@ -22,7 +22,7 @@ namespace Menger1927
 
 variable {X : Type*} [MetricSpace X]
 
-/-- (`I:at-most-n`, p. 98) "Mehr als `n` im Punkte `p` endende und sonst fremde Teilbögen von `K`
+/-- (`I:at-most-n`, pp. 97-98) "Mehr als `n` im Punkte `p` endende und sonst fremde Teilbögen von `K`
 existieren, falls `p` von `n`-ter Ordnung ist, sicher nicht": at a point of order `n` there is no
 leg of `n + 1` arcs. The statement holds in every metric space, the curve `K` of the paper
 included. -/
