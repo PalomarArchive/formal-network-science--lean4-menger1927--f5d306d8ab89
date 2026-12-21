@@ -1,6 +1,7 @@
 module
 
 public import Menger1927.PartII.Defs
+public import Menger1927.PartII.Trees.Limit
 public import Menger1927.PartII.Trees.UniversalEmbedding
 
 /-! # Part II (pp. 109-111): the trees `B_n` as systems of arcs
@@ -56,28 +57,6 @@ variable (h : IsTreeSystem n x y Δ T T' t')
 
 include h
 
-theorem ne (w : List ℕ) : x w ≠ y w := by
-  cases w with
-  | nil => exact h.ne_nil
-  | cons k w => exact ((h.isMSet w).ne k).symm
-
-theorem left_mem_triangle (k : ℕ) (w : List ℕ) : x (k :: w) ∈ Δ (k :: w) := by
-  obtain ⟨u, v, -, hΔ⟩ := (h.isMSet w).isTriangle k
-  rw [hΔ]
-  exact subset_convexHull ℝ _ (mem_insert _ _)
-
-theorem isCompact_triangle (k : ℕ) (w : List ℕ) : IsCompact (Δ (k :: w)) := by
-  obtain ⟨u, v, -, hΔ⟩ := (h.isMSet w).isTriangle k
-  rw [hΔ]
-  exact (toFinite _).isCompact_convexHull ℝ
-
-theorem segment_subset_triangle (k : ℕ) (w : List ℕ) :
-    segment ℝ (x (k :: w)) (y (k :: w)) ⊆ Δ (k :: w) := by
-  intro z hz
-  by_cases hzx : z = x (k :: w)
-  · exact hzx ▸ h.left_mem_triangle k w
-  · exact interior_subset ((h.isMSet w).diff_subset_interior k ⟨hz, hzx⟩)
-
 theorem left_mem_parent (k : ℕ) (w : List ℕ) : x (k :: w) ∈ segment ℝ (x w) (y w) :=
   openSegment_subset_segment ℝ _ _ ((h.isMSet w).subset_openSegment ((h.isMSet w).mem_T k))
 
@@ -92,22 +71,22 @@ theorem isArcSystem : IsArcSystem (treeSet x y Δ) (fun w => segment ℝ (x w) (
       exact (isArc_segment h.ne_nil).isCompact.cthickening
     | cons k w =>
       rw [treeSet_cons]
-      exact h.isCompact_triangle k w
+      exact h.isCompact_Δ k w
   · cases w with
     | nil =>
       rw [treeSet_nil]
       exact Metric.self_subset_cthickening _
     | cons k w =>
       rw [treeSet_cons]
-      exact h.segment_subset_triangle k w
+      exact h.segment_subset_Δ k w
   · rw [treeSet_cons]
     cases w with
     | nil =>
       rw [treeSet_nil]
       intro z hz
       refine Metric.mem_cthickening_of_dist_le z _ _ _ (h.left_mem_parent k []) ?_
-      refine (Metric.dist_le_diam_of_mem (h.isCompact_triangle k []).isBounded hz
-        (h.left_mem_triangle k [])).trans (((h.isMSet []).diam_lt k).le.trans ?_)
+      refine (Metric.dist_le_diam_of_mem (h.isCompact_Δ k []).isBounded hz
+        (h.x_mem_Δ k [])).trans (((h.isMSet []).diam_lt k).le.trans ?_)
       rw [div_le_one (by positivity)]
       linarith [(Nat.cast_nonneg k : (0 : ℝ) ≤ k)]
     | cons l w =>
@@ -146,7 +125,7 @@ theorem isArcSystem : IsArcSystem (treeSet x y Δ) (fun w => segment ℝ (x w) (
     have hz₂ := mem_iInter.1 hz' (K + 1)
     rw [branchAddress, treeSet_cons] at hz₁ hz₂
     rw [zero_add]
-    refine (Metric.dist_le_diam_of_mem (h.isCompact_triangle _ _).isBounded hz₁ hz₂).trans_lt
+    refine (Metric.dist_le_diam_of_mem (h.isCompact_Δ _ _).isBounded hz₁ hz₂).trans_lt
       (hK _ (List.cons_ne_nil _ _) ?_)
     rw [List.length_cons, hlen]
     exact Nat.le_succ K
@@ -185,27 +164,6 @@ theorem targetNumber_add_two {w : List ℕ} {z : ℝ²} (hz : z ∈ T w) :
   · intro hv
     obtain ⟨k, ⟨hk, hkv⟩, -⟩ := hT.existsUnique z hz v hv
     exact ⟨k, ⟨h.nonempty_treeSet _, hk⟩, hkv⟩
-
-/-- The segments of the construction lie in `B_n`; for the segment chosen at the start, because the
-points at which the segments of the first step are attached are dense in it. -/
-theorem segment_subset_treeB (hn : 3 ≤ n) (w : List ℕ) :
-    segment ℝ (x w) (y w) ⊆ treeB x y := by
-  have hcons : ∀ k w, segment ℝ (x (k :: w)) (y (k :: w)) ⊆ treeG x y := fun k w z hz =>
-    mem_iUnion.2 ⟨w.length, mem_iUnion₂.2 ⟨k :: w, List.length_cons, hz⟩⟩
-  cases w with
-  | cons k w => exact (hcons k w).trans subset_closure
-  | nil =>
-    have hT := h.isMSet []
-    refine hT.segment_subset_closure.trans (closure_mono fun z hz => ?_)
-    have hT' : (T' []).Nonempty := by
-      rw [← encard_pos, pos_iff_ne_zero]
-      intro h0
-      have := hT.encard_add_two
-      rw [h0, zero_add] at this
-      exact absurd (this ▸ hn) (by norm_num)
-    obtain ⟨v, hv⟩ := hT'
-    obtain ⟨k, ⟨hk, -⟩, -⟩ := hT.existsUnique z hz v hv
-    exact hcons k [] (hk ▸ left_mem_segment ℝ _ _)
 
 /-- The embedding of pp. 109-110: every tree curve of order `n` embeds in `B_n`. If its branch points
 are all of order `n` and dense, the embedding is onto. -/
