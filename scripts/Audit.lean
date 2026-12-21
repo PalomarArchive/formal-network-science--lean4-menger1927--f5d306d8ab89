@@ -117,16 +117,21 @@ import all ContinuumTheory.TopologicalGraph.Defs
 import all ContinuumTheory.TopologicalGraph.Order
 import all ContinuumTheory.TopologicalGraph.Union
 import all DimensionTheory
-import all DimensionTheory.Covering.Defs
 import all DimensionTheory.Covering.Inductive
+import all DimensionTheory.Covering.Refinement
+import all DimensionTheory.Defs
 import all DimensionTheory.Embedding.GeneralPosition
 import all DimensionTheory.Embedding.HilbertCube
 import all DimensionTheory.Embedding.MengerSponge
 import all DimensionTheory.Embedding.Nobeling
+import all DimensionTheory.Embedding.NobelingSpace
 import all DimensionTheory.Embedding.TernaryInterpolation
 import all DimensionTheory.Euclidean.Dimension
 import all DimensionTheory.Euclidean.Lebesgue
 import all DimensionTheory.Euclidean.PoincareMiranda
+import all DimensionTheory.Sponge.Digits
+import all DimensionTheory.Sponge.Dimension
+import all DimensionTheory.Sponge.Universal
 import all DimensionTheory.ZeroDimensional.Basic
 import all DimensionTheory.ZeroDimensional.Cantor
 import all Menger1927.Basic.Combinatorics.SimpleGraph.Konig
@@ -234,7 +239,21 @@ The traversal stops at them. -/
 meta def externalResults : List (String × Name) :=
   [("hahn1921-components-open", ``External.Hahn1921.isOpen_connectedComponentIn),
    ("menger1925-decomposition", ``External.Menger1925.exists_finite_decomposition),
-   ("menger1925-locally-connected", ``External.Menger1925.locallyConnectedSpace_of_isRegularCurve)]
+   ("menger1925-locally-connected", ``External.Menger1925.locallyConnectedSpace_of_isRegularCurve),
+   ("urysohn1922-order-two", ``External.Menger1925.subsingleton_or_arc_or_circle_of_orderLE_two),
+   ("sierpinski1921-irrationals",
+    ``External.SierpinskiIrrationals.irrationalsUnitInterval_universal),
+   ("urysohn1924-hilbert-space", ``External.Urysohn.hilbertSpace_universal),
+   ("menger1926-sponge", ``External.Menger1926.exists_isEmbedding_universalCurve),
+   ("sierpinski1916-carpet", ``External.Sierpinski1916.carpet_universal),
+   ("frechet1910-plane-sets", ``External.Frechet.nonempty_homeomorph_compl_of_countable_dense),
+   ("moore1925-decompositions", ``External.Moore1925.nonempty_decompositionSpace_homeomorph_plane),
+   ("hahn-mazurkiewicz", ``External.HahnMazurkiewicz.locallyConnectedSpace_iff_isIntervalImage),
+   ("cantor1883-derived-sets", ``External.Cantor1883.exists_isLeast_iteratedDerivedSet_eq_empty),
+   ("cantor1883-derived-sets-compact",
+    ``External.Cantor1883.exists_isLeast_iteratedDerivedSet_eq_empty_of_isCompact),
+   ("hurewicz1926-fundamentalsatz", ``External.Hurewicz1926.fundamentalsatz),
+   ("menger1924-covering", ``External.Menger1924.exists_countable_cover)]
 
 /-- The numbered results of the paper, in the order of the paper. -/
 meta def paperResults : List (String × Name) :=
@@ -287,7 +306,8 @@ meta def paperResults : List (String × Name) :=
    ("satz:epsilon", ``Menger1927.satz_epsilon),
    ("ext:hahn1921-components-open", ``External.Hahn1921.isOpen_connectedComponentIn),
    ("ext:menger1925-decomposition", ``External.Menger1925.exists_finite_decomposition),
-   ("ext:menger1925-locally-connected", ``External.Menger1925.locallyConnectedSpace_of_isRegularCurve),
+   ("ext:menger1925-locally-connected",
+    ``External.Menger1925.locallyConnectedSpace_of_isRegularCurve),
    ("II:finite", ``Menger1927.finite_not_universal),
    ("II:finite-dim", ``Menger1927.finiteDimensional_not_universal),
    ("II:sierpinski-irr", ``External.SierpinskiIrrationals.irrationalsUnitInterval_universal),
@@ -352,7 +372,8 @@ meta def paperResults : List (String × Name) :=
    ("II:semicontinuum-regular", ``Menger1927.semicontinuum_of_isRegularCurve),
    ("II:hahn-mazurkiewicz", ``External.HahnMazurkiewicz.locallyConnectedSpace_iff_isIntervalImage),
    ("III:cantor", ``External.Cantor1883.exists_isLeast_iteratedDerivedSet_eq_empty),
-   ("III:cantor-compact", ``External.Cantor1883.exists_isLeast_iteratedDerivedSet_eq_empty_of_isCompact),
+   ("III:cantor-compact",
+    ``External.Cantor1883.exists_isLeast_iteratedDerivedSet_eq_empty_of_isCompact),
    ("III:cantor-noncompact", ``External.Cantor1883.exists_isLeast_eq_omega0),
    ("III:genus1", ``Menger1927.theorem_III_genus_one),
    ("III:isolated-genus", ``Menger1927.theorem_III_isolated_genus),

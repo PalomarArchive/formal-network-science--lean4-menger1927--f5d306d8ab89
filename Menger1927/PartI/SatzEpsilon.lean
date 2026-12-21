@@ -452,10 +452,12 @@ Menge." The proof is Menger's (pp. 103-104). Let `G_k - S = G' + G''` be the sep
 `K'` and `K''` are the points outside `C(S)` of the continua of step `k` that have a point in common
 with `G'`, respectively with `G''`. If the closures of `K'` and `K''` had a common point `a`, it
 would be in a continuum `C'` meeting `G'` and in a continuum `C''` meeting `G''`, both with a point
-outside `C(S)`, hence without points of `S`. The curve of `C'` is connected and misses `S`, so it
-lies in `G'` ("nun ist `C' . G' = G_{i₁ ... i_k}`"), and the curve of `C''` lies in `G''`. So `C'`
-and `C''` are different, `a` is a boundary point of both, and it lies on both curves, in `G'` and in
-`G''`: a contradiction.
+outside `C(S)`, so that their interiors miss `C(S)`. A continuum is the closure of its interior
+(`beta:closure-open`), and every point of `S` is in the interior of `C(S)` (`beta:Ck`), so `C'` and
+`C''` have no point of `S`. The curve of `C'` is connected and misses `S`, so it lies in `G'` ("nun
+ist `C' . G' = G_{i₁ ... i_k}`"), and the curve of `C''` lies in `G''`. So `C'` and `C''` are
+different, `a` is a boundary point of both, and it lies on both curves, in `G'` and in `G''`: a
+contradiction.
 
 The statement needs nothing of the space beyond the system of continua and the curves: it holds
 without Menger's standing assumptions (a compact space of regular points with finitely many
@@ -466,11 +468,23 @@ theorem satz_epsilon {P Q : Set X} (S : MengerSystem (P ∪ Q)) (G : OrdinarySub
   obtain ⟨M₁, M₂, hM, h₁, h₂, hP, hQ⟩ := hT
   set CS := ⋃ s ∈ T, S.star k s with hCS
   have hM₁₂ : Disjoint M₁ M₂ := h₂.mono_right subset_closure
-  -- A continuum with a point outside `C(S)` has no point of `S`.
+  -- A continuum with a point outside `C(S)` has no point of `S`: its interior misses `C(S)`, the
+  -- continuum is the closure of its interior, and "jeder Punkt von `S` liegt ja im Innern der zu
+  -- `K' + K''` fremden Menge `C(S)`".
   have hout : ∀ i, ∀ x ∈ S.C k i, x ∉ CS → Disjoint (S.C k i) (T : Set X) := by
     intro i x hxi hx
     refine disjoint_left.mpr fun s hsi hsT => hx ?_
-    exact mem_iUnion₂.mpr ⟨s, hsT, mem_iUnion₂.mpr ⟨i, hsi, hxi⟩⟩
+    have hSC : CS ∈ 𝓝 s := Filter.mem_of_superset (S.star_mem_nhds_and_diam_le k s).1
+      (subset_iUnion₂_of_subset s hsT Subset.rfl)
+    by_cases hi : (S.C k i).Nontrivial
+    · obtain ⟨-, hcl, -, -⟩ := S.closure_open k i hi
+      obtain ⟨y, hyCS, hy⟩ := mem_closure_iff_nhds.mp (hcl.symm ▸ hsi) CS hSC
+      obtain ⟨t, htT, hyt⟩ := mem_iUnion₂.mp hyCS
+      obtain ⟨j, htj, hyj⟩ := mem_iUnion₂.mp hyt
+      by_cases hji : j = i
+      · exact mem_iUnion₂.mpr ⟨t, htT, mem_iUnion₂.mpr ⟨i, hji ▸ htj, hxi⟩⟩
+      · exact absurd ⟨hy.1, mem_iUnion₂.mpr ⟨j, hji, hyj⟩⟩ hy.2
+    · exact not_nontrivial_iff.mp hi hsi hxi ▸ mem_of_mem_nhds hSC
   have hTCS : ∀ s ∈ T, s ∈ CS := fun s hs => by
     obtain ⟨i, hi⟩ := S.exists_mem k s
     exact mem_iUnion₂.mpr ⟨s, hs, mem_iUnion₂.mpr ⟨i, hi, hi⟩⟩

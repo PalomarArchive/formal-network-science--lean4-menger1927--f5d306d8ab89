@@ -31,9 +31,9 @@ small closed neighbourhoods whose pairwise intersections have empty `α`-th deri
 * A Teilkontinuum (Kontinuum) is a compact connected set with more than one point.
 * On p. 114 the characterization is stated for "Kurven von einem Geschlecht `< α`" right after the
   definition of the curves of genus `≦ α`; it is read with `≦`. The literal reading is recorded as
-  `GenusCurvesLiteral`, and `not_genusCurvesLiteral` states that it is false. The "Umgebungen" of the
-  decomposition are read as closures of open sets; `not_genusCurves_open` refutes the reading with
-  open sets.
+  `GenusCurvesLiteral`, and `not_genusCurvesLiteral` states that it is false. The "Umgebungen" of
+  the decomposition are read as closures of open sets; `not_genusCurves_open` refutes the reading
+  with open sets.
 
 ## References
 
@@ -260,10 +260,10 @@ diameter `< ε`, any two of which have closures whose intersection has empty `α
 
 The scan reads "von einem Geschlecht `< α`", in the sentence after the definition of the curves of
 genus `≦ α`; this statement reads `≦`, and `not_genusCurvesLiteral` states that the literal reading
-is false. The "Umgebungen" are read as the closures of open sets (`HasGenusDecomposition`), as in the
-characterization of the regular curves in *Kurven*, p. 300, which has "abgeschlossenen Umgebungen
-`< ε`, die zu je zweien höchstens endliche Durchschnitte haben". With open sets, the paper's
-Umgebungen, no curve has the property (`not_genusCurves_open`). -/
+is false. The "Umgebungen" are read as the closures of open sets (`HasGenusDecomposition`), as in
+the characterization of the regular curves in *Kurven*, p. 300, which has "abgeschlossenen
+Umgebungen `< ε`, die zu je zweien höchstens endliche Durchschnitte haben". With open sets, no curve
+of more than one point has the property (`not_genusCurves_open`). -/
 theorem theorem_III_genus_curves (hX : IsCurve X) (α : Ordinal.{u}) :
     IsCurveOfGenusLE X α ↔ HasGenusDecomposition X α := by
   have : CompactSpace X := hX.1
@@ -287,10 +287,11 @@ theorem not_genusCurvesLiteral : ¬ GenusCurvesLiteral := by
   obtain ⟨hX, hdec, hlt⟩ := unitInterval_genusCurvesLiteral_counterexample
   exact hlt ((h unitInterval hX 1).2 hdec 0)
 
-/-- (`III:genus-curves-literal`, p. 114) With open sets for the "Umgebungen", as the paper defines
-them (p. 96), the condition of p. 114 fails for every `α` and every curve of more than one point:
-when a connected space is the union of finitely many open sets smaller than itself, two of them meet
-in a nonempty open set, and all derived sets of that set contain it. -/
+/-- (`III:genus-curves-literal`, p. 114) With open sets for the "Umgebungen", which they are
+elsewhere in the paper (on p. 99, `Ū_k(p) - U_{k+1}(p)` is called closed), the condition of p. 114
+fails for every `α` and every curve of more than one point: when a connected space is the union of
+finitely many open sets smaller than itself, two of them meet in a nonempty open set, and all
+derived sets of that set contain it. -/
 theorem not_genusCurves_open (hX : IsCurve X) [Nontrivial X] (α : Ordinal.{u}) :
     ¬ ∀ ε > 0, ∃ (m : ℕ) (U : Fin m → Set X), (∀ i, IsOpen (U i)) ∧
       (∀ i, Metric.diam (U i) < ε) ∧ (⋃ i, U i) = Set.univ ∧
