@@ -26,8 +26,8 @@ The parenthesis "und zwar eine isolierte Zahl" is also Cantor's (1884, § 16, pp
 proves it by a theorem on sets in a bounded part of the space (Theorem I, § 15, p. 454). It holds
 for compact sets, which are all that the paper applies it to (the frontiers of open sets of a
 curve), and fails for closed sets in general: `exists_isLeast_eq_omega0` gives a countable closed
-set of real numbers whose least such ordinal is `ω`. So the statement is split: the existence of `α
-< ω₁` for closed countable sets of a separable complete metric space, and the isolatedness for
+set of real numbers whose least such ordinal is `ω`. So the statement is split: the existence of
+`α < ω₁` for closed countable sets of a separable complete metric space, and the isolatedness for
 compact countable sets.
 
 ## Proof

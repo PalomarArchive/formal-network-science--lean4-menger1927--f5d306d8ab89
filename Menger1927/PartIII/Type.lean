@@ -23,15 +23,16 @@ aller Punkte von `K`, deren Geschlecht `≧ α` ist."
 * The points of genus `≧ α` include those that are not semiregular (genus `⊤`). The proof needs
   them in `G`: it gives each point of the boundary outside `G` a small neighbourhood whose boundary
   has an empty derived set of order `α - 1`, which a point that is not semiregular lacks.
-* In the remark of p. 115, "die Menge aller Punkte von einem Typus `≧ (α, 2)`" is read as the
-  points of genus `> α` (whose types, when they have one, exceed `(α, 2)`; those of limit genus, and
-  those that are not semiregular, are of higher genus than `α`) together with the points of type
-  `(α, m)`, `m ≥ 2`. It is a subset of the points of genus `≧ α`: the remark would strengthen the
-  Theorem. As printed it is false (`RemarkType2Literal`, `not_remarkType2Literal`,
-  `III:remark-type2-literal`): `Menger1927.PartIII.TypeExample.Space` describes a curve with a point
-  of type `(2, 1)` that has arbitrarily small neighbourhoods without points of a type `≧ (2, 2)` on
-  their boundaries. `theorem_III_remark_type2` states it for neighbourhoods whose boundaries have
-  only countably many points of genus `≧ α`, and for all neighbourhoods when `α = 1`.
+* In the remark of p. 115, "die Menge aller Punkte von einem Typus `≧ (α, 2)`" is read as the points
+  of genus `> α` (whose types, when they have one, exceed `(α, 2)`; those of limit genus, and those
+  that are not semiregular, are of higher genus than `α`) together with the points of type `(α, m)`,
+  `m ≥ 2`. It is a subset of the points of genus `≧ α`: the remark would strengthen the Theorem. As
+  printed it holds for `α = 1` only (`RemarkType2Literal`, `remarkType2Literal_iff`,
+  `III:remark-type2-literal`): for every type `(α, n)` with `α ≥ 2`,
+  `Menger1927.PartIII.TypeExample.Space` describes a curve with a point of this type that has
+  arbitrarily small neighbourhoods without points of a type `≧ (α, 2)` on their boundaries.
+  `theorem_III_remark_type2` states it for neighbourhoods whose boundaries have only countably many
+  points of genus `≧ α`, and for all neighbourhoods when `α = 1`.
 
 ## The proof (pp. 114-115)
 
@@ -240,7 +241,7 @@ open neighbourhoods whose frontiers have only countably many points of genus `�
 than `n` points that are of genus `> α` or of type `(α, m)` with `m ≥ 2`. For `α = 1`, the regular
 points of finite order, this holds without the condition of countability.
 
-The paper asserts it for all neighbourhoods and gives no proof. For `α = 2` and neighbourhoods with
+The paper asserts it for all neighbourhoods and gives no proof. For `α ≥ 2` and neighbourhoods with
 uncountably many boundary points of type `(α, 1)` it is false: see `RemarkType2Literal` and
 `not_remarkType2Literal`. The method of the Theorem does not reach the statement: if `U(q)` is a
 neighbourhood of a point `q` of type `(α, 1)` whose boundary has one point in its `(α - 1)`-th
@@ -305,51 +306,48 @@ theorem theorem_III_remark_type2 (hX : IsCurve X) {α : Ordinal.{u}}
 
 /-! ### The remark as printed -/
 
-/-- (`III:remark-type2-literal`, p. 115) The remark as printed: at a point `p` of type `(α, n)` of
-a curve, `α` isolated below `ω₁`, there are no arbitrarily small open neighbourhoods whose frontiers
+/-- (`III:remark-type2-literal`, p. 115) The remark as printed, for the points of type `(α, n)`: at
+such a point `p` of a curve there are no arbitrarily small open neighbourhoods whose frontiers
 contain fewer than `n` points of a type `≧ (α, 2)`, that is, points of genus `> α` or of type
 `(α, m)` with `m ≥ 2`. -/
-def RemarkType2Literal : Prop :=
-  ∀ (X : Type) [MetricSpace X], IsCurve X → ∀ α : Ordinal.{0}, (∃ β : Ordinal.{0}, α = β + 1) →
-    α < ω₁ → ∀ (p : X) (n : ℕ), HasType p α n →
-      ¬ ∀ U ∈ 𝓝 p, ∃ V, IsOpen V ∧ p ∈ V ∧ V ⊆ U ∧
-        (frontier V ∩ {q : X | (α : WithTop Ordinal.{0}) < genus q ∨
-          ∃ m : ℕ∞, 2 ≤ m ∧ HasType q α m}).encard < n
+def RemarkType2Literal (α : Ordinal.{0}) (n : ℕ) : Prop :=
+  ∀ (X : Type) [MetricSpace X], IsCurve X → ∀ p : X, HasType p α n →
+    ¬ ∀ U ∈ 𝓝 p, ∃ V, IsOpen V ∧ p ∈ V ∧ V ⊆ U ∧
+      (frontier V ∩ {q : X | (α : WithTop Ordinal.{0}) < genus q ∨
+        ∃ m : ℕ∞, 2 ≤ m ∧ HasType q α m}).encard < n
 
-/-- (`III:remark-type2-literal`, p. 115) The remark as printed is false, for `(α, n) = (2, 1)`: a
-curve has a point of type `(2, 1)` with arbitrarily small neighbourhoods whose frontiers contain no
-point of a type `≧ (2, 2)` (`TypeExample.exists_curve`). -/
-theorem not_remarkType2Literal : ¬ RemarkType2Literal := by
+/-- (`III:remark-type2-literal`, p. 115) The remark as printed is false for every type `(α, n)` with
+`α ≥ 2` isolated below `ω₁` and `n ≥ 1`: a curve has a point of type `(α, n)` with arbitrarily small
+neighbourhoods whose frontiers contain no point of a type `≧ (α, 2)` (`TypeExample.exists_curve`).
+-/
+theorem not_remarkType2Literal {α : Ordinal.{0}} (hiso : ∃ β : Ordinal.{0}, α = β + 1)
+    (hα : α < ω₁) (h1 : α ≠ 1) {n : ℕ} (hn : 1 ≤ n) : ¬ RemarkType2Literal α n := by
   intro h
-  obtain ⟨X, _, hX, p, hp1, hp, hV⟩ := TypeExample.exists_curve
-  have hα : (1 + 1 : Ordinal.{0}) < ω₁ := by
-    have : (1 + 1 : Ordinal.{0}) = ((2 : ℕ) : Ordinal.{0}) := by norm_num
-    rw [this]
-    exact (natCast_lt_omega0 2).trans omega0_lt_omega_one
-  have htype : HasType p (1 + 1 : Ordinal.{0}) (1 : ℕ) := by
-    refine ⟨le_antisymm ((genus_le_coe_iff p _).2 hp.genusLE_add_one)
-      (not_lt.1 fun hlt => hp1 (genusLE_of_genus_lt hlt)), 1, rfl, fun m => ⟨fun hm => ?_,
-        fun hm => hp.mono (by exact_mod_cast hm)⟩⟩
-    by_contra hm1
-    have hm0 : m = 0 := by
-      have : ¬ (1 ≤ m) := fun h => hm1 (by exact_mod_cast h)
-      omega
-    subst hm0
-    refine hp1 fun U hU => ?_
-    obtain ⟨V, hVo, hpV, hVU, hb⟩ := hm U hU
-    exact ⟨V, hVo, hpV, hVU, by simpa using hb⟩
-  refine h X hX (1 + 1) ⟨1, rfl⟩ hα p 1 htype fun U hU => ?_
+  obtain ⟨β, rfl⟩ := hiso
+  have hβ1 : 1 ≤ β := Order.one_le_iff_pos.2 (pos_iff_ne_zero.2 fun h => h1 (by rw [h, zero_add]))
+  obtain ⟨X, _, hX, p, hp, hV⟩ :=
+    TypeExample.exists_curve hβ1 ((Order.lt_add_one_iff.2 le_rfl).trans hα) hn
+  refine h X hX p hp fun U hU => ?_
   obtain ⟨V, hVo, hpV, hVU, hq⟩ := hV U hU
   refine ⟨V, hVo, hpV, hVU, ?_⟩
-  have hempty : frontier V ∩ {q : X | ((1 + 1 : Ordinal.{0}) : WithTop Ordinal.{0}) < genus q ∨
-      ∃ m : ℕ∞, 2 ≤ m ∧ HasType q (1 + 1) m} = ∅ := by
+  have hempty : frontier V ∩ {q : X | ((β + 1 : Ordinal.{0}) : WithTop Ordinal.{0}) < genus q ∨
+      ∃ m : ℕ∞, 2 ≤ m ∧ HasType q (β + 1) m} = ∅ := by
     refine eq_empty_iff_forall_notMem.2 ?_
-    rintro q ⟨hqV, hlt | ⟨m, hm, -, β, hβ, hmβ⟩⟩
+    rintro q ⟨hqV, hlt | ⟨m, hm, -, γ, hγ, hmγ⟩⟩
     · exact (coe_lt_genus_iff q _).1 hlt (hq q hqV).genusLE_add_one
-    · obtain rfl : 1 = β := Order.succ_injective (by simpa [Order.succ_eq_add_one] using hβ)
-      have h21 := hm.trans ((hmβ 1).1 (hq q hqV))
-      exact absurd h21 (by norm_num)
+    · obtain rfl : β = γ := Order.succ_injective (by simpa [Order.succ_eq_add_one] using hγ)
+      exact absurd (hm.trans ((hmγ 1).1 (hq q hqV))) (by norm_num)
   rw [hempty, encard_empty]
-  exact_mod_cast one_pos
+  exact_mod_cast hn
+
+/-- (`III:remark-type2-literal`, p. 115) The remark as printed holds for the points of type
+`(α, n)`, `n ≥ 1`, exactly when `α = 1`. -/
+theorem remarkType2Literal_iff {α : Ordinal.{0}} (hiso : ∃ β : Ordinal.{0}, α = β + 1)
+    (hα : α < ω₁) {n : ℕ} (hn : 1 ≤ n) : RemarkType2Literal α n ↔ α = 1 := by
+  refine ⟨fun h => by_contra fun h1 => not_remarkType2Literal hiso hα h1 hn h, ?_⟩
+  intro h1 X _ hX p hp hsmall
+  refine theorem_III_remark_type2 hX hiso hα hp fun U hU => ?_
+  obtain ⟨V, hV, hpV, hVU, hlt⟩ := hsmall U hU
+  exact ⟨V, hV, hpV, hVU, Or.inl h1, hlt⟩
 
 end Menger1927

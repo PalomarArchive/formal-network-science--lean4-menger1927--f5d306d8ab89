@@ -355,6 +355,7 @@ meta def paperResults : List (String × Name) :=
    ("III:remark-type2", ``Menger1927.theorem_III_remark_type2),
    ("III:remark-type2-literal", ``Menger1927.RemarkType2Literal),
    ("III:remark-type2-literal", ``Menger1927.not_remarkType2Literal),
+   ("III:remark-type2-literal", ``Menger1927.remarkType2Literal_iff),
    ("III:remark-type2-literal", ``Menger1927.TypeExample.exists_curve)]
 
 /-- The theorems that Palomar's comparator checks (`theorem_names` of
