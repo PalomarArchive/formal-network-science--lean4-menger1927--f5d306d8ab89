@@ -20,9 +20,9 @@ Summe eines Semikontinuums bestehend aus abzählbar vielen Bögen und einer null
 * `theorem_II_semicontinuum` (`II:semicontinuum`): the locally connected semiregular curves.
 * `semicontinuum_of_isRegularCurve` (`II:semicontinuum-regular`): the regular curves, for which the
   paper sketches a proof. Its steps, for a system of continua as on p. 102 (`MengerSystem`): the
-  arcs between the boundary points of each continuum (`MengerSystem.exists_countable_arcs`), their sum is a
-  semicontinuum (`MengerSystem.isSemicontinuum_sUnion`), and its complement is zero-dimensional
-  (`MengerSystem.zeroDimensionalSpace_compl_sUnion`).
+  arcs between the boundary points of each continuum (`MengerSystem.exists_countable_arcs`), their
+  sum is a semicontinuum (`MengerSystem.isSemicontinuum_sUnion`), and its complement is
+  zero-dimensional (`MengerSystem.zeroDimensionalSpace_compl_sUnion`).
 
 The decomposition is read as: a countable family of arcs whose union is a semicontinuum, and whose
 complement has dimension at most `0`. "Nulldimensional" is read as dimension at most `0`, the
@@ -331,8 +331,8 @@ Bögen ist ein Semikontinuum mit nulldimensionalem Komplement": every regular cu
 semicontinuum made of countably many arcs and of a set of dimension at most `0`.
 
 The proof is the paper's: the system of continua of p. 102 (`exists_mengerSystem`), the arcs between
-the boundary points of its continua (`MengerSystem.exists_countable_arcs`), and the two properties of their
-sum, for which the paper gives no argument (`MengerSystem.isSemicontinuum_sUnion`,
+the boundary points of its continua (`MengerSystem.exists_countable_arcs`), and the two properties
+of their sum, for which the paper gives no argument (`MengerSystem.isSemicontinuum_sUnion`,
 `MengerSystem.zeroDimensionalSpace_compl_sUnion`). A one-point space, which `IsRegularCurve` allows,
 has no arcs and is zero-dimensional. -/
 theorem semicontinuum_of_isRegularCurve {X : Type*} [MetricSpace X] (hX : IsRegularCurve X) :
