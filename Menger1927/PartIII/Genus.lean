@@ -36,6 +36,8 @@ small closed neighbourhoods whose pairwise intersections have empty `α`-th deri
 ## References
 
 * K. Menger, *Zur allgemeinen Kurventheorie*, Fund. Math. 10 (1927), 96-115, pp. 112-114.
+* K. Menger, *Bericht über die Dimensionstheorie*, Jahresbericht der Deutschen
+  Mathematiker-Vereinigung 35 (1926), p. 129.
 -/
 
 @[expose] public section
@@ -100,8 +102,9 @@ is not a limit ordinal (`III:cantor` for compact sets).
 
 The scan has "der ersten nicht-leeren Ableitung"; the first nonempty derived set is the boundary
 itself, of order `0`, so the clause is read as the first *empty* derived set, the one that
-`III:cantor` concerns. The frontier is compact, so Cantor's theorem applies in its form for compact
-sets (`III:cantor-compact`). -/
+`III:cantor` concerns, and that Menger names in his *Bericht über die Dimensionstheorie* (1926),
+p. 129: "die erste leere Ableitung einer kompakten Menge". The frontier is compact, so Cantor's
+theorem applies in its form for compact sets (`III:cantor-compact`). -/
 theorem theorem_III_boundary_rank (hX : IsCurve X) {U : Set X} (hU : IsOpen U)
     (hc : (frontier U).Countable) :
     ∃ α : Ordinal.{u}, α < ω₁ ∧ IsLeast {β | transfiniteDerivedSet (frontier U) β = ∅} α ∧
@@ -115,7 +118,13 @@ theorem theorem_III_boundary_rank (hX : IsCurve X) {U : Set X} (hU : IsOpen U)
 Punkte sind ihrem Typus nach mit einander vergleichbar": the types `(α, n)`, `α` isolated below
 `ω₁` and `1 ≤ n ≤ ω`, are `ℵ₁` in number, and any two of them are comparable in the lexicographic
 order. The type `(β + 1, n)` is given by the pair of `β < ω₁`, for which there are `ℵ₁` choices,
-and of `1 ≤ n ≤ ω`, for which there are `ℵ₀`. -/
+and of `1 ≤ n ≤ ω`, for which there are `ℵ₀`.
+
+The footnote compares p. 129 of the *Bericht über die Dimensionstheorie* (1926), where Menger counts
+"`ℵ₁` Typen von Punkten der Ordnung `ℵ₀`". A semiregular point of isolated genus has exactly one of
+these types (`theorem_III_type_unique`). A point of limit genus has none: the paper only remarks
+that a type could be defined for such points ("Man könnte auch für solche Punkte ein Typus
+definieren"). -/
 theorem theorem_III_types :
     #(typeSet.{u}) = ℵ₁ ∧ ∀ s ∈ typeSet.{u}, ∀ t ∈ typeSet.{u}, s ≤ t ∨ t ≤ s := by
   refine ⟨?_, fun s _ t _ => le_total s t⟩
