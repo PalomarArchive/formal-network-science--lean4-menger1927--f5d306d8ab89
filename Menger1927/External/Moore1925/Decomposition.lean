@@ -16,6 +16,8 @@ beschränkten Kontinua ist mit der Ebene homöomorph."
   that identifies the points of each member), with the quotient topology.
 * `DecompositionSpace.isClosedMap_mk`: the projection onto the decomposition space of an upper
   semicontinuous partition is a closed map.
+* `IsUpperSemicontinuous.image_homeomorph` and `DecompositionSpace.congr`: a homeomorphism carries
+  an upper semicontinuous collection to one with a homeomorphic decomposition space.
 * `nonempty_decompositionSpace_homeomorph_plane`: Moore's theorem (Theorem 22, p. 425).
 
 Moore defines upper semicontinuity with distances (p. 416): "A collection of continua is said to be
@@ -116,6 +118,27 @@ theorem DecompositionSpace.isClosedMap_mk {𝒟 : Set (Set X)} (h_cover : ⋃₀
   rintro z hzV ⟨y, hyF, hyz⟩
   obtain ⟨E, hE, hyE, hzE⟩ := (mk_eq_mk_iff h_cover h_disjoint).1 hyz
   exact hVF E hE ⟨z, hzE, hzV⟩ hyE hyF
+
+/-- A homeomorphism carries an upper semicontinuous collection to an upper semicontinuous
+collection. -/
+theorem IsUpperSemicontinuous.image_homeomorph {Y : Type*} [TopologicalSpace Y]
+    {𝒟 : Set (Set X)} (h : IsUpperSemicontinuous 𝒟) (e : X ≃ₜ Y) :
+    IsUpperSemicontinuous ((fun D => e '' D) '' 𝒟) := by
+  rintro _ ⟨D, hD, rfl⟩ U hU hDU
+  obtain ⟨V, hV, hDV, hVU⟩ := h D hD (e ⁻¹' U) (hU.preimage e.continuous) (image_subset_iff.1 hDU)
+  refine ⟨e '' V, e.isOpenMap V hV, image_mono hDV, ?_⟩
+  rintro _ ⟨E, hE, rfl⟩ ⟨_, ⟨x, hxE, rfl⟩, hxV⟩
+  exact image_subset_iff.2 (hVU E hE ⟨x, hxE, e.injective.mem_set_image.1 hxV⟩)
+
+/-- A homeomorphism carries a collection to one with a homeomorphic decomposition space. -/
+def DecompositionSpace.congr {Y : Type*} [TopologicalSpace Y] (e : X ≃ₜ Y) (𝒟 : Set (Set X)) :
+    DecompositionSpace 𝒟 ≃ₜ DecompositionSpace ((fun D => e '' D) '' 𝒟) where
+  toEquiv := Quot.congr e.toEquiv fun x y => by
+    refine ⟨fun ⟨D, hD, hx, hy⟩ => ⟨_, ⟨D, hD, rfl⟩, ⟨x, hx, rfl⟩, y, hy, rfl⟩, ?_⟩
+    rintro ⟨_, ⟨D, hD, rfl⟩, hx, hy⟩
+    exact ⟨D, hD, e.injective.mem_set_image.1 hx, e.injective.mem_set_image.1 hy⟩
+  continuous_toFun := continuous_quot_lift _ (continuous_quot_mk.comp e.continuous)
+  continuous_invFun := continuous_quot_lift _ (continuous_quot_mk.comp e.symm.continuous)
 
 /-- **Theorem** (`II:moore`, p. 107; Moore 1925, Theorem 22, p. 425). An upper semicontinuous
 collection `𝒟` of pairwise disjoint bounded continua that covers the plane, none of which separates
