@@ -289,7 +289,7 @@ theorem isConnected_sUnion_squares (n : ℕ) : IsConnected (⋃₀ squares n) �
 
 /-- The carpet is connected. -/
 theorem isConnected_carpet : IsConnected carpet :=
-  isConnected_iInter_of_directed
+  IsConnected.iInter_of_directed
     (antitone_nat_of_succ_le fun n => sUnion_squares_succ_subset (n + 1)).directed_ge
     (fun n => isCompact_sUnion_squares (n + 1)) fun n => (isConnected_sUnion_squares (n + 1)).1
 
