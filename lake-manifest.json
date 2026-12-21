@@ -3,6 +3,13 @@
  "packages":
  [{"type": "path",
    "scope": "",
+   "name": "DimensionTheory",
+   "manifestFile": "lake-manifest.json",
+   "inherited": false,
+   "dir": "../../../../lean4-dimension-theory",
+   "configFile": "lakefile.toml"},
+  {"type": "path",
+   "scope": "",
    "name": "ContinuumTheory",
    "manifestFile": "lake-manifest.json",
    "inherited": false,

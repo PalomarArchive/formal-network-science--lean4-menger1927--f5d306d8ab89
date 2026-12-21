@@ -28,6 +28,13 @@ rev = "bcc2da4c0138577a195f6de7bec7565548db13ad"
 name = "ContinuumTheory"
 path = "../../../../lean4-continuum-theory"
 
+# The dimension theory the paper's proofs use: covering dimension, the dimension of Euclidean space,
+# Nöbeling's embedding theorem and the universality of the Menger sponge. Required like the package
+# above.
+[[require]]
+name = "DimensionTheory"
+path = "../../../../lean4-dimension-theory"
+
 [[require]]
 name = "mathlib"
 scope = "leanprover-community"
