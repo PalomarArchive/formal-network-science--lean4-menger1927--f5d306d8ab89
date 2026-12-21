@@ -159,13 +159,13 @@ continuum of step `k`, far from `p` and `q`, contain `s`, the four arcs and the 
 contains the two arcs from `p` to `q`, only `{p}` and `{q}` do so there, and `C_k(s)` is in neither
 `C_{k-1}(p)` nor `C_{k-1}(q)`.
 
-So `S` ranges here over all sets of fewer than `n` points of `K` whose `C_k(S)` separates `P` and
-`Q` in `K`. For every `k` there are finitely many sets `C_k(S)`, unions of continua of step `k`,
-and `C_{k+1}(S)` lies in `C_k(S)`, which separates `P` and `Q` as well. "Es existiert daher eine
-Folge von ineinandergeschachtelten Mengen", by Kőnig's lemma, "deren jede `P` und `Q` trennt und
-deren Durchschnitt aus höchstens `n - 1` Punkten besteht": two of `n` points of the intersection
-would be in one set `C_k(s)` for every `k`, and its diameter is at most `2 d_k`. By Satz γ the
-intersection separates `P` and `Q`. -/
+Departure from the paper: `S` ranges here over all sets of fewer than `n` points of `K` whose
+`C_k(S)` separates `P` and `Q` in `K`. For every `k` there are finitely many sets `C_k(S)`, unions
+of continua of step `k`, and `C_{k+1}(S)` lies in `C_k(S)`, which separates `P` and `Q` as well. "Es
+existiert daher eine Folge von ineinandergeschachtelten Mengen", by Kőnig's lemma, "deren jede `P`
+und `Q` trennt und deren Durchschnitt aus höchstens `n - 1` Punkten besteht": two of `n` points of
+the intersection would be in one set `C_k(s)` for every `k`, and its diameter is at most `2 d_k`. By
+Satz γ the intersection separates `P` and `Q`. -/
 theorem exists_separating_of_finite_connectedComponents [CompactSpace X]
     (hreg : ∀ x : X, IsRegularPoint x) (hcomp : Finite (ConnectedComponents X)) {P Q : Set X}
     (hP : P.Finite) (hQ : Q.Finite) (hPQ : Disjoint P Q) {n : ℕ}
@@ -258,10 +258,10 @@ A regular one-dimensional space is one all of whose points are regular (p. 99).
 
 Menger's proof (pp. 104-105) starts from a space with finitely many components ("Es sei `K` eine
 regulär-eindimensionale Menge mit endlich vielen Komponenten"), which the system of continua and
-Satz γ need, while the statement has no such hypothesis. The proof reduces to that case:
-the union `Y` of the finitely many components of `K` meeting `P ∪ Q` is compact, all its points are
-regular, and it has finitely many components; arcs in `Y` are arcs in `K`; and a finite set of
-regular points separating `P` and `Q` in `Y` separates them in `K`
+Satz γ need, while the statement has no such hypothesis. Departure from the paper: the proof first
+reduces to that case. The union `Y` of the finitely many components of `K` meeting `P ∪ Q` is
+compact, all its points are regular, and it has finitely many components; arcs in `Y` are arcs in
+`K`; and a finite set of regular points separating `P` and `Q` in `Y` separates them in `K`
 (`SeparatesIn.univ_of_unionComponents`). That last step uses the regularity of the separating
 points, since the other components of `K` may accumulate on `Y`. In `Y` the argument is Menger's
 (`exists_separating_of_finite_connectedComponents`), where the sets `S` whose `C_k(S)` form the

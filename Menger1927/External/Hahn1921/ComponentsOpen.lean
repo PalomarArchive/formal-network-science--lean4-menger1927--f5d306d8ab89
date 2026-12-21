@@ -13,8 +13,8 @@ Satz"). Mathlib proves it as `IsOpen.connectedComponentIn`.
 
 namespace External.Hahn1921
 
-/-- (`ext:hahn1921-components-open`, Hahn 1921) In a locally connected space, every component of an open set is open. Proved by
-Mathlib's `IsOpen.connectedComponentIn`. -/
+/-- (`ext:hahn1921-components-open`, Hahn 1921) In a locally connected space, every component of an
+open set is open. Proved by Mathlib's `IsOpen.connectedComponentIn`. -/
 theorem isOpen_connectedComponentIn {X : Type*} [TopologicalSpace X] [LocallyConnectedSpace X]
     {O : Set X} (hO : IsOpen O) (x : X) : IsOpen (connectedComponentIn O x) :=
   hO.connectedComponentIn

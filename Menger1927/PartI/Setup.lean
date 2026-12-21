@@ -22,9 +22,9 @@ namespace Menger1927
 
 variable {X : Type*} [MetricSpace X]
 
-/-- (`I:at-most-n`, pp. 97-98) "Mehr als `n` im Punkte `p` endende und sonst fremde Teilbögen von `K`
-existieren, falls `p` von `n`-ter Ordnung ist, sicher nicht": at a point of order `n` there is no
-leg of `n + 1` arcs. The statement holds in every metric space, the curve `K` of the paper
+/-- (`I:at-most-n`, pp. 97-98) "Mehr als `n` im Punkte `p` endende und sonst fremde Teilbögen von
+`K` existieren, falls `p` von `n`-ter Ordnung ist, sicher nicht": at a point of order `n` there is
+no leg of `n + 1` arcs. The statement holds in every metric space, the curve `K` of the paper
 included. Menger gives no argument: `p` has a neighbourhood that misses the other ends of the arcs
 and whose frontier has at most `n` points, and each arc contains one of them, different from those
 of the other arcs. -/
@@ -48,8 +48,8 @@ structure IsMengerSequence (p : X) (U : ℕ → Set X) (n : ℕ → ℕ) : Prop 
 def annulus (U : ℕ → Set X) (k : ℕ) : Set X :=
   closure (U k) \ U (k + 1)
 
-/-- Inside a neighbourhood `W` of a regular point `p`, an open neighbourhood of `p` whose frontier is
-finite and has the fewest points among the frontiers of the open neighbourhoods of `p` inside
+/-- Inside a neighbourhood `W` of a regular point `p`, an open neighbourhood of `p` whose frontier
+is finite and has the fewest points among the frontiers of the open neighbourhoods of `p` inside
 `W`. -/
 theorem exists_min_frontier {p : X} (hp : IsRegularPoint p) {W : Set X} (hW : W ∈ 𝓝 p) :
     ∃ V, IsOpen V ∧ p ∈ V ∧ V ⊆ W ∧ (frontier V).Finite ∧
@@ -93,8 +93,10 @@ noncomputable def stepSeq {p : X} (hp : IsRegularPoint p) : ℕ → {U : Set X /
       (exists_step hp isOpen_univ (mem_univ p) 0).choose_spec.choose_spec.2.2.2.1,
       (exists_step hp isOpen_univ (mem_univ p) 0).choose_spec.choose_spec.2.2.2.2.1⟩
   | k + 1 => ⟨(exists_step hp (stepSeq hp k).2.1 (stepSeq hp k).2.2 (k + 1)).choose_spec.choose,
-      (exists_step hp (stepSeq hp k).2.1 (stepSeq hp k).2.2 (k + 1)).choose_spec.choose_spec.2.2.2.1,
-      (exists_step hp (stepSeq hp k).2.1 (stepSeq hp k).2.2 (k + 1)).choose_spec.choose_spec.2.2.2.2.1⟩
+      (exists_step hp (stepSeq hp k).2.1 (stepSeq hp k).2.2
+        (k + 1)).choose_spec.choose_spec.2.2.2.1,
+      (exists_step hp (stepSeq hp k).2.1 (stepSeq hp k).2.2
+        (k + 1)).choose_spec.choose_spec.2.2.2.2.1⟩
 
 /-- The properties of `stepSeq`: each `U k` lies in a neighbourhood `W k` of `p` inside the ball of
 radius `1 / (k + 1)`, the closure of `W (k + 1)` lies in `U k`, the frontier of `U k` is finite and
@@ -175,7 +177,8 @@ which follows from `IsMengerSequence.eventually_eq_of_hasOrder` by dropping the 
 (`IsMengerSequence.monotone_and_tendsto`). -/
 theorem exists_isMengerSequence (hX : IsRegularCurve X) (p : X) :
     ∃ (U : ℕ → Set X) (n : ℕ → ℕ), IsMengerSequence p U n ∧
-      (∀ m, HasOrder p m → ∀ k, n k = m) ∧ (HasOrderOmega p → Monotone n ∧ Tendsto n atTop atTop) := by
+      (∀ m, HasOrder p m → ∀ k, n k = m) ∧
+        (HasOrderOmega p → Monotone n ∧ Tendsto n atTop atTop) := by
   classical
   have hp : IsRegularPoint p := hX.2 p
   set U : ℕ → Set X := fun k => (stepSeq hp k).1 with hUdef

@@ -426,17 +426,17 @@ theorem IsNConnectedBetween.deleteEdges_of_mem_right {G : SimpleGraph V} {P Q : 
     exact hw y (hsub hy)
 
 /-- Menger's vertex `s` (`delta:s`): "Offenbar enthält dann `K'` ein punktförmiges Stück `s`,
-welches in der Menge `P + Q` nicht enthalten ist". An irreducible graph with more than `n` edges
-has a vertex outside `P ∪ Q` with an edge. Menger writes "offenbar" and gives no argument; the
-case he leaves unproved is the bipartite case, which Kőnig proved
-(`SimpleGraph.exists_disjoint_edges_of_forall_card_lt`). If every edge had both ends in
-`P ∪ Q`, an edge with both ends in `P` could be deleted, since a walk from `P` to `Q` can start
-at its last vertex in `P` (`IsNConnectedBetween.deleteEdges_of_mem_right`, with `P` and `Q`
-exchanged), so every edge at a vertex of `P` would end in `Q`. Every set of fewer than `n`
-vertices would then miss an edge from `P` to `Q`, the first edge of a walk from `P` to `Q` that
-avoids it, and Kőnig's theorem would give `n` disjoint edges joining `P` and `Q`. Another edge
-exists, and its deletion leaves these `n` disjoint paths, so that the graph without it is still
-`n`-connected, against irreducibility. -/
+welches in der Menge `P + Q` nicht enthalten ist". An irreducible graph with more than `n` edges has
+a vertex outside `P ∪ Q` with an edge. Menger writes "offenbar" and gives no argument; the case he
+leaves unproved is the bipartite case. Departure from the paper: this case is proved by Kőnig's
+theorem (`SimpleGraph.exists_disjoint_edges_of_forall_card_lt`). If every edge had both ends in `P ∪
+Q`, an edge with both ends in `P` could be deleted, since a walk from `P` to `Q` can start at its
+last vertex in `P` (`IsNConnectedBetween.deleteEdges_of_mem_right`, with `P` and `Q` exchanged), so
+every edge at a vertex of `P` would end in `Q`. Every set of fewer than `n` vertices would then miss
+an edge from `P` to `Q`, the first edge of a walk from `P` to `Q` that avoids it, and Kőnig's
+theorem would give `n` disjoint edges joining `P` and `Q`. Another edge exists, and its deletion
+leaves these `n` disjoint paths, so that the graph without it is still `n`-connected, against
+irreducibility. -/
 theorem exists_vertex_not_mem (G : SimpleGraph V) [DecidableRel G.Adj] {P Q : Finset V}
     (hPQ : Disjoint P Q) {n : ℕ} (h : IsNConnectedBetween G P Q n)
     (hirr : ∀ e ∈ G.edgeSet, ¬ IsNConnectedBetween (G.deleteEdges {e}) P Q n)
@@ -602,9 +602,9 @@ them there, then `T₁ ∪ (S ∩ P)` would separate `P` and `Q` in `G`: the wal
 that avoids it has a prefix up to its first vertex in `S`, which is a walk of the side graph from
 `P \ S` to `S \ P` that avoids `T₁`. Stated for a side `K` of `S` that contains `A \ S` and is
 closed under the edges that lead out of `S`, so that it applies to both sides. Menger applies the
-induction to "`K_1` between `P - S.P` and `S - S.P`"; the graph here leaves out the edges at the
-vertices of `S ∩ P`, which is needed so that the paths of the two sides meet only in `S`
-(`sideGraph`). -/
+induction to "`K_1` between `P - S.P` and `S - S.P`". Departure from the paper: the graph here
+leaves out the edges at the vertices of `S ∩ P`, which is needed so that the paths of the two sides
+meet only in `S` (`sideGraph`). -/
 theorem sideGraph_isNConnectedBetween {G : SimpleGraph V} {A B S : Finset V} {K : Set V} {n : ℕ}
     (h : IsNConnectedBetween G A B n) (hS : GraphSeparates G S A B)
     (hKcl : ∀ a c, a ∈ K → G.Adj a c → c ∉ S → c ∈ K) (hAK : ∀ a ∈ A, a ∉ S → a ∈ K) :
@@ -829,8 +829,8 @@ theorem hasDisjointPaths_of_sides {G : SimpleGraph V} {P Q S : Finset V} {K₁ K
 omit [Fintype V] in
 /-- Menger's inductive step (p. 102): a graph that is `n`-connected between disjoint `P` and `Q`,
 with a set `S` of `n` vertices that separates `P` and `Q` and contains a vertex `s` outside `P ∪ Q`,
-has `n` disjoint paths joining `P` and `Q` when every graph with fewer edges satisfies Satz δ. The sides `K₁`
-(`reachSide`) and `K₂` (`otherSide`) of `S` give the side graphs, each with fewer edges
+has `n` disjoint paths joining `P` and `Q` when every graph with fewer edges satisfies Satz δ. The
+sides `K₁` (`reachSide`) and `K₂` (`otherSide`) of `S` give the side graphs, each with fewer edges
 (`sideGraph_lt`) and connectivity (`sideGraph_isNConnectedBetween`); the induction gives their
 paths, which combine (`hasDisjointPaths_of_sides`). -/
 theorem hasDisjointPaths_of_separating {G : SimpleGraph V} {P Q S : Finset V}

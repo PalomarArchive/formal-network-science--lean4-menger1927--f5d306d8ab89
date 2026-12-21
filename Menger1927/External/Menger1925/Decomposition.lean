@@ -141,8 +141,9 @@ theorem locallyConnectedSpace_of_isRegularCurve {X : Type*} [MetricSpace X]
 /-- (`ext:menger1925-decomposition-nontrivial`, Menger 1925, *Kurven*, Satz XX, p. 300, first half,
 with Menger's continua of more than one point) A regular curve with more than one point is, for
 every `ε > 0`, the union of finitely many continua with more than one point, of diameter less than
-`ε`, any two of which have a finite intersection. The one-point pieces of `exists_finite_decomposition` are dropped: a point lying in
-one-point pieces only would be isolated, which a connected space with two points has not. -/
+`ε`, any two of which have a finite intersection. The one-point pieces of
+`exists_finite_decomposition` are dropped: a point lying in one-point pieces only would be isolated,
+which a connected space with two points has not. -/
 theorem exists_finite_decomposition_of_nontrivial {X : Type*} [MetricSpace X]
     (hX : IsRegularCurve X) [Nontrivial X] {ε : ℝ} (hε : 0 < ε) :
     ∃ (m : ℕ) (C : Fin m → Set X), (∀ i, IsCompact (C i) ∧ IsConnected (C i) ∧ (C i).Nontrivial ∧
@@ -173,7 +174,8 @@ theorem exists_finite_decomposition_of_nontrivial {X : Type*} [MetricSpace X]
       exact (isClosed_iUnion_of_finite fun i =>
         isClosed_iUnion_of_finite fun _ => (hC i).1.isClosed).isOpen_compl
     obtain ⟨y, hy⟩ := exists_ne x
-    have := (isClopen_iff.1 ⟨isClosed_singleton, hopen⟩).resolve_left (singleton_nonempty x).ne_empty
+    have := (isClopen_iff.1 ⟨isClosed_singleton, hopen⟩).resolve_left
+      (singleton_nonempty x).ne_empty
     exact hy (by simpa using (this ▸ mem_univ y : y ∈ ({x} : Set X)))
   -- Index the pieces with more than one point by `Fin m'`.
   set ι := {i : Fin m // (C i).Nontrivial}

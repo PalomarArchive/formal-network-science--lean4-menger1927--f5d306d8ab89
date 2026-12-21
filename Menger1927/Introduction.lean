@@ -67,7 +67,8 @@ theorem intro_one_dim (X : Type*) [MetricSpace X] [CompactSpace X] [ConnectedSpa
   · rintro ⟨-, -, hcurve⟩
     have hle : HasSmallInductiveDimensionLE X 1 := by
       refine .succ 1 {V | IsOpen V ∧ IsTotallyDisconnected (frontier V)} ?_ ?_
-      · refine TopologicalSpace.isTopologicalBasis_of_isOpen_of_nhds (fun V hV => hV.1) fun x U hxU hU => ?_
+      · refine TopologicalSpace.isTopologicalBasis_of_isOpen_of_nhds (fun V hV => hV.1)
+          fun x U hxU hU => ?_
         obtain ⟨V, hVo, hxV, hVU, hV⟩ := hcurve x U (hU.mem_nhds hxU)
         exact ⟨V, ⟨hVo, hV⟩, hxV, hVU⟩
       · rintro V ⟨-, hV⟩

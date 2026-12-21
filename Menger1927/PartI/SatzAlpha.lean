@@ -44,10 +44,10 @@ theorem isCompact_annulus [CompactSpace X] (U : ℕ → Set X) (hU : ∀ k, IsOp
     IsCompact (annulus U k) :=
   (isClosed_annulus U hU k).isCompact
 
-/-- (`I:Rk-regular`, p. 99) "... ein regulär eindimensionaler (d. h. nur reguläre Punkte enthaltender)
-... Raum": every point of `R_k` is regular in `R_k`. Menger gives no argument; the trace on `R_k`
-of a small open neighbourhood with finite frontier in `R` has its frontier in `R_k` inside that
-finite frontier. -/
+/-- (`I:Rk-regular`, p. 99) "... ein regulär eindimensionaler (d. h. nur reguläre Punkte
+enthaltender) ... Raum": every point of `R_k` is regular in `R_k`. Menger gives no argument; the
+trace on `R_k` of a small open neighbourhood with finite frontier in `R` has its frontier in `R_k`
+inside that finite frontier. -/
 theorem annulus_isRegularPoint (hX : IsRegularCurve X) (U : ℕ → Set X) (k : ℕ) :
     ∀ x : annulus U k, IsRegularPoint x :=
   fun x => (hX.2 x).subtype
@@ -135,15 +135,16 @@ private theorem image_val_connectedComponentIn {Y : Type*} [TopologicalSpace Y] 
     rintro ⟨w, hw, hwy⟩
     exact hy (Subtype.val_injective hwy ▸ hw)
 
-/-- (`I:Rk-open-comp`, p. 100) "Die Komponenten der Menge `R_k - E` sind wegen des Zusammenhanges
-im kleinen von `R` und der endlichen Komponentenzahl von `R_k` nach einem bekannten Satz in `R_k`
+/-- (`I:Rk-open-comp`, p. 100) "Die Komponenten der Menge `R_k - E` sind wegen des Zusammenhanges im
+kleinen von `R` und der endlichen Komponentenzahl von `R_k` nach einem bekannten Satz in `R_k`
 offen." The known theorem (Hahn's) needs `R_k` to be locally connected, which does not follow from
 the two reasons Menger gives alone: a closed connected subset of a square need not be locally
-connected. It follows because `R` is a regular curve: "Jede reguläre Kurve ist (so wie jede ihrer
-Teilkurven) zusammenhängend im kleinen" (Menger 1925, *Kurven*, Satz XXI, p. 300), and the
-components of `R_k` are subcurves of `R`, or points; each is open in `R_k`, as one of finitely many
-closed components, so `R_k` is locally connected. The statement holds for every closed `E`, the sets `E` of the
-paper, which separate `B_k` and `B_{k+1}`, included. -/
+connected. Departure from the paper: it is derived here from the regularity of the curve `R`: "Jede
+reguläre Kurve ist (so wie jede ihrer Teilkurven) zusammenhängend im kleinen" (Menger 1925,
+*Kurven*, Satz XXI, p. 300), and the components of `R_k` are subcurves of `R`, or points; each is
+open in `R_k`, as one of finitely many closed components, so `R_k` is locally connected. The
+statement holds for every closed `E`, the sets `E` of the paper, which separate `B_k` and `B_{k+1}`,
+included. -/
 theorem isOpen_connectedComponentIn_annulus (hX : IsRegularCurve X) {p : X} {U : ℕ → Set X}
     {n : ℕ → ℕ} (hU : IsMengerSequence p U n) (k : ℕ) {E : Set X} (hE : IsClosed E) (x : X) :
     IsOpen ((↑) ⁻¹' connectedComponentIn (annulus U k \ E) x : Set (annulus U k)) := by

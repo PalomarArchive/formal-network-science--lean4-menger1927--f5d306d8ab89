@@ -245,8 +245,9 @@ private theorem exists_arcs_connectedPieces {K P Q : Set X} (hK : IsOrdinaryCurv
   have hy : ∀ i, ∃ y, y ∈ A i ∧ y ∉ W := by
     intro i
     have harc := (hA i).2.2.2
-    obtain ⟨y, hy⟩ := closure_nonempty_iff.1 ⟨_, harc.isConnected.isPreconnected.subset_closure_sdiff
-      ⟨_, harc.left_mem, _, harc.right_mem, harc.ne⟩ hWfin harc.left_mem⟩
+    obtain ⟨y, hy⟩ := closure_nonempty_iff.1 ⟨_,
+      harc.isConnected.isPreconnected.subset_closure_sdiff
+        ⟨_, harc.left_mem, _, harc.right_mem, harc.ne⟩ hWfin harc.left_mem⟩
     exact ⟨y, hy.1, hy.2⟩
   choose y hyA hyW using hy
   let y' : Fin n → ↥(Γ.space \ W) := fun i => ⟨y i, (hA i).1 (hyA i), hyW i⟩
@@ -289,7 +290,9 @@ private theorem exists_arcs_connectedPieces {K P Q : Set X} (hK : IsOrdinaryCurv
     exact mem_iUnion.2 ⟨⟨Sum.inl e, x, hxe, hxW⟩, hxe, hxW⟩
 
 /-- (`delta:base-ge`, p. 101) "Man zeigt leicht, dass der Grad jedes zwischen zwei Mengen `P` und
-`Q` `n`-punktig zusammenhängenden Raumes `≥ n` ist". Menger gives no argument. Satz δ on the graph
+`Q` `n`-punktig zusammenhängenden Raumes `≥ n` ist". Menger gives no argument. Departure from the
+paper, whose induction uses the claim: the induction runs on graphs, with `card_edgeFinset_ge` for
+this step, and the claim on spaces is derived from its result. Satz δ on the graph
 of `K` gives `n` disjoint arcs joining `P` and `Q` (`exists_disjoint_arcs`); each contains a point
 that is not a point-like piece, and with it the whole connected piece of that point, so that
 distinct arcs give distinct connected pieces; and the connected pieces are finitely many, since the
@@ -302,12 +305,13 @@ theorem n_le_degree {K P Q : Set X} (hK : IsOrdinaryCurve K) (hP : P.Finite) (hQ
   rw [Nat.card_fin] at this
   exact this
 
-/-- (`delta:base-eq`, p. 101) "... und dass jeder zwischen `P` und `Q` `n`-punktig
-zusammenhängende Raum vom Grad `n` aus `n` paarweise fremden Bögen zwischen `P` und `Q` besteht":
-such a space is the union of `n` pairwise disjoint arcs joining `P` and `Q`. Menger gives no
-argument. The `n` disjoint arcs of `n_le_degree` contain distinct connected pieces; when there are
-exactly `n` connected pieces, each lies on one of the arcs, and so does each point of `K`, as a
-limit of points of connected pieces. -/
+/-- (`delta:base-eq`, p. 101) "... und dass jeder zwischen `P` und `Q` `n`-punktig zusammenhängende
+Raum vom Grad `n` aus `n` paarweise fremden Bögen zwischen `P` und `Q` besteht": such a space is the
+union of `n` pairwise disjoint arcs joining `P` and `Q`. Menger gives no argument. Departure from
+the paper as in `n_le_degree`; the step of the induction is `exists_paths_of_card_edgeFinset_eq`.
+The `n` disjoint arcs of `n_le_degree` contain distinct connected pieces; when there are exactly `n`
+connected pieces, each lies on one of the arcs, and so does each point of `K`, as a limit of points
+of connected pieces. -/
 theorem eq_iUnion_arcs_of_degree_eq {K P Q : Set X} (hK : IsOrdinaryCurve K) (hP : P.Finite)
     (hQ : Q.Finite) {n : ℕ} (h : IsNPointConnected K P Q n) (hdeg : degree K P Q = n) :
     ∃ A : Fin n → Set X, (∀ i, ∃ a ∈ P, ∃ b ∈ Q, IsArc (A i) a b) ∧
@@ -344,7 +348,8 @@ graph realized by arcs (`ArcGraph`), which may have isolated vertices: points of
 of an irreducible part needs stay in it as isolated points (for `n = 1`, `P` of two points and `Q`
 of one, and `K` two arcs from the points of `P` to the point of `Q`, every irreducible part is one
 arc and the other point of `P`), so it need not be an ordinary space; Menger's induction runs over
-such spaces. Menger gives no argument. The part taken here is `P ∪ Q` with the `n` disjoint arcs
+such spaces. Menger gives no argument. Departure from the paper as in `n_le_degree`; the step of
+the induction is `exists_irreducible`. The part taken here is `P ∪ Q` with the `n` disjoint arcs
 that Satz δ on the graph of `K` gives (`exists_disjoint_arcs`), each meeting `P ∪ Q` only in its
 ends: it is irreducibly `n`-point connected (`isIrreduciblyNPointConnected_union_iUnion_arcs`). -/
 theorem exists_irreducible_part {K P Q : Set X} (hK : IsOrdinaryCurve K) (hP : P.Finite)
