@@ -614,13 +614,32 @@ theorem exists_isCurve_genus_eq_omega0 :
 ergeben ... Es können beispielsweise zu dem Punkt `p` beliebig kleine Umgebungen existieren, deren
 Begrenzungen leere Ableitungen von endlicher Ordnung besitzen, ohne dass schon beliebig kleine
 Umgebungen existieren würden, so dass eine bestimmte endliche Ableitung aller dieser Begrenzungen
-leer wäre." Some plane curve has a point of genus `ω`, which is what the example describes; the
-curve is that of `exists_isCurve_genus_eq_omega0`. -/
+leer wäre." Some plane curve has a point `p` of genus `ω`; every neighbourhood of `p` contains an
+open neighbourhood whose boundary has an empty derived set of some finite order, and for no finite
+`k` are there arbitrarily small neighbourhoods whose boundaries have empty `k`-th derived sets.
+
+The curve is that of `exists_isCurve_genus_eq_omega0`. The boundaries are compact, so one with an
+empty `ω`-th derived set has an empty derived set of finite order. -/
 theorem theorem_III_limit_genus :
-    ∃ K : Set (ℝ × ℝ), IsCurve K ∧
-      ∃ p : K, genus p = ((ω : Ordinal.{0}) : WithTop Ordinal.{0}) := by
-  obtain ⟨K, hK, p, -, hp, -⟩ := exists_isCurve_genus_eq_omega0
-  exact ⟨K, hK, p, hp⟩
+    ∃ K : Set (ℝ × ℝ), IsCurve K ∧ ∃ p : K,
+      genus p = ((ω : Ordinal.{0}) : WithTop Ordinal.{0}) ∧
+      (∀ U ∈ 𝓝 p, ∃ V, IsOpen V ∧ p ∈ V ∧ V ⊆ U ∧
+        ∃ k : ℕ, transfiniteDerivedSet (frontier V) (k : Ordinal.{0}) = ∅) ∧
+      ∀ k : ℕ, ¬ ∀ U ∈ 𝓝 p, ∃ V, IsOpen V ∧ p ∈ V ∧ V ⊆ U ∧
+        transfiniteDerivedSet (frontier V) (k : Ordinal.{0}) = ∅ := by
+  obtain ⟨K, hK, p, hω, hp, -⟩ := exists_isCurve_genus_eq_omega0
+  have : CompactSpace K := hK.1
+  refine ⟨K, hK, p, hp, fun U hU => ?_, fun k hk => ?_⟩
+  · obtain ⟨V, hV, hpV, hVU, h⟩ := (genus_le_coe_iff p ω).1 hp.le U hU
+    rw [transfiniteDerivedSet_eq_iteratedDerivedSet isClosed_frontier] at h
+    obtain ⟨γ, hγ, h⟩ :=
+      isClosed_frontier.isCompact.exists_lt_iteratedDerivedSet_eq_empty_of_isSuccLimit hω h
+    obtain ⟨k, rfl⟩ := lt_omega0.1 hγ
+    exact ⟨V, hV, hpV, hVU, k,
+      (transfiniteDerivedSet_eq_iteratedDerivedSet isClosed_frontier _).trans h⟩
+  · have h : genus p ≤ ((k : Ordinal.{0}) : WithTop Ordinal.{0}) := (genus_le_coe_iff p _).2 hk
+    rw [hp] at h
+    exact absurd (WithTop.coe_le_coe.1 h) (not_le.2 (natCast_lt_omega0 k))
 
 /-- (`III:limit-isolated`, p. 114, footnote 1) "Punkte, deren Geschlecht eine Grenzzahl ist,
 können, selbst wenn sie die Punkte höchsten Geschlechtes einer gegebenen Kurve sind, isoliert
