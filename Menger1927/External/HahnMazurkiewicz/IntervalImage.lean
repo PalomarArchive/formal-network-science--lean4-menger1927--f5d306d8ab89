@@ -22,7 +22,9 @@ namespace External.HahnMazurkiewicz
 
 /-- **Theorem** (`II:hahn-mazurkiewicz`, p. 111; Hahn 1914, Mazurkiewicz 1920). A compact
 connected metric space is locally connected (*im kleinen zusammenhängend*) if and only if it is a
-continuous image of the unit interval (*stetig durchlaufbar*, `IsIntervalImage`). -/
+continuous image of the unit interval (*stetig durchlaufbar*, `IsIntervalImage`). Proved by
+extending a continuous map of the Cantor set onto the space over the gaps, and conversely by the
+quotient topology. -/
 theorem locallyConnectedSpace_iff_isIntervalImage (X : Type*) [MetricSpace X] [CompactSpace X]
     [ConnectedSpace X] : LocallyConnectedSpace X ↔ IsIntervalImage X :=
   ⟨fun _ => isIntervalImage_of_locallyConnectedSpace, fun h => h.locallyConnectedSpace⟩

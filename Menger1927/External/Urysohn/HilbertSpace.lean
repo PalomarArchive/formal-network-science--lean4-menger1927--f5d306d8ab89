@@ -21,7 +21,8 @@ namespace External.Urysohn
 
 /-- **Theorem** (`II:urysohn`, p. 105; Urysohn). The Hilbert space `ℓ²` is separable, and every
 separable metric space is homeomorphic to a subset of it ("ein separabler Raum, nämlich der
-Hilbertsche Raum, in welchen jeder separable Raum einbettbar ist"). -/
+Hilbertsche Raum, in welchen jeder separable Raum einbettbar ist"). Proved through the Hilbert
+cube. -/
 theorem hilbertSpace_universal :
     TopologicalSpace.SeparableSpace (lp (fun _ : ℕ => ℝ) 2) ∧
       ∀ (Y : Type) [MetricSpace Y] [TopologicalSpace.SeparableSpace Y],

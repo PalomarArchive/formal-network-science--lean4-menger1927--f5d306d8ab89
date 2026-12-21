@@ -15,9 +15,10 @@ The theorem that Menger 1927 cites on p. 105 as "einem Sierpińskischen Satz zuf
 reference: the set of the irrational points of the unit interval is zero-dimensional and contains a
 topological image of every separable zero-dimensional space.
 
-The set is zero-dimensional because the intervals with rational end points have no irrational points
-in their frontiers. It is an uncountable Polish space, so it contains a topological image of the
-Cantor space, in which every separable zero-dimensional metric space embeds
+The set is zero-dimensional because the open intervals whose end points are not in it form a base
+of the line. It is an uncountable Polish space, so it contains a topological image of the Cantor
+space, in which every separable zero-dimensional metric space embeds: a point is sent to the
+sequence that says in which members of a countable clopen base it lies
 (`exists_isEmbedding_of_not_countable` of the package `DimensionTheory`).
 -/
 
@@ -34,7 +35,8 @@ def irrationalsUnitInterval : Set ℝ :=
 /-- **Theorem** (`II:sierpinski-irr`, p. 105; Sierpiński). The set of the irrational points of
 the unit interval is zero-dimensional, and every separable zero-dimensional metric space is
 homeomorphic to a subset of it. Zero-dimensional is small inductive dimension `0`, the empty space
-being `(-1)`-dimensional. -/
+being `(-1)`-dimensional. Proved through the Cantor space, which contains every separable
+zero-dimensional metric space and is contained in every uncountable Polish space. -/
 theorem irrationalsUnitInterval_universal :
     smallInductiveDimension irrationalsUnitInterval = 0 ∧
       ∀ (Y : Type) [MetricSpace Y] [TopologicalSpace.SeparableSpace Y],
