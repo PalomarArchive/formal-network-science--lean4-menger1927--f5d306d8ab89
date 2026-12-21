@@ -4,6 +4,8 @@ public import Menger1927.PartII.Defs
 public import Menger1927.PartII.Trees.Segments
 public import Menger1927.PartII.Trees.UniversalCharacterization
 public import Menger1927.PartII.Trees.UniversalComponents
+public import Menger1927.PartII.Trees.UniversalLiteral
+public import Menger1927.PartII.Trees.UniversalNoOmega
 public import Mathlib.Topology.InductiveDimension.Functions
 
 /-! # Part II (pp. 108-111): universal tree curves
@@ -369,15 +371,51 @@ def TreesIffLiteral (n : ℕ∞) : Prop :=
         ∃ f : Z → Y, IsEmbedding f) ↔
       ∃ B' : Set Y, IsTreeCurve B' ∧ Dense {z : B' | HasOrderENat z n})
 
+/-- The tree `B_ω`: a tree curve whose branch points are of order `ω` and dense. -/
+theorem exists_treeB_omega : ∃ (Y : Type) (_ : MetricSpace Y), IsTreeCurve Y ∧ Nontrivial Y ∧
+    (∀ y : Y, IsBranchPoint y → HasOrderENat y ⊤) ∧ Dense {y : Y | IsBranchPoint y} := by
+  obtain ⟨a, b, hab⟩ := exists_pair_ne ℝ²
+  obtain ⟨x, y, Δ, T, T', t', h, -, -⟩ := exists_isTreeSystem (n := ⊤) le_top hab
+  exact ⟨treeB x y, inferInstance, (treeB_isTreeCurve le_top h).1, h.nontrivial_treeB le_top,
+    (treeB_isTreeCurve le_top h).2, treeB_branchPoints_dense le_top h⟩
+
 /-- (`II:trees-literal`, p. 108) The third part of the theorem of p. 108 as printed is false for
 every `n ≥ 4`, `ω` included: the tree made of tiny `n`-ods attached by tiny arcs at a dense set of
 points of an arc, with every arm and every attaching arc decorated in the same way, recursively, has
 dense points of order `n`, and contains no topological image of `B_n` (see
 `theorem_II_trees_iff`). -/
 theorem not_treesIffLiteral {n : ℕ∞} (hn : 4 ≤ n) : ¬ TreesIffLiteral n := by
-  sorry
+  intro hlit
+  have hn3 : 3 ≤ n := le_trans (by norm_num) hn
+  obtain ⟨Y, _, hY, _, hYω, hYd⟩ := exists_treeB_omega
+  obtain ⟨P, hP, -, hPd, hPB⟩ := exists_dense_not_isEmbedding hY hYd hYω (H := fun _ => n) fun _ => hn3
+  have := hP.isDendrite
+  obtain ⟨hP', e, he⟩ := IsTreeCurve.exists_homeomorph_range hP (IsEmbedding.id (X := P))
+  have huniv := (hlit P hP).2 ⟨_, hP', (e.surjective.denseRange.dense_image e.continuous
+    (hPd 0)).mono (by
+      rintro _ ⟨z, ⟨_, _, hz⟩, rfl⟩
+      exact ((he z n).1).2 (hasOrderENat_iff_cutNumber_eq.2 hz))⟩
+  obtain ⟨a, b, hab⟩ := exists_pair_ne ℝ²
+  obtain ⟨x, y, Δ, T, T', t', h, -, -⟩ := exists_isTreeSystem hn3 hab
+  obtain ⟨hB, hBn⟩ := treeB_isTreeCurve hn3 h
+  have hBd := treeB_branchPoints_dense hn3 h
+  have := hB.isDendrite
+  simp only [isBranchPoint_iff_three_le_cutNumber, hasOrderENat_iff_cutNumber_eq] at hBn hBd
+  refine hPB (treeB x y) hB (h.nontrivial_treeB hn3) (fun u v huv => ?_)
+    (huniv _ hB (h.orderLEENat hn3 hB))
+  obtain ⟨z, hz, hz3⟩ := denseOnArcs_three_le_cutNumber hBd u v huv
+  exact ⟨z, hz, lt_of_lt_of_le (by norm_num) (hn.trans_eq (hBn z hz3).symm)⟩
 
 /-! ## Trees without points of order `ω` (p. 111) -/
+
+/-- A subtree of `B_ω` without points of order `ω` in which for every `m` the branch points of order
+greater than `m` are dense on every arc. -/
+theorem exists_noOmega_tree : ∃ (P : Type) (_ : MetricSpace P), IsTreeCurve P ∧ Nontrivial P ∧
+    (∀ z : P, cutNumber z ≠ ⊤) ∧
+      ∀ m : ℕ, DenseOnArcs {z : P | 3 ≤ cutNumber z ∧ (m : ℕ∞) < cutNumber z} := by
+  obtain ⟨Y, _, hY, _, hYω, hYd⟩ := exists_treeB_omega
+  obtain ⟨P, hP, hPn, hPω, hPd⟩ := exists_noOmega_denseOnArcs hY hYd hYω
+  exact ⟨P, inferInstance, hP, hPn.coe_sort, hPω, hPd⟩
 
 /-- (`II:trees-no-omega`, p. 111) "Es werde noch erwähnt, dass auch Bäume ohne Punkte der Ordnung
 `ω` existieren, die alle Bäume ohne Punkte wachsender Ordnung topologisch enthalten": there is a
@@ -387,7 +425,14 @@ theorem exists_universal_noOmega :
     ∃ (Y : Type) (_ : MetricSpace Y), IsTreeCurve Y ∧ (∀ y : Y, ¬ HasOrderOmega y) ∧
       ∀ (Z : Type) [MetricSpace Z], IsTreeCurve Z → (∀ z : Z, ¬ HasOrderOmega z) →
         ∃ f : Z → Y, IsEmbedding f := by
-  sorry
+  obtain ⟨P, _, hP, _, hPω, hPd⟩ := exists_noOmega_tree
+  have := hP.isDendrite
+  refine ⟨P, inferInstance, hP, fun y hy => hPω y (hasOrderOmega_iff_cutNumber_eq_top.1 hy),
+    fun Z _ hZ hZω => ?_⟩
+  have := hZ.isDendrite
+  exact exists_isEmbedding_of_denseOnArcs hP
+    (fun m => (hPd m).mono fun z hz => hz.2) hZ
+    fun z hz => hZω z (hasOrderOmega_iff_cutNumber_eq_top.2 hz)
 
 /-- (`II:trees-no-omega-iff`, p. 111) "Diese Bäume sind dadurch charakterisiert, dass sie einen
 Teilbaum enthalten, in dem für jedes `n` die Verzweigungspunkte von einer Ordnung `> n` dicht
@@ -408,14 +453,37 @@ condition used here, density on every arc, is what Menger's derivation for the t
 gives in this class: a universal tree contains a topological image of such a tree. For the trees
 `B_n`, whose branch points are all of order `n`, density in the tree and density on every arc
 agree. -/
-theorem universal_noOmega_iff {Y : Type*} [MetricSpace Y] (hY : IsTreeCurve Y)
-    (hYω : ∀ y : Y, ¬ HasOrderOmega y) :
+theorem universal_noOmega_iff {Y : Type*} [MetricSpace Y] (_hY : IsTreeCurve Y)
+    (_hYω : ∀ y : Y, ¬ HasOrderOmega y) :
     (∀ (Z : Type) [MetricSpace Z], IsTreeCurve Z → (∀ z : Z, ¬ HasOrderOmega z) →
         ∃ f : Z → Y, IsEmbedding f) ↔
       ∃ B' : Set Y, IsTreeCurve B' ∧ B'.Nontrivial ∧
         ∀ m : ℕ, ∀ (A : Set B') (a b : B'), IsArc A a b →
           A ⊆ closure (A ∩ {z | IsBranchPoint z ∧ ¬ OrderLE z m}) := by
-  sorry
+  constructor
+  · intro huniv
+    obtain ⟨P, _, hP, _, hPω, hPd⟩ := exists_noOmega_tree
+    have := hP.isDendrite
+    obtain ⟨f, hf⟩ := huniv P hP fun z hz => hPω z (hasOrderOmega_iff_cutNumber_eq_top.1 hz)
+    obtain ⟨hB, e, -⟩ := IsTreeCurve.exists_homeomorph_range hP hf
+    have := hB.isDendrite
+    refine ⟨range f, hB, ?_, fun m => denseOnArcs_iff.1 fun a b hab => ?_⟩
+    · obtain ⟨u, v, huv⟩ := exists_pair_ne P
+      exact ⟨f u, mem_range_self u, f v, mem_range_self v, hf.injective.ne huv⟩
+    · refine ((hPd m).image e a b hab).mono (inter_subset_inter_right _ ?_)
+      rintro _ ⟨z, hz, rfl⟩
+      rw [mem_ofPred_eq, isBranchPoint_iff_three_le_cutNumber, orderLE_iff_cutNumber_le, not_le,
+        ← e.cutNumber_eq]
+      exact hz
+  · rintro ⟨B', hB', hne, hd⟩ Z _ hZ hZω
+    have := hB'.isDendrite
+    have := hZ.isDendrite
+    have := hne.coe_sort
+    obtain ⟨f, hf⟩ := exists_isEmbedding_of_denseOnArcs hB' (fun m =>
+      (denseOnArcs_iff.2 (hd m)).mono fun z hz =>
+        not_le.1 fun hle => hz.2 (orderLE_iff_cutNumber_le.2 hle)) hZ
+      fun z hz => hZω z (hasOrderOmega_iff_cutNumber_eq_top.2 hz)
+    exact ⟨_, IsEmbedding.subtypeVal.comp hf⟩
 
 /-- (`II:trees-no-omega-literal`, p. 111) The characterization of p. 111 as printed: a tree curve
 without points of order `ω` contains a topological image of every tree curve without points of order
@@ -434,6 +502,26 @@ with every arm and every attaching arc decorated in the same way, recursively, h
 `ω` and, for every `m`, dense branch points of order greater than `m`, and it is not universal (see
 `universal_noOmega_iff`). -/
 theorem not_universalNoOmegaIffLiteral : ¬ UniversalNoOmegaIffLiteral := by
-  sorry
+  intro hlit
+  obtain ⟨Y, _, hY, _, hYω, hYd⟩ := exists_treeB_omega
+  obtain ⟨P, hP, hPo, hPd, hPB⟩ := exists_dense_not_isEmbedding hY hYd hYω
+    (H := fun j => ((j + 4 : ℕ) : ℕ∞)) fun j => by exact_mod_cast (by omega : 3 ≤ j + 4)
+  have := hP.isDendrite
+  obtain ⟨hP', e, -⟩ := IsTreeCurve.exists_homeomorph_range hP (IsEmbedding.id (X := P))
+  have := hP'.isDendrite
+  have hPω : ∀ z : P, ¬ HasOrderOmega z := fun z hz => by
+    rw [hasOrderOmega_iff_cutNumber_eq_top] at hz
+    rcases hPo z with h | ⟨j, h⟩
+    · exact absurd (hz ▸ h) (by norm_num)
+    · exact ENat.natCast_ne_top _ (h.symm.trans hz)
+  have huniv := (hlit P hP hPω).2 ⟨_, hP', fun m => (e.surjective.denseRange.dense_image
+    e.continuous (hPd m)).mono (by
+      rintro _ ⟨z, ⟨j, hj, hz⟩, rfl⟩
+      rw [mem_ofPred_eq, isBranchPoint_iff_three_le_cutNumber, orderLE_iff_cutNumber_le, not_le,
+        ← e.cutNumber_eq, hz]
+      exact ⟨by exact_mod_cast (by omega : 3 ≤ j + 4), by exact_mod_cast (by omega : m < j + 4)⟩)⟩
+  obtain ⟨B, _, hB, hBn, hBω, hBd⟩ := exists_noOmega_tree
+  have := hB.isDendrite
+  exact hPB B hB hBn ((hBd 3).mono fun z hz => hz.2) (huniv B hB fun z hz => hBω z (hasOrderOmega_iff_cutNumber_eq_top.1 hz))
 
 end Menger1927

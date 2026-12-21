@@ -203,6 +203,12 @@ theorem nonempty_homeomorph (hn : 3 ≤ n) {Y : Type*} [MetricSpace Y] (hY : IsT
   obtain ⟨f, hf, -, hfs⟩ := h.exists_isEmbedding hn hY hle (full := True) fun _ => ⟨hYd, hYn⟩
   exact ⟨hf.toHomeomorph.trans (Homeomorph.setCongr (hfs trivial))⟩
 
+/-- `B_n` has more than one point. -/
+theorem nontrivial_treeB (hn : 3 ≤ n) : Nontrivial (treeB x y) :=
+  ⟨⟨x [], h.segment_subset_treeB hn [] (left_mem_segment ℝ _ _)⟩,
+    ⟨y [], h.segment_subset_treeB hn [] (right_mem_segment ℝ _ _)⟩,
+    fun hxy => h.ne_nil (Subtype.ext_iff.1 hxy)⟩
+
 end IsTreeSystem
 
 end Menger1927
