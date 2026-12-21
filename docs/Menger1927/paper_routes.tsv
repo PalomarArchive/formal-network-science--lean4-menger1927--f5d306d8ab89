@@ -98,12 +98,13 @@ II:trees-B-dense	claim	0
 II:trees-embed	claim	1	II:trees-embed-arc,II:trees-components
 II:trees-embed-arc	claim	0
 II:trees-components	claim	0
-II:trees-unique	claim	0
+II:trees-unique	claim	1	II:trees-embed
 II:trees-universal-B	claim	0
 II:trees-literal	claim	0
 II:trees-no-omega	claim	0
 II:trees-no-omega-iff	claim	0
 II:trees-no-omega-literal	claim	0
+II:trees-sum	remark	0
 II:semicontinuum	remark	0
 II:semicontinuum-regular	remark	1	beta:system
 II:hahn-mazurkiewicz	cited	0

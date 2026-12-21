@@ -14,6 +14,8 @@ follows the embedding of p. 110:
 * `IsTreeCurve.exists_isTarget`: a tree curve `B` with more than one point is itself a system of
   arcs like the segments and triangles of `B_n`: the arcs `S w`, with trees attached at their
   branch points, two fewer than the order.
+* `exists_isEmbedding_of_forall_denseOnArcs`: if for each branch point `y` of a tree curve `Y` the
+  points of `B` of at least the order of `y` are dense on every arc of `B`, then `Y` embeds in `B`.
 * `exists_isEmbedding_of_denseOnArcs`: if for every `m` the points of order greater than `m` are
   dense on every arc of `B`, every tree curve without points of order `ω` embeds in `B`.
 * `exists_noOmega_denseOnArcs`: every tree curve whose branch points are of order `ω` and dense
@@ -111,11 +113,13 @@ theorem IsTreeCurve.exists_isTarget (hY : IsTreeCurve Y) [Nontrivial Y] :
     fun k w hk => (h w (hne k w hk)).2.2.2.1 k hk⟩, h0 ▸ univ_nonempty,
     fun w hw => (h w hw).2.2.2.2⟩
 
-/-- If for every `m` the points of order greater than `m` are dense on every arc of a tree curve `B`
-with more than one point, every tree curve without points of order `ω` embeds in `B`. -/
-theorem exists_isEmbedding_of_denseOnArcs {B : Type*} [MetricSpace B] (hB : IsTreeCurve B)
-    [Nontrivial B] (hd : ∀ m : ℕ, DenseOnArcs {z : B | (m : ℕ∞) < cutNumber z})
-    (hY : IsTreeCurve Y) (hYω : ∀ y : Y, cutNumber y ≠ ⊤) : ∃ f : Y → B, IsEmbedding f := by
+/-- The embedding of p. 110 into a tree curve `B` with more than one point: if for each branch point
+`y` of a tree curve `Y` the points of `B` of at least the order of `y` are dense on every arc of
+`B`, then `Y` embeds in `B`. -/
+theorem exists_isEmbedding_of_forall_denseOnArcs {B : Type*} [MetricSpace B] (hB : IsTreeCurve B)
+    [Nontrivial B] (hY : IsTreeCurve Y)
+    (hd : ∀ y : Y, 3 ≤ cutNumber y → DenseOnArcs {z : B | cutNumber y ≤ cutNumber z}) :
+    ∃ f : Y → B, IsEmbedding f := by
   have := hB.isDendrite
   rcases subsingleton_or_nontrivial Y with hs | hs
   · obtain ⟨z, -, -⟩ := exists_pair_ne B
@@ -123,13 +127,22 @@ theorem exists_isEmbedding_of_denseOnArcs {B : Type*} [MetricSpace B] (hB : IsTr
   obtain ⟨c, S, q, e, hZ, h0, hnum⟩ := IsTreeCurve.exists_isTarget hB
   have hlabel : ∀ w, (c w).Nonempty → ∀ y : Y, 3 ≤ cutNumber y →
       S w ⊆ closure {z ∈ S w | cutNumber y ≤ targetNumber c q w z + 2} := by
-    intro w hw y _
-    obtain ⟨m, hm⟩ := ENat.ne_top_iff_exists.1 (hYω y)
-    refine ((hd m).subset_closure (hZ.isArc w hw)).trans (closure_mono fun z hz => ⟨hz.1, ?_⟩)
-    rw [hnum w hw z hz.1 hz.2.1 hz.2.2.1, ← hm]
-    exact (show (m : ℕ∞) < cutNumber z from hz.2.2.2).le
+    intro w hw y hy
+    refine ((hd y hy).subset_closure (hZ.isArc w hw)).trans (closure_mono fun z hz => ⟨hz.1, ?_⟩)
+    rw [hnum w hw z hz.1 hz.2.1 hz.2.2.1]
+    exact hz.2.2.2
   obtain ⟨f, hf, -, -⟩ := hZ.exists_isEmbedding hY h0 hlabel (full := False) False.elim
   exact ⟨f, hf⟩
+
+/-- If for every `m` the points of order greater than `m` are dense on every arc of a tree curve `B`
+with more than one point, every tree curve without points of order `ω` embeds in `B`. -/
+theorem exists_isEmbedding_of_denseOnArcs {B : Type*} [MetricSpace B] (hB : IsTreeCurve B)
+    [Nontrivial B] (hd : ∀ m : ℕ, DenseOnArcs {z : B | (m : ℕ∞) < cutNumber z})
+    (hY : IsTreeCurve Y) (hYω : ∀ y : Y, cutNumber y ≠ ⊤) : ∃ f : Y → B, IsEmbedding f :=
+  exists_isEmbedding_of_forall_denseOnArcs hB hY fun y _ => by
+    obtain ⟨m, hm⟩ := ENat.ne_top_iff_exists.1 (hYω y)
+    rw [← hm]
+    exact (hd m).mono fun z (hz : (m : ℕ∞) < cutNumber z) => hz.le
 
 /-- In a tree curve whose branch points are dense and of order `ω` there is a tree curve without
 points of order `ω` in which for every `m` the branch points of order greater than `m` are dense on
