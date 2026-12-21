@@ -136,10 +136,10 @@ private theorem exists_arcGraph_of_arcs {P Q : Set X} (hP : P.Finite) (hQ : Q.Fi
   rw [← hΓ]
   exact Γ.eventually_mem_edge (e := i) hx fun h => hxPQ ((hFm x).1 h)
 
-/-- Satz δ for the space of a graph realized by arcs (`ArcGraph`), the vertices containing `P` and
-`Q`: the form in which Satz δ is applied to `G_k` in the proof of Satz β, whose special points may
-be isolated vertices. An ordinary space is such a space once subdivided at `P ∪ Q`
-(`IsOrdinaryCurve.exists_arcGraph`). -/
+/-- (`satz:delta`, p. 101, for an arc graph) Satz δ for the space of a graph realized by arcs
+(`ArcGraph`), the vertices containing `P` and `Q`. An ordinary space is such a space once subdivided
+at `P ∪ Q` (`IsOrdinaryCurve.exists_arcGraph`); the space of an arc graph may also have isolated
+vertices, as the set `G_k` to which Satz δ is applied in the proof of Satz β. -/
 theorem satz_delta_arcGraph (Γ : ArcGraph X) {P Q : Set X} (hPV : P ⊆ Γ.V) (hQV : Q ⊆ Γ.V)
     {n : ℕ} (h : IsNPointConnected Γ.space P Q n) :
     ∃ A : Fin n → Set X, (∀ i, A i ⊆ Γ.space ∧ ∃ a ∈ P, ∃ b ∈ Q, IsArc (A i) a b) ∧
@@ -193,7 +193,6 @@ theorem satz_delta_arcGraph (Γ : ArcGraph X) {P Q : Set X} (hPV : P ⊆ Γ.V) (
     exact this (List.mem_toFinset.2 (List.mem_toFinset.1 hx))
       (List.mem_toFinset.2 (List.mem_toFinset.1 hx'))
 
-
 /-- **Satz δ** (`satz:delta`, p. 101). Satz β for ordinary one-dimensional spaces: an ordinary
 one-dimensional space `K`, `n`-point connected between the finite sets `P` and `Q`, contains `n`
 pairwise disjoint arcs, each joining a point of `P` and a point of `Q`. -/
@@ -205,7 +204,6 @@ theorem satz_delta {K P Q : Set X} (hK : IsOrdinaryCurve K) (hP : P.Finite) (hQ 
   obtain ⟨Γ, hΓK, hPQV⟩ := hK.exists_arcGraph (hP.union hQ) (union_subset h.1 h.2.1)
   subst hΓK
   exact satz_delta_arcGraph Γ (fun x hx => hPQV (Or.inl hx)) (fun x hx => hPQV (Or.inr hx)) h
-
 
 /-- The arcs of `exists_disjoint_arcs` in an ordinary space `K`, with the graph of `K`: the
 point-like pieces form a finite set and the connected pieces are finitely many; each arc contains

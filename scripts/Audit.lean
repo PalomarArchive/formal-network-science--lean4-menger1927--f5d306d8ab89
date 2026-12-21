@@ -165,7 +165,8 @@ general, in `Basic/`, and, in a conditional formalization, the propositions assu
 The traversal stops at them. -/
 meta def externalResults : List (String × Name) :=
   [("hahn1921-components-open", ``External.Hahn1921.isOpen_connectedComponentIn),
-   ("menger1925-decomposition", ``External.Menger1925.exists_finite_decomposition)]
+   ("menger1925-decomposition", ``External.Menger1925.exists_finite_decomposition),
+   ("menger1925-locally-connected", ``External.Menger1925.locallyConnectedSpace_of_isRegularCurve)]
 
 /-- The numbered results of the paper, in the order of the paper. -/
 meta def paperResults : List (String × Name) :=
@@ -195,6 +196,7 @@ meta def paperResults : List (String × Name) :=
    ("I:arcs-irreducible", ``Menger1927.isIrreduciblyNPointConnected_iUnion_arcs),
    ("I:arcs-reducible", ``Menger1927.exists_ssubset_nPointConnected),
    ("satz:gamma", ``Menger1927.satz_gamma),
+   ("satz:delta", ``Menger1927.satz_delta_arcGraph),
    ("satz:delta", ``Menger1927.satz_delta),
    ("delta:base-ge", ``Menger1927.n_le_degree),
    ("delta:base-ge", ``Menger1927.card_edgeFinset_ge),
@@ -206,15 +208,18 @@ meta def paperResults : List (String × Name) :=
    ("delta:s", ``Menger1927.exists_vertex_not_mem),
    ("delta:S", ``Menger1927.exists_separating_pointPieces),
    ("delta:S", ``Menger1927.exists_separating),
+   ("delta:K1-conn", ``Menger1927.sideGraph_isNConnectedBetween),
+   ("delta:K1-deg", ``Menger1927.sideGraph_lt),
+   ("delta:combine", ``Menger1927.hasDisjointPaths_of_sides),
    ("beta:system", ``Menger1927.exists_mengerSystem),
    ("beta:closure-open", ``Menger1927.MengerSystem.closure_open),
    ("beta:Ck", ``Menger1927.MengerSystem.star_mem_nhds_and_diam_le),
    ("beta:Ck-continuum", ``Menger1927.MengerSystem.isCompact_star),
    ("beta:ordinary-sub", ``Menger1927.exists_ordinaryCurve_joining),
-   ("beta:ordinary-sub", ``Menger1927.exists_ordinaryCurve_joining_subset),
    ("satz:epsilon", ``Menger1927.satz_epsilon),
    ("ext:hahn1921-components-open", ``External.Hahn1921.isOpen_connectedComponentIn),
    ("ext:menger1925-decomposition", ``External.Menger1925.exists_finite_decomposition),
+   ("ext:menger1925-locally-connected", ``External.Menger1925.locallyConnectedSpace_of_isRegularCurve),
    ("II:finite", ``Menger1927.finite_not_universal),
    ("II:finite-dim", ``Menger1927.finiteDimensional_not_universal),
    ("II:sierpinski-irr", ``External.SierpinskiIrrationals.irrationalsUnitInterval_universal),

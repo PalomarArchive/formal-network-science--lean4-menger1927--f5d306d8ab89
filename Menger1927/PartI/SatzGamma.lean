@@ -18,10 +18,12 @@ namespace Menger1927
 
 variable {X : Type*} [MetricSpace X]
 
+set_option linter.unusedVariables false in
 /-- **Satz γ** (`satz:gamma`, p. 100). "Ist `R` ein im kleinen zusammenhängender kompakter Raum
 mit endlich vielen Komponenten und ist `{C_n}` eine Folge von ineinandergeschachtelten
 abgeschlossenen Mengen, deren jede die beiden abgeschlossenen Mengen `A` und `B` trennt, dann
-werden `A` und `B` auch durch die Menge `C = ∏ C_n` getrennt." -/
+werden `A` und `B` auch durch die Menge `C = ∏ C_n` getrennt." The proof needs neither that `R` has
+finitely many components nor that `A` and `B` are closed. -/
 theorem satz_gamma [CompactSpace X] [LocallyConnectedSpace X]
     (hcomp : Finite (ConnectedComponents X)) {A B : Set X} (hA : IsClosed A) (hB : IsClosed B)
     {C : ℕ → Set X} (hC : ∀ n, IsClosed (C n)) (hCanti : Antitone C)
@@ -86,7 +88,7 @@ theorem satz_gamma [CompactSpace X] [LocallyConnectedSpace X]
     refine disjoint_left.2 fun z hzy hzU => hyU ?_
     exact hcompU z hzU (by rw [← connectedComponentIn_eq hzy]; exact mem_connectedComponentIn hyD)
   refine ⟨U, Dᶜ \ U, ?_, ?_, ?_, ?_, ?_⟩
-  · rw [union_diff_cancel hUsub, ← compl_eq_univ_sdiff]
+  · rw [union_sdiff_cancel hUsub, ← compl_eq_univ_sdiff]
   · refine disjoint_right.2 fun y hy hyc => ?_
     obtain ⟨z, hzK, hzU⟩ := mem_closure_iff.1 hyc _ (hopen y) (mem_connectedComponentIn hy.1)
     exact disjoint_left.1 (hcompV y hy) hzK hzU

@@ -4,7 +4,7 @@ public import ContinuumTheory
 
 /-! # Part I: legs at a point of order `n`, and the neighbourhoods of a regular point
 
-* `not_exists_leg_succ_of_hasOrder` (`I:at-most-n`, p. 98): at a point of order `n` there are no
+* `not_exists_leg_succ_of_hasOrder` (`I:at-most-n`, pp. 97-98): at a point of order `n` there are no
   `n + 1` arcs ending in it and otherwise disjoint.
 * `IsMengerSequence` and `exists_isMengerSequence` (`I:setup`, p. 99): a regular point `p` has a
   sequence of open neighbourhoods `U k` contracting to `p`, with `closure (U (k + 1)) ⊆ U k`, whose
@@ -22,52 +22,15 @@ namespace Menger1927
 
 variable {X : Type*} [MetricSpace X]
 
-/-- (`I:at-most-n`, p. 98) "Mehr als `n` im Punkte `p` endende und sonst fremde Teilbögen von `K`
+/-- (`I:at-most-n`, pp. 97-98) "Mehr als `n` im Punkte `p` endende und sonst fremde Teilbögen von `K`
 existieren, falls `p` von `n`-ter Ordnung ist, sicher nicht": at a point of order `n` there is no
 leg of `n + 1` arcs. The statement holds in every metric space, the curve `K` of the paper
-included. -/
+included. Menger gives no argument: `p` has a neighbourhood that misses the other ends of the arcs
+and whose frontier has at most `n` points, and each arc contains one of them, different from those
+of the other arcs. -/
 theorem not_exists_leg_succ_of_hasOrder {p : X} {n : ℕ} (hp : HasOrder p n) :
-    ¬ ∃ L : Fin (n + 1) → Set X, IsLeg p L := by
-  rintro ⟨L, hL, hdisj⟩
-  choose q hq using hL
-  -- A neighbourhood of `p` missing the other end points of the arcs.
-  have hqp : ∀ i, q i ≠ p := fun i => (hq i).ne
-  have hU : (range q)ᶜ ∈ 𝓝 p :=
-    (Set.finite_range q).isClosed.isOpen_compl.mem_nhds fun ⟨i, hi⟩ => hqp i hi
-  obtain ⟨V, hVo, hpV, hVU, hcard⟩ := hp.1 _ hU
-  -- Each arc meets the frontier of `V`.
-  have hmeet : ∀ i, (L i ∩ frontier V).Nonempty := by
-    intro i
-    by_contra hne
-    rw [not_nonempty_iff_eq_empty] at hne
-    have hsub : L i ⊆ V := by
-      refine (hq i).isConnected.isPreconnected.subset_of_closure_inter_subset hVo
-        ⟨p, (hq i).right_mem, hpV⟩ ?_
-      intro x ⟨hxc, hxL⟩
-      by_contra hxV
-      have : x ∈ L i ∩ frontier V := ⟨hxL, by rw [hVo.frontier_eq]; exact ⟨hxc, hxV⟩⟩
-      rw [hne] at this
-      exact this
-    exact hVU (hsub (hq i).left_mem) ⟨i, rfl⟩
-  choose f hfL hfV using hmeet
-  -- The points so chosen are distinct, since the arcs meet only in `p`, which is not on the
-  -- frontier of the open set `V`.
-  have hpf : ∀ i, f i ≠ p := fun i h => by
-    have := hfV i
-    rw [h, hVo.frontier_eq] at this
-    exact this.2 hpV
-  have hinj : Function.Injective f := by
-    intro i j hij
-    by_contra hne
-    have : f i ∈ L i ∩ L j := ⟨hfL i, hij ▸ hfL j⟩
-    rw [hdisj hne] at this
-    exact hpf i this
-  have hle : (range f).encard ≤ (frontier V).encard :=
-    Set.encard_le_encard (range_subset_iff.2 hfV)
-  rw [hinj.encard_range, ENat.card_eq_coe_fintype_card, Fintype.card_fin] at hle
-  have := hle.trans hcard
-  norm_cast at this
-  omega
+    ¬ ∃ L : Fin (n + 1) → Set X, IsLeg p L :=
+  hp.1.not_exists_leg
 
 /-- The sequence of neighbourhoods of a regular point `p` of p. 99: open neighbourhoods `U k` of `p`
 contracting to `p` (every neighbourhood of `p` contains all but finitely many of them), with

@@ -443,8 +443,9 @@ theorem theorem_I_omega (hX : IsRegularCurve X) {p : X} (hp : HasOrderOmega p) :
 /-- **Theorem** (`thm:I-order`, p. 98), third sentence: the order of a point of a regular curve is
 the largest `n` such that the curve has an `n`-leg at `p`. Stated for every `m`: the curve has an
 `m`-leg at `p` exactly when `p` is of order at most no number below `m` (for a point of order `n`,
-exactly when `m ≤ n`; for a point of increasing order, for every `m`). The proof chains together
-the arcs of Satz α; Menger leaves this to "offenbar" (p. 99). -/
+exactly when `m ≤ n`; for a point of increasing order, for every `m`). At a point of order `n`
+there is no leg of more than `n` arcs (`not_exists_leg_succ_of_hasOrder`), and the first two
+sentences of the Theorem give the legs. -/
 theorem theorem_I_order (hX : IsRegularCurve X) (p : X) (m : ℕ) :
     (∃ L : Fin m → Set X, IsLeg p L) ↔ ∀ k < m, ¬ OrderLE p k := by
   classical
@@ -469,15 +470,15 @@ theorem theorem_I_order (hX : IsRegularCurve X) (p : X) (m : ℕ) :
       obtain ⟨L, hL, -⟩ := theorem_I_omega hX ⟨hX.2 p, hex⟩
       exact ⟨L ∘ Fin.val, IsLeg.comp hL Fin.val_injective⟩
 
-/-- (`I:arc-at-p`, p. 99) "Sicherlich lässt sich zum Punkt `p` ein in ihm endender Bogen aus der
+/-- (`I:arc-at-p`, pp. 98-99) "Sicherlich lässt sich zum Punkt `p` ein in ihm endender Bogen aus der
 Kurve herausgreifen": every point of a regular curve with more than one point is the end of an arc
 of the curve. The curve is locally connected (Menger 1925, Satz XXI), and two of its points are
 joined by an arc (Mazurkiewicz, Moore, Menger). -/
 theorem exists_isArc_end (hX : IsRegularCurve X) [Nontrivial X] (p : X) :
     ∃ (A : Set X) (q : X), IsArc A q p := by
-  haveI : CompactSpace X := hX.1.1
-  haveI : ConnectedSpace X := hX.1.2.1
-  haveI : LocallyConnectedSpace X := hX.locallyConnectedSpace
+  have : CompactSpace X := hX.1.1
+  have : ConnectedSpace X := hX.1.2.1
+  have : LocallyConnectedSpace X := hX.locallyConnectedSpace
   obtain ⟨q, hq⟩ := exists_ne p
   obtain ⟨A, -, hA⟩ := isOpen_univ.exists_isArc_of_isConnected isConnected_univ (mem_univ q)
     (mem_univ p) hq

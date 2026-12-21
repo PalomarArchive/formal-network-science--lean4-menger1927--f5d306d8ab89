@@ -23,6 +23,8 @@ namespace SimpleGraph
 
 variable {V : Type*} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]
 
+omit [Fintype V] in
+set_option linter.unusedVariables false in
 /-- **Kőnig's theorem** (1931). If every set of fewer than `n` vertices misses some edge joining
 the disjoint vertex sets `P` and `Q`, then `n` pairwise disjoint edges join `P` and `Q`: vertices
 `u i ∈ P` and `v i ∈ Q`, pairwise distinct, with `u i` adjacent to `v i`. -/

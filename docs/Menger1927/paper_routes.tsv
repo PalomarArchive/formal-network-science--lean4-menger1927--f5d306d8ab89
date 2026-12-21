@@ -24,29 +24,33 @@ I:Rk-closed	claim	0
 I:Rk-compact	claim	0
 I:Rk-regular	claim	0
 I:Rk-components	claim	0
-I:Rk-open-comp	claim	1	ext:hahn1921-components-open
+I:Rk-open-comp	claim	1	I:Rk-components,ext:menger1925-locally-connected,ext:hahn1921-components-open
 I:Rk-nbhd	claim	0
 I:Rk-conn	claim	1	I:Rk-open-comp,I:Rk-nbhd
-satz:beta	satz	1	beta:system,beta:closure-open,beta:Ck,beta:ordinary-sub,satz:delta,satz:epsilon,satz:gamma
+satz:beta	satz	1	beta:system,beta:closure-open,beta:Ck,beta:Ck-continuum,beta:ordinary-sub,satz:delta,satz:epsilon,satz:gamma
 I:arc-characterization	remark	0
 I:arcs-irreducible	remark	0
 I:arcs-reducible	remark	1	satz:beta,I:arcs-irreducible
 satz:gamma	satz	1
-satz:delta	satz	1	delta:base-ge,delta:base-eq,delta:irreducible,delta:s,delta:S
+satz:delta	satz	1	delta:base-ge,delta:base-eq,delta:irreducible,delta:s,delta:S,delta:K1-conn,delta:K1-deg,delta:combine
 delta:base-ge	claim	0
 delta:base-eq	claim	0
 delta:irreducible	claim	0
 delta:s	claim	0
 delta:S	claim	0
+delta:K1-conn	claim	1
+delta:K1-deg	claim	0
+delta:combine	claim	0
 beta:system	claim	1	ext:menger1925-decomposition
 beta:closure-open	claim	0
 beta:Ck	claim	0
 beta:Ck-continuum	claim	0
 beta:ordinary-sub	claim	0
-satz:epsilon	satz	1	beta:closure-open
+satz:epsilon	satz	1	beta:closure-open,beta:Ck
 # Cited results of Part I
 ext:hahn1921-components-open	cited	0
 ext:menger1925-decomposition	cited	0
+ext:menger1925-locally-connected	cited	0
 # Part II
 II:finite	claim	0
 II:finite-dim	claim	0

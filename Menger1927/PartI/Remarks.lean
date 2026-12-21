@@ -4,7 +4,7 @@ public import ContinuumTheory.Arc.Characterization
 
 /-! # Part I, the remark after Satz β (p. 100): the characterization of the arc
 
-"Dieser Satz bildet in gewissem Sinn eine Verallgemeinerung der Charakterisierung des einfachen
+"Dieser Satz bildet in gewissem Sinn eine Verallgemeinerung von der Charakterisierung des einfachen
 Bogens zwischen zwei Punkten `a` und `b` durch die Tatsache des Zerfallens nach Tilgung eines
 beliebigen einzelnen Punktes." Menger recalls the classical characterization of the arc (N. J.
 Lennes 1911, R. L. Moore 1920): a continuum is an arc between two of its points exactly when every
