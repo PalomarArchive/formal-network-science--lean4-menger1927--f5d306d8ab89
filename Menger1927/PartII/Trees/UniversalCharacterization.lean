@@ -9,8 +9,8 @@ public import Menger1927.PartII.Trees.UniversalTreeB
   subtree, homeomorphic to it by a map that keeps the orders of the points.
 * `isTreeCurve_singleton`, `subsingleton_of_orderLEENat`: the tree curves of order at most `1` are
   the points.
-* `exists_isEmbedding_of_isArc`: a tree curve of order at most `2` embeds in every tree curve with
-  more than one point.
+* `exists_isEmbedding_of_isArc`: a space that embeds in an arc, for example a tree curve of order at
+  most `2`, embeds in every tree curve with more than one point.
 -/
 
 @[expose] public section
