@@ -22,12 +22,13 @@ The derived sets are Mathlib's `iteratedDerivedSet`, which on closed sets are Ca
 Menger's) derived sets. The ordinals start at `0`, with `A^0 = A`, so the least `α` with
 `A^α = ∅` is `0` for `A = ∅`, where Menger, counting from `1`, has `1`.
 
-The parenthesis "und zwar eine isolierte Zahl" is also Cantor's (1884, § 16, pp. 468-469), who proves
-it by a theorem on sets in a bounded part of the space (Theorem I, § 15, p. 454). It holds for compact
-sets, which are all that the paper applies it to (the frontiers of open sets of a curve), and fails
-for closed sets in general: `exists_isLeast_eq_omega0` gives a countable closed set of real numbers
-whose least such ordinal is `ω`. So the statement is split: the existence of `α < ω₁` for closed countable sets of a
-separable complete metric space, and the isolatedness for compact countable sets.
+The parenthesis "und zwar eine isolierte Zahl" is also Cantor's (1884, § 16, pp. 468-469), who
+proves it by a theorem on sets in a bounded part of the space (Theorem I, § 15, p. 454). It holds
+for compact sets, which are all that the paper applies it to (the frontiers of open sets of a
+curve), and fails for closed sets in general: `exists_isLeast_eq_omega0` gives a countable closed
+set of real numbers whose least such ordinal is `ω`. So the statement is split: the existence of `α
+< ω₁` for closed countable sets of a separable complete metric space, and the isolatedness for
+compact countable sets.
 
 ## Proof
 

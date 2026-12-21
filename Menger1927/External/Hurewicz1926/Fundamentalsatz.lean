@@ -10,7 +10,7 @@ W. Hurewicz, *Normalbereiche und Dimensionstheorie*, Math. Ann. 96 (1926); an ea
 K. Menger, *Grundzüge einer Theorie der Kurven*, Math. Ann. 95 (1925), p. 287. Menger 1927 states
 it on p. 113 and attributes it "in der oben angeführten Schärfe" to Hurewicz:
 
-"Es liege in einem kompakten metrischen Raum ein System von Umgebungen vor, welches folgenden
+"Es liege in einen [sic] kompakten metrischen Raum ein System von Umgebungen vor, welches folgenden
 Bedingungen genügt: 1) Neben je zwei Umgebungen `U₁` und `U₂` des Systems gehört auch die Umgebung
 `U₁ + U₂` dem System an. 2) Neben jeder Umgebung `U` des Systems gehört dem System auch jede
 Umgebung an, deren Begrenzung Teil der Begrenzung von `U` ist, wobei die leere Menge als Teil jeder
@@ -34,35 +34,36 @@ diesen Punkt enthaltendes Teilkontinuum enthält."
 
 ## In Hurewicz's paper
 
-Hurewicz works with a compact set `M` of a separable metric space and a domain `𝔑` of sets. A
-point is an Unstetigkeitspunkt of `M` with respect to `𝔑` when a sequence of neighbourhoods whose
+Hurewicz works with a compact set `M` of a separable metric space and a domain `𝔑` of sets. A point
+is an Unstetigkeitspunkt of `M` with respect to `𝔑` when a sequence of neighbourhoods whose
 frontiers meet `M` in sets of `𝔑` contracts to it, and a Stetigkeitspunkt otherwise (§ 5, p. 758).
-Theorem III (p. 759) says that every Stetigkeitspunkt of `M` lies in a continuum all of whose
-points are Stetigkeitspunkte. Footnote 25 extends it from Normalbereiche to every domain that
-contains the subsets of its sets and the finite unions of its sets that are closed in the union.
-The Stetigkeitspunkte form an `F_σ` by the theorem of Menger and Urysohn that Hurewicz quotes on
-p. 748 (footnote 13), whose argument applies to `𝔑` unchanged. For such a domain, the open sets
-whose frontiers are in `𝔑` form a nonempty system with Menger's conditions 1) and 2), whose points
-of non-contraction are the Stetigkeitspunkte of the whole space: Menger's statement contains
-Theorem III for `M` the whole space, with the `F_σ` part. Menger's Satz VII (1925, p. 287) has the
-same hypotheses, with the sets of empty frontier put into the system by a third condition, and
-concludes that the set of non-contraction is a condensed `F_σ` each relatively open subset of which
-contains continua; it does not give a continuum through each point.
+Theorem III (p. 759) says that every Stetigkeitspunkt of `M` lies in a continuum all of whose points
+are Stetigkeitspunkte. Footnote 25 (pp. 759-760) extends it from Normalbereiche to every domain that
+contains the subsets of its sets and the finite unions of its sets that are closed in the union. The
+Stetigkeitspunkte form an `F_σ` by the theorem of Menger and Urysohn that Hurewicz quotes on p. 748
+(footnote 13), whose argument applies to `𝔑` unchanged. For such a domain, the open sets whose
+frontiers are in `𝔑` form a nonempty system with Menger's conditions 1) and 2), whose points of
+non-contraction are the Stetigkeitspunkte of the whole space: Menger's statement contains Theorem
+III for `M` the whole space, with the `F_σ` part. Menger's Satz VII (1925, p. 287) is about a "total
+vollständiger Raum", in which bounded closed sets are compact, and has the same conditions on the
+system, with the sets of empty frontier put into it by a third one. It concludes that the set of
+non-contraction is a condensed `F_σ` each relatively open subset of which contains continua; it does
+not give a continuum through each point.
 
 ## Proof
 
-Hurewicz's argument of § 4 (pp. 751-753), which § 5 carries over to `𝔑`. The closed component of
-`x` with respect to the system is the set of the points `q` such that no set of the system contains
-`q` and has a closure missing `x`. It is closed and connected (Satz XVII); it contains `q` exactly
-when the closed component of `q` contains `x` (Satz XVI); and it is `{x}` exactly when the system
+Hurewicz's argument of § 4 (pp. 751-753), which § 5 carries over to `𝔑`. The closed component of `x`
+with respect to the system is the set of the points `q` such that no set of the system contains `q`
+and has a closure missing `x`. It is closed and connected (Satz XVII); it contains `q` exactly when
+the closed component of `q` contains `x` (Satz XVI); and it is `{x}` exactly when the system
 contracts to `x` (Satz XVIII). So the closed component of a point to which the system does not
-contract is a continuum with more than one point, all of whose points are points to which the
-system does not contract (Satz XX). Where the proof of Satz XVII removes from an open set `U` the
-closures of finitely many sets of the system, the proof here adds those sets to the complement of
-the closure of `U`, an operation under which conditions 1) and 2) keep the system closed. The
-`F_σ` part is the argument of Menger that Hurewicz quotes in footnote 13: for each `n`, the points
-in no set of the system that lies in a ball of radius `1 / (n + 1)` form a closed set. The general
-lemmas are in `ContinuumTheory.Continuum.ClosedComponent` (`IsMengerSystem`, `closedComponent`).
+contract is a continuum with more than one point, all of whose points are points to which the system
+does not contract (Satz XX). Hurewicz's sets `U - closure(U₁ + ... + Uₘ)`, where the sets `Uᵢ` of
+the system cover the frontier of the open set `U`, are in the system by conditions 1) and 2), since
+their frontiers lie in that of `U₁ + ... + Uₘ`. The `F_σ` part is the argument of Menger that
+Hurewicz quotes in footnote 13: for each `n`, the points in no set of the system that lies in a ball
+of radius `1 / (n + 1)` form a closed set. The general lemmas are in
+`ContinuumTheory.Continuum.ClosedComponent` (`IsMengerSystem`, `closedComponent`).
 -/
 
 @[expose] public section

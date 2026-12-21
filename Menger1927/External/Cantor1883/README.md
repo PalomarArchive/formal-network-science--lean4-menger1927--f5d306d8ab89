@@ -23,13 +23,13 @@ Theorem I of § 15 (p. 454), which is about sets in a bounded part of the space.
 The derived sets are Mathlib's `iteratedDerivedSet`; on closed sets they are Cantor's, and the
 paper's `transfiniteDerivedSet` (`transfiniteDerivedSet_eq_iteratedDerivedSet`). Menger states the
 theorem in a separable complete space, with "eine isolierte Zahl" for every closed countable set;
-every set he applies it to is a closed subset of a compact curve, hence compact. In his *Bericht über
-die Dimensionstheorie*, Jahresbericht der Deutschen Mathematiker-Vereinigung 35 (1926), p. 129, he
-states the second part for compact sets.
+every set he applies it to is a closed subset of a compact curve, hence compact. In his *Bericht
+über die Dimensionstheorie*, Jahresbericht der Deutschen Mathematiker-Vereinigung 35 (1926), p.
+129, he states the second part for compact sets.
 
 The proof counts the orders at which a point disappears, as Cantor's does: there are only countably
 many, so the derived sets of a countable closed set are constant from some order below `ω₁` on. The
-constant value is a perfect countable set, which is empty by Baire's theorem, where Cantor uses that
-a perfect set is uncountable (his Theorem A). At a limit order, the compact derived sets that precede
-it, if none is empty, have a common point; Cantor finds this point by successive subdivision of a
-bounded region (Theorem I).
+constant value is a perfect countable set, which is empty by Baire's theorem, where Cantor uses
+that a perfect set is uncountable (his Theorem A). At a limit order, the compact derived sets that
+precede it, if none is empty, have a common point; Cantor finds this point by successive
+subdivision of a bounded region (Theorem I).
