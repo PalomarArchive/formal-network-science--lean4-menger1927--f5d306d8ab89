@@ -4,6 +4,7 @@ public import Menger1927.PartIII.Defs
 public import Menger1927.PartIII.TypeExample.Space
 public import Menger1927.External.Menger1924.Covering
 public import ContinuumTheory.Order.FrontierModification
+public import ContinuumTheory.Order.TypeCriteria
 
 /-! # Part III (pp. 114-115): the points of genus `≧ α` at a point of type `(α, n)`
 
@@ -29,8 +30,8 @@ aller Punkte von `K`, deren Geschlecht `≧ α` ist."
   Theorem. As printed it is false (`RemarkType2Literal`, `not_remarkType2Literal`,
   `III:remark-type2-literal`): `Menger1927.PartIII.TypeExample.Space` describes a curve with a point
   of type `(2, 1)` that has arbitrarily small neighbourhoods without points of a type `≧ (2, 2)` on
-  their boundaries, which are uncountable. `theorem_III_remark_type2` states it for neighbourhoods
-  with countable boundaries, and for all neighbourhoods when `α = 1`.
+  their boundaries. `theorem_III_remark_type2` states it for neighbourhoods whose boundaries have
+  only countably many points of genus `≧ α`, and for all neighbourhoods when `α = 1`.
 
 ## The proof (pp. 114-115)
 
@@ -235,15 +236,15 @@ theorem derivedFrontierLE_one_of_not_hasType {X : Type u} [TopologicalSpace X] {
 kann, dass in einem Punkt vom Typus `(α, n)` nicht nur die Menge aller Punkte von einem Geschlecht
 `≧ α`, sondern sogar die Menge aller Punkte von einem Typus `≧ (α, 2)` einen Typus `≧ (1, n)`
 besitzt." At a point `p` of type `(α, n)`, `α` isolated below `ω₁`, there are no arbitrarily small
-open neighbourhoods whose frontiers are countable and contain fewer than `n` points that are of
-genus `> α` or of type `(α, m)` with `m ≥ 2`. For `α = 1`, the regular points of finite order, this
-holds without the condition that the frontiers are countable.
+open neighbourhoods whose frontiers have only countably many points of genus `≧ α` and contain fewer
+than `n` points that are of genus `> α` or of type `(α, m)` with `m ≥ 2`. For `α = 1`, the regular
+points of finite order, this holds without the condition of countability.
 
 The paper asserts it for all neighbourhoods and gives no proof. For `α = 2` and neighbourhoods with
-uncountable frontiers it is false: see `RemarkType2Literal` and `not_remarkType2Literal`. The method
-of the Theorem does not reach the statement: if `U(q)` is a neighbourhood of a point `q` of type
-`(α, 1)` whose boundary has one point in its `(α - 1)`-th derived set, the boundary of
-`V = U + ΣUₙ` can have infinitely many.
+uncountably many boundary points of type `(α, 1)` it is false: see `RemarkType2Literal` and
+`not_remarkType2Literal`. The method of the Theorem does not reach the statement: if `U(q)` is a
+neighbourhood of a point `q` of type `(α, 1)` whose boundary has one point in its `(α - 1)`-th
+derived set, the boundary of `V = U + ΣUₙ` can have infinitely many.
 
 The proof modifies a given neighbourhood `V` at its boundary, as the paper does, but it adds some
 of the `U(q)` to `V` and removes others from it
@@ -251,11 +252,14 @@ of the `U(q)` to `V` and removes others from it
 `A` of the fewer than `n` points in question has arbitrarily small neighbourhoods `U(q)` whose
 boundary has at most one point `r` in its `(α - 1)`-th derived set, with `r` not on the boundary of
 `V`. According as `r` lies in `V` or not, one adds `U(q)` to `V` or removes its closure; `r` is then
-not on the new boundary. The countability of the boundary, or `α = 1`, serves to choose the `U(q)`
-one after the other so that each choice leaves the earlier ones intact. -/
+not on the new boundary. A point `q` of genus `< α` needs no choice: its `U(q)` has a boundary with
+empty `(α - 1)`-th derived set and is added, as in the Theorem. That the other points `q` are
+countably many, or `α = 1`, serves to choose their `U(q)` one after the other so that each choice
+leaves the earlier ones intact. -/
 theorem theorem_III_remark_type2 (hX : IsCurve X) {α : Ordinal.{u}}
     (_hiso : ∃ β : Ordinal.{u}, α = β + 1) (_hα : α < ω₁) {p : X} {n : ℕ} (hp : HasType p α n) :
-    ¬ ∀ U ∈ 𝓝 p, ∃ V, IsOpen V ∧ p ∈ V ∧ V ⊆ U ∧ (α = 1 ∨ (frontier V).Countable) ∧
+    ¬ ∀ U ∈ 𝓝 p, ∃ V, IsOpen V ∧ p ∈ V ∧ V ⊆ U ∧
+      (α = 1 ∨ (frontier V ∩ {q : X | (α : WithTop Ordinal.{u}) ≤ genus q}).Countable) ∧
       (frontier V ∩ {q : X | (α : WithTop Ordinal.{u}) < genus q ∨
         ∃ m : ℕ∞, 2 ≤ m ∧ HasType q α m}).encard < n := by
   intro hsmall
@@ -279,9 +283,11 @@ theorem theorem_III_remark_type2 (hX : IsCurve X) {α : Ordinal.{u}}
     rw [Nat.cast_add, Nat.cast_one] at hlt
     exact (ENat.lt_add_one_iff (ENat.natCast_ne_top m)).1 hlt
   have hclZ : closure V ⊆ interior Z := (hZ'c.closure_subset_iff.2 hVZ).trans hZ'
-  have hβ' : β = 0 ∨ (frontier V).Countable := hβ.imp_left fun h => by
-    rw [← zero_add (1 : Ordinal.{u})] at h
-    exact Order.succ_injective (by simpa [Order.succ_eq_add_one] using h)
+  have hβ' : β = 0 ∨ {q ∈ frontier V | ¬ GenusLE q β}.Countable := by
+    refine hβ.imp (fun h => ?_) fun h => h.mono fun q hq => ?_
+    · rw [← zero_add (1 : Ordinal.{u})] at h
+      exact Order.succ_injective (by simpa [Order.succ_eq_add_one] using h)
+    · exact mem_inter hq.1 (not_lt.1 fun hlt => hq.2 (genusLE_of_genus_lt hlt))
   have hpF : p ∉ frontier V := fun h => (hV.frontier_eq ▸ h : p ∈ closure V \ V).2 hpV
   obtain ⟨W, hW, hWV, hb⟩ := exists_isOpen_transfiniteDerivedSet_frontier_subset hV
     isClosed_frontier.isCompact hA.isClosed inter_subset_left
@@ -310,16 +316,6 @@ def RemarkType2Literal : Prop :=
         (frontier V ∩ {q : X | (α : WithTop Ordinal.{0}) < genus q ∨
           ∃ m : ℕ∞, 2 ≤ m ∧ HasType q α m}).encard < n
 
-/-- A point with arbitrarily small open neighbourhoods whose frontiers have finite `β`-th derived
-sets of bounded size is of genus at most `β + 1`. -/
-theorem genusLE_add_one_of_derivedFrontierLE {q : X} {β : Ordinal.{u}} {n : ℕ}
-    (h : DerivedFrontierLE q β n) : GenusLE q (β + 1) := by
-  intro U hU
-  obtain ⟨V, hV, hqV, hVU, hb⟩ := h U hU
-  refine ⟨V, hV, hqV, hVU, ?_⟩
-  rw [transfiniteDerivedSet_add_one]
-  exact (finite_of_encard_le_coe hb).derivedSet_eq_empty
-
 /-- (`III:remark-type2-literal`, p. 115) The remark as printed is false, for `(α, n) = (2, 1)`: a
 curve has a point of type `(2, 1)` with arbitrarily small neighbourhoods whose frontiers contain no
 point of a type `≧ (2, 2)` (`TypeExample.exists_curve`). -/
@@ -331,7 +327,7 @@ theorem not_remarkType2Literal : ¬ RemarkType2Literal := by
     rw [this]
     exact (natCast_lt_omega0 2).trans omega0_lt_omega_one
   have htype : HasType p (1 + 1 : Ordinal.{0}) (1 : ℕ) := by
-    refine ⟨le_antisymm ((genus_le_coe_iff p _).2 (genusLE_add_one_of_derivedFrontierLE hp))
+    refine ⟨le_antisymm ((genus_le_coe_iff p _).2 hp.genusLE_add_one)
       (not_lt.1 fun hlt => hp1 (genusLE_of_genus_lt hlt)), 1, rfl, fun m => ⟨fun hm => ?_,
         fun hm => hp.mono (by exact_mod_cast hm)⟩⟩
     by_contra hm1
@@ -349,7 +345,7 @@ theorem not_remarkType2Literal : ¬ RemarkType2Literal := by
       ∃ m : ℕ∞, 2 ≤ m ∧ HasType q (1 + 1) m} = ∅ := by
     refine eq_empty_iff_forall_notMem.2 ?_
     rintro q ⟨hqV, hlt | ⟨m, hm, -, β, hβ, hmβ⟩⟩
-    · exact (coe_lt_genus_iff q _).1 hlt (genusLE_add_one_of_derivedFrontierLE (hq q hqV))
+    · exact (coe_lt_genus_iff q _).1 hlt (hq q hqV).genusLE_add_one
     · obtain rfl : 1 = β := Order.succ_injective (by simpa [Order.succ_eq_add_one] using hβ)
       have h21 := hm.trans ((hmβ 1).1 (hq q hqV))
       exact absurd h21 (by norm_num)

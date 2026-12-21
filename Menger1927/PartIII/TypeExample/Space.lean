@@ -3,7 +3,7 @@ module
 public import Menger1927.PartIII.Defs
 public import Menger1927.PartIII.TypeExample.Function
 public import ContinuumTheory.Continuum.CompactQuotient
-public import ContinuumTheory.Order.DerivedSet
+public import ContinuumTheory.Order.TypeCriteria
 public import Mathlib.Topology.UnitInterval
 public import Mathlib.Topology.Instances.ENat
 public import Mathlib.Topology.Order.Compact
@@ -42,8 +42,9 @@ in the points `x = {s, t}` that come from the pairs. The point `p` is the image 
   `n ≥ N`, are arbitrarily small neighbourhoods of `p`, and no point of their boundaries is of type
   `≧ (2, 2)`.
 
-The boundary of these neighbourhoods is uncountable; `theorem_III_remark_type2` proves the remark
-for neighbourhoods with countable boundaries, and for `α = 1`.
+The boundaries of these neighbourhoods have uncountably many points of type `(2, 1)`;
+`theorem_III_remark_type2` proves the remark for neighbourhoods whose boundaries have only countably
+many points of genus `≧ α`, and for `α = 1`.
 -/
 
 @[expose] public section
@@ -459,25 +460,6 @@ theorem derivedFrontierLE_origin : DerivedFrontierLE (proj (0, ⊤)) (1 : Ordina
       (derivedSet_ends_subset ⟨min δ (1 / 2), ha⟩))).trans ?_
     simp
 
-/-- A connected set with a point in `V` and a point outside `V` meets the frontier of `V`. -/
-theorem inter_frontier_nonempty {Y : Type*} [TopologicalSpace Y] {S V : Set Y}
-    (hS : IsPreconnected S) (h₁ : (S ∩ V).Nonempty) (h₂ : (S \ V).Nonempty) :
-    (S ∩ frontier V).Nonempty := by
-  by_contra hne
-  have hd : ∀ y ∈ S, y ∉ frontier V := fun y hy h => hne ⟨y, hy, h⟩
-  obtain ⟨y₁, hy₁, hy₁V⟩ := h₁
-  obtain ⟨y₂, hy₂, hy₂V⟩ := h₂
-  have hint : ∀ y ∈ S, y ∈ V → y ∈ interior V := fun y hy hyV =>
-    by_contra fun h => hd y hy ⟨subset_closure hyV, h⟩
-  have hcov : S ⊆ interior V ∪ (closure V)ᶜ := fun y hy => by
-    by_cases h : y ∈ closure V
-    · exact Or.inl (by_contra fun h' => hd y hy ⟨h, h'⟩)
-    · exact Or.inr h
-  obtain ⟨y, -, hy, hy'⟩ := hS (interior V) (closure V)ᶜ isOpen_interior
-    isClosed_closure.isOpen_compl hcov ⟨y₁, hy₁, hint y₁ hy₁ hy₁V⟩
-    ⟨y₂, hy₂, fun h => hd y₂ hy₂ ⟨h, fun h' => hy₂V (interior_subset h')⟩⟩
-  exact hy' (subset_closure (interior_subset hy))
-
 /-- The image of `(0, ω)` does not have arbitrarily small open neighbourhoods with finite
 boundaries: almost all of the arcs `Jₙ` lead from a neighbourhood of this point to the image of
 `(1, ω)`, so they meet its boundary, in points that are different for different `n`. -/
@@ -502,12 +484,13 @@ theorem not_genusLE_origin : ¬ GenusLE (proj (0, ⊤)) (1 : Ordinal.{0}) := by
   have hex : ∀ j : ℕ, ∃ x : unitInterval, proj (x, ((M + j : ℕ) : ℕ∞)) ∈ frontier V := by
     intro j
     have hMj : (M : ℕ∞) ≤ ((M + j : ℕ) : ℕ∞) := by exact_mod_cast Nat.le_add_right M j
-    obtain ⟨_, ⟨y, ⟨-, hy⟩, rfl⟩, hyV⟩ := inter_frontier_nonempty (V := V)
-      (isPreconnected_strand ((M + j : ℕ) : ℕ∞))
-      ⟨proj (0, ((M + j : ℕ) : ℕ∞)), ⟨(0, _), ⟨mem_univ _, mem_singleton _⟩, rfl⟩,
-        hbox (0, ((M + j : ℕ) : ℕ∞)) (by simpa using hδ) hMj⟩
-      ⟨proj (1, ((M + j : ℕ) : ℕ∞)), ⟨(1, _), ⟨mem_univ _, mem_singleton _⟩, rfl⟩, fun h =>
-        h1V (subset_closure (proj_one _ ▸ h))⟩
+    obtain ⟨_, ⟨y, ⟨-, hy⟩, rfl⟩, hyV⟩ :=
+      (isPreconnected_strand ((M + j : ℕ) : ℕ∞)).inter_frontier_nonempty_of_mem (V := V)
+        (x := proj (0, ((M + j : ℕ) : ℕ∞))) (y := proj (1, ((M + j : ℕ) : ℕ∞)))
+        ⟨(0, _), ⟨mem_univ _, mem_singleton _⟩, rfl⟩
+        (hbox (0, ((M + j : ℕ) : ℕ∞)) (by simpa using hδ) hMj)
+        ⟨(1, _), ⟨mem_univ _, mem_singleton _⟩, rfl⟩
+        fun h => h1V (subset_closure (proj_one _ ▸ h))
     refine ⟨y.1, ?_⟩
     have : y = (y.1, ((M + j : ℕ) : ℕ∞)) := Prod.ext rfl hy
     exact this ▸ hyV
