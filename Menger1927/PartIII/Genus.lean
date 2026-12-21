@@ -31,7 +31,9 @@ small closed neighbourhoods whose pairwise intersections have empty `α`-th deri
 * A Teilkontinuum (Kontinuum) is a compact connected set with more than one point.
 * On p. 114 the characterization is stated for "Kurven von einem Geschlecht `< α`" right after the
   definition of the curves of genus `≦ α`; it is read with `≦`. The literal reading is recorded as
-  `GenusCurvesLiteral`, and `not_genusCurvesLiteral` states that it is false.
+  `GenusCurvesLiteral`, and `not_genusCurvesLiteral` states that it is false. The "Umgebungen" of the
+  decomposition are read as closures of open sets; `not_genusCurves_open` refutes the reading with
+  open sets.
 
 ## References
 
@@ -258,7 +260,10 @@ diameter `< ε`, any two of which have closures whose intersection has empty `α
 
 The scan reads "von einem Geschlecht `< α`", in the sentence after the definition of the curves of
 genus `≦ α`; this statement reads `≦`, and `not_genusCurvesLiteral` states that the literal reading
-is false. The "Umgebungen" are read as closed neighbourhoods (`HasGenusDecomposition`). -/
+is false. The "Umgebungen" are read as the closures of open sets (`HasGenusDecomposition`), as in the
+characterization of the regular curves in *Kurven*, p. 300, which has "abgeschlossenen Umgebungen
+`< ε`, die zu je zweien höchstens endliche Durchschnitte haben". With open sets, the paper's
+Umgebungen, no curve has the property (`not_genusCurves_open`). -/
 theorem theorem_III_genus_curves (hX : IsCurve X) (α : Ordinal.{u}) :
     IsCurveOfGenusLE X α ↔ HasGenusDecomposition X α := by
   have : CompactSpace X := hX.1
@@ -281,5 +286,37 @@ theorem not_genusCurvesLiteral : ¬ GenusCurvesLiteral := by
   intro h
   obtain ⟨hX, hdec, hlt⟩ := unitInterval_genusCurvesLiteral_counterexample
   exact hlt ((h unitInterval hX 1).2 hdec 0)
+
+/-- (`III:genus-curves-literal`, p. 114) With open sets for the "Umgebungen", as the paper defines
+them (p. 96), the condition of p. 114 fails for every `α` and every curve of more than one point:
+when a connected space is the union of finitely many open sets smaller than itself, two of them meet
+in a nonempty open set, and all derived sets of that set contain it. -/
+theorem not_genusCurves_open (hX : IsCurve X) [Nontrivial X] (α : Ordinal.{u}) :
+    ¬ ∀ ε > 0, ∃ (m : ℕ) (U : Fin m → Set X), (∀ i, IsOpen (U i)) ∧
+      (∀ i, Metric.diam (U i) < ε) ∧ (⋃ i, U i) = Set.univ ∧
+      ∀ i j, i ≠ j → transfiniteDerivedSet (U i ∩ U j) α = ∅ := by
+  intro h
+  have : CompactSpace X := hX.1
+  have : ConnectedSpace X := hX.2.1
+  obtain ⟨x, y, hxy⟩ := exists_pair_ne X
+  obtain ⟨m, U, hU, hdiam, hcov, hempty⟩ := h (dist x y) (dist_pos.2 hxy)
+  obtain ⟨i, hi⟩ := mem_iUnion.1 (hcov ▸ mem_univ x : x ∈ ⋃ i, U i)
+  -- `U i` meets no other of the sets, so it is the whole space.
+  have hdisj : ∀ j, i ≠ j → U i ∩ U j = ∅ := fun j hij =>
+    eq_empty_of_subset (subset_transfiniteDerivedSet_of_isOpen ((hU i).inter (hU j)) subset_rfl
+      (fun _ _ => inferInstance) α) (hempty i j hij)
+  have hcompl : (U i)ᶜ = ⋃ (j) (_ : i ≠ j), U j := by
+    ext z
+    refine ⟨fun hz => ?_, fun hz hzi => ?_⟩
+    · obtain ⟨j, hj⟩ := mem_iUnion.1 (hcov ▸ mem_univ z : z ∈ ⋃ i, U i)
+      exact mem_iUnion₂.2 ⟨j, fun hij => hz (hij ▸ hj), hj⟩
+    · obtain ⟨j, hij, hj⟩ := mem_iUnion₂.1 hz
+      exact eq_empty_iff_forall_notMem.1 (hdisj j hij) z ⟨hzi, hj⟩
+  have hclopen : IsClopen (U i) :=
+    ⟨isOpen_compl_iff.1 (hcompl ▸ isOpen_iUnion fun j => isOpen_iUnion fun _ => hU j), hU i⟩
+  have huniv : U i = Set.univ := hclopen.eq_univ ⟨x, hi⟩
+  refine absurd (hdiam i) (not_lt.2 ?_)
+  rw [huniv]
+  exact Metric.dist_le_diam_of_mem isCompact_univ.isBounded (mem_univ x) (mem_univ y)
 
 end Menger1927
