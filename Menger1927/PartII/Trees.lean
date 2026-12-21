@@ -288,8 +288,8 @@ Baumkurve `n`-ter Ordnung ein topologisches Bild als Teil enthalten": for every 
 is a subset `B` of the plane that is a tree curve of order `n` and into which every tree curve of
 order `n` has a topological embedding. For `n = ω` (`⊤`), these are the universal tree curves.
 
-For `n = 3, 4, …, ω` the paper's tree `B_n` is one (`treeB_universal`). For the other `n`, which the
-paper does not mention here, a segment is one for `n = 2`, and a point for `n ≤ 1`. -/
+For `n = 3, 4, …, ω` the paper's tree `B_n` is one (`treeB_universal`). For the other `n`, for which
+the paper constructs no tree, a segment is one for `n = 2`, and a point for `n ≤ 1`. -/
 theorem theorem_II_trees_universal (n : ℕ∞) :
     ∃ B : Set ℝ², IsTreeCurve B ∧ (∀ z : B, OrderLEENat z n) ∧
       ∀ (Y : Type) [MetricSpace Y], IsTreeCurve Y → (∀ y : Y, OrderLEENat y n) →
