@@ -20,4 +20,5 @@ thm:II-trees-iff	+II:kurven-order2	The case `n = 2`, as for `thm:II-trees`.
 thm:II-trees-iff	+thm:II-trees	The remark of p. 111 is about a universal tree of order `n`; the first part of the theorem gives one, which the tree curve `B` then contains.
 thm:II-trees-iff	+II:trees-choices	The argument of p. 111 is about the trees `B_n`, and the choices of pp. 108-109 make them exist.
 thm:II-trees-iff	+II:trees-B-tree	The subtree `B'` of the necessity is the image of `B_n`, whose branch points are of order `n`; the uniqueness is applied to `B'` and `B_n` for the same reason.
-thm:II-trees-iff	+II:trees-B-dense	The paper uses that the branch points of `B_n` are dense in it, without stating it, when it applies the uniqueness of p. 110 to `B_n`.
+thm:II-trees-iff	+II:trees-B-dense	The paper uses that the branch points of `B_n` are dense in it, without stating it, when it applies the uniqueness of pp. 110-111 to `B_n`.
+II:trees-unique	+II:trees-choices	The paper compares two trees by the construction of pp. 109-110, which maps a tree into a tree `B_n`; both are mapped onto one `B_n`, and the choices of pp. 108-109 make it exist.

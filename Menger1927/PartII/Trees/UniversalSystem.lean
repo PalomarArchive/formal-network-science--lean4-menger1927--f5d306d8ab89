@@ -7,7 +7,8 @@ public import Menger1927.PartII.Trees.UniversalDecomposition
 
 "In dieser Weise wird das Abbildungsverfahren fortgesetzt: Ist `b_{i₁ i₂ … i_{k-1}}` ein bereits
 definierter Baum …, so ordnen wir den abgeschlossenen Hüllen der Komponenten von
-`b_{i₁ … i_{k-1}} - s_{i₁ … i_{k-1}}` Dreiecke des `k`-ten Schrittes von `B_ω` zu."
+`b_{i₁ … i_{k-1}} - s_{i₁ … i_{k-1}}` Dreiecke des `n`-ten Schrittes von `B_ω` zu" (the `k`-th step
+is meant).
 
 * `IsNumbering 𝒞 s C r`: the closures `𝒞` of the components of the complement of an arc `s`,
   numbered as `C k`, with `C k = ∅` for the numbers that are not used, and their points `r k` on

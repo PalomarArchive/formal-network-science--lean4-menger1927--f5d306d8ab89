@@ -227,15 +227,15 @@ with it (`D = univ` when no triangle is given, which makes condition 3 void):
 
 The indices `k` start at `0`, Menger's at `1`: condition 1) reads `diam D_k < 1 / (k + 1)`. The
 set `m_n(S, D)` is the union of the segments `segment ℝ (t k) (e k)`. The scan prints "eine Strecke
-`S_k`, welche in dem zu `T` gehörigen Punkt von `g_n` endet" (p. 108) for `g_k`.
+`S_k` welche in dem zu `T` gehörigen Punkt von `g_n` endet" (p. 108) for `g_k`.
 
 The paper lets `T` be any countable dense subset of `S`; the condition here keeps the end points of
 `S` out of `T`. For finite `n`, if the end point at which `S` is attached to the previous segment
 were in `T`, it would be a branch point of `B_n` of order greater than `n`, while the paper states
 that every branch point of `B_n` is of order `n` (`II:trees-B-tree`). For finite `n ≥ 4`, the other
 end point of `S`, and either end point of the segment chosen at the start, would be a branch point
-of order `n - 1`. For `n = ω` all these points would be of order `ω`, and the condition is not
-needed.
+of order `n - 1`. For `n = ω` all these points would be of order `ω`: there the condition only
+restricts the choice of `T`.
 
 The condition `inter_segment`, that `D_k` meets `S` only in `t k`, is not among the paper's
 conditions, and conditions 1) to 3) do not give it: they allow a triangle `D_k` with a side along

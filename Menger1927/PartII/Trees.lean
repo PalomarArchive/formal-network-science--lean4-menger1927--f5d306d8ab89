@@ -1,6 +1,7 @@
 module
 
 public import Menger1927.PartII.Defs
+public import Menger1927.PartII.Trees.ArcSum
 public import Menger1927.PartII.Trees.Segments
 public import Menger1927.PartII.Trees.UniversalCharacterization
 public import Menger1927.PartII.Trees.UniversalComponents
@@ -25,7 +26,10 @@ The theorem of p. 108 (`thm:II-trees`), in its parts:
 * `theorem_II_trees_iff`: a tree curve contains a topological image of every tree curve of order `n`
   exactly when it has a subtree whose branch points are all of order `n` and dense in it (for
   `n = 2`, an arc). The condition as printed, a subtree in which the points of order `n` are dense,
-  is not sufficient for `n ≥ 4` (`TreesIffLiteral`, `not_treesIffLiteral`, `II:trees-literal`).
+  is not sufficient for `n ≥ 4`, and is for `n = 2` and `n = 3` (`TreesIffLiteral`,
+  `treesIffLiteral_iff`, `II:trees-literal`);
+* `theorem_II_trees_iff_arcs`: the same with a subtree in which the points of order `n` are dense on
+  every arc.
 
 The construction and the sketch (pp. 108-111):
 
@@ -44,7 +48,10 @@ The construction and the sketch (pp. 108-111):
   without points of order `ω` have universal members, characterized by a subtree in which, for
   every `m`, the branch points of order greater than `m` are dense on every arc. The condition as
   printed, their density in the subtree, is not sufficient (`UniversalNoOmegaIffLiteral`,
-  `not_universalNoOmegaIffLiteral`, `II:trees-no-omega-literal`).
+  `not_universalNoOmegaIffLiteral`, `II:trees-no-omega-literal`);
+* `isTreeCurve_eq_semicontinuum_union` (`II:trees-sum`, in `Trees/ArcSum.lean`): every tree curve
+  with more than one point is the union of a semicontinuum made of countably many arcs and of a
+  zero-dimensional set of end points.
 
 The plane is `EuclideanSpace ℝ (Fin 2)`, a topological image is the image of a topological
 embedding, a subtree of `Y` is a subset of `Y` that is a tree curve, and the order of a point of a
@@ -69,12 +76,12 @@ triangles and sets `T`, `T'` that satisfy the conditions of pp. 108-109, startin
 to them: the end points of each segment are not in its set `T`, each triangle meets the segment it
 is attached to only in its vertex, and the triangles of the `k`-th step shrink as `k` grows.
 
-The paper does not say why the choices are possible. For any sets `T` and `T'` as it asks for, the
-segments `S_k` and the triangles `D_k` of one set `m_n(S, D)` are determined successively, as on
-pp. 108-109 (`exists_isMSet`): since `T'` contains none of its accumulation points, `D_k` can be
-taken in a sector around the line `g_k` that meets the sectors of the other lines through the same
-point `t_k` of `T` only in `t_k`; and since the triangles `D_m`, `m < k`, at other points of `T` do
-not contain `t_k`, a small enough `D_k` avoids them. -/
+The paper does not say why the choices are possible. For any sets `T`, without the end points of
+`S`, and `T'` as it asks for, the segments `S_k` and the triangles `D_k` of one set `m_n(S, D)`
+are determined successively, as on pp. 108-109 (`exists_isMSet`): since `T'` contains none of its
+accumulation points, `D_k` can be taken in a sector around the line `g_k` that meets the sectors
+of the other lines through the same point `t_k` of `T` only in `t_k`; and since the triangles
+`D_m`, `m < k`, at other points of `T` do not contain `t_k`, a small enough `D_k` avoids them. -/
 theorem exists_isTreeSystem {n : ℕ∞} (hn : 3 ≤ n) {a b : ℝ²} (hab : a ≠ b) :
     ∃ (x y : List ℕ → ℝ²) (Δ : List ℕ → Set ℝ²) (T T' : List ℕ → Set ℝ²) (t' : List ℕ → ℝ²),
       IsTreeSystem n x y Δ T T' t' ∧ x [] = a ∧ y [] = b :=
@@ -143,9 +150,9 @@ theorem treeB_isTreeCurve {n : ℕ∞} (hn : 3 ≤ n) {x y : List ℕ → ℝ²}
 
 /-- (`II:trees-B-dense`, pp. 109-111) The branch points of `B_n` are dense in `B_n`. The paper
 does not state it, but uses it: `B_n` is one of the trees "welche nur Verzweigungspunkte `n`-ter
-Ordnung enthalten und in welchen diese Verzweigungspunkte dicht liegen" of p. 110, and it is the
-subtree `B'` of the necessity in `theorem_II_trees_iff`. The sets `T` are dense in the segments, and
-their points are branch points. -/
+Ordnung enthalten und in welchen diese Verzweigungspunkte dicht liegen" of pp. 110-111, and it is
+the subtree `B'` of the necessity in `theorem_II_trees_iff`. The sets `T` are dense in the
+segments, and their points are branch points. -/
 theorem treeB_branchPoints_dense {n : ℕ∞} (hn : 3 ≤ n) {x y : List ℕ → ℝ²}
     {Δ : List ℕ → Set ℝ²} {T T' : List ℕ → Set ℝ²} {t' : List ℕ → ℝ²}
     (h : IsTreeSystem n x y Δ T T' t') :
@@ -174,7 +181,17 @@ The proof is the paper's (`IsTarget.exists_isEmbedding`): an arc `s` of `b` join
 (`II:trees-embed-arc`) is mapped onto the segment `S` so that its branch points go into the set
 `T`, by Cantor's back and forth argument, which the paper leaves to the reader; to the closures of
 the components of `b - s` (`II:trees-components`) triangles of the next step are assigned, and so
-on. The arcs `s_{i₁ … i_k}` are chosen with one condition more than in the paper: for arbitrary
+on; a point of `b` on none of the arcs is sent to the intersection of the triangles that correspond
+to the trees that contain it. For a tree of order `n` the triangles of `B_n` suffice, because at a
+point of an arc at most `n - 2` trees are attached, and `n - 2` triangles at each point of `T`.
+
+The paper leaves to the reader that the map is topological ("man überzeugt sich leicht davon"). It
+is one-to-one, because the trees of a branch have at most one common point, and so have the
+triangles. It is continuous, because its values lie in a compact set and its graph is closed: the
+products of a tree and its triangle meet the graph of the map of the arc, and are small but for
+finitely many at each step (`IsArcSystem.exists_isEmbedding`).
+
+The arcs `s_{i₁ … i_k}` are chosen with one condition more than in the paper: for arbitrary
 arcs to end points, the trees `b_{i₁}, b_{i₁ i₂}, …` of a branch can have a common arc, and the map
 is then not injective. So each arc is led through the first point, in a fixed sequence with points
 on every arc of `b`, that its tree contains (`exists_isArcSystem`). -/
@@ -271,8 +288,8 @@ Baumkurve `n`-ter Ordnung ein topologisches Bild als Teil enthalten": for every 
 is a subset `B` of the plane that is a tree curve of order `n` and into which every tree curve of
 order `n` has a topological embedding. For `n = ω` (`⊤`), these are the universal tree curves.
 
-For `n = 3, 4, …, ω` the paper's tree `B_n` is one (`treeB_universal`). For the other `n`, which the
-paper does not mention here, a segment is one for `n = 2`, and a point for `n ≤ 1`. -/
+For `n = 3, 4, …, ω` the paper's tree `B_n` is one (`treeB_universal`). For the other `n`, for which
+the paper constructs no tree, a segment is one for `n = 2`, and a point for `n ≤ 1`. -/
 theorem theorem_II_trees_universal (n : ℕ∞) :
     ∃ B : Set ℝ², IsTreeCurve B ∧ (∀ z : B, OrderLEENat z n) ∧
       ∀ (Y : Type) [MetricSpace Y], IsTreeCurve Y → (∀ y : Y, OrderLEENat y n) →
@@ -306,14 +323,16 @@ For `n ≥ 3` the points of order `n` are branch points, and the condition says 
 points of `B'` are all of order `n` (for `n = ω`, of order `ω`) and dense in `B'`; for `n = 2` it
 says that `B'` is an arc.
 
-The printed condition, that the points of order `n` of `B'` be dense, is not sufficient for `n ≥ 4`
-(`not_treesIffLiteral`): `B_ω` has a subtree in which the points of order `n` are dense, but in
-which every arc contains an arc whose points are all of order at most `3`, so that `B_n`, whose
-points of order `n` are dense on every arc, does not embed in it. The condition used here is the
-one that Menger's derivation on p. 111 gives: "Jeder umfassendste Baum `n`-ter Ordnung muss
-offenbar auch einen mit `B_n` homöomorphen Teil enthalten", and the branch points of `B_n` are all
-of order `n` and dense (`II:trees-B-tree`, `II:trees-B-dense`), which determines `B_n` up to
-homeomorphism (`II:trees-unique`).
+The printed condition, that the points of order `n` of `B'` be dense, is sufficient for `n = 2` and
+`n = 3`, and is not for `n ≥ 4` (`treesIffLiteral_iff`): `B_ω` has a subtree in which the points of
+order `n` are dense, but in which every arc contains an arc whose points are all of order at most
+`3`, so that `B_n`, whose points of order `n` are dense on every arc, does not embed in it. The
+condition used here is the one that Menger's derivation on p. 111 gives: "Jeder umfassendste Baum
+`n`-ter Ordnung muss offenbar auch einen mit `B_n` homöomorphen Teil enthalten", and the branch
+points of `B_n` are all of order `n` and dense (`II:trees-B-tree`, `II:trees-B-dense`), which
+determines `B_n` up to homeomorphism (`II:trees-unique`). `theorem_II_trees_iff_arcs` states the
+theorem with a condition that is weaker for one subtree `B'`, the density of the points of order `n`
+on every arc of `B'`.
 
 The proof is this derivation. If `Y` contains an image of every tree curve of order `n`, it contains
 one of a universal tree curve of order `n`, which contains one of `B_n`
@@ -322,8 +341,8 @@ one of a universal tree curve of order `n`, which contains one of `B_n`
 where the paper has no tree `B_n`, a segment takes its place.
 
 The statement asks `n ≥ 2`. For `n = 1` it fails: the tree curves of order at most `1` are the
-points, which every tree curve contains, while a segment has no subtree with dense end points. The
-paper's `n` are those of its trees `B_n`, `n = 3, 4, …, ω`. -/
+points, which every tree curve contains, while a segment has no subtree with dense end points
+(`not_treesIffLiteral_one`). The paper's `n` are those of its trees `B_n`, `n = 3, 4, …, ω`. -/
 theorem theorem_II_trees_iff (n : ℕ∞) (hn : 2 ≤ n) {Y : Type*} [MetricSpace Y]
     (_hY : IsTreeCurve Y) :
     (∀ (Z : Type) [MetricSpace Z], IsTreeCurve Z → (∀ z : Z, OrderLEENat z n) →
@@ -359,12 +378,7 @@ theorem theorem_II_trees_iff (n : ℕ∞) (hn : 2 ≤ n) {Y : Type*} [MetricSpac
         fun z : segment ℝ a b => orderLEENat_iff_cutNumber_le.1 (hseg.2 z)
       simp only [hasOrderENat_iff_cutNumber_eq]
       exact dense_cutNumber_eq_two_of_isArc_univ huv
-    · have := hB'.isDendrite
-      obtain ⟨z, hz⟩ := hd.nonempty
-      have hz2 : cutNumber z = 2 := hasOrderENat_iff_cutNumber_eq.1 hz
-      have : Nontrivial B' := by
-        obtain ⟨_, v, hv, -⟩ := one_le_encard_iff_nonempty.1 (hz2 ▸ one_le_two : 1 ≤ cutNumber z)
-        exact ⟨v, z, hv⟩
+    · have := IsTreeCurve.nontrivial_of_dense hB' one_le_two hd
       obtain ⟨f, hf⟩ := exists_isEmbedding_of_isArc hB' (isArc_segment hab)
         (exists_isEmbedding_segment hab Z hZ hZ2)
       exact ⟨_, IsEmbedding.subtypeVal.comp hf⟩
@@ -385,6 +399,42 @@ theorem theorem_II_trees_iff (n : ℕ∞) (hn : 2 ≤ n) {Y : Type*} [MetricSpac
         (hd.mono fun z hz => HasOrderENat.isBranchPoint hn3 hz)
       obtain ⟨f, hf⟩ := treeB_universal hn3 h Z hZ hZn
       exact ⟨_, IsEmbedding.subtypeVal.comp (e.isEmbedding.comp hf)⟩
+
+/-- **Theorem** (`thm:II-trees-iff`, p. 108, and p. 111), third part, with density on arcs: for
+`n ≥ 2`, a tree curve `Y` contains a topological image of every tree curve of order `n` (for
+`n = ω`, of every tree curve) if and only if it has a subset `B'` with more than one point that is
+a tree curve in which the points of order `n` (in `B'`) are dense on every arc.
+
+The printed condition asks that these points be dense in `B'`; the condition here asks it on every
+arc of `B'`, as `universal_noOmega_iff` does for the trees without points of order `ω`. It allows
+`B'` to have branch points of other orders. For one subtree `B'` it is weaker than the condition of
+`theorem_II_trees_iff`, that the branch points of `B'` are all of order `n` and its points of order
+`n` dense (`IsTreeCurve.denseOnArcs_of_dense`); a tree curve `Y` has a subtree of the one kind
+exactly when it has one of the other.
+
+The necessity is that of `theorem_II_trees_iff`. For the sufficiency, the embedding of p. 110 is
+possible into `B'` itself: on every arc of `B'` the points at which at least `n - 2` trees are
+attached are dense (`exists_isEmbedding_of_forall_denseOnArcs`). -/
+theorem theorem_II_trees_iff_arcs (n : ℕ∞) (hn : 2 ≤ n) {Y : Type*} [MetricSpace Y]
+    (hY : IsTreeCurve Y) :
+    (∀ (Z : Type) [MetricSpace Z], IsTreeCurve Z → (∀ z : Z, OrderLEENat z n) →
+        ∃ f : Z → Y, IsEmbedding f) ↔
+      ∃ B' : Set Y, IsTreeCurve B' ∧ B'.Nontrivial ∧
+        ∀ (A : Set B') (a b : B'), IsArc A a b → A ⊆ closure (A ∩ {z | HasOrderENat z n}) := by
+  refine ⟨fun huniv => ?_, fun ⟨B', hB', hne, hd⟩ Z _ hZ hZn => ?_⟩
+  · obtain ⟨B', hB', hB'n, hd⟩ := (theorem_II_trees_iff n hn hY).1 huniv
+    have := hB'.isDendrite
+    have := IsTreeCurve.nontrivial_of_dense hB' (one_le_two.trans hn) hd
+    exact ⟨B', hB', nontrivial_coe_sort.1 this,
+      denseOnArcs_iff.1 (IsTreeCurve.denseOnArcs_of_dense hB' hn hB'n hd)⟩
+  · have := hB'.isDendrite
+    have := hZ.isDendrite
+    have := hne.coe_sort
+    obtain ⟨f, hf⟩ := exists_isEmbedding_of_forall_denseOnArcs hB' hZ fun y _ =>
+      (denseOnArcs_iff.2 hd).mono fun z (hz : HasOrderENat z n) =>
+        (orderLEENat_iff_cutNumber_le.1 (hZn y)).trans_eq
+          (hasOrderENat_iff_cutNumber_eq.1 hz).symm
+    exact ⟨_, IsEmbedding.subtypeVal.comp hf⟩
 
 /-- (`II:trees-literal`, p. 108) The third part of the theorem of p. 108 as printed, for `n`: a
 tree curve contains a topological image of every tree curve of order `n` (for `n = ω`, of every
@@ -436,6 +486,61 @@ theorem not_treesIffLiteral {n : ℕ∞} (hn : 4 ≤ n) : ¬ TreesIffLiteral n :
     (huniv _ hB (h.orderLEENat hn3 hB))
   obtain ⟨z, hz, hz3⟩ := denseOnArcs_three_le_cutNumber hBd u v huv
   exact ⟨z, hz, lt_of_lt_of_le (by norm_num) (hn.trans_eq (hBn z hz3).symm)⟩
+
+/-- (`II:trees-literal`, p. 108) For `n ≥ 2`, the third part of the theorem of p. 108 as printed
+holds for `n = 2` and `n = 3` only.
+
+For `n = 3` the printed condition is sufficient because the points of order `3` of `B'` are branch
+points, and dense branch points are dense on every arc (`denseOnArcs_three_le_cutNumber`); so
+branch points, all of order at least `3`, are dense on every arc of `B'`, and the embedding of
+p. 110 into `B'` is possible for the tree curves of order `3`
+(`exists_isEmbedding_of_forall_denseOnArcs`). For `n = 2` every tree curve with more than one point
+contains the tree curves of order `2`, which are points and arcs. The necessity is that of
+`theorem_II_trees_iff`. -/
+theorem treesIffLiteral_iff {n : ℕ∞} (hn : 2 ≤ n) : TreesIffLiteral n ↔ n ≤ 3 := by
+  refine ⟨fun h => not_lt.1 fun hlt => not_treesIffLiteral ?_ h, fun hn3 Y _ hY =>
+    ⟨fun huniv => ?_, fun ⟨B', hB', hd⟩ Z _ hZ hZn => ?_⟩⟩
+  · rw [← three_add_one_eq_four]
+    exact Order.add_one_le_of_lt hlt
+  · obtain ⟨B', hB', -, hd⟩ := (theorem_II_trees_iff n hn hY).1 huniv
+    exact ⟨B', hB', hd⟩
+  · have := hB'.isDendrite
+    have := hZ.isDendrite
+    have := IsTreeCurve.nontrivial_of_dense hB' (one_le_two.trans hn) hd
+    obtain ⟨f, hf⟩ := exists_isEmbedding_of_forall_denseOnArcs hB' hZ fun y hy => by
+      -- A branch point of `Z` is of order `n = 3`.
+      have hyn := orderLEENat_iff_cutNumber_le.1 (hZn y)
+      obtain rfl : n = 3 := hn3.antisymm (hy.trans hyn)
+      exact (denseOnArcs_three_le_cutNumber (hd.mono fun z hz =>
+        (hasOrderENat_iff_cutNumber_eq.1 hz).ge)).mono fun z hz => hyn.trans hz
+    exact ⟨_, IsEmbedding.subtypeVal.comp hf⟩
+
+/-- (`II:trees-literal`, p. 108) The third part of the theorem of p. 108 as printed is false for
+`n = 1`, which the paper does not mention: a segment contains the tree curves of order `1`, which
+are points, but the end points of a subtree of a segment, a point or an arc, are not dense in it.
+So the condition `2 ≤ n` of `theorem_II_trees_iff` cannot be left out. -/
+theorem not_treesIffLiteral_one : ¬ TreesIffLiteral 1 := by
+  intro hlit
+  obtain ⟨a, b, hab⟩ := exists_pair_ne ℝ²
+  obtain ⟨hS, hS2⟩ := segment_isTreeCurve hab
+  obtain ⟨B', hB', hd⟩ := (hlit _ hS).1 fun Z _ hZ hZ1 =>
+    have := subsingleton_of_orderLEENat hZ le_rfl hZ1
+    ⟨fun _ => ⟨a, left_mem_segment ℝ a b⟩, .of_subsingleton _⟩
+  have := hS.isDendrite
+  have := hB'.isDendrite
+  have := IsTreeCurve.nontrivial_of_dense hB' le_rfl hd
+  obtain ⟨u, v, huv⟩ := exists_isArc_univ_of_cutNumber_le_two fun z : B' =>
+    (IsEmbedding.subtypeVal.cutNumber_le z).trans (orderLEENat_iff_cutNumber_le.1 (hS2 z))
+  -- The end points of the arc `B'` are `u` and `v`.
+  have hsub : {z : B' | HasOrderENat z 1} ⊆ {u, v} := fun z hz => by
+    by_contra hne
+    rw [mem_insert_iff, mem_singleton_iff, not_or] at hne
+    have := two_le_cutNumber (huv.eq_cutInterval ▸ mem_univ z) (Ne.symm hne.1) (Ne.symm hne.2)
+    rw [hasOrderENat_iff_cutNumber_eq.1 hz] at this
+    exact absurd this (by norm_num)
+  obtain ⟨x, -, hxu, hxv⟩ := exists_mem_cutInterval_ne huv.ne
+  have hx := closure_minimal hsub (toFinite {u, v}).isClosed (hd x)
+  exact hx.elim hxu hxv
 
 /-! ## Trees without points of order `ω` (p. 111) -/
 

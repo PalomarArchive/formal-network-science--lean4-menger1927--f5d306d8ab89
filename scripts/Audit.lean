@@ -173,6 +173,7 @@ import all Menger1927.PartII.Tetrahedron.Construction
 import all Menger1927.PartII.Tetrahedron.Coordinates
 import all Menger1927.PartII.Tetrahedron.Curve
 import all Menger1927.PartII.Trees
+import all Menger1927.PartII.Trees.ArcSum
 import all Menger1927.PartII.Trees.Choices
 import all Menger1927.PartII.Trees.Limit
 import all Menger1927.PartII.Trees.Segments
@@ -325,6 +326,7 @@ meta def paperResults : List (String × Name) :=
    ("thm:II-trees", ``Menger1927.theorem_II_trees_universal),
    ("thm:II-trees-segments", ``Menger1927.theorem_II_trees_segments),
    ("thm:II-trees-iff", ``Menger1927.theorem_II_trees_iff),
+   ("thm:II-trees-iff", ``Menger1927.theorem_II_trees_iff_arcs),
    ("II:trees-choices", ``Menger1927.exists_isTreeSystem),
    ("II:trees-B-tree", ``Menger1927.treeB_isTreeCurve),
    ("II:trees-B-lc", ``Menger1927.treeB_locallyConnected),
@@ -339,10 +341,13 @@ meta def paperResults : List (String × Name) :=
    ("II:trees-universal-B", ``Menger1927.treeB_embedding_of_universal),
    ("II:trees-literal", ``Menger1927.TreesIffLiteral),
    ("II:trees-literal", ``Menger1927.not_treesIffLiteral),
+   ("II:trees-literal", ``Menger1927.treesIffLiteral_iff),
+   ("II:trees-literal", ``Menger1927.not_treesIffLiteral_one),
    ("II:trees-no-omega", ``Menger1927.exists_universal_noOmega),
    ("II:trees-no-omega-iff", ``Menger1927.universal_noOmega_iff),
    ("II:trees-no-omega-literal", ``Menger1927.UniversalNoOmegaIffLiteral),
    ("II:trees-no-omega-literal", ``Menger1927.not_universalNoOmegaIffLiteral),
+   ("II:trees-sum", ``Menger1927.isTreeCurve_eq_semicontinuum_union),
    ("II:semicontinuum", ``Menger1927.theorem_II_semicontinuum),
    ("II:semicontinuum-regular", ``Menger1927.semicontinuum_of_isRegularCurve),
    ("II:hahn-mazurkiewicz", ``External.HahnMazurkiewicz.locallyConnectedSpace_iff_isIntervalImage),
