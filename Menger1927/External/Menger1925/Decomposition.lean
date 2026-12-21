@@ -139,9 +139,9 @@ theorem locallyConnectedSpace_of_isRegularCurve {X : Type*} [MetricSpace X]
   hX.locallyConnectedSpace
 
 /-- (`ext:menger1925-decomposition-nontrivial`, Menger 1925, *Kurven*, Satz XX, p. 300, first half,
-with Menger's continua of more than one point) A regular curve with more than one point is, for every `ε > 0`, the union of finitely many
-continua with more than one point, of diameter less than `ε`, any two of which have a finite
-intersection. The one-point pieces of `exists_finite_decomposition` are dropped: a point lying in
+with Menger's continua of more than one point) A regular curve with more than one point is, for
+every `ε > 0`, the union of finitely many continua with more than one point, of diameter less than
+`ε`, any two of which have a finite intersection. The one-point pieces of `exists_finite_decomposition` are dropped: a point lying in
 one-point pieces only would be isolated, which a connected space with two points has not. -/
 theorem exists_finite_decomposition_of_nontrivial {X : Type*} [MetricSpace X]
     (hX : IsRegularCurve X) [Nontrivial X] {ε : ℝ} (hε : 0 < ε) :
@@ -149,17 +149,17 @@ theorem exists_finite_decomposition_of_nontrivial {X : Type*} [MetricSpace X]
       Metric.diam (C i) < ε) ∧ (⋃ i, C i) = univ ∧ ∀ i j, i ≠ j → (C i ∩ C j).Finite := by
   classical
   obtain ⟨m, C, hC, hcov, hfin⟩ := exists_finite_decomposition hX hε
-  haveI : ConnectedSpace X := hX.1.2.1
+  have : ConnectedSpace X := hX.1.2.1
   -- Every point lies in a piece with more than one point.
   have hmem : ∀ x : X, ∃ i, x ∈ C i ∧ (C i).Nontrivial := by
     intro x
     by_contra hx
-    push_neg at hx
+    push Not at hx
     -- The pieces not containing `x` cover everything but `x`, so `{x}` is open.
     have hopen : IsOpen ({x} : Set X) := by
       have : ({x} : Set X) = (⋃ (i) (_ : x ∉ C i), C i)ᶜ := by
         ext y
-        simp only [mem_singleton_iff, mem_compl_iff, mem_iUnion, not_exists, not_and]
+        simp only [mem_singleton_iff, mem_compl_iff, mem_iUnion, not_exists]
         constructor
         · rintro rfl i hi hxi
           exact hi hxi

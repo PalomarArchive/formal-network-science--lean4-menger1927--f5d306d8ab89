@@ -19,6 +19,14 @@ plane whose coordinates are not both rational, the complement of `ℚ²`. The pa
 is equivalent, since `ℚ²` is countable and dense in the plane. On p. 159 he extends the theorem to
 `R_n`.
 
+## The proof
+
+The proof is Fréchet's (p. 159): match the points of the two countable sets so that the differences
+of coordinates of the same rank keep their signs, then pass to limits. Such a matching with `ℚ²`
+does not exist for every countable dense set, since `ℚ²` has different points with the same abscissa
+and the other set may have none. A linear change of coordinates for each of the two sets, after
+which two different points of the set differ in both coordinates, comes first.
+
 ## How Menger 1927 uses it
 
 In the proof sketch of the universality of the Sierpiński carpet (pp. 106-107): every plane set

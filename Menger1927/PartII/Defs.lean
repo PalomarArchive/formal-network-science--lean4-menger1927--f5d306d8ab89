@@ -98,8 +98,8 @@ def spongeRemoved (n : ℕ) : Set ℝ³ :=
 /-- Menger's `I_n` as the construction of p. 106 makes it: the unit cube `W` at the start; at the
 step `n + 1`, the inner subcubes of the cubes of the `n`-th step are removed with their boundaries
 ("nebst ihren Begrenzungen tilgen wir"), and each of the other subcubes gets back its boundary as
-far as it was removed ("Zu jedem der 20 nicht getilgten Teilwürfel nehmen wir seine Begrenzung,
-soweit sie getilgt wurde, wieder hinzu"). -/
+far as it was removed ("Zu jedem der 20 nicht getilgten Würfel nehmen wir seine Begrenzung, soweit
+sie getilgt wurde, wieder hinzu"). -/
 def spongeStepPaper : ℕ → Set ℝ³
   | 0 => {x | ∀ i, 0 ≤ x i ∧ x i ≤ 1}
   | n + 1 => (spongeStepPaper n \ spongeRemoved n) ∪

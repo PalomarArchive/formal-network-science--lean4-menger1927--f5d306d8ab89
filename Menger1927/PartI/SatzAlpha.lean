@@ -3,6 +3,7 @@ module
 public import Menger1927.PartI.Setup
 public import Menger1927.PartI.SatzBeta
 public import Menger1927.External.Hahn1921.ComponentsOpen
+public import Menger1927.External.Menger1925.Decomposition
 
 /-! # Part I, Satz α and the sets `R_k` (pp. 99-100)
 
@@ -43,30 +44,18 @@ theorem isCompact_annulus [CompactSpace X] (U : ℕ → Set X) (hU : ∀ k, IsOp
     IsCompact (annulus U k) :=
   (isClosed_annulus U hU k).isCompact
 
-/-- A point of a subspace that is regular in the whole space is regular in the subspace: the trace
-of an open neighbourhood has its frontier in the subspace inside the frontier of that
-neighbourhood. -/
-private theorem isRegularPoint_subtype {Y : Type*} [TopologicalSpace Y] {S : Set Y} {x : S}
-    (hx : IsRegularPoint (x : Y)) : IsRegularPoint x := by
-  intro N hN
-  obtain ⟨N', hN', hsub⟩ := (mem_nhds_subtype S x N).1 hN
-  obtain ⟨V, hVo, hxV, hVN, hfin⟩ := hx N' hN'
-  exact ⟨(Subtype.val ⁻¹' V : Set S), hVo.preimage continuous_subtypeVal, hxV,
-    (preimage_mono hVN).trans hsub,
-    (hfin.preimage Subtype.val_injective.injOn).subset
-      (continuous_subtypeVal.frontier_preimage_subset V)⟩
-
 /-- (`I:Rk-regular`, p. 99) "... ein regulär eindimensionaler (d. h. nur reguläre Punkte enthaltender)
 ... Raum": every point of `R_k` is regular in `R_k`. Menger gives no argument; the trace on `R_k`
 of a small open neighbourhood with finite frontier in `R` has its frontier in `R_k` inside that
 finite frontier. -/
 theorem annulus_isRegularPoint (hX : IsRegularCurve X) (U : ℕ → Set X) (k : ℕ) :
     ∀ x : annulus U k, IsRegularPoint x :=
-  fun x => isRegularPoint_subtype (hX.2 x)
+  fun x => (hX.2 x).subtype
 
-/-- (`I:Rk-components`, p. 99) "... und besitzt nur endlich viele Komponenten." Menger writes
-"also"; the components meet the frontier of `R_k` by boundary bumping, and that frontier lies in the
-finite set `B_k ∪ B_{k+1}`. -/
+/-- (`I:Rk-components`, p. 99) "... und besitzt nur endlich viele Komponenten." The frontier of
+`R_k` lies in the finite set `B_k ∪ B_{k+1}`, and in a continuum a closed set with a finite frontier
+has finitely many components: Hilfssatz B of Menger 1925, *Kurven*, p. 300, which Menger does not
+name here. -/
 theorem finite_connectedComponents_annulus (hX : IsRegularCurve X) {p : X} {U : ℕ → Set X}
     {n : ℕ → ℕ} (hU : IsMengerSequence p U n) (k : ℕ) :
     Finite (ConnectedComponents (annulus U k)) := by
@@ -74,7 +63,6 @@ theorem finite_connectedComponents_annulus (hX : IsRegularCurve X) {p : X} {U : 
   have : ConnectedSpace X := hX.1.2.1
   set R := annulus U k with hR
   have hRc : IsClosed R := isClosed_annulus U hU.isOpen k
-  have hRne : R ≠ univ := fun h => (h ▸ mem_univ p : p ∈ R).2 (hU.mem (k + 1))
   -- The frontier of `R_k` lies in `B_k ∪ B_{k+1}`.
   have hfront : frontier R ⊆ frontier (U k) ∪ frontier (U (k + 1)) := by
     rw [hR, annulus, sdiff_eq]
@@ -85,20 +73,21 @@ theorem finite_connectedComponents_annulus (hX : IsRegularCurve X) {p : X} {U : 
   have hfin : (frontier R).Finite :=
     ((finite_of_encard_eq_coe (hU.encard_frontier k)).union
       (finite_of_encard_eq_coe (hU.encard_frontier (k + 1)))).subset hfront
-  have : Finite (frontier R) := hfin.to_subtype
-  -- Every component of `R_k` contains a point of the frontier of `R_k`.
-  refine Finite.of_surjective
-    (fun y : frontier R => (ConnectedComponents.mk ⟨y, hRc.frontier_subset y.2⟩ :
-      ConnectedComponents R)) fun c => ?_
-  obtain ⟨x, rfl⟩ := ConnectedComponents.surjective_coe c
-  obtain ⟨y, hyc, hyf⟩ := hRc.connectedComponentIn_inter_frontier_nonempty hRne x.2
-  rw [connectedComponentIn_eq_image x.2] at hyc
-  obtain ⟨z, hz, rfl⟩ := hyc
-  exact ⟨⟨z, hyf⟩, ConnectedComponents.coe_eq_coe'.2 hz⟩
+  let F := {c | ∃ x ∈ R, connectedComponentIn R x = c}
+  have : Finite F := (hRc.finite_connectedComponentIn hfin).to_subtype
+  choose f hfR hf using fun c : F => c.2
+  refine Finite.of_surjective (fun c : F => (ConnectedComponents.mk ⟨f c, hfR c⟩ :
+    ConnectedComponents R)) fun c => ?_
+  obtain ⟨y, rfl⟩ := ConnectedComponents.surjective_coe c
+  let c : F := ⟨_, y, y.2, rfl⟩
+  have h : f c ∈ connectedComponentIn R y := (hf c).subset (mem_connectedComponentIn (hfR c))
+  rw [connectedComponentIn_eq_image y.2] at h
+  obtain ⟨z, hz, hzc⟩ := h
+  exact ⟨c, ConnectedComponents.coe_eq_coe'.2 ((Subtype.ext hzc : z = ⟨f c, hfR c⟩) ▸ hz)⟩
 
-/-- The components of `R_k` are open in `R_k`, and `R_k` is locally connected: each component is
-a compact connected Hausdorff space all of whose points are regular, hence locally connected, and
-there are finitely many components, each closed. -/
+/-- `R_k` is locally connected: each of its components is a regular curve, hence locally connected
+by Satz XXI of *Kurven*, and is open in `R_k`, since there are finitely many components, each
+closed. -/
 private theorem locallyConnectedSpace_annulus (hX : IsRegularCurve X) {p : X} {U : ℕ → Set X}
     {n : ℕ → ℕ} (hU : IsMengerSequence p U n) (k : ℕ) : LocallyConnectedSpace (annulus U k) := by
   have : CompactSpace X := hX.1.1
@@ -115,8 +104,8 @@ private theorem locallyConnectedSpace_annulus (hX : IsRegularCurve X) {p : X} {U
   have : ConnectedSpace (connectedComponent y) :=
     isConnected_iff_connectedSpace.mp isConnected_connectedComponent
   have hlc : LocallyConnectedSpace (connectedComponent y) :=
-    locallyConnectedSpace_of_isRegularPoint fun z =>
-      isRegularPoint_subtype (annulus_isRegularPoint hX U k z)
+    External.Menger1925.locallyConnectedSpace_of_isRegularCurve
+      (isRegularCurve_of_forall_isRegularPoint fun z => (annulus_isRegularPoint hX U k z).subtype)
   obtain ⟨V, hV, hVc, hVN⟩ := locallyConnectedSpace_iff_connected_subsets.mp hlc
     (⟨y, mem_connectedComponent⟩ : connectedComponent y)
     ((Subtype.val : connectedComponent y → R) ⁻¹' N)
@@ -148,10 +137,12 @@ private theorem image_val_connectedComponentIn {Y : Type*} [TopologicalSpace Y] 
 
 /-- (`I:Rk-open-comp`, p. 100) "Die Komponenten der Menge `R_k - E` sind wegen des Zusammenhanges
 im kleinen von `R` und der endlichen Komponentenzahl von `R_k` nach einem bekannten Satz in `R_k`
-offen." Menger's two facts combine through the components of `R_k`: each is a compact connected
-space all of whose points are regular, hence locally connected, and open in `R_k` as one of finitely
-many closed components, so that `R_k` is locally connected; the known theorem (Hahn's) then applies
-in `R_k` to the open set `R_k - E`. The statement holds for every closed `E`, the sets `E` of the
+offen." The known theorem (Hahn's) needs `R_k` to be locally connected, which does not follow from
+the two reasons Menger gives alone: a closed connected subset of a square need not be locally
+connected. It follows because `R` is a regular curve: "Jede reguläre Kurve ist (so wie jede ihrer
+Teilkurven) zusammenhängend im kleinen" (Menger 1925, *Kurven*, Satz XXI, p. 300), and the
+components of `R_k` are subcurves of `R`, or points; each is open in `R_k`, as one of finitely many
+closed components, so `R_k` is locally connected. The statement holds for every closed `E`, the sets `E` of the
 paper, which separate `B_k` and `B_{k+1}`, included. -/
 theorem isOpen_connectedComponentIn_annulus (hX : IsRegularCurve X) {p : X} {U : ℕ → Set X}
     {n : ℕ → ℕ} (hU : IsMengerSequence p U n) (k : ℕ) {E : Set X} (hE : IsClosed E) (x : X) :

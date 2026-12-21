@@ -4,6 +4,7 @@ public import Menger1927.PartIII.Defs
 public import Menger1927.External.Cantor1883.Rank
 public import Menger1927.External.Hurewicz1926.Fundamentalsatz
 public import ContinuumTheory.Continuum.Condensed
+public import ContinuumTheory.Order.GenusBounds
 public import Menger1927.PartIII.GenusCurves
 
 /-! # Part III (pp. 112-114): the genus of the points of a curve
@@ -49,27 +50,49 @@ variable {X : Type u} [MetricSpace X]
 
 /-- (`III:genus-countable`, p. 112) "Das Geschlecht ist also eine für jeden halbregulären Punkt
 bestimmte Ordinalzahl der ersten oder zweiten Zahlenklasse": the genus of a semiregular point of a
-curve is an ordinal below `ω₁`. -/
+curve is an ordinal below `ω₁`.
+
+As in the paper, this comes from Cantor's theorem (`III:cantor`): every countable frontier has an
+empty derived set of some order below `ω₁`. The order depends on the neighbourhood, and the paper
+does not say why one order below `ω₁` serves arbitrarily small neighbourhoods: it is the supremum of
+the orders found for a countable basis of neighbourhoods (`genus_lt_omega_one_of_forall`). -/
 theorem theorem_III_genus_countable (hX : IsCurve X) {p : X} (hp : IsSemiregularPoint p) :
     genus p < ((ω₁ : Ordinal.{u}) : WithTop Ordinal.{u}) := by
-  sorry
+  have : CompactSpace X := hX.1
+  refine genus_lt_omega_one_of_forall fun U hU => ?_
+  obtain ⟨V, hVo, hpV, hVU, hVc⟩ := hp U hU
+  obtain ⟨α, hα, h, -⟩ :=
+    External.Cantor1883.exists_isLeast_iteratedDerivedSet_eq_empty isClosed_frontier hVc
+  exact ⟨V, hVo, hpV, hVU, α, hα,
+    (transfiniteDerivedSet_eq_iteratedDerivedSet isClosed_frontier α).trans h⟩
 
 /-- (`III:genus1`, p. 112) "Die regulären Punkte sind die Punkte vom Geschlecht 1." In a curve
 with more than one point, a point is regular exactly when its genus is `1`. (In the one-point
-space, which the package's `IsCurve` admits, the point is regular of genus `0`.) -/
+space, which the package's `IsCurve` admits, the point is regular of genus `0`.)
+
+A frontier is compact, so its first derived set is empty exactly when it is finite; and the genus is
+not `0`, since in a connected space only the empty set and the whole space are open with an empty
+frontier. -/
 theorem theorem_III_genus_one (hX : IsCurve X) [Nontrivial X] (p : X) :
     IsRegularPoint p ↔ genus p = 1 := by
-  sorry
+  have : CompactSpace X := hX.1
+  have : ConnectedSpace X := hX.2.1
+  exact genus_eq_one_iff_isRegularPoint.symm
 
 /-- (`III:isolated-genus`, p. 112) "Ist das Geschlecht `α` des Punktes `p` eine isolierte Zahl,
 dann existieren beliebig kleine Umgebungen von `p`, deren Begrenzungen endliche `(α - 1)`-te
 Ableitungen besitzen." For a point of genus `β + 1` of a curve, every neighbourhood contains an open
-neighbourhood whose frontier has a finite `β`-th derived set. -/
+neighbourhood whose frontier has a finite `β`-th derived set.
+
+The `β`-th derived set of a frontier is compact, and an infinite compact set has an accumulation
+point, so it is finite when the `(β + 1)`-th derived set is empty. -/
 theorem theorem_III_isolated_genus (hX : IsCurve X) {p : X} {β : Ordinal.{u}}
     (hp : genus p = ((β + 1 : Ordinal.{u}) : WithTop Ordinal.{u})) :
     ∀ U ∈ 𝓝 p, ∃ V, IsOpen V ∧ p ∈ V ∧ V ⊆ U ∧ (transfiniteDerivedSet (frontier V) β).Finite := by
-  sorry
+  have : CompactSpace X := hX.1
+  exact genusLE_add_one_iff.1 ((genus_le_coe_iff p (β + 1)).1 hp.le)
 
+set_option linter.unusedVariables false in
 /-- (`III:boundary-rank`, p. 112) "obwohl die Ordnung der ersten nicht-leeren Ableitung der
 einzelnen Umgebungsbegrenzungen stets eine isolierte Zahl ist": the frontier of an open set of a
 curve, when countable, has a least ordinal `α` with empty `α`-th derived set, below `ω₁`, and `α`
@@ -77,20 +100,46 @@ is not a limit ordinal (`III:cantor` for compact sets).
 
 The scan has "der ersten nicht-leeren Ableitung"; the first nonempty derived set is the boundary
 itself, of order `0`, so the clause is read as the first *empty* derived set, the one that
-`III:cantor` concerns. -/
+`III:cantor` concerns. The frontier is compact, so Cantor's theorem applies in its form for compact
+sets (`III:cantor-compact`). -/
 theorem theorem_III_boundary_rank (hX : IsCurve X) {U : Set X} (hU : IsOpen U)
     (hc : (frontier U).Countable) :
     ∃ α : Ordinal.{u}, α < ω₁ ∧ IsLeast {β | transfiniteDerivedSet (frontier U) β = ∅} α ∧
       ¬ Order.IsSuccLimit α := by
-  sorry
+  have : CompactSpace X := hX.1
+  simp only [transfiniteDerivedSet_eq_iteratedDerivedSet isClosed_frontier]
+  exact External.Cantor1883.exists_isLeast_iteratedDerivedSet_eq_empty_of_isCompact
+    isClosed_frontier.isCompact hc
 
 /-- (`III:types`, p. 112) "Die halbregulären Punkte zerfallen also in `ℵ₁` Typen und je zwei
 Punkte sind ihrem Typus nach mit einander vergleichbar": the types `(α, n)`, `α` isolated below
 `ω₁` and `1 ≤ n ≤ ω`, are `ℵ₁` in number, and any two of them are comparable in the lexicographic
-order. -/
+order. The type `(β + 1, n)` is given by the pair of `β < ω₁`, for which there are `ℵ₁` choices,
+and of `1 ≤ n ≤ ω`, for which there are `ℵ₀`. -/
 theorem theorem_III_types :
     #(typeSet.{u}) = ℵ₁ ∧ ∀ s ∈ typeSet.{u}, ∀ t ∈ typeSet.{u}, s ≤ t ∨ t ≤ s := by
-  sorry
+  refine ⟨?_, fun s _ t _ => le_total s t⟩
+  let f : Iio (ω₁ : Ordinal.{u}) × Ici (1 : ℕ∞) → Ordinal.{u} ×ₗ ℕ∞ :=
+    fun p => toLex ((p.1 : Ordinal.{u}) + 1, (p.2 : ℕ∞))
+  have hf : Function.Injective f := by
+    rintro ⟨β, m⟩ ⟨γ, n⟩ h
+    obtain ⟨h₁, h₂⟩ := Prod.ext_iff.1 (toLex.injective h)
+    exact Prod.ext (Subtype.ext (Order.add_one_inj.1 h₁)) (Subtype.ext h₂)
+  have hrange : typeSet.{u} = range f := by
+    ext t
+    constructor
+    · rintro ⟨β, hβ, n, hn, rfl⟩
+      exact ⟨(⟨β, (Order.lt_add_one_iff.2 le_rfl).trans hβ⟩, ⟨n, hn⟩), rfl⟩
+    · rintro ⟨⟨β, n⟩, rfl⟩
+      exact ⟨β, (isSuccLimit_omega 1).add_one_lt β.2, n, n.2, rfl⟩
+  have hinf : Infinite (Ici (1 : ℕ∞)) :=
+    Infinite.of_injective (fun n : ℕ => ⟨((n + 1 : ℕ) : ℕ∞), by simp⟩) fun m n h =>
+      Nat.succ_injective (Nat.cast_injective (R := ℕ∞) (congrArg Subtype.val h))
+  have h₁ : #(Iio (ω₁ : Ordinal.{u})) = ℵ₁ := by
+    rw [cardinalMk_Iio, card_omega, lift_aleph, Ordinal.lift_one]
+  have h₂ : #(Ici (1 : ℕ∞)) = ℵ₀ := mk_eq_aleph0 _
+  rw [hrange, mk_range_eq _ hf, mk_prod, h₁, h₂, lift_aleph0, lift_aleph, Ordinal.lift_one]
+  exact Cardinal.mul_eq_left (aleph0_le_aleph 1) (aleph0_le_aleph 1) aleph0_ne_zero
 
 /-- (`III:type-order`, p. 112) "Wir setzen `(α, m) > (β, n)`, wenn entweder `α > β`, oder `α = β`
 und `m > n` gilt": the order on `Ordinal ×ₗ ℕ∞` is this one. -/
@@ -100,20 +149,32 @@ theorem theorem_III_type_order (α β : Ordinal.{u}) (m n : ℕ∞) :
 
 /-- (`III:type-unique`, p. 112) The semiregular points of isolated genus fall into the types: a
 point of a curve of genus `β + 1` has exactly one type `(β + 1, n)`, and that type is one of the
-paper's types (`β + 1 < ω₁` and `1 ≤ n`). -/
+paper's types (`β + 1 < ω₁` and `1 ≤ n`): `n = 0` would give genus at most `β`. -/
 theorem theorem_III_type_unique (hX : IsCurve X) {p : X} {β : Ordinal.{u}}
     (hp : genus p = ((β + 1 : Ordinal.{u}) : WithTop Ordinal.{u})) :
     (∃! n : ℕ∞, HasType p (β + 1) n) ∧
       ∀ n : ℕ∞, HasType p (β + 1) n → toLex (β + 1, n) ∈ typeSet.{u} := by
-  sorry
+  have : CompactSpace X := hX.1
+  refine ⟨existsUnique_hasType hp, fun n hn => ⟨β, ?_, n, hn.one_le, rfl⟩⟩
+  -- A point with a genus is semiregular, so its genus is below `ω₁`.
+  have hs : IsSemiregularPoint p := by
+    by_contra h
+    exact WithTop.coe_ne_top (hp.symm.trans ((genus_eq_top_iff p).2 h))
+  exact WithTop.coe_lt_coe.1 (hp ▸ theorem_III_genus_countable hX hs)
 
+set_option linter.unusedVariables false in
 /-- (`III:system`, p. 113) "Betrachten wir nun das System aller Umgebungen, deren Begrenzungen für
 eine bestimmte Ordinalzahl `α` eine leere `α`-te Ableitung haben. Das System dieser Umgebungen
 erfüllt die beiden Bedingungen des angeführten Satzes. Die Punkte, auf welche sich Umgebungen
 dieses Systems nicht zusammenziehen, sind aber die Punkte von einem Geschlecht `> α`." In a curve,
 the system of open sets whose frontiers have empty `α`-th derived sets is a nonempty system of open
 sets that satisfies conditions 1) and 2) of the Fundamentalsatz, and the points to which it does
-not contract are the points of genus `> α`. -/
+not contract are the points of genus `> α`.
+
+The paper gives no argument. Condition 1) holds because the frontier of `U₁ ∪ U₂` lies in the union
+of the two frontiers, and the `α`-th derived set of a union of two closed sets is the union of
+theirs; condition 2) because a subset has smaller derived sets. The system contracts to `p` exactly
+when `p` has genus at most `α`. -/
 theorem theorem_III_system (hX : IsCurve X) (α : Ordinal.{u}) :
     (genusSystem X α).Nonempty ∧ (∀ U ∈ genusSystem X α, IsOpen U) ∧
       (∀ U₁ ∈ genusSystem X α, ∀ U₂ ∈ genusSystem X α, U₁ ∪ U₂ ∈ genusSystem X α) ∧
@@ -121,7 +182,21 @@ theorem theorem_III_system (hX : IsCurve X) (α : Ordinal.{u}) :
         V ∈ genusSystem X α) ∧
       {p : X | ¬ ContractsTo (genusSystem X α) p} =
         {p : X | (α : WithTop Ordinal.{u}) < genus p} := by
-  sorry
+  refine ⟨⟨∅, isOpen_empty, by rw [frontier_empty, transfiniteDerivedSet_empty]⟩, fun U hU => hU.1,
+    fun U₁ h₁ U₂ h₂ => ⟨h₁.1.union h₂.1, ?_⟩, fun U hU V hV hVU => ⟨hV, ?_⟩, ?_⟩
+  · have hsub : frontier (U₁ ∪ U₂) ⊆ frontier U₁ ∪ frontier U₂ :=
+      (frontier_union_subset U₁ U₂).trans
+        (union_subset_union inter_subset_left inter_subset_right)
+    refine subset_empty_iff.1 ((transfiniteDerivedSet_mono hsub α).trans ?_)
+    rw [transfiniteDerivedSet_union isClosed_frontier isClosed_frontier, h₁.2, h₂.2, union_empty]
+  · exact subset_empty_iff.1 ((transfiniteDerivedSet_mono hVU α).trans hU.2.subset)
+  · ext p
+    rw [mem_ofPred_eq, mem_ofPred_eq, coe_lt_genus_iff, not_iff_not]
+    refine forall₂_congr fun W _ => ⟨?_, ?_⟩
+    · rintro ⟨V, ⟨hVo, hV⟩, hpV, hVW⟩
+      exact ⟨V, hVo, hpV, hVW, hV⟩
+    · rintro ⟨V, hVo, hpV, hVW, hV⟩
+      exact ⟨V, ⟨hVo, hV⟩, hpV, hVW⟩
 
 /-- **Theorem** (`thm:III-genus`, p. 113) "Für jede Ordinalzahl `α` ist die Menge aller Punkte von
 einem Geschlecht `> α` entweder leer oder ein `F_σ`, das zu jedem seiner Punkte ein ihn

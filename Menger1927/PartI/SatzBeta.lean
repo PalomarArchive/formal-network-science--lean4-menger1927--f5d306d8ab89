@@ -7,6 +7,8 @@ public import ContinuumTheory.Curve.FiniteComponents
 public import Menger1927.PartI.SatzGamma
 public import Menger1927.PartI.SatzDelta
 public import Menger1927.PartI.SatzEpsilon
+public import Mathlib.CategoryTheory.CofilteredSystem
+public import Mathlib.CategoryTheory.Functor.OfSequence
 
 /-! # Part I, Satz β (p. 100), and the remark that follows it
 
@@ -16,13 +18,13 @@ public import Menger1927.PartI.SatzEpsilon
   space `K` with finitely many components. If `K` has no `n` disjoint arcs joining `P` and `Q`, then
   for every step `k` of a system of continua, Satz δ gives fewer than `n` points separating `P` and
   `Q` in the space `G_k` of an arc graph, Satz ε turns them into a set `C(S^k)` separating `P` and
-  `Q` in `K`, and Satz γ, applied to a nested sequence of closed sets built from these, gives
-  `n - 1` points separating `P` and `Q` in `K`. `satz_beta` reduces to this case through the union
-  of the components of `K` that meet `P ∪ Q`.
-* `isIrreduciblyNPointConnected_iUnion_arcs` and `exists_ssubset_nPointConnected` (`I:arcs-irreducible`, `I:arcs-reducible`):
-  `n` disjoint arcs are irreducibly `n`-point connected between the two `n`-tuples of their end
-  points, and every other compact set of regular points, `n`-point connected between them, is
-  reducible: it has a proper subset with the same properties.
+  `Q` in `K`, and Satz γ, applied to a nested sequence of such sets, gives `n - 1` points separating
+  `P` and `Q` in `K`. `satz_beta` reduces to this case through the union of the components of `K`
+  that meet `P ∪ Q`.
+* `isIrreduciblyNPointConnected_iUnion_arcs` and `exists_ssubset_nPointConnected`
+  (`I:arcs-irreducible`, `I:arcs-reducible`): `n` disjoint arcs are irreducibly `n`-point connected
+  between the two `n`-tuples of their end points, and every other compact set of regular points,
+  `n`-point connected between them, is reducible: it has a proper subset with the same properties.
 -/
 
 @[expose] public section
@@ -43,88 +45,130 @@ private theorem isOrdinaryCurve_image_val {M : Set X} {G : Set M} (h : IsOrdinar
   refine (image_mono (hAA i j hij)).trans ((image_inter_subset _ _ _).trans ?_)
   simp only [image_insert_eq, image_singleton, subset_rfl]
 
-/-- (`beta:ordinary-sub`, p. 103, applied to a continuum `C` of the system) A compact connected set
-`C` of regular points contains an ordinary curve joining any two points of a finite set `E ⊆ C` by
-an arc. -/
+/-- A compact connected set `C` of regular points, of more than one point, contains an ordinary
+curve, connected, containing a finite set `E ⊆ C` and an arc joining any two points of `E`: Menger's
+remark on the ordinary curves of a regular curve (`exists_ordinaryCurve_joining`), applied to a
+continuum `C` of the system. -/
 private theorem exists_ordinaryCurve_joining_subset {C E : Set X} (hC : IsCompact C)
-    (hCc : IsConnected C) (hreg : ∀ x ∈ C, IsRegularPoint x) (hE : E.Finite) (hEC : E ⊆ C) :
-    ∃ G ⊆ C, IsOrdinaryCurve G ∧ ∀ a ∈ E, ∀ b ∈ E, a ≠ b → ∃ A ⊆ G, IsArc A a b := by
-  obtain ⟨G, hG, hjoin⟩ := exists_ordinaryCurve_joining
+    (hCc : IsConnected C) (hCn : C.Nontrivial) (hreg : ∀ x ∈ C, IsRegularPoint x) (hE : E.Finite)
+    (hEC : E ⊆ C) :
+    ∃ G ⊆ C, IsOrdinaryCurve G ∧ IsConnected G ∧ E ⊆ G ∧
+      ∀ a ∈ E, ∀ b ∈ E, a ≠ b → ∃ A ⊆ G, IsArc A a b := by
+  have := hCn.coe_sort
+  obtain ⟨G, hG, hGc, hEG, hjoin⟩ := exists_ordinaryCurve_joining
     (hC.isRegularCurve_subtype hCc hreg) (E := ((↑) : C → X) ⁻¹' E)
     (hE.preimage Subtype.val_injective.injOn)
   refine ⟨(↑) '' G, Subtype.coe_image_subset _ _, isOrdinaryCurve_image_val hG,
+    hGc.image _ continuous_subtypeVal.continuousOn, fun x hx => ⟨⟨x, hEC hx⟩, hEG hx, rfl⟩,
     fun a ha b hb hab => ?_⟩
   obtain ⟨A, hAG, hA⟩ := hjoin ⟨a, hEC ha⟩ ha ⟨b, hEC hb⟩ hb
     (fun h => hab (congrArg Subtype.val h))
   exact ⟨(↑) '' A, image_mono hAG, hA.image_val⟩
 
-/-- The continua of every step cover the space. -/
-private theorem MengerSystem.iUnion_C_eq_univ {F : Set X} (S : MengerSystem F) (k : ℕ) :
-    ⋃ i, S.C k i = univ := by
-  induction k with
-  | zero => exact S.iUnion_zero
-  | succ k ih =>
-    refine eq_univ_of_forall fun x => ?_
-    obtain ⟨i, hi⟩ := mem_iUnion.1 (ih ▸ mem_univ x)
-    rw [S.eq_iUnion_children k i] at hi
-    obtain ⟨j, -, hj⟩ := mem_iUnion₂.1 hi
-    exact mem_iUnion.2 ⟨j, hj⟩
-
-/-- The boundary of a continuum of the system is finite. -/
-private theorem MengerSystem.bd_finite {F : Set X} (S : MengerSystem F) (k : ℕ)
-    (i : Fin (S.m k)) : (S.bd k i).Finite := by
-  refine ((Set.toFinite {j | j ≠ i}).biUnion fun j hj =>
-    S.finite_inter k i j (Ne.symm hj)).subset ?_
-  rintro x ⟨hxi, hx⟩
-  obtain ⟨j, hj, hxj⟩ := mem_iUnion₂.1 hx
-  exact mem_iUnion₂.2 ⟨j, hj, hxi, hxj⟩
+/-- The ordinary curves of the continua of the system exist, by Menger's remark on the ordinary
+curves of a regular curve; the curve of a one-point continuum is the point. -/
+private theorem exists_ordinarySubcurves (hreg : ∀ x : X, IsRegularPoint x) {F : Set X}
+    (hF : F.Finite) (S : MengerSystem F) : Nonempty (OrdinarySubcurves S) := by
+  have hG : ∀ k i, ∃ G : Set X, ((S.C k i).Nontrivial → IsOrdinaryCurve G) ∧ IsConnected G ∧
+      G ⊆ S.C k i ∧ S.bd k i ∪ (F ∩ S.C k i) ⊆ G ∧
+      ∀ a ∈ S.bd k i ∪ (F ∩ S.C k i), ∀ b ∈ S.bd k i ∪ (F ∩ S.C k i), a ≠ b →
+        ∃ A ⊆ G, IsArc A a b := by
+    intro k i
+    have hsub : S.bd k i ∪ (F ∩ S.C k i) ⊆ S.C k i :=
+      union_subset inter_subset_left inter_subset_right
+    by_cases hi : (S.C k i).Nontrivial
+    · obtain ⟨G, hGC, hG, hGc, hE, hjoin⟩ := exists_ordinaryCurve_joining_subset (S.isCompact k i)
+        (S.isConnected k i) hi (fun x _ => hreg x)
+        ((S.closure_open k i hi).2.2.2.union (hF.subset inter_subset_left)) hsub
+      exact ⟨G, fun _ => hG, hGc, hGC, hE, hjoin⟩
+    · exact ⟨S.C k i, fun h => absurd h hi, S.isConnected k i, Subset.rfl, hsub,
+        fun a ha b hb hab => absurd ⟨a, hsub ha, b, hsub hb, hab⟩ hi⟩
+  choose G hord hconn hsub hsp hjoin using hG
+  exact ⟨⟨G, hord, hconn, hsub, hsp, hjoin⟩⟩
 
 /-- `G_k` is the space of an arc graph whose vertices contain `P` and `Q`, which Menger uses
 without comment when he applies Satz δ to it: the curves of a step meet pairwise in finite sets,
 inside the finite intersections of their continua, and are subdivided at those points
-(`IsOrdinaryCurve.exists_arcGraph_iUnion`). -/
+(`IsOrdinaryCurve.exists_arcGraph_iUnion`); the one-point continua are vertices. -/
 private theorem exists_arcGraph_union {P Q : Set X} (hP : P.Finite) (hQ : Q.Finite)
     {S : MengerSystem (P ∪ Q)} (G : OrdinarySubcurves S) (k : ℕ) :
     ∃ Γ : ArcGraph X, Γ.space = G.union k ∧ P ∪ Q ⊆ Γ.V := by
-  set T := ⋃ i, (S.bd k i ∪ ((P ∪ Q) ∩ S.C k i)) with hTdef
-  have hT : T.Finite := finite_iUnion fun i =>
-    (MengerSystem.bd_finite S k i).union ((hP.union hQ).subset inter_subset_left)
-  obtain ⟨Γ, hΓ, hTV⟩ := IsOrdinaryCurve.exists_arcGraph_iUnion (G.isOrdinaryCurve k)
+  classical
+  -- The curves of the continua of more than one point, and the finite set of the points of
+  -- `P ∪ Q` and of the one-point continua.
+  let K : Fin (S.m k) → Set X := fun i => if (S.C k i).Nontrivial then G.G k i else ∅
+  let T : Set X := (P ∪ Q) ∪ ⋃ i ∈ {i | ¬ (S.C k i).Nontrivial}, G.G k i
+  have hKG : ∀ i, K i ⊆ G.G k i := fun i => by
+    by_cases hi : (S.C k i).Nontrivial
+    · simp only [K, ite_eq_left hi, subset_rfl]
+    · simp only [K, ite_eq_right hi, empty_subset]
+  have hT : T.Finite := (hP.union hQ).union ((Set.toFinite _).biUnion fun i hi =>
+    ((not_nontrivial_iff.1 hi).anti (G.subset k i)).finite)
+  obtain ⟨Γ, hΓ, hTV⟩ := IsOrdinaryCurve.exists_arcGraph_iUnion (K := K) (fun i => by
+      by_cases hi : (S.C k i).Nontrivial
+      · simpa only [K, ite_eq_left hi] using G.isOrdinaryCurve k i hi
+      · simpa only [K, ite_eq_right hi] using
+          ⟨0, Fin.elim0, Fin.elim0, Fin.elim0, fun i => i.elim0, by simp, fun i => i.elim0⟩)
     (fun i j hij => (S.finite_inter k i j hij).subset
-      (inter_subset_inter (G.subset k i) (G.subset k j))) hT
-  refine ⟨Γ, ?_, fun x hx => hTV ?_⟩
-  · rw [hΓ, OrdinarySubcurves.union, hTdef]
-    simp only [union_assoc, iUnion_union_distrib]
-  · obtain ⟨i, hi⟩ := mem_iUnion.1 ((MengerSystem.iUnion_C_eq_univ S k) ▸ mem_univ x)
-    exact mem_iUnion.2 ⟨i, Or.inr ⟨hx, hi⟩⟩
+      (inter_subset_inter ((hKG i).trans (G.subset k i)) ((hKG j).trans (G.subset k j)))) hT
+  refine ⟨Γ, hΓ.trans (Subset.antisymm ?_ ?_), subset_union_left.trans hTV⟩
+  · refine union_subset (iUnion_mono hKG) (union_subset (fun x hx => ?_)
+      (iUnion₂_subset fun i _ => subset_iUnion (G.G k) i))
+    obtain ⟨i, hi⟩ := S.exists_mem k x
+    exact mem_iUnion.2 ⟨i, G.special_subset k i (Or.inr ⟨hx, hi⟩)⟩
+  · refine iUnion_subset fun i x hx => ?_
+    by_cases hi : (S.C k i).Nontrivial
+    · exact Or.inl (mem_iUnion.2 ⟨i, by simpa only [K, ite_eq_left hi] using hx⟩)
+    · exact Or.inr (Or.inr (mem_iUnion₂.2 ⟨i, hi, hx⟩))
 
 omit [MetricSpace X] in
-/-- A finite set of at most `N` points lies in the range of a map `Fin N → X`. -/
-private theorem exists_fin_range_superset {N : ℕ} (E : Finset X) (hE : E.card ≤ N) (x₀ : X) :
-    ∃ s : Fin N → X, (E : Set X) ⊆ range s := by
-  refine ⟨fun j => E.toList.getD j x₀, fun e he => ?_⟩
-  obtain ⟨i, hi, hie⟩ := List.getElem_of_mem (Finset.mem_toList.2 he)
-  refine ⟨⟨i, lt_of_lt_of_le hi (by rw [Finset.length_toList]; exact hE)⟩, ?_⟩
-  simp [List.getD_eq_getElem?_getD, List.getElem?_eq_getElem hi, hie]
+/-- Kőnig's lemma for families of sets: if every family `𝓕 k` is finite and not empty, and every
+member of `𝓕 (k + 1)` lies in a member of `𝓕 k`, there is a nested sequence with its `k`-th set in
+`𝓕 k`. -/
+private theorem exists_antitone_of_forall_subset {𝓕 : ℕ → Set (Set X)} (hfin : ∀ k, (𝓕 k).Finite)
+    (hne : ∀ k, (𝓕 k).Nonempty) (hsub : ∀ k, ∀ C ∈ 𝓕 (k + 1), ∃ C' ∈ 𝓕 k, C ⊆ C') :
+    ∃ D : ℕ → Set X, Antitone D ∧ ∀ k, D k ∈ 𝓕 k := by
+  choose! f hf hCf using hsub
+  -- The maps `C ↦ f k C` of the finite nonempty sets `𝓕 (k + 1) → 𝓕 k` form an inverse system.
+  let F := CategoryTheory.Functor.ofOpSequence (C := Type _) (X := fun k => ↥(𝓕 k))
+    fun k => TypeCat.ofHom fun C => ⟨f k C, hf k C C.2⟩
+  have : ∀ j, Finite (F.obj j) := fun j => (hfin j.unop).to_subtype
+  have : ∀ j, Nonempty (F.obj j) := fun j => (hne j.unop).to_subtype
+  obtain ⟨D, hD⟩ := nonempty_sections_of_finite_inverse_system F
+  refine ⟨fun k => (D (Opposite.op k)).1, antitone_nat_of_succ_le fun k => ?_,
+    fun k => (D (Opposite.op k)).2⟩
+  have h := hD (CategoryTheory.homOfLE (Nat.le_add_right k 1)).op
+  rw [CategoryTheory.Functor.ofOpSequence_map_homOfLE_succ] at h
+  exact (hCf k _ (D (Opposite.op (k + 1))).2).trans_eq (congrArg Subtype.val h)
 
 /-- Menger's proof of Satz β (pp. 104-105), for a space with finitely many components: if `K` has
 no `n` disjoint arcs joining `P` and `Q`, then `n - 1` points separate `P` and `Q`.
 
 For every step `k`, `G_k` is the space of an arc graph containing no `n` disjoint arcs joining `P`
-and `Q`, so Satz δ (`satz_delta_arcGraph`) gives fewer than `n` points of `G_k` separating `P` and
-`Q` in `G_k`, and Satz ε a set `C(S^k)`, the union of the sets `C_k(s)` for `n - 1` points `s`
-(repeated if needed), separating `P` and `Q` in `K`. Menger takes these sets nested ("jede dieser
-Mengen `C(S_i^k)` ist ferner offenbar in irgend einer der Mengen `C(S_j^{k-1})` enthalten"), but the
-curves `G_k` are chosen independently at each step, and nothing relates the separating sets of
-`G_k` to those of `G_{k-1}`. The nested sequence is obtained instead by compactness: along a
-subsequence `k_l` the `n - 1` points converge to points `x_1, ..., x_{n-1}`, and the closures
-`D_m` of the unions of the sets `C(S^{k_l})`, `l ≥ m`, are closed, nested, and separate `P` and
-`Q`, as supersets of a separating set. Their intersection, which separates `P` and `Q` by Satz γ,
-consists of points among the `x_j`, since `C(S^k)` lies within `2 d_k` of the points of `S^k` and
-`d_k` tends to `0`. -/
+and `Q`, so Satz δ (`satz_delta_arcGraph`) gives a set `S` of fewer than `n` points separating `P`
+and `Q` in `G_k`, and by Satz ε the set `C_k(S)`, the union of the sets `C_k(s)` for `s ∈ S`,
+separates `P` and `Q` in `K`. Menger takes the finitely many sets `S` of `n - 1` point-like pieces
+of `G_k` separating `P` and `Q` in `G_k`, and says of their sets `C_k(S)`: "Jede dieser Mengen
+`C(S_i^k)` ist ferner offenbar in irgend einer der Mengen `C(S_j^{k-1})` enthalten" (p. 105). This
+fails, since `G_k` and `G_{k-1}` are chosen independently, and a set separating `P` and `Q` in `G_k`
+need not separate them in `G_{k-1}`. For example, let `K` be the union of two arcs from `p` to `q`,
+with only their ends in common, and of four arcs joining a point `s` to two points `a`, `a'` of the
+first and two points `b`, `b'` of the second; let `P = {p}`, `Q = {q}` and `n = 2`, and let one
+continuum of step `k`, far from `p` and `q`, contain `s`, the four arcs and the segments `a a'` and
+`b b'`. If `G_k` leaves out these two segments, `{s}` separates `p` and `q` in `G_k`; if `G_{k-1}`
+contains the two arcs from `p` to `q`, only `{p}` and `{q}` do so there, and `C_k(s)` is in neither
+`C_{k-1}(p)` nor `C_{k-1}(q)`.
+
+So `S` ranges here over all sets of fewer than `n` points of `K` whose `C_k(S)` separates `P` and
+`Q` in `K`. For every `k` there are finitely many sets `C_k(S)`, unions of continua of step `k`,
+and `C_{k+1}(S)` lies in `C_k(S)`, which separates `P` and `Q` as well. "Es existiert daher eine
+Folge von ineinandergeschachtelten Mengen", by Kőnig's lemma, "deren jede `P` und `Q` trennt und
+deren Durchschnitt aus höchstens `n - 1` Punkten besteht": two of `n` points of the intersection
+would be in one set `C_k(s)` for every `k`, and its diameter is at most `2 d_k`. By Satz γ the
+intersection separates `P` and `Q`. -/
 theorem exists_separating_of_finite_connectedComponents [CompactSpace X]
     (hreg : ∀ x : X, IsRegularPoint x) (hcomp : Finite (ConnectedComponents X)) {P Q : Set X}
-    (hP : P.Finite) (hQ : Q.Finite) (hPQ : Disjoint P Q) {n : ℕ} (hn : 1 ≤ n)
+    (hP : P.Finite) (hQ : Q.Finite) (hPQ : Disjoint P Q) {n : ℕ}
     (hno : ¬ ∃ A : Fin n → Set X, (∀ i, ∃ a ∈ P, ∃ b ∈ Q, IsArc (A i) a b) ∧
       Pairwise (fun i j => Disjoint (A i) (A j))) :
     ∃ E : Finset X, E.card < n ∧ SeparatesIn univ E P Q := by
@@ -132,15 +176,8 @@ theorem exists_separating_of_finite_connectedComponents [CompactSpace X]
   have : LocallyConnectedSpace X := locallyConnectedSpace_of_finite_connectedComponents hreg hcomp
   obtain ⟨S⟩ := exists_mengerSystem hreg hcomp (hP.union hQ)
   -- The ordinary curves `G_{i₁ ... i_k}` (p. 103).
-  have hG : ∀ k i, ∃ G ⊆ S.C k i, IsOrdinaryCurve G ∧
-      ∀ a ∈ S.bd k i ∪ ((P ∪ Q) ∩ S.C k i), ∀ b ∈ S.bd k i ∪ ((P ∪ Q) ∩ S.C k i), a ≠ b →
-        ∃ A ⊆ G, IsArc A a b := fun k i =>
-    exists_ordinaryCurve_joining_subset (S.isCompact k i) (S.isConnected k i) (fun x _ => hreg x)
-      ((MengerSystem.bd_finite S k i).union ((hP.union hQ).subset inter_subset_left))
-      (union_subset inter_subset_left inter_subset_right)
-  choose Gc hGsub hGord hGjoin using hG
-  let G : OrdinarySubcurves S := ⟨Gc, hGord, hGsub, hGjoin⟩
-  -- For every step `k`, fewer than `n` points `S^k` with `C(S^k)` separating `P` and `Q` in `K`.
+  obtain ⟨G⟩ := exists_ordinarySubcurves hreg (hP.union hQ) S
+  -- For every step `k`, a set `S` of fewer than `n` points with `C_k(S)` separating `P` and `Q`.
   have hstep : ∀ k, ∃ E : Finset X, E.card < n ∧ SeparatesIn univ (⋃ s ∈ E, S.star k s) P Q := by
     intro k
     obtain ⟨Γ, hΓ, hPQV⟩ := exists_arcGraph_union hP hQ G k
@@ -163,85 +200,56 @@ theorem exists_separating_of_finite_connectedComponents [CompactSpace X]
     refine ⟨E, hE, satz_epsilon S G k ?_⟩
     rw [← hΓ]
     exact hsep
-  choose E hEcard hEsep using hstep
-  -- For `n = 1` the separating sets are empty.
-  rcases Nat.lt_or_ge n 2 with hn2 | hn2
-  · have hE0 : E 0 = ∅ := Finset.card_eq_zero.1 (by have := hEcard 0; omega)
-    have h0 := hEsep 0
-    rw [hE0] at h0
-    exact ⟨∅, by simp; omega, by simpa using h0⟩
-  rcases isEmpty_or_nonempty X with hX | ⟨⟨x₀⟩⟩
-  · have h0 := hEsep 0
-    rw [Set.eq_empty_of_isEmpty (⋃ s ∈ E 0, S.star 0 s)] at h0
-    exact ⟨∅, by simp; omega, by simpa using h0⟩
-  -- The sets `S^k`, listed as `n - 1` points, repeated if needed.
-  set N := n - 1 with hN
-  have hs : ∀ k, ∃ s : Fin N → X, (E k : Set X) ⊆ range s := fun k =>
-    exists_fin_range_superset (E k) (by have := hEcard k; omega) x₀
-  choose s hs using hs
-  set Cs : ℕ → Set X := fun k => ⋃ j, S.star k (s k j) with hCs
-  have hCsep : ∀ k, SeparatesIn univ (Cs k) P Q := fun k =>
-    (hEsep k).superset (iUnion₂_subset fun e he => by
-      obtain ⟨j, rfl⟩ := hs k he
-      exact subset_iUnion (fun j => S.star k (s k j)) j)
-  -- A subsequence along which the `n - 1` points converge.
-  obtain ⟨x, φ, hφ, hlim⟩ := CompactSpace.tendsto_subseq s
-  have hlimj : ∀ j, Tendsto (fun l => s (φ l) j) atTop (𝓝 (x j)) := fun j =>
-    tendsto_pi_nhds.1 hlim j
-  -- The nested closed sets `D_m`.
-  set D : ℕ → Set X := fun m => closure (⋃ (l) (_ : m ≤ l), Cs (φ l)) with hD
-  have hDanti : Antitone D := fun m m' hmm' => closure_mono (iUnion₂_subset fun l hl =>
-    subset_iUnion₂ (s := fun l (_ : m ≤ l) => Cs (φ l)) l (hmm'.trans hl))
-  have hDsep : ∀ m, SeparatesIn univ (D m) P Q := fun m =>
-    (hCsep (φ m)).superset
-      ((subset_iUnion₂ (s := fun l (_ : m ≤ l) => Cs (φ l)) m le_rfl).trans subset_closure)
-  have hsepI := satz_gamma hcomp hP.isClosed hQ.isClosed (fun m => isClosed_closure) hDanti hDsep
-  -- Every point of the intersection of the `D_m` is one of the limit points `x_j`.
-  have hsub : (⋂ m, D m) ⊆ range x := by
-    intro y hy
-    by_contra hyx
-    obtain ⟨ε, hε, hεx⟩ :=
-      Metric.mem_nhds_iff.1 ((Set.finite_range x).isClosed.isOpen_compl.mem_nhds hyx)
-    have hxj : ∀ j, ε ≤ dist (x j) y := fun j => by
-      by_contra h
-      push Not at h
-      exact hεx (Metric.mem_ball.2 h) ⟨j, rfl⟩
-    have hmesh : Tendsto (fun l => 2 * S.mesh (φ l)) atTop (𝓝 0) := by
-      have : Tendsto (fun l => S.mesh (φ l)) atTop (𝓝 0) := S.tendsto_diam.comp hφ.tendsto_atTop
-      simpa using this.const_mul 2
-    have hev : ∀ᶠ l in atTop, (∀ j, dist (s (φ l) j) (x j) < ε / 3) ∧
-        2 * S.mesh (φ l) < ε / 3 := by
-      refine (Filter.eventually_all.2 fun j => ?_).and (hmesh.eventually (gt_mem_nhds ?_))
-      · exact (hlimj j).eventually (Metric.ball_mem_nhds _ (by positivity))
-      · positivity
-    obtain ⟨L, hL⟩ := Filter.eventually_atTop.1 hev
-    have hDL : D L ⊆ {z | ε / 3 ≤ dist z y} := by
-      refine closure_minimal ?_ (isClosed_le continuous_const (continuous_id.dist continuous_const))
-      intro z hz
-      obtain ⟨l, hl, hzl⟩ := mem_iUnion₂.1 hz
-      obtain ⟨j, hzj⟩ := mem_iUnion.1 hzl
-      obtain ⟨hsj, hml⟩ := hL l hl
-      obtain ⟨hnhds, hdiam⟩ := S.star_mem_nhds_and_diam_le (φ l) (s (φ l) j)
-      have hzs : dist z (s (φ l) j) ≤ 2 * S.mesh (φ l) :=
-        (Metric.dist_le_diam_of_mem Metric.isBounded_of_compactSpace hzj
-          (mem_of_mem_nhds hnhds)).trans hdiam
-      have h1 := hxj j
-      have h2 := dist_triangle (x j) z y
-      have h3 := dist_triangle (x j) (s (φ l) j) z
-      have h4 := hsj j
-      rw [dist_comm] at h4
-      rw [dist_comm] at hzs
-      show ε / 3 ≤ dist z y
-      linarith
-    have : ε / 3 ≤ dist y y := hDL (mem_iInter.1 hy L)
-    rw [dist_self] at this
-    linarith
-  refine ⟨Finset.univ.image x, ?_, ?_⟩
-  · calc (Finset.univ.image x).card ≤ (Finset.univ : Finset (Fin N)).card := Finset.card_image_le
-      _ = N := by simp
-      _ < n := by omega
-  · rw [Finset.coe_image, Finset.coe_univ, image_univ]
-    exact hsepI.superset hsub
+  -- The finitely many sets `C_k(S)` separating `P` and `Q`, `S` with fewer than `n` points.
+  let 𝓕 : ℕ → Set (Set X) := fun k =>
+    {C | (∃ E : Finset X, E.card < n ∧ C = ⋃ s ∈ E, S.star k s) ∧ SeparatesIn univ C P Q}
+  have hfin : ∀ k, (𝓕 k).Finite := fun k => by
+    refine (finite_range fun I : Set (Fin (S.m k)) => ⋃ i ∈ I, S.C k i).subset ?_
+    rintro _ ⟨⟨E, -, rfl⟩, -⟩
+    refine ⟨{i | ∃ s ∈ E, s ∈ S.C k i}, ?_⟩
+    ext x
+    simp only [MengerSystem.star, mem_iUnion, mem_ofPred_eq, exists_prop]
+    tauto
+  -- Each set of step `k + 1` lies in the set of step `k` for the same `S`.
+  have hstar : ∀ k s, S.star (k + 1) s ⊆ S.star k s := fun k s x hx => by
+    obtain ⟨j, hsj, hxj⟩ := mem_iUnion₂.1 hx
+    exact mem_iUnion₂.2 ⟨S.parent k j, S.subset_parent k j hsj, S.subset_parent k j hxj⟩
+  have hsub : ∀ k, ∀ C ∈ 𝓕 (k + 1), ∃ C' ∈ 𝓕 k, C ⊆ C' := by
+    rintro k _ ⟨⟨E, hE, rfl⟩, hsep⟩
+    have hle := iUnion₂_mono fun s (_ : s ∈ E) => hstar k s
+    exact ⟨_, ⟨⟨E, hE, rfl⟩, hsep.superset hle⟩, hle⟩
+  obtain ⟨D, hDanti, hD⟩ := exists_antitone_of_forall_subset hfin
+    (fun k => by obtain ⟨E, hE, hsep⟩ := hstep k; exact ⟨_, ⟨E, hE, rfl⟩, hsep⟩) hsub
+  choose hDE hDsep using hD
+  choose E hEcard hDE using hDE
+  have hDc : ∀ k, IsClosed (D k) := fun k => by
+    rw [hDE k]
+    exact E k |>.finite_toSet.isClosed_biUnion fun s _ => (S.isCompact_star k s).1.isClosed
+  -- The intersection has fewer than `n` points: at a step `k` with `2 d_k` less than the distances
+  -- between `n` given points, two of them lie in one of the at most `n - 1` sets `C_k(s)`.
+  have hcard : (⋂ k, D k).encard < n := by
+    by_contra hcon
+    obtain ⟨T, hTD, hTn⟩ := exists_subset_encard_eq (not_lt.1 hcon)
+    obtain ⟨T, rfl⟩ := (finite_of_encard_eq_coe hTn).exists_finset_coe
+    rw [encard_coe_eq_coe_finsetCard, Nat.cast_inj] at hTn
+    have hmesh : Tendsto (fun k => 2 * S.mesh k) atTop (𝓝 0) := by
+      simpa [MengerSystem.mesh] using S.tendsto_diam.const_mul 2
+    obtain ⟨k, hk⟩ : ∃ k, ∀ x ∈ T, ∀ y ∈ T, x ≠ y → 2 * S.mesh k < dist x y := by
+      refine Filter.Eventually.exists (f := atTop) ?_
+      simp only [Filter.eventually_all_finset, Filter.eventually_imp_distrib_left]
+      exact fun x _ y _ hxy => hmesh.eventually (gt_mem_nhds (dist_pos.2 hxy))
+    have hTk : ∀ x ∈ T, ∃ s ∈ E k, x ∈ S.star k s := fun x hx => by
+      simpa only [hDE k, mem_iUnion, exists_prop] using mem_iInter.1 (hTD hx) k
+    choose! g hgE hg using hTk
+    obtain ⟨x, hx, y, hy, hxy, hgxy⟩ := Finset.exists_ne_map_eq_of_card_lt_of_maps_to
+      (hTn ▸ hEcard k) (f := g) hgE
+    refine absurd ((Metric.dist_le_diam_of_mem (S.isCompact_star k (g x)).1.isBounded (hg x hx)
+      (hgxy ▸ hg y hy)).trans (S.star_mem_nhds_and_diam_le k (g x)).2) (not_le.2 (hk x hx y hy hxy))
+  obtain ⟨T, hT⟩ := (finite_of_encard_le_coe hcard.le).exists_finset_coe
+  refine ⟨T, ?_, ?_⟩
+  · rwa [← hT, encard_coe_eq_coe_finsetCard, Nat.cast_lt] at hcard
+  · rw [hT]
+    exact satz_gamma hcomp hP.isClosed hQ.isClosed hDc hDanti hDsep
 
 /-- **Satz β** (`satz:beta`, p. 100). "Ist `K` ein kompakter regulär eindimensionaler Raum, welcher
 zwischen den beiden endlichen Mengen `P` und `Q` `n`-punktig zusammenhängend ist, dann enthält `K`
@@ -256,20 +264,14 @@ regular, and it has finitely many components; arcs in `Y` are arcs in `K`; and a
 regular points separating `P` and `Q` in `Y` separates them in `K`
 (`SeparatesIn.univ_of_unionComponents`). That last step uses the regularity of the separating
 points, since the other components of `K` may accumulate on `Y`. In `Y` the argument is Menger's
-(`exists_separating_of_finite_connectedComponents`), but for the nested sequence of separating sets
-to which he applies Satz γ. He takes each set `C(S^k)` inside one of the sets `C(S^{k-1})`
-("offenbar"), which nothing in the construction ensures: the curves `G_k` are chosen independently
-at each step, and a separating set of `G_k` need not lie near one of `G_{k-1}`. The nested sequence
-is instead obtained by compactness: along a subsequence of steps the `n - 1` points of `S^k`
-converge, the closures `D_m` of the unions of the later sets `C(S^k)` are closed, nested and
-separating, and their intersection, which separates by Satz γ, lies in the `n - 1` limit
-points. -/
+(`exists_separating_of_finite_connectedComponents`), where the sets `S` whose `C_k(S)` form the
+nested sequence are those with `C_k(S)` separating `P` and `Q` in `K`, not those separating `P` and
+`Q` in `G_k`. -/
 theorem satz_beta [CompactSpace X] (hreg : ∀ x : X, IsRegularPoint x) {P Q : Set X}
     (hP : P.Finite) (hQ : Q.Finite) {n : ℕ} (h : IsNPointConnected univ P Q n) :
-    ∃ A : Fin n → Set X, (∀ i, ∃ a ∈ P, ∃ b ∈ Q, IsArc (A i) a b) ∧ Pairwise (fun i j => Disjoint (A i) (A j)) := by
+    ∃ A : Fin n → Set X, (∀ i, ∃ a ∈ P, ∃ b ∈ Q, IsArc (A i) a b) ∧
+      Pairwise (fun i j => Disjoint (A i) (A j)) := by
   classical
-  rcases Nat.eq_zero_or_pos n with rfl | hn
-  · exact ⟨fun i => i.elim0, fun i => i.elim0, fun i => i.elim0⟩
   by_contra hno
   obtain ⟨-, -, hPQ, -, -, hsep⟩ := h
   -- `Y`: the union of the finitely many components of `K` meeting `P ∪ Q`.
@@ -300,7 +302,7 @@ theorem satz_beta [CompactSpace X] (hreg : ∀ x : X, IsRegularPoint x) {P Q : S
   have hregY : ∀ y : Y, IsRegularPoint y := fun y => (hreg y).subtype
   obtain ⟨E, hEcard, hEsep⟩ := exists_separating_of_finite_connectedComponents hregY hcompY
     (hP.preimage Subtype.val_injective.injOn) (hQ.preimage Subtype.val_injective.injOn)
-    (hPQ.preimage _) hn (by
+    (hPQ.preimage _) (by
       rintro ⟨A, hA, hdisj⟩
       refine hno ⟨fun i => (↑) '' A i, fun i => ?_, fun i j hij =>
         (disjoint_image_iff Subtype.val_injective).2 (hdisj hij)⟩
@@ -450,8 +452,8 @@ of a finite graph (`IsOrdinaryCurve.exists_arcGraph`, `ArcGraph.isRegularPoint`)
 theorem exists_ssubset_nPointConnected {M P Q : Set X} (hM : IsCompact M)
     (hreg : ∀ x : M, IsRegularPoint x) {n : ℕ} (hP : P.encard = n) (hQ : Q.encard = n)
     (h : IsNPointConnected M P Q n) :
-    (∃ A : Fin n → Set X, (∀ i, ∃ a ∈ P, ∃ b ∈ Q, IsArc (A i) a b) ∧ Pairwise (fun i j => Disjoint (A i) (A j)) ∧
-      M = ⋃ i, A i) ∨
+    (∃ A : Fin n → Set X, (∀ i, ∃ a ∈ P, ∃ b ∈ Q, IsArc (A i) a b) ∧
+      Pairwise (fun i j => Disjoint (A i) (A j)) ∧ M = ⋃ i, A i) ∨
       ∃ M' ⊂ M, IsCompact M' ∧ (∀ x : M', IsRegularPoint x) ∧ IsNPointConnected M' P Q n := by
   classical
   have hPM : P ⊆ M := h.1
@@ -460,7 +462,8 @@ theorem exists_ssubset_nPointConnected {M P Q : Set X} (hM : IsCompact M)
   have hPf : P.Finite := finite_of_encard_eq_coe hP
   have hQf : Q.Finite := finite_of_encard_eq_coe hQ
   obtain ⟨A', hA', hdisj'⟩ := satz_beta hreg (hPf.preimage Subtype.val_injective.injOn)
-    (hQf.preimage Subtype.val_injective.injOn) ((isNPointConnected_univ_preimage_val_iff hPM hQM).2 h)
+    (hQf.preimage Subtype.val_injective.injOn)
+    ((isNPointConnected_univ_preimage_val_iff hPM hQM).2 h)
   choose a' ha' b' hb' hab' using hA'
   set A : Fin n → Set X := fun i => (↑) '' A' i with hAdef
   set a : Fin n → X := fun i => a' i with hadef
@@ -482,7 +485,7 @@ theorem exists_ssubset_nPointConnected {M P Q : Set X} (hM : IsCompact M)
     rw [hc.encard_range, ENat.card_eq_coe_fintype_card, Fintype.card_fin, hR]
   have hra : range a = P := hrange hinja (range_subset_iff.2 fun i => ha' i) hP
   have hrb : range b = Q := hrange hinjb (range_subset_iff.2 fun i => hb' i) hQ
-  have hconn := isNPointConnected_iUnion_arcs hA hdisj
+  have hconn := (isIrreduciblyNPointConnected_iUnion_arcs hA hdisj).1
   rw [hra, hrb] at hconn
   by_cases hMA : M = ⋃ i, A i
   · exact Or.inl ⟨A, fun i => ⟨a i, ha' i, b i, hb' i, hA i⟩, hdisj, hMA⟩

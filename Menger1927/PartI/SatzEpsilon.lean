@@ -21,7 +21,8 @@ finitely many components, and finite sets `P` and `Q` in it, and forms:
   (`MengerSystem.star`);
 * for every continuum `C` of step `k`, an ordinary curve `G ⊆ C` containing an arc between any two
   of the points of the boundary of `C` (the points it shares with the other continua of step `k`)
-  and of the point of `P ∪ Q` in `C` (`OrdinarySubcurves`); their union is `G_k`.
+  and of the point of `P ∪ Q` in `C` (`OrdinarySubcurves`); their union is `G_k`. An ordinary curve
+  is connected, as every curve; an ordinary one-dimensional set, such as `G_k`, need not be.
 
 Satz ε: a finite set separating `P` and `Q` in `G_k` gives, through the sets `C_k(s)`, a set
 separating `P` and `Q` in `K`.
@@ -152,8 +153,8 @@ private theorem ContinuaFamily.exists_refine (hreg : ∀ x : X, IsRegularPoint x
     show B i a ⊆ B (e.symm (e ⟨i, a⟩)).1 (e.symm (e ⟨i, a⟩)).2
     rw [Equiv.symm_apply_apply]
 
-/-- (`beta:system`, p. 102) "Nach kurventheoretischen Sätzen existiert sicher ein System ...": a
-compact space all of whose points are regular, with finitely many components, has a system of
+/-- (`beta:system`, pp. 102-103) "Nach kurventheoretischen Sätzen existiert sicher ein System ...":
+a compact space all of whose points are regular, with finitely many components, has a system of
 continua for every finite set `F`. Menger cites Satz XX of *Kurven* (p. 300); the steps are built
 from it recursively. Step `0`: each component of the space, a regular curve, is decomposed into
 continua of diameter less than `1` and less than the least distance between two points of `F`;
@@ -321,15 +322,21 @@ theorem MengerSystem.star_mem_nhds_and_diam_le {F : Set X} (S : MengerSystem F) 
 
 /-- (`beta:ordinary-sub`, p. 103) "Ist nun irgend eine reguläre Kurve `R` und eine endliche
 Teilmenge `E` von `R` gegeben, so existiert stets eine gewöhnliche Kurve `G ⊆ R`, welche zu je zwei
-Punkten von `E` einen sie verbindenden Bogen enthält." Menger gives no argument. The curve is built
-one point of `E` at a time, as the space of an arc graph any two points of which are joined by an
-arc in it: an arc from the new point to the graph (the regular curve is locally connected, so the
-arc theorem applies), cut at its first point on the graph, is added as an edge, after splitting
-the edge through that point. An arc in the space between two points of `E` lies in the union of
-the edges, the ordinary curve `G`. -/
-theorem exists_ordinaryCurve_joining (hX : IsRegularCurve X) {E : Set X} (hE : E.Finite) :
-    ∃ G : Set X, IsOrdinaryCurve G ∧
+Punkten von `E` einen sie verbindenden Bogen enthält." A curve is a continuum of more than one
+point, and an ordinary curve is a curve, so `G` is connected and has more than one point. It
+contains `E`, which follows from the arcs unless `E` is a single point.
+
+Menger gives no argument. The curve is built one point at a time, as the space of an arc graph any
+two points of which are joined by an arc in it, starting from the points of `E` and two points of
+`R`: an arc from the new point to the graph (the regular curve is locally connected, so the arc
+theorem applies), cut at its first point on the graph, is added as an edge, after splitting the
+edge through that point. Every point of the space is the end of an arc in it, and an arc in the
+space lies in the union of the edges, so that union is the whole space, the ordinary curve `G`. -/
+theorem exists_ordinaryCurve_joining [Nontrivial X] (hX : IsRegularCurve X) {E : Set X}
+    (hE : E.Finite) :
+    ∃ G : Set X, IsOrdinaryCurve G ∧ IsConnected G ∧ E ⊆ G ∧
       ∀ a ∈ E, ∀ b ∈ E, a ≠ b → ∃ A ⊆ G, IsArc A a b := by
+  obtain ⟨x₀, y₀, hxy₀⟩ := exists_pair_ne X
   have : CompactSpace X := hX.1.1
   have : ConnectedSpace X := hX.1.2.1
   have : LocallyConnectedSpace X := hX.locallyConnectedSpace
@@ -338,12 +345,13 @@ theorem exists_ordinaryCurve_joining (hX : IsRegularCurve X) {E : Set X} (hE : E
     obtain ⟨A, -, hA⟩ :=
       isOpen_univ.exists_isArc_of_isConnected isConnected_univ (mem_univ a) (mem_univ b) hab
     exact ⟨A, hA⟩
-  -- An arc graph with the points of `E` among its vertices, any two points of whose space are
-  -- joined by an arc in it; built one point of `E` at a time.
-  have key : ∃ Γ : ArcGraph X, E ⊆ Γ.V ∧
+  -- An arc graph with the points of `E` and two other points among its vertices, any two points of
+  -- whose space are joined by an arc in it; built one point at a time.
+  have key : ∃ Γ : ArcGraph X, insert x₀ (insert y₀ E) ⊆ (Γ.V : Set X) ∧
       ∀ x ∈ Γ.space, ∀ y ∈ Γ.space, x ≠ y → ∃ A ⊆ Γ.space, IsArc A x y := by
     refine Set.Finite.induction_on (motive := fun E _ => ∃ Γ : ArcGraph X, E ⊆ Γ.V ∧
-      ∀ x ∈ Γ.space, ∀ y ∈ Γ.space, x ≠ y → ∃ A ⊆ Γ.space, IsArc A x y) E hE ?_ ?_
+      ∀ x ∈ Γ.space, ∀ y ∈ Γ.space, x ≠ y → ∃ A ⊆ Γ.space, IsArc A x y) _
+      ((hE.insert y₀).insert x₀) ?_ ?_
     · obtain ⟨Γ, hΓ, -⟩ := ArcGraph.exists_space_eq (∅ : Finset X)
       refine ⟨Γ, empty_subset _, fun x hx => ?_⟩
       rw [hΓ] at hx
@@ -376,36 +384,53 @@ theorem exists_ordinaryCurve_joining (hX : IsRegularCurve X) {E : Set X} (hE : E
           intro x hx y hy hxy
           exact absurd ((mem_singleton_iff.mp hx).trans (mem_singleton_iff.mp hy).symm) hxy
   obtain ⟨Γ, hEΓ, hΓ⟩ := key
-  -- `G`: the union of the edges. An arc in the space of the graph between two points lies in the
-  -- closure of its points that are not vertices, so in the union of the edges.
-  refine ⟨⋃ i, Γ.edge i, ⟨Γ.m, Γ.edge, Γ.src, Γ.tgt, Γ.isArc, rfl, Γ.inter_subset⟩, ?_⟩
-  intro a ha b hb hab
-  obtain ⟨A, hAΓ, hA⟩ := hΓ a (Or.inl (hEΓ ha)) b (Or.inl (hEΓ hb)) hab
-  refine ⟨A, ?_, hA⟩
-  have hcl : IsClosed (⋃ i, Γ.edge i) := isClosed_iUnion_of_finite fun i => (Γ.isArc i).isClosed
-  refine (hA.isConnected.isPreconnected.subset_closure_sdiff
-    ⟨a, hA.left_mem, b, hA.right_mem, hab⟩ Γ.V.finite_toSet).trans (closure_minimal ?_ hcl)
-  rintro x ⟨hxA, hxV⟩
-  exact (hAΓ hxA).resolve_left hxV
+  have hx₀ : x₀ ∈ Γ.space := Or.inl (hEΓ (mem_insert _ _))
+  have hy₀ : y₀ ∈ Γ.space := Or.inl (hEΓ (mem_insert_of_mem _ (mem_insert _ _)))
+  have hEΓ' : E ⊆ Γ.space := fun x hx =>
+    Or.inl (hEΓ (mem_insert_of_mem _ (mem_insert_of_mem _ hx)))
+  -- An arc in the space of the graph lies in the closure of its points that are not vertices, so in
+  -- the union of the edges; every point of the space is the end of an arc in it.
+  have hedges : Γ.space = ⋃ i, Γ.edge i := by
+    refine Subset.antisymm (fun x hx => ?_) (iUnion_subset Γ.edge_subset_space)
+    obtain ⟨y, hy, hxy⟩ : ∃ y ∈ Γ.space, x ≠ y := by
+      by_cases h : x = x₀
+      · exact ⟨y₀, hy₀, h ▸ hxy₀⟩
+      · exact ⟨x₀, hx₀, h⟩
+    obtain ⟨A, hAΓ, hA⟩ := hΓ x hx y hy hxy
+    have hcl : IsClosed (⋃ i, Γ.edge i) := isClosed_iUnion_of_finite fun i => (Γ.isArc i).isClosed
+    refine (hA.isConnected.isPreconnected.subset_closure_sdiff
+      ⟨x, hA.left_mem, y, hA.right_mem, hxy⟩ Γ.V.finite_toSet).trans (closure_minimal ?_ hcl)
+      hA.left_mem
+    rintro z ⟨hzA, hzV⟩
+    exact (hAΓ hzA).resolve_left hzV
+  refine ⟨Γ.space, ⟨Γ.m, Γ.edge, Γ.src, Γ.tgt, Γ.isArc, hedges, Γ.inter_subset⟩, ⟨⟨x₀, hx₀⟩, ?_⟩,
+    hEΓ', fun a ha b hb => hΓ a (hEΓ' ha) b (hEΓ' hb)⟩
+  refine isPreconnected_of_forall_pair fun x hx y hy => ?_
+  by_cases hxy : x = y
+  · exact ⟨{x}, singleton_subset_iff.2 hx, rfl, hxy ▸ rfl, isPreconnected_singleton⟩
+  · obtain ⟨A, hAΓ, hA⟩ := hΓ x hx y hy hxy
+    exact ⟨A, hAΓ, hA.left_mem, hA.right_mem, hA.isConnected.isPreconnected⟩
 
 /-- The ordinary curves `G_{i₁ ... i_k}` of p. 103: for each continuum `C` of step `k`, an ordinary
-curve `G ⊆ C` containing, between any two points of the boundary of `C` and of `F ∩ C`, an arc
-joining them. -/
+curve `G ⊆ C`, connected as every curve, containing the points of the boundary of `C` and of
+`F ∩ C`, and an arc joining any two of them. The curve of a one-point continuum, which Menger does
+not have, is the point. Menger does not say that `G` contains the boundary of `C` and `F ∩ C`, which
+follows from the arcs when these are more than one point; when they are one point, his proof of
+Satz ε needs it. -/
 structure OrdinarySubcurves {F : Set X} (S : MengerSystem F) where
   /-- The ordinary curve chosen in each continuum. -/
   G : (k : ℕ) → Fin (S.m k) → Set X
-  isOrdinaryCurve : ∀ k i, IsOrdinaryCurve (G k i)
+  isOrdinaryCurve : ∀ k i, (S.C k i).Nontrivial → IsOrdinaryCurve (G k i)
+  isConnected : ∀ k i, IsConnected (G k i)
   subset : ∀ k i, G k i ⊆ S.C k i
+  special_subset : ∀ k i, S.bd k i ∪ (F ∩ S.C k i) ⊆ G k i
   joins : ∀ k i, ∀ a ∈ S.bd k i ∪ (F ∩ S.C k i), ∀ b ∈ S.bd k i ∪ (F ∩ S.C k i), a ≠ b →
     ∃ A ⊆ G k i, IsArc A a b
 
-/-- `G_k`: the union of the ordinary curves of step `k`, together with the boundary points of the
-continua of step `k` and the points of `F`. A continuum with two such points or more has them on
-the arcs of its curve; a continuum with a single one may have an empty curve (Menger's condition is
-then empty), and the point is taken into `G_k` all the same. -/
+/-- `G_k` (p. 103): the union of the ordinary curves of step `k`. -/
 def OrdinarySubcurves.union {F : Set X} {S : MengerSystem F} (G : OrdinarySubcurves S) (k : ℕ) :
     Set X :=
-  ⋃ i, (G.G k i ∪ S.bd k i ∪ (F ∩ S.C k i))
+  ⋃ i, G.G k i
 
 /-- (`beta:Ck-continuum`, p. 103) "ein Kontinuum `C_k(p)`": the union of the continua of step `k`
 containing `p` is compact and connected. -/
@@ -423,14 +448,15 @@ theorem MengerSystem.isCompact_star {F : Set X} (S : MengerSystem F) (k : ℕ) (
 
 /-- **Satz ε** (`satz:epsilon`, p. 103). "Ist `S = {s₁, s₂, ..., s_r}` eine endliche Menge, welche
 `P` und `Q` in `G_k` trennt, dann ist ... `C(S) = Σ C_k(s_i)` eine `P` und `Q` in `K` trennende
-Menge." Menger takes for `K'` and `K''` the points outside `C(S)` of the continua of step `k`
-meeting `G'`, respectively `G''`; the curve of a continuum may have parts beyond the arcs joining
-its special points (its boundary points and its point of `P ∪ Q`), and such a continuum may meet
-both `G'` and `G''`. Each continuum with no point of `S` is put instead on the side of its special
-points, which lie on one side since the arcs of its curve join them outside `S`; a continuum
-without special points goes to the first side. A continuum meeting `S` lies in `C(S)`. A point
-common to a continuum of each side is a boundary point of both, hence a special point of both, and
-lies on both sides; this is Menger's argument that the closures of the two sides are disjoint.
+Menge." The proof is Menger's (pp. 103-104). Let `G_k - S = G' + G''` be the separation. The sides
+`K'` and `K''` are the points outside `C(S)` of the continua of step `k` that have a point in common
+with `G'`, respectively with `G''`. If the closures of `K'` and `K''` had a common point `a`, it
+would be in a continuum `C'` meeting `G'` and in a continuum `C''` meeting `G''`, both with a point
+outside `C(S)`, hence without points of `S`. The curve of `C'` is connected and misses `S`, so it
+lies in `G'` ("nun ist `C' . G' = G_{i₁ ... i_k}`"), and the curve of `C''` lies in `G''`. So `C'`
+and `C''` are different, `a` is a boundary point of both, and it lies on both curves, in `G'` and in
+`G''`: a contradiction.
+
 The statement needs nothing of the space beyond the system of continua and the curves: it holds
 without Menger's standing assumptions (a compact space of regular points with finitely many
 components). -/
@@ -439,87 +465,76 @@ theorem satz_epsilon {P Q : Set X} (S : MengerSystem (P ∪ Q)) (G : OrdinarySub
     SeparatesIn univ (⋃ s ∈ T, S.star k s) P Q := by
   obtain ⟨M₁, M₂, hM, h₁, h₂, hP, hQ⟩ := hT
   set CS := ⋃ s ∈ T, S.star k s with hCS
-  -- The special points of a continuum of step `k`: its boundary points and its points of `P ∪ Q`.
-  set sp : Fin (S.m k) → Set X := fun i => S.bd k i ∪ ((P ∪ Q) ∩ S.C k i) with hsp
   have hM₁₂ : Disjoint M₁ M₂ := h₂.mono_right subset_closure
-  have hspC : ∀ i, sp i ⊆ S.C k i := fun i =>
-    union_subset inter_subset_left inter_subset_right
-  have hspG : ∀ i, sp i ⊆ G.union k := fun i x hx => mem_iUnion.mpr ⟨i, by
-    rcases hx with hx | hx
-    · exact Or.inl (Or.inr hx)
-    · exact Or.inr hx⟩
-  -- A continuum with no point of `T` has its special points all in `M₁` or all in `M₂`: the arcs
-  -- of its ordinary curve join them and miss `T`.
-  have hside : ∀ i, Disjoint (S.C k i) (T : Set X) → sp i ⊆ M₁ ∨ sp i ⊆ M₂ := by
-    intro i hiT
-    have hsub : ∀ x ∈ sp i, x ∈ M₁ ∪ M₂ := fun x hx => by
-      rw [hM]
-      exact ⟨hspG i hx, disjoint_left.mp hiT (hspC i hx)⟩
-    by_contra hcon
-    simp only [not_or, not_subset] at hcon
-    obtain ⟨⟨a, ha, haM₁⟩, ⟨b, hb, hbM₂⟩⟩ := hcon
-    have haM₂ : a ∈ M₂ := (hsub a ha).resolve_left haM₁
-    have hbM₁ : b ∈ M₁ := (hsub b hb).resolve_right hbM₂
-    obtain ⟨A, hAG, hA⟩ := G.joins k i a ha b hb fun h => haM₁ (h ▸ hbM₁)
-    have hAM : A ⊆ M₁ ∪ M₂ := fun x hx => by
-      rw [hM]
-      exact ⟨mem_iUnion.mpr ⟨i, Or.inl (Or.inl (hAG hx))⟩,
-        disjoint_left.mp hiT (G.subset k i (hAG hx))⟩
-    rcases hA.isConnected.isPreconnected.subset_or_subset_of_separated h₁ h₂ hAM with h | h
-    · exact haM₁ (h hA.left_mem)
-    · exact hbM₂ (h hA.right_mem)
-  -- The two sides: the continua with no point of `T` whose special points lie in `M₁` (those
-  -- without special points among them), and the others with no point of `T`.
-  set I₁ : Set (Fin (S.m k)) := {i | Disjoint (S.C k i) (T : Set X) ∧ sp i ⊆ M₁} with hI₁
-  set I₂ : Set (Fin (S.m k)) := {i | Disjoint (S.C k i) (T : Set X) ∧ ¬ sp i ⊆ M₁} with hI₂
-  have hI₂M₂ : ∀ i ∈ I₂, sp i ⊆ M₂ := fun i hi => (hside i hi.1).resolve_left hi.2
+  -- A continuum with a point outside `C(S)` has no point of `S`.
+  have hout : ∀ i, ∀ x ∈ S.C k i, x ∉ CS → Disjoint (S.C k i) (T : Set X) := by
+    intro i x hxi hx
+    refine disjoint_left.mpr fun s hsi hsT => hx ?_
+    exact mem_iUnion₂.mpr ⟨s, hsT, mem_iUnion₂.mpr ⟨i, hsi, hxi⟩⟩
   have hTCS : ∀ s ∈ T, s ∈ CS := fun s hs => by
     obtain ⟨i, hi⟩ := S.exists_mem k s
     exact mem_iUnion₂.mpr ⟨s, hs, mem_iUnion₂.mpr ⟨i, hi, hi⟩⟩
-  -- A continuum containing a point outside `C(S)` has no point of `T`.
-  have hout : ∀ x, x ∉ CS → ∀ i, x ∈ S.C k i → Disjoint (S.C k i) (T : Set X) := by
-    intro x hx i hxi
-    refine disjoint_left.mpr fun s hsi hsT => hx ?_
-    exact mem_iUnion₂.mpr ⟨s, hsT, mem_iUnion₂.mpr ⟨i, hsi, hxi⟩⟩
-  have hcl : ∀ I : Set (Fin (S.m k)), closure (⋃ i ∈ I, S.C k i) = ⋃ i ∈ I, S.C k i := fun I =>
-    (I.toFinite.isClosed_biUnion fun i _ => S.isClosed k i).closure_eq
-  -- No point lies in a continuum of each side: it would be a boundary point of both, in `M₁` and
-  -- in `M₂`.
-  have hsep : ∀ x, x ∈ ⋃ i ∈ I₁, S.C k i → x ∉ ⋃ i ∈ I₂, S.C k i := by
-    intro x hx₁ hx₂
-    obtain ⟨i, hi, hxi⟩ := mem_iUnion₂.mp hx₁
-    obtain ⟨j, hj, hxj⟩ := mem_iUnion₂.mp hx₂
-    have hij : i ≠ j := fun h => hj.2 (h ▸ hi.2)
-    have hxi' : x ∈ sp i := Or.inl ⟨hxi, mem_iUnion₂.mpr ⟨j, hij.symm, hxj⟩⟩
-    have hxj' : x ∈ sp j := Or.inl ⟨hxj, mem_iUnion₂.mpr ⟨i, hij, hxi⟩⟩
-    exact disjoint_left.mp hM₁₂ (hi.2 hxi') (hI₂M₂ j hj hxj')
-  refine ⟨CSᶜ ∩ ⋃ i ∈ I₁, S.C k i, CSᶜ ∩ ⋃ i ∈ I₂, S.C k i, ?_, ?_, ?_, ?_, ?_⟩
-  · ext x
-    simp only [mem_union, Set.mem_sdiff, mem_univ, true_and, mem_inter_iff, mem_compl_iff]
-    constructor
-    · rintro (⟨hx, -⟩ | ⟨hx, -⟩) <;> exact hx
-    · intro hx
-      obtain ⟨i, hi⟩ := S.exists_mem k x
-      have hiT := hout x hx i hi
-      by_cases h : sp i ⊆ M₁
-      · exact Or.inl ⟨hx, mem_iUnion₂.mpr ⟨i, ⟨hiT, h⟩, hi⟩⟩
-      · exact Or.inr ⟨hx, mem_iUnion₂.mpr ⟨i, ⟨hiT, h⟩, hi⟩⟩
-  · refine disjoint_left.mpr fun x hx hx₂ => hsep x ?_ hx₂.2
-    exact hcl I₁ ▸ closure_mono inter_subset_right hx
-  · refine disjoint_left.mpr fun x hx₁ hx => hsep x hx₁.2 ?_
-    exact hcl I₂ ▸ closure_mono inter_subset_right hx
-  · rintro x ⟨hxP, hx⟩
+  have hGM : ∀ i, Disjoint (S.C k i) (T : Set X) → G.G k i ⊆ M₁ ∪ M₂ := fun i hi x hx => by
+    rw [hM]
+    exact ⟨mem_iUnion.mpr ⟨i, hx⟩, disjoint_left.mp hi (G.subset k i hx)⟩
+  -- A point of `G_k` in a continuum lies on the curve of the continuum: on the curve of another
+  -- continuum, it is a boundary point.
+  have hCG : ∀ i, S.C k i ∩ G.union k ⊆ G.G k i := by
+    rintro i x ⟨hxi, hx⟩
+    obtain ⟨j, hj⟩ := mem_iUnion.mp hx
+    by_cases hji : j = i
+    · exact hji ▸ hj
+    · exact G.special_subset k i (Or.inl ⟨hxi, mem_iUnion₂.mpr ⟨j, hji, G.subset k j hj⟩⟩)
+  have hMG : M₁ ∪ M₂ ⊆ G.union k := hM ▸ sdiff_subset
+  -- The curve of a continuum without points of `S` lies in the side that the continuum meets.
+  have hside₁ : ∀ i, Disjoint (S.C k i) (T : Set X) → (S.C k i ∩ M₁).Nonempty → G.G k i ⊆ M₁ := by
+    rintro i hi ⟨x, hxi, hx⟩
+    refine ((G.isConnected k i).isPreconnected.subset_or_subset_of_separated h₁ h₂
+      (hGM i hi)).resolve_right fun h => disjoint_left.mp hM₁₂ hx (h ?_)
+    exact hCG i ⟨hxi, hMG (Or.inl hx)⟩
+  have hside₂ : ∀ i, Disjoint (S.C k i) (T : Set X) → (S.C k i ∩ M₂).Nonempty → G.G k i ⊆ M₂ := by
+    rintro i hi ⟨x, hxi, hx⟩
+    refine ((G.isConnected k i).isPreconnected.subset_or_subset_of_separated h₁ h₂
+      (hGM i hi)).resolve_left fun h => disjoint_left.mp hM₁₂ (h ?_) hx
+    exact hCG i ⟨hxi, hMG (Or.inr hx)⟩
+  -- The two sides `K'` and `K''`. A point of the closure of a side lies in a continuum meeting `G'`
+  -- (`G''`), with a point outside `C(S)`.
+  let K : Set X → Set X := fun M => ⋃ i ∈ {i | (S.C k i ∩ M).Nonempty}, (S.C k i \ CS)
+  have hcl : ∀ M, ∀ a ∈ closure (K M), ∃ i, a ∈ S.C k i ∧ (S.C k i ∩ M).Nonempty ∧
+      Disjoint (S.C k i) (T : Set X) := by
+    intro M a ha
+    rw [(Set.toFinite _).closure_biUnion] at ha
+    obtain ⟨i, hi, hai⟩ := mem_iUnion₂.mp ha
+    obtain ⟨x, hxi, hx⟩ := closure_nonempty_iff.mp ⟨a, hai⟩
+    exact ⟨i, closure_minimal sdiff_subset (S.isClosed k i) hai, hi, hout i x hxi hx⟩
+  have hdisj : Disjoint (closure (K M₁)) (closure (K M₂)) := by
+    refine disjoint_left.mpr fun a ha₁ ha₂ => ?_
+    obtain ⟨i, hai, hi, hiT⟩ := hcl M₁ a ha₁
+    obtain ⟨j, haj, hj, hjT⟩ := hcl M₂ a ha₂
+    have hG₁ := hside₁ i hiT hi
+    have hG₂ := hside₂ j hjT hj
+    have hij : i ≠ j := by
+      rintro rfl
+      obtain ⟨x, hx⟩ := (G.isConnected k i).nonempty
+      exact disjoint_left.mp hM₁₂ (hG₁ hx) (hG₂ hx)
+    exact disjoint_left.mp hM₁₂
+      (hG₁ (G.special_subset k i (Or.inl ⟨hai, mem_iUnion₂.mpr ⟨j, hij.symm, haj⟩⟩)))
+      (hG₂ (G.special_subset k j (Or.inl ⟨haj, mem_iUnion₂.mpr ⟨i, hij, hai⟩⟩)))
+  -- `K' ⊇ P - P . C(S)`, and the same for `K''`.
+  have hK : ∀ M, ∀ x ∈ M, x ∉ CS → x ∈ K M := fun M x hxM hx => by
     obtain ⟨i, hi⟩ := S.exists_mem k x
-    have hiT := hout x hx i hi
-    have hxM₁ : x ∈ M₁ := hP ⟨hxP, fun h => hx (hTCS x h)⟩
-    refine ⟨hx, mem_iUnion₂.mpr ⟨i, ⟨hiT, ?_⟩, hi⟩⟩
-    refine (hside i hiT).resolve_right fun h => ?_
-    exact disjoint_left.mp hM₁₂ hxM₁ (h (Or.inr ⟨Or.inl hxP, hi⟩))
-  · rintro x ⟨hxQ, hx⟩
+    exact mem_iUnion₂.mpr ⟨i, ⟨x, hi, hxM⟩, hi, hx⟩
+  refine ⟨K M₁, K M₂, ?_, hdisj.mono_right subset_closure, hdisj.mono_left subset_closure,
+    fun x hx => hK M₁ x (hP ⟨hx.1, fun h => hx.2 (hTCS x h)⟩) hx.2,
+    fun x hx => hK M₂ x (hQ ⟨hx.1, fun h => hx.2 (hTCS x h)⟩) hx.2⟩
+  refine Subset.antisymm (union_subset ?_ ?_) fun x hx => ?_
+  · exact iUnion₂_subset fun i _ x hx => ⟨mem_univ x, hx.2⟩
+  · exact iUnion₂_subset fun i _ x hx => ⟨mem_univ x, hx.2⟩
+  · -- The continuum of a point outside `C(S)` has a curve, in `G_k - S`.
     obtain ⟨i, hi⟩ := S.exists_mem k x
-    have hiT := hout x hx i hi
-    have hxM₂ : x ∈ M₂ := hQ ⟨hxQ, fun h => hx (hTCS x h)⟩
-    refine ⟨hx, mem_iUnion₂.mpr ⟨i, ⟨hiT, fun h => ?_⟩, hi⟩⟩
-    exact disjoint_left.mp hM₁₂ (h (Or.inr ⟨Or.inr hxQ, hi⟩)) hxM₂
+    obtain ⟨z, hz⟩ := (G.isConnected k i).nonempty
+    rcases hGM i (hout i x hi hx.2) hz with h | h
+    · exact Or.inl (mem_iUnion₂.mpr ⟨i, ⟨z, G.subset k i hz, h⟩, hi, hx.2⟩)
+    · exact Or.inr (mem_iUnion₂.mpr ⟨i, ⟨z, G.subset k i hz, h⟩, hi, hx.2⟩)
 
 end Menger1927

@@ -1,6 +1,7 @@
 module
 
 public import Menger1927.PartII.Defs
+public import Menger1927.PartII.Trees.Segments
 public import Mathlib.Topology.InductiveDimension.Functions
 
 /-! # Part II (pp. 108-111): universal tree curves
@@ -68,24 +69,6 @@ theorem theorem_II_trees_universal (n : ℕ∞) :
         ∃ f : Y → B, IsEmbedding f := by
   sorry
 
-/-- **Theorem** (`thm:II-trees-segments`, p. 108), second part. "Unter diesen umfassendsten Baumkurven gibt
-es solche, welche Summe von abzählbar vielen Strecken und einer nulldimensionalen Menge von
-Endpunkten sind": for every `n ∈ ℕ ∪ {ω}` with `n ≥ 2`, some of the universal tree curves of order
-`n` in the plane are the union of countably many (nondegenerate) segments and of a set `E` of
-dimension `0` all of whose points are end points of the tree curve.
-
-The statement asks `n ≥ 2`: a tree curve of order at most `1` is a point, whose order is `0`, so
-that it is not an end point and the claim fails for `n ≤ 1`. For `n = 3, 4, …, ω` the paper's
-trees `B_n` are such trees; for `n = 2`, a segment is one, with its two end points as `E`. -/
-theorem theorem_II_trees_segments (n : ℕ∞) (hn : 2 ≤ n) :
-    ∃ B : Set ℝ², (IsTreeCurve B ∧ (∀ z : B, OrderLEENat z n) ∧
-      ∀ (Y : Type) [MetricSpace Y], IsTreeCurve Y → (∀ y : Y, OrderLEENat y n) →
-        ∃ f : Y → B, IsEmbedding f) ∧
-      ∃ (𝒮 : Set (Set ℝ²)) (E : Set ℝ²), 𝒮.Countable ∧
-        (∀ S ∈ 𝒮, ∃ a b : ℝ², a ≠ b ∧ S = segment ℝ a b) ∧ B = ⋃₀ 𝒮 ∪ E ∧
-        smallInductiveDimension E = 0 ∧ ∀ z : B, (z : ℝ²) ∈ E → IsEndPoint z := by
-  sorry
-
 /-- **Theorem** (`thm:II-trees-iff`, p. 108, and p. 111), third part. "Damit eine Baumkurve `B` alle
 Baumkurven `n`-ter Ordnung, bzw. alle Baumkurven überhaupt topologisch enthalte, ist notwendig und
 hinreichend, dass `B` einen Teilbaum `B'` enthält, in dem die Punkte `n`-ter bzw. `ω`-ter Ordnung
@@ -143,47 +126,97 @@ theorem not_treesIffLiteral {n : ℕ∞} (hn : 4 ≤ n) : ¬ TreesIffLiteral n :
 triangles and sets `T`, `T'` that satisfy the conditions of pp. 108-109, starting from `[a, b]`
 ("Wir bestimmen sodann sukzessive …"), with the restrictions that `IsMSet` and `IsTreeSystem` add
 to them: the end points of each segment are not in its set `T`, each triangle meets the segment it
-is attached to only in its vertex, and the triangles of the `k`-th step shrink as `k` grows. -/
+is attached to only in its vertex, and the triangles of the `k`-th step shrink as `k` grows.
+
+The paper does not say why the choices are possible. For any sets `T` and `T'` as it asks for, the
+segments `S_k` and the triangles `D_k` of one set `m_n(S, D)` are determined successively, as on
+pp. 108-109 (`exists_isMSet`): since `T'` contains none of its accumulation points, `D_k` can be
+taken in a sector around the line `g_k` that meets the sectors of the other lines through the same
+point `t_k` of `T` only in `t_k`; and since the triangles `D_m`, `m < k`, at other points of `T` do
+not contain `t_k`, a small enough `D_k` avoids them. -/
 theorem exists_isTreeSystem {n : ℕ∞} (hn : 3 ≤ n) {a b : ℝ²} (hab : a ≠ b) :
     ∃ (x y : List ℕ → ℝ²) (Δ : List ℕ → Set ℝ²) (T T' : List ℕ → Set ℝ²) (t' : List ℕ → ℝ²),
-      IsTreeSystem n x y Δ T T' t' ∧ x [] = a ∧ y [] = b := by
-  sorry
+      IsTreeSystem n x y Δ T T' t' ∧ x [] = a ∧ y [] = b :=
+  exists_isTreeSystem_of_ne hn hab
 
 /-- (`II:trees-B-lc`, p. 109) "`B_n` ist sicher zusammenhängend im kleinen": for every choice of
 the construction, `B_n` is a continuum (compact and connected, as a tree curve is) and locally
-connected. -/
+connected.
+
+The paper gives no argument. For every `ε > 0`, only finitely many triangles have a diameter of at
+least `ε`; the segments of these triangles and the first segment are cut in finitely many pieces
+shorter than `ε`, and each piece is taken with the parts of `B_n` in the smaller triangles attached
+to it. So `B_n` is the union of finitely many continua of arbitrarily small diameter, and hence
+locally connected (`IsArcTree.exists_finite_cover`). -/
 theorem treeB_locallyConnected {n : ℕ∞} (hn : 3 ≤ n) {x y : List ℕ → ℝ²}
     {Δ : List ℕ → Set ℝ²} {T T' : List ℕ → Set ℝ²} {t' : List ℕ → ℝ²}
     (h : IsTreeSystem n x y Δ T T' t') :
     IsCompact (treeB x y) ∧ IsConnected (treeB x y) ∧ LocallyConnectedSpace (treeB x y) := by
-  sorry
+  have : CompactSpace (treeB x y) := isCompact_iff_compactSpace.mp h.isCompact_treeB
+  obtain ⟨γ, τ, D, hA, -⟩ := h.exists_isArcTree hn
+  exact ⟨h.isCompact_treeB, isConnected_iff_connectedSpace.mpr hA.connectedSpace,
+    hA.locallyConnectedSpace⟩
 
 /-- (`II:trees-B-circle`, p. 109) "`B_n` kann keinen topologischen Kreis als Teil enthalten": for
-every choice of the construction, `B_n` contains no topological circle. -/
+every choice of the construction, `B_n` contains no topological circle.
+
+The argument is the paper's (`IsArcTree.exists_range_subset_cell_cons`,
+`IsArcTree.not_containsCircle`). A circle `K` in `B_n` with a point in the triangle `D_{i₁}`, other
+than its vertex, lies in `D_{i₁}`, because `K` without the vertex is connected and the part of `B_n`
+in `D_{i₁}` without the vertex is open and closed in `B_n` without the vertex; so it is disjoint
+from the other triangles of the first step but for their vertices. In the same way it lies in one
+triangle `D_{i₁ i₂}` of the second step, and in one of every step, so that its diameter is not
+positive. The paper leaves out that `K` has points in some triangle of each step: otherwise it would
+lie on one segment, which contains no circle. The argument uses the conditions
+`IsMSet.inter_segment` and `IsTreeSystem.diam_lt_of_length`. -/
 theorem treeB_not_containsCircle {n : ℕ∞} (hn : 3 ≤ n) {x y : List ℕ → ℝ²}
     {Δ : List ℕ → Set ℝ²} {T T' : List ℕ → Set ℝ²} {t' : List ℕ → ℝ²}
     (h : IsTreeSystem n x y Δ T T' t') :
     ¬ ContainsCircle (treeB x y) := by
-  sorry
+  have : CompactSpace (treeB x y) := isCompact_iff_compactSpace.mp h.isCompact_treeB
+  obtain ⟨γ, τ, D, hA, -⟩ := h.exists_isArcTree hn
+  exact hA.not_containsCircle
 
 /-- (`II:trees-B-tree`, p. 109) "Die Menge `B_n` ist ein Baum. … Man sieht ferner, dass der Baum
 `B_n` nur Verzweigungspunkte von `n`-ter Ordnung enthält (`n = 3, 4, … ω`)": for every choice of
-the construction, `B_n` is a tree curve, and each of its branch points is of order `n`. -/
+the construction, `B_n` is a tree curve, and each of its branch points is of order `n`.
+
+As in the paper, `B_n` is a tree curve because it is a locally connected continuum
+(`treeB_locallyConnected`) that contains no topological circle (`treeB_not_containsCircle`); that
+such a continuum is a regular curve, which the paper uses without saying so, is
+`isTreeCurve_of_not_containsCircle`. For the order of the branch points the paper gives no argument:
+a point of `B_n` on none of the segments, and an end point of a segment that is not on the previous
+one, have small neighbourhoods with one frontier point; an inner point of a segment at which `m`
+triangles are attached has small neighbourhoods with `m + 2` frontier points, and is the vertex of a
+leg of `m + 2` arcs; and `m` is `n - 2`, the number of points of `T'`, or `0`
+(`IsArcTree.hasOrderENat_apply`). -/
 theorem treeB_isTreeCurve {n : ℕ∞} (hn : 3 ≤ n) {x y : List ℕ → ℝ²}
     {Δ : List ℕ → Set ℝ²} {T T' : List ℕ → Set ℝ²} {t' : List ℕ → ℝ²}
     (h : IsTreeSystem n x y Δ T T' t') :
     IsTreeCurve (treeB x y) ∧ ∀ z : treeB x y, IsBranchPoint z → HasOrderENat z n := by
-  sorry
+  obtain ⟨hc, hconn, hlc⟩ := treeB_locallyConnected hn h
+  have : CompactSpace (treeB x y) := isCompact_iff_compactSpace.mp hc
+  have : ConnectedSpace (treeB x y) := isConnected_iff_connectedSpace.mp hconn
+  exact ⟨isTreeCurve_of_not_containsCircle (treeB_not_containsCircle hn h),
+    fun z hz => h.hasOrderENat_of_isBranchPoint hn hz⟩
 
 /-- (`II:trees-B-dense`, pp. 109-111) The branch points of `B_n` are dense in `B_n`. The paper
 does not state it, but uses it: `B_n` is one of the trees "welche nur Verzweigungspunkte `n`-ter
 Ordnung enthalten und in welchen diese Verzweigungspunkte dicht liegen" of p. 110, and it is the
-subtree `B'` of the necessity in `theorem_II_trees_iff`. -/
+subtree `B'` of the necessity in `theorem_II_trees_iff`. The sets `T` are dense in the segments, and
+their points are branch points. -/
 theorem treeB_branchPoints_dense {n : ℕ∞} (hn : 3 ≤ n) {x y : List ℕ → ℝ²}
     {Δ : List ℕ → Set ℝ²} {T T' : List ℕ → Set ℝ²} {t' : List ℕ → ℝ²}
     (h : IsTreeSystem n x y Δ T T' t') :
     Dense {z : treeB x y | IsBranchPoint z} := by
-  sorry
+  rw [Subtype.dense_iff]
+  refine closure_minimal (fun z hz => ?_) isClosed_closure
+  obtain ⟨k, hz⟩ := mem_iUnion.mp hz
+  obtain ⟨w, -, hz⟩ := mem_iUnion₂.mp hz
+  refine closure_mono (fun u hu => ?_) ((h.isMSet w).segment_subset_closure hz)
+  obtain ⟨m, rfl⟩ := h.exists_eq_x hn hu
+  have hm : x (m :: w) ∈ treeB x y := h.segment_subset_treeB hn (m :: w) (left_mem_segment ℝ _ _)
+  exact ⟨⟨_, hm⟩, HasOrderENat.isBranchPoint hn (h.hasOrderENat hn m w hm), rfl⟩
 
 /-! ## The embedding into `B_n` (pp. 109-110) -/
 
@@ -225,6 +258,37 @@ theorem treeB_universal {n : ℕ∞} (hn : 3 ≤ n) {x y : List ℕ → ℝ²}
     (hYn : ∀ z : Y, OrderLEENat z n) :
     ∃ f : Y → treeB x y, IsEmbedding f := by
   sorry
+
+/-- **Theorem** (`thm:II-trees-segments`, p. 108), second part. "Unter diesen umfassendsten
+Baumkurven gibt es solche, welche Summe von abzählbar vielen Strecken und einer nulldimensionalen
+Menge von Endpunkten sind": for every `n ∈ ℕ ∪ {ω}` with `n ≥ 2`, some of the universal tree curves
+of order `n` in the plane are the union of countably many (nondegenerate) segments and of a set `E`
+of dimension `0` all of whose points are end points of the tree curve.
+
+The statement asks `n ≥ 2`: a tree curve of order at most `1` is a point, whose order is `0`, so
+that it is not an end point and the claim fails for `n ≤ 1`. For `n = 3, 4, …, ω` the paper's
+trees `B_n` are such trees: `E` is the set of the points of `B_n` on none of the segments `S_w`,
+each of which is the intersection of nested triangles `D_{i₁}, D_{i₁ i₂}, …`
+(`IsTreeSystem.exists_segments`; the paper gives no argument). For `n = 2`, a segment is one, with
+its two end points as `E`. -/
+theorem theorem_II_trees_segments (n : ℕ∞) (hn : 2 ≤ n) :
+    ∃ B : Set ℝ², (IsTreeCurve B ∧ (∀ z : B, OrderLEENat z n) ∧
+      ∀ (Y : Type) [MetricSpace Y], IsTreeCurve Y → (∀ y : Y, OrderLEENat y n) →
+        ∃ f : Y → B, IsEmbedding f) ∧
+      ∃ (𝒮 : Set (Set ℝ²)) (E : Set ℝ²), 𝒮.Countable ∧
+        (∀ S ∈ 𝒮, ∃ a b : ℝ², a ≠ b ∧ S = segment ℝ a b) ∧ B = ⋃₀ 𝒮 ∪ E ∧
+        smallInductiveDimension E = 0 ∧ ∀ z : B, (z : ℝ²) ∈ E → IsEndPoint z := by
+  rcases hn.eq_or_lt with rfl | hn
+  · obtain ⟨a, b, hab⟩ := exists_pair_ne ℝ²
+    exact ⟨segment ℝ a b, ⟨(segment_isTreeCurve hab).1, (segment_isTreeCurve hab).2,
+      exists_isEmbedding_segment hab⟩, segment_exists_segments hab⟩
+  · have hn3 : 3 ≤ n := by
+      rw [← two_add_one_eq_three]
+      exact Order.add_one_le_of_lt hn
+    obtain ⟨a, b, hab⟩ := exists_pair_ne ℝ²
+    obtain ⟨x, y, Δ, T, T', t', h, -, -⟩ := exists_isTreeSystem hn3 hab
+    have hB := (treeB_isTreeCurve hn3 h).1
+    exact ⟨treeB x y, ⟨hB, h.orderLEENat hn3 hB, treeB_universal hn3 h⟩, h.exists_segments hn3⟩
 
 /-- (`II:trees-unique`, pp. 110-111) "Zugleich ergibt die Konstruktion, dass alle Bäume, welche nur
 Verzweigungspunkte `n`-ter Ordnung enthalten und in welchen diese Verzweigungspunkte dicht liegen,

@@ -26,6 +26,19 @@ the bounded continua of the plane. Theorem 22 is stated with Moore's limit eleme
 a collection are the limit points of the quotient topology. Members may be single points, as in
 Menger's application.
 
+## The proof
+
+Moore verifies in the decomposition space the axioms by which he had characterized the plane. The
+proof here goes through Kuratowski's characterization of the sphere instead (C. Kuratowski, *Une
+caractérisation topologique de la surface de la sphère*, Fund. Math. 13 (1929), 307-318). The
+projection onto the decomposition space is a proper map with the members as its fibres
+(`DecompositionSpace.isClosedMap_mk`). It extends to the one-point compactifications, which adds the
+member `{∞}`. Preimages of connected sets under the extended map are connected, so that Janiszewski's
+two theorems on the separation of the sphere by closed sets pass to the compactified decomposition
+space, which is therefore a sphere; without its point at infinity it is a plane. The general theorem
+is `IsProperMap.nonempty_homeomorph_plane` of the package ContinuumTheory
+(`ContinuumTheory/Plane/Decomposition.lean`).
+
 ## How Menger 1927 uses it
 
 In the proof sketch of the universality of the Sierpiński carpet (pp. 106-107), following a remark
