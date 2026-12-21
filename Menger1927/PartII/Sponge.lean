@@ -18,7 +18,7 @@ public import Mathlib.Topology.InductiveDimension.Functions
 * `ncard_spongeCubes` (`II:sponge-count`): the `n`-th step has `20ⁿ` cubes of side `3⁻ⁿ`.
 * `theorem_II_sponge` (`thm:II-sponge`): there are curves of `ℝ³`, continuous images of `[0, 1]`,
   that contain a homeomorphic image of every compact one-dimensional space;
-  `mengerSponge_universal` (`thm:II-sponge`): the sponge `∏ I_n` is one.
+  `mengerSponge_universal` (`II:sponge-universal`): the sponge `∏ I_n` is one.
 * `mengerSponge_eq_universalCurve` (`II:sponge-bridge`): the sponge is the universal curve of
   Menger 1926, whose universality the paper cites (`External.Menger1926`).
 
