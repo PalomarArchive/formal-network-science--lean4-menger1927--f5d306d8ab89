@@ -8,3 +8,9 @@ I:Rk-open-comp	+I:Rk-compact	Satz XXI of *Kurven* is applied to the components o
 satz:gamma	+ext:hahn1921-components-open	The paper uses on p. 101 that the components of the open set `R - C` are open, without repeating the reference to Hahn that it gives on p. 100.
 satz:epsilon	-beta:closure-open	A point of two continua of a step is a boundary point of both by the definition of the boundary, so the open sets of which the continua are the closures are not needed; the finiteness of the boundary is used in the proof of Satz β, where the curves are chosen.
 satz:epsilon	-beta:Ck	The paper uses that the points of `S` are inside `C(S)` to show that the common boundary point is not in `S`; a continuum with a point outside `C(S)` contains no point of `S`, by the definition of `C(S)` alone.
+# Part II
+II:sponge-universal	+II:hahn-mazurkiewicz	The paper says without an argument that the sponge is "stetig durchlaufbar" (p. 106). It is, by the theorem of Hahn and Mazurkiewicz, because it is a locally connected continuum.
+II:carpet-curves	+II:hahn-mazurkiewicz	The paper says without an argument that the carpet is "stetig durchlaufbar" (p. 106), which is proved as for the sponge.
+II:carpet-curves	+II:carpet-bridge	The carpet as the paper describes it is identified with the carpet of Sierpiński 1916, whose theorem the paper cites.
+II:carpet-curves	+intro:one-dim	Sierpiński's theorem is about the plane continua without interior points; a curve of the plane is one because its dimension is 1.
+II:semicontinuum-regular	+beta:Ck	The sets `C_k(p)` are part of the system of continua that the paper takes from the proof of Satz β (p. 103); that their diameters tend to 0 is used to exhaust the curve.

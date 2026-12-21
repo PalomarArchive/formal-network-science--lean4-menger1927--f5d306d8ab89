@@ -66,7 +66,7 @@ II:sponge-construction	claim	0
 II:sponge-bridge	claim	0
 II:carpet-curves	cited	1	II:sierpinski1916
 II:sierpinski1916	cited	0
-II:carpet	claim	1	II:carpet-reduction,II:frechet,II:carpet-M-homeo
+II:carpet	claim	1	II:carpet-reduction,II:frechet,II:carpet-M,II:carpet-M-homeo
 II:carpet-squares	claim	0
 II:carpet-reduction	claim	0
 II:frechet	cited	0

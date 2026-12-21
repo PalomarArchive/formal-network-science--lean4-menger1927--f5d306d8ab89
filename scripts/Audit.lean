@@ -43,25 +43,40 @@ import all ContinuumTheory.Continuum.ClosedComponent
 import all ContinuumTheory.Continuum.Condensed
 import all ContinuumTheory.Continuum.CutPoint
 import all ContinuumTheory.Continuum.Defs
+import all ContinuumTheory.Continuum.NestedIntersection
+import all ContinuumTheory.Continuum.SelfSimilar
+import all ContinuumTheory.Continuum.Semicontinuum
+import all ContinuumTheory.Curve.ArcConnected
 import all ContinuumTheory.Curve.Defs
 import all ContinuumTheory.Curve.FiniteComponents
 import all ContinuumTheory.Curve.LocallyConnected
 import all ContinuumTheory.Curve.OrderTwo
 import all ContinuumTheory.Curve.Regular
+import all ContinuumTheory.Curve.Segments
+import all ContinuumTheory.Curve.TernaryDigits
 import all ContinuumTheory.Dendrite.Defs
 import all ContinuumTheory.Order.CantorBendixson
 import all ContinuumTheory.Order.CantorRankOmega
 import all ContinuumTheory.Order.Defs
 import all ContinuumTheory.Order.DerivedSet
+import all ContinuumTheory.Order.DerivedSetMap
 import all ContinuumTheory.Order.Genus
 import all ContinuumTheory.Order.GenusBounds
+import all ContinuumTheory.Order.LinearSet
+import all ContinuumTheory.Order.PlaneFan
 import all ContinuumTheory.Order.Semiregular
+import all ContinuumTheory.Order.TypeCriteria
 import all ContinuumTheory.PeanoContinuum.ArcConnected
+import all ContinuumTheory.PeanoContinuum.HahnMazurkiewicz
 import all ContinuumTheory.PeanoContinuum.LocallyPathConnected
+import all ContinuumTheory.PeanoContinuum.PropertyS
 import all ContinuumTheory.Plane.CompactLog
 import all ContinuumTheory.Plane.ContinuousLog
+import all ContinuumTheory.Plane.CountableDense
 import all ContinuumTheory.Plane.Decomposition
+import all ContinuumTheory.Plane.IncreasingExtension
 import all ContinuumTheory.Plane.JaniszewskiSpace
+import all ContinuumTheory.Plane.MiddleCells
 import all ContinuumTheory.Plane.OnePointComplex
 import all ContinuumTheory.Plane.SphereSeparation
 import all ContinuumTheory.Separation.Components
@@ -76,12 +91,15 @@ import all DimensionTheory
 import all DimensionTheory.Covering.Defs
 import all DimensionTheory.Covering.Inductive
 import all DimensionTheory.Embedding.GeneralPosition
+import all DimensionTheory.Embedding.HilbertCube
 import all DimensionTheory.Embedding.MengerSponge
 import all DimensionTheory.Embedding.Nobeling
 import all DimensionTheory.Embedding.TernaryInterpolation
 import all DimensionTheory.Euclidean.Dimension
 import all DimensionTheory.Euclidean.Lebesgue
 import all DimensionTheory.Euclidean.PoincareMiranda
+import all DimensionTheory.ZeroDimensional.Basic
+import all DimensionTheory.ZeroDimensional.Cantor
 import all Menger1927.Basic.Combinatorics.SimpleGraph.Konig
 import all Menger1927.Bridge
 import all Menger1927.Defs
@@ -115,10 +133,15 @@ import all Menger1927.PartI.Theorem
 import all Menger1927.PartII.Carpet
 import all Menger1927.PartII.CarpetSquares
 import all Menger1927.PartII.Defs
+import all Menger1927.PartII.EmptyInterior
 import all Menger1927.PartII.OrderTwo
 import all Menger1927.PartII.Semicontinuum
 import all Menger1927.PartII.Sponge
+import all Menger1927.PartII.Ternary
 import all Menger1927.PartII.Tetrahedron
+import all Menger1927.PartII.Tetrahedron.Construction
+import all Menger1927.PartII.Tetrahedron.Coordinates
+import all Menger1927.PartII.Tetrahedron.Curve
 import all Menger1927.PartII.Trees
 import all Menger1927.PartII.Universal
 import all Menger1927.PartIII.Defs
@@ -253,6 +276,7 @@ meta def paperResults : List (String × Name) :=
    ("II:kurven-order2", ``External.Menger1925.subsingleton_or_arc_or_circle_of_orderLE_two),
    ("II:tetrahedron", ``Menger1927.tetrahedralCurve_order_six),
    ("II:tetra-split", ``Menger1927.tetrahedron_eq_union),
+   ("II:tetra-construction", ``Menger1927.tetraStepPaper_eq),
    ("II:tetra-decomp", ``Menger1927.tetrahedralCurve_decomposition),
    ("thm:II-trees", ``Menger1927.theorem_II_trees_universal),
    ("thm:II-trees-segments", ``Menger1927.theorem_II_trees_segments),
