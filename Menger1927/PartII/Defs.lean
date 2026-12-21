@@ -229,22 +229,22 @@ The indices `k` start at `0`, Menger's at `1`: condition 1) reads `diam D_k < 1 
 set `m_n(S, D)` is the union of the segments `segment ℝ (t k) (e k)`. The scan prints "eine Strecke
 `S_k` welche in dem zu `T` gehörigen Punkt von `g_n` endet" (p. 108) for `g_k`.
 
-The paper lets `T` be any countable dense subset of `S`; the condition here keeps the end points of
-`S` out of `T`. For finite `n`, if the end point at which `S` is attached to the previous segment
-were in `T`, it would be a branch point of `B_n` of order greater than `n`, while the paper states
-that every branch point of `B_n` is of order `n` (`II:trees-B-tree`). For finite `n ≥ 4`, the other
-end point of `S`, and either end point of the segment chosen at the start, would be a branch point
-of order `n - 1`. For `n = ω` all these points would be of order `ω`: there the condition only
-restricts the choice of `T`.
+Departure from the paper: the paper lets `T` be any countable dense subset of `S`; the condition
+here keeps the end points of `S` out of `T`. For finite `n`, if the end point at which `S` is
+attached to the previous segment were in `T`, it would be a branch point of `B_n` of order greater
+than `n`, while the paper states that every branch point of `B_n` is of order `n`
+(`II:trees-B-tree`). For finite `n ≥ 4`, the other end point of `S`, and either end point of the
+segment chosen at the start, would be a branch point of order `n - 1`. For `n = ω` all these points
+would be of order `ω`: there the condition only restricts the choice of `T`.
 
-The condition `inter_segment`, that `D_k` meets `S` only in `t k`, is not among the paper's
-conditions, and conditions 1) to 3) do not give it: they allow a triangle `D_k` with a side along
-`S`, and then, if the triangles of the later steps inside `D_k` shrink to a point of that side,
-`B_n` contains a circle. The paper's proof that `B_n` contains no circle needs it ("dann ist `K`
-offenbar zum Innern aller anderen Dreiecke des ersten Schrittes fremd"), and so does the embedding
-of p. 110, which sends a point of the tree outside the arcs to "den Durchschnitt der entsprechenden
-Dreiecke"; both need the shrinking of the triangles (`IsTreeSystem.diam_lt_of_length`) as
-well. -/
+Departure from the paper: the condition `inter_segment`, that `D_k` meets `S` only in `t k`, is not
+among the paper's conditions, and conditions 1) to 3) do not give it: they allow a triangle `D_k`
+with a side along `S`, and then, if the triangles of the later steps inside `D_k` shrink to a point
+of that side, `B_n` contains a circle. The paper's proof that `B_n` contains no circle needs it
+("dann ist `K` offenbar zum Innern aller anderen Dreiecke des ersten Schrittes fremd"), and so does
+the embedding of p. 110, which sends a point of the tree outside the arcs to "den Durchschnitt der
+entsprechenden Dreiecke"; both need the shrinking of the triangles
+(`IsTreeSystem.diam_lt_of_length`) as well. -/
 structure IsMSet (n : ℕ∞) (a b : ℝ²) (D : Set ℝ²) (T T' : Set ℝ²) (t t' e : ℕ → ℝ²)
     (Δ : ℕ → Set ℝ²) : Prop where
   /-- `T` consists of inner points of `S`. -/
@@ -293,18 +293,18 @@ and the points `t' (k :: w)` that make the set `m_n(S_w, D_w)`, whose segments a
 start, which comes with no triangle; the address `[i_k, …, i_1]` is Menger's index `i_1 i_2 … i_k`
 in reverse order.
 
-The field `diam_lt_of_length` asks that the triangles of the `k`-th step have diameters tending
-to `0` as `k` grows. It is not among the paper's conditions, but the paper's proof that `B_n`
-contains no circle uses it ("allgemein nur im Innern von einem Dreieck des `k`-ten Schrittes,
-`D_{i₁…i_k}`, Punkte enthalten. Dann kann aber der Durchmesser von `K` nicht `> 0` sein"), and
-conditions 1) to 3) do not give it: they bound the diameter of the first triangle of each set
-`m_n(S_w, D_w)` only by that of `D_w`, so that along the addresses `[0]`, `[0, 0]`, … the triangles
-need not shrink. Under conditions 1) and 3), the shrinking of the nested triangles along every
-branch `D_{i₁}, D_{i₁ i₂}, …` implies `diam_lt_of_length` (by König's lemma on the addresses with
-entries below `1 / ε`). The embedding of p. 110 uses it too: it sends a point of the tree outside
-the arcs to "den Durchschnitt der entsprechenden Dreiecke", which must be a single point. Both
-arguments also need the condition `IsMSet.inter_segment`, that each triangle meets the segment it is
-attached to only in its vertex. -/
+Departure from the paper: the field `diam_lt_of_length` asks that the triangles of the `k`-th step
+have diameters tending to `0` as `k` grows. It is not among the paper's conditions, but the paper's
+proof that `B_n` contains no circle uses it ("allgemein nur im Innern von einem Dreieck des `k`-ten
+Schrittes, `D_{i₁…i_k}`, Punkte enthalten. Dann kann aber der Durchmesser von `K` nicht `> 0`
+sein"), and conditions 1) to 3) do not give it: they bound the diameter of the first triangle of
+each set `m_n(S_w, D_w)` only by that of `D_w`, so that along the addresses `[0]`, `[0, 0]`, … the
+triangles need not shrink. Under conditions 1) and 3), the shrinking of the nested triangles along
+every branch `D_{i₁}, D_{i₁ i₂}, …` implies `diam_lt_of_length` (by König's lemma on the addresses
+with entries below `1 / ε`). The embedding of p. 110 uses it too: it sends a point of the tree
+outside the arcs to "den Durchschnitt der entsprechenden Dreiecke", which must be a single point.
+Both arguments also need the condition `IsMSet.inter_segment`, that each triangle meets the segment
+it is attached to only in its vertex. -/
 structure IsTreeSystem (n : ℕ∞) (x y : List ℕ → ℝ²) (Δ : List ℕ → Set ℝ²)
     (T T' : List ℕ → Set ℝ²) (t' : List ℕ → ℝ²) : Prop where
   /-- The segment `S` chosen at the start is not a point. -/

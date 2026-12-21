@@ -191,7 +191,7 @@ triangles. It is continuous, because its values lie in a compact set and its gra
 products of a tree and its triangle meet the graph of the map of the arc, and are small but for
 finitely many at each step (`IsArcSystem.exists_isEmbedding`).
 
-The arcs `s_{i₁ … i_k}` are chosen with one condition more than in the paper: for arbitrary
+Departure from the paper: the arcs `s_{i₁ … i_k}` are chosen with one condition more. For arbitrary
 arcs to end points, the trees `b_{i₁}, b_{i₁ i₂}, …` of a branch can have a common arc, and the map
 is then not injective. So each arc is led through the first point, in a fixed sequence with points
 on every arc of `b`, that its tree contains (`exists_isArcSystem`). -/
