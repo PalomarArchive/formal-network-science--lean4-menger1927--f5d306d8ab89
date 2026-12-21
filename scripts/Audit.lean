@@ -237,7 +237,7 @@ meta def paperResults : List (String × Name) :=
    ("I:Rk-nbhd", ``Menger1927.nbhd_of_separating),
    ("I:Rk-conn", ``Menger1927.annulus_nPointConnected),
    ("satz:beta", ``Menger1927.satz_beta),
-   ("I:arc-characterization", ``Menger1927.isArc_iff_separatesIn),
+   ("I:arc-characterization", ``Menger1927.isArc_iff_not_isPreconnected_sdiff),
    ("I:arcs-irreducible", ``Menger1927.isIrreduciblyNPointConnected_iUnion_arcs),
    ("I:arcs-reducible", ``Menger1927.exists_ssubset_nPointConnected),
    ("satz:gamma", ``Menger1927.satz_gamma),
