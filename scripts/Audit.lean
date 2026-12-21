@@ -55,6 +55,12 @@ import all ContinuumTheory.Curve.Regular
 import all ContinuumTheory.Curve.Segments
 import all ContinuumTheory.Curve.TernaryDigits
 import all ContinuumTheory.Dendrite.Defs
+import all ContinuumTheory.Dendrite.Limit
+import all ContinuumTheory.Dendrite.LimitCircle
+import all ContinuumTheory.Dendrite.LimitConnected
+import all ContinuumTheory.Dendrite.LimitInterval
+import all ContinuumTheory.Dendrite.LimitOrder
+import all ContinuumTheory.Dendrite.LimitTreeCurve
 import all ContinuumTheory.Order.CantorBendixson
 import all ContinuumTheory.Order.CantorRankOmega
 import all ContinuumTheory.Order.Defs
@@ -78,6 +84,14 @@ import all ContinuumTheory.Plane.IncreasingExtension
 import all ContinuumTheory.Plane.JaniszewskiSpace
 import all ContinuumTheory.Plane.MiddleCells
 import all ContinuumTheory.Plane.OnePointComplex
+import all ContinuumTheory.Plane.Sphere.Access
+import all ContinuumTheory.Plane.Sphere.CellPairing
+import all ContinuumTheory.Plane.Sphere.Characterization
+import all ContinuumTheory.Plane.Sphere.ClosedCurve
+import all ContinuumTheory.Plane.Sphere.CrossCut
+import all ContinuumTheory.Plane.Sphere.Refinement
+import all ContinuumTheory.Plane.Sphere.Separation
+import all ContinuumTheory.Plane.Sphere.Subdivision
 import all ContinuumTheory.Plane.SphereSeparation
 import all ContinuumTheory.Separation.Components
 import all ContinuumTheory.Separation.Defs
@@ -143,6 +157,9 @@ import all Menger1927.PartII.Tetrahedron.Construction
 import all Menger1927.PartII.Tetrahedron.Coordinates
 import all Menger1927.PartII.Tetrahedron.Curve
 import all Menger1927.PartII.Trees
+import all Menger1927.PartII.Trees.Choices
+import all Menger1927.PartII.Trees.Limit
+import all Menger1927.PartII.Trees.Segments
 import all Menger1927.PartII.Universal
 import all Menger1927.PartIII.Defs
 import all Menger1927.PartIII.Examples
