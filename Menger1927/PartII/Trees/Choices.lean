@@ -7,10 +7,10 @@ public import Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional
 
 The paper takes a countable dense subset `T` of a segment `S`, a set `T'` on a parallel segment that
 contains none of its accumulation points, orders the lines `g_k` that join a point of `T` and a
-point of `T'` in a sequence, and determines successively, for `k = 1, 2, …`, a segment `S_k` on `g_k`
-and a triangle `D_k` small enough for the conditions 1) to 3) of p. 109 ("Dabei soll `D_k` so klein
-bestimmt werden, dass …"). The paper does not say why small enough triangles exist; this module
-does.
+point of `T'` in a sequence, and determines successively, for `k = 1, 2, …`, a segment `S_k` on
+`g_k` and a triangle `D_k` small enough for the conditions 1) to 3) of p. 109 ("Dabei soll `D_k` so
+klein bestimmt werden, dass …"). The paper does not say why small enough triangles exist; this
+module does.
 
 * `exists_isMSet`: for all sets `T` and `T'` as in the paper, the segments `S_k` and the triangles
   `D_k` can be determined successively, inside a set `D` whose interior contains the inner points
@@ -21,11 +21,11 @@ does.
 
 The points of the plane are written `a + s (b - a) + h (c - a)`, for the segment `S = [a, b]` and a
 point `c` of the parallel line. The triangle `D_k` at the point `t` of `T` is, in the coordinates
-`(s, h)`, a `treeSector`: the points below a height `x` between the lines that join `t` to the points
-at a distance `δ` before and behind `t'_k` on the parallel line. That `T'` contains none of its
-accumulation points is what allows a `δ > 0` for which the sectors at the same point `t` meet only in
-`t`; for these sectors, the height `x` is taken small enough to avoid the triangles `D_m`, `m < k`,
-at other points of `T`.
+`(s, h)`, a `treeSector`: the points below a height `x` between the lines that join `t` to the
+points at a distance `δ` before and behind `t'_k` on the parallel line. That `T'` contains none of
+its accumulation points is what allows a `δ > 0` for which the sectors at the same point `t` meet
+only in `t`; for these sectors, the height `x` is taken small enough to avoid the triangles `D_m`,
+`m < k`, at other points of `T`.
 -/
 
 @[expose] public section
@@ -38,9 +38,9 @@ namespace Menger1927
 
 /-! ### Successive choices -/
 
-/-- Successive choices: if for every `k` and every earlier choice there is a value related to it, and
-the relation at `k` depends only on the values chosen before `k`, there is a sequence of values each
-of which is related to the earlier ones. -/
+/-- Successive choices: if for every `k` and every earlier choice there is a value related to it,
+and the relation at `k` depends only on the values chosen before `k`, there is a sequence of values
+each of which is related to the earlier ones. -/
 theorem exists_seq_of_forall_exists {α : Type*} [Inhabited α] {R : ℕ → (ℕ → α) → α → Prop}
     (h : ∀ k f, ∃ x, R k f x)
     (hloc : ∀ k f g x, (∀ m < k, f m = g m) → R k f x → R k g x) :
@@ -235,16 +235,16 @@ theorem exists_planeCoordinates {a b c : ℝ²} (hab : a ≠ b) (hc : c ∉ line
 /-- (pp. 108-109) One set `m_n(S, D)`. Let `T` be a countable dense subset of the segment
 `S = [a, b]`, consisting of inner points, and `T'` a set of `n - 2` points on a parallel segment
 `[c, c']` that contains none of its accumulation points; and let the interior of `D` contain the
-inner points of `S`. Then the lines `g_k` that join the points of `T` and of `T'` can be ordered in a
-sequence, and segments `S_k` on `g_k` and triangles `D_k` can be determined successively so that they
-satisfy the conditions of the paper, and with diameters less than a given `ε > 0`.
+inner points of `S`. Then the lines `g_k` that join the points of `T` and of `T'` can be ordered in
+a sequence, and segments `S_k` on `g_k` and triangles `D_k` can be determined successively so that
+they satisfy the conditions of the paper, and with diameters less than a given `ε > 0`.
 
-For `t' ∈ T'` there is a `δ > 0` such that the other points of `T'` are at a distance at least `3 δ`,
-measured by the coordinate along the parallel line; `D_k` lies between the lines from `t_k` to the
-points at the distance `δ` on both sides of `t'_k`, so that it meets the triangles at the same point
-`t_k` only in `t_k`, however small they are. When the triangles `D_m`, `m < k`, are determined, those
-at other points of `T` meet `S` only in these points, so that `t_k` has a neighbourhood that is
-disjoint from them and lies in `D`; `D_k` is taken inside it. -/
+For `t' ∈ T'` there is a `δ > 0` such that the other points of `T'` are at a distance at least
+`3 δ`, measured by the coordinate along the parallel line; `D_k` lies between the lines from `t_k`
+to the points at the distance `δ` on both sides of `t'_k`, so that it meets the triangles at the
+same point `t_k` only in `t_k`, however small they are. When the triangles `D_m`, `m < k`, are
+determined, those at other points of `T` meet `S` only in these points, so that `t_k` has a
+neighbourhood that is disjoint from them and lies in `D`; `D_k` is taken inside it. -/
 theorem exists_isMSet {n : ℕ∞} {a b c c' : ℝ²} {T T' D : Set ℝ²} (hab : a ≠ b)
     (hT : T ⊆ openSegment ℝ a b) (hTc : T.Countable) (hTd : segment ℝ a b ⊆ closure T)
     (hc : c ∉ line[ℝ, a, b]) (hcc' : ∃ r : ℝ, c' - c = r • (b - a)) (hT' : T' ⊆ segment ℝ c c')
@@ -362,8 +362,9 @@ theorem exists_isMSet {n : ℕ∞} {a b c c' : ℝ²} {T T' D : Set ℝ²} (hab 
           Metric.diam_le_of_subset_closedBall (by positivity) (hx k).2.1
       _ < min ε (1 / ((k : ℝ) + 1)) := by linarith
   -- The segment `S_k` ends at half the height of the triangle.
-  have he : ∀ k (θ : ℝ), t k + θ • (φ (q (g k).1 + x k / 2 * (σ (g k).2 - q (g k).1), x k / 2) - t k)
-      = φ (q (g k).1 + θ * (x k / 2) * (σ (g k).2 - q (g k).1), θ * (x k / 2)) := by
+  have he : ∀ k (θ : ℝ),
+      t k + θ • (φ (q (g k).1 + x k / 2 * (σ (g k).2 - q (g k).1), x k / 2) - t k) =
+        φ (q (g k).1 + θ * (x k / 2) * (σ (g k).2 - q (g k).1), θ * (x k / 2)) := by
     intro k θ
     rw [← htφ, hφ, hφ, hφ]
     simp only
@@ -491,8 +492,8 @@ theorem exists_notMem_line (a b : ℝ²) : ∃ c : ℝ², c ∉ line[ℝ, a, b] 
   omega
 
 /-- For every `n = 3, 4, …, ω` there is a set `T'` of `n - 2` points on a segment parallel to
-`[a, b]`, on another line, that contains none of its accumulation points: the points at the distances
-`1, 1/2, 1/4, …` along the parallel line, as many as needed. -/
+`[a, b]`, on another line, that contains none of its accumulation points: the points at the
+distances `1, 1/2, 1/4, …` along the parallel line, as many as needed. -/
 theorem exists_parallel_set {n : ℕ∞} (hn : 3 ≤ n) {a b : ℝ²} (hab : a ≠ b) :
     ∃ (c c' : ℝ²) (T' : Set ℝ²), c ∉ line[ℝ, a, b] ∧ (∃ r : ℝ, c' - c = r • (b - a)) ∧
       T' ⊆ segment ℝ c c' ∧ (∀ y ∈ T', ¬ AccPt y (𝓟 T')) ∧ T'.encard + 2 = n ∧ T'.Countable ∧

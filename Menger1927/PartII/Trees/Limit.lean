@@ -9,8 +9,8 @@ public import Mathlib.Data.Set.Finite.List
 For every choice of the construction of pp. 108-109, the segments `S_w` with the traces of the
 triangles `D_w` on `B_n` are a tree of arcs (`IsArcTree`, `ContinuumTheory.Dendrite.Limit`), which
 fills `B_n`: `IsTreeSystem.exists_isArcTree`. The conditions that the paper leaves out are used
-here: the triangle `D_k` meets the segment it is attached to only in its vertex, and the triangles of
-the `k`-th step shrink as `k` grows (`IsTreeSystem.finite_le_diam`).
+here: the triangle `D_k` meets the segment it is attached to only in its vertex, and the triangles
+of the `k`-th step shrink as `k` grows (`IsTreeSystem.finite_le_diam`).
 
 * `IsTreeSystem.isCompact_treeB`: `B_n` is compact.
 * `IsTreeSystem.hasOrderENat`: the points of the sets `T w` are of order `n` in `B_n`, since
@@ -167,8 +167,8 @@ theorem finite_le_diam {ε : ℝ} (hε : 0 < ε) :
     exact hlen
   · rw [List.map_pmap, List.pmap_eq_map, List.map_id']
 
-/-- For every choice of the construction, the segments `S_w`, parametrized from `x w` to `y w`, are a
-tree of arcs that fills `B_n`, with the traces of the triangles `D_w`. -/
+/-- For every choice of the construction, the segments `S_w`, parametrized from `x w` to `y w`, are
+a tree of arcs that fills `B_n`, with the traces of the triangles `D_w`. -/
 theorem exists_isArcTree (hn : 3 ≤ n) :
     ∃ (γ : List ℕ → I → treeB x y) (τ : List ℕ → I) (D : List ℕ → Set (treeB x y)),
       IsArcTree γ τ D ∧ ∀ w s, (γ w s : ℝ²) = AffineMap.lineMap (x w) (y w) (s : ℝ) := by
@@ -253,7 +253,7 @@ theorem exists_isArcTree (hn : 3 ≤ n) :
       obtain ⟨s, hs, rfl⟩ := hz
       exact ⟨γ w ⟨s, hs⟩, mem_iUnion.mpr ⟨w, mem_range_self _⟩, rfl⟩ }
 
-/-- The triangles attached to `S_w` at a given point of `T w` are as many as the points of `T' w`. -/
+/-- As many triangles are attached to `S_w` at a given point of `T w` as `T' w` has points. -/
 theorem encard_eq (k : ℕ) (w : List ℕ) :
     {m : ℕ | x (m :: w) = x (k :: w)}.encard = (T' w).encard := by
   have h1 : BijOn (fun m : ℕ => t' (m :: w)) {m : ℕ | x (m :: w) = x (k :: w)} (T' w) := by
@@ -294,15 +294,5 @@ theorem exists_mem_T (hn : 3 ≤ n) {z : treeB x y} (hz : IsBranchPoint z) :
   exact AffineMap.lineMap_apply_zero _ _
 
 end IsTreeSystem
-
-/-- A point of order `n ≥ 3`, `n ∈ ℕ ∪ {ω}`, is a branch point. -/
-theorem HasOrderENat.isBranchPoint {X : Type*} [TopologicalSpace X] {z : X} {n : ℕ∞} (hn : 3 ≤ n)
-    (hz : HasOrderENat z n) : IsBranchPoint z := by
-  rcases eq_or_ne n ⊤ with rfl | hfin
-  · exact (hz.1 rfl).2 2
-  · obtain ⟨m, rfl⟩ := ENat.ne_top_iff_exists.mp hfin
-    refine (hz.2 m rfl).2 2 ?_
-    have : 3 ≤ m := by exact_mod_cast hn
-    omega
 
 end Menger1927
