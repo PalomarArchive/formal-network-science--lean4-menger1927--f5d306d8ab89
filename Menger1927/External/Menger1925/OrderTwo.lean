@@ -23,9 +23,9 @@ Satz XXV (p. 304), on the curves with only ordinary points apart from finitely m
 points, assumes finitely many.
 
 The proof is `orderLE_two_classification` of the package `ContinuumTheory`. An arc between two
-non-cut points of the curve is the whole curve, or arcs from a point outside it to its two ends close
-it to a circle, which is then the whole curve: otherwise some point would be the end of three arcs
-that meet only in it, and so of order at least `3`.
+non-cut points of the curve is the whole curve, or arcs from a point outside it to its two ends
+close it to a circle, which is then the whole curve: otherwise some point would be the end of three
+arcs that meet only in it, and so of order at least `3`.
 -/
 
 @[expose] public section
