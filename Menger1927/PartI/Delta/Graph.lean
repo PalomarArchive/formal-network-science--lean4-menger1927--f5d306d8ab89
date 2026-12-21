@@ -23,7 +23,7 @@ Menger's connected pieces. Its steps:
 * `exists_vertex_not_mem` (`delta:s`): an irreducible graph with more than `n` edges has a vertex
   outside `P ∪ Q` with an edge. Menger writes "offenbar"; when every vertex with an edge lies in
   `P ∪ Q` the graph is bipartite between `P` and `Q`, and the claim is Kőnig's theorem
-  (`SimpleGraph.exists_disjoint_edges_of_forall_card_lt`): see the report, E-item on `delta:s`;
+  (`SimpleGraph.exists_disjoint_edges_of_forall_card_lt`);
 * `exists_separating` (`delta:S`): a separating set of `n` vertices containing that vertex `s`;
 * `sideGraph_isNConnectedBetween` (`delta:K1-conn`) and `sideGraph_lt` (`delta:K1-deg`): the
   split along the separating set `S` into the graph on the side of `P` (`sideGraph`, on the side
@@ -525,8 +525,7 @@ end in `R`. For the side `K₁` of `P`, `R` is `S ∩ P`, and for the side `K₂
 `S ∩ Q`. Menger applies the induction to "`K_1` between `P - S.P` and `S - S.P`". The edges from
 `K₁` to `S - S.P` belong to this graph, and the edges at the vertices of `S ∩ P` are left out of
 it: with them, a path of the side of `P` could pass through a vertex of `S ∩ P` that a path of
-the side of `Q` ends at, and the paths of the two sides would not meet only in `S` (the report's
-E-item on `delta:K1-conn`). -/
+the side of `Q` ends at, and the paths of the two sides would not meet only in `S`. -/
 def sideGraph (G : SimpleGraph V) (K : Set V) (R : Finset V) : SimpleGraph V where
   Adj a b := G.Adj a b ∧ (a ∈ K ∨ b ∈ K) ∧ a ∉ R ∧ b ∉ R
   symm := ⟨fun _ _ h => ⟨h.1.symm, h.2.1.symm, h.2.2.2, h.2.2.1⟩⟩
@@ -597,15 +596,15 @@ theorem sideGraph_adj_disjoint {G : SimpleGraph V} {K₁ K₂ : Set V} {S R₁ R
     · exact hbK hb'
 
 omit [Fintype V] in
-/-- Menger's connectivity of a side (`delta:K1-conn`): the graph on the side of `P` is
+/-- (`delta:K1-conn`, p. 102) Menger's connectivity of a side: the graph on the side of `P` is
 `(n - |S ∩ P|)`-connected between `P \ S` and `S \ P`. If a set `T₁` of fewer vertices separated
 them there, then `T₁ ∪ (S ∩ P)` would separate `P` and `Q` in `G`: the walk of `G` from `P` to `Q`
 that avoids it has a prefix up to its first vertex in `S`, which is a walk of the side graph from
 `P \ S` to `S \ P` that avoids `T₁`. Stated for a side `K` of `S` that contains `A \ S` and is
 closed under the edges that lead out of `S`, so that it applies to both sides. Menger applies the
 induction to "`K_1` between `P - S.P` and `S - S.P`"; the graph here leaves out the edges at the
-vertices of `S ∩ P`, which is needed so that the paths of the two sides meet only in `S` (the
-report's E-item on `delta:K1-conn`, and `sideGraph`). -/
+vertices of `S ∩ P`, which is needed so that the paths of the two sides meet only in `S`
+(`sideGraph`). -/
 theorem sideGraph_isNConnectedBetween {G : SimpleGraph V} {A B S : Finset V} {K : Set V} {n : ℕ}
     (h : IsNConnectedBetween G A B n) (hS : GraphSeparates G S A B)
     (hKcl : ∀ a c, a ∈ K → G.Adj a c → c ∉ S → c ∈ K) (hAK : ∀ a ∈ A, a ∉ S → a ∈ K) :
@@ -638,7 +637,7 @@ theorem sideGraph_isNConnectedBetween {G : SimpleGraph V} {A B S : Finset V} {K 
     exact hw' y hy (mem_union_left _ hyT)
 
 omit [Fintype V] in
-/-- Part of Menger's degree count for a side (`delta:K1-deg`): the graph on the side of `A` has an
+/-- Part of Menger's degree count for a side (`sideGraph_lt`): the graph on the side of `A` has an
 edge. Otherwise `S \ {s}`, a set of `n - 1` vertices, would separate `A` and `B`: the first edge of
 a walk from `A` to `B` that avoids `S \ {s}` is an edge of the side graph. -/
 theorem exists_sideGraph_adj {G : SimpleGraph V} {A B S : Finset V} {K : Set V} {n : ℕ}
@@ -661,9 +660,9 @@ theorem exists_sideGraph_adj {G : SimpleGraph V} {A B S : Finset V} {K : Set V} 
   exact hsA (hcs ▸ hcA)
 
 omit [Fintype V] [DecidableEq V] in
-/-- Menger's degree count for a side (`delta:K1-deg`): "Anderseits ist `K_1` ein Raum von einem
-Grad < `g`". The graph on the side `K₁` has fewer edges than `G`: the graph on the other side `K₂`
-has an edge (`exists_sideGraph_adj`), and the two sides have no edge in common
+/-- (`delta:K1-deg`, p. 102) Menger's degree count for a side: "Anderseits ist `K_1` ein Raum von
+einem Grad < `g`". The graph on the side `K₁` has fewer edges than `G`: the graph on the other side
+`K₂` has an edge (`exists_sideGraph_adj`), and the two sides have no edge in common
 (`sideGraph_adj_disjoint`). -/
 theorem sideGraph_lt {G : SimpleGraph V} {K₁ K₂ : Set V} {S R₁ R₂ : Finset V}
     (hK₁ : ∀ a c, a ∈ K₁ → G.Adj a c → c ∉ S → c ∈ K₁) (hK₂ : ∀ a ∈ K₂, a ∉ S ∧ a ∉ K₁)
@@ -673,9 +672,9 @@ theorem sideGraph_lt {G : SimpleGraph V} {K₁ K₂ : Set V} {S R₁ R₂ : Fins
   exact sideGraph_adj_disjoint hK₁ hK₂ h₁ h₂
 
 omit [Fintype V] in
-/-- The paths that the induction gives on one side (`delta:combine`): `|S \ A|` disjoint paths of
-the side graph from `A \ S` to `S \ A` end at every vertex of `S \ A`, and each of them lies in
-`K` but for its last vertex, which is its only vertex in `S`. -/
+/-- The paths that the induction gives on one side: `|S \ A|` disjoint paths of the side graph from
+`A \ S` to `S \ A` end at every vertex of `S \ A`, and each of them lies in `K` but for its last
+vertex, which is its only vertex in `S`. -/
 theorem sidePaths {G : SimpleGraph V} {A S : Finset V} {K : Set V}
     (hKcl : ∀ a c, a ∈ K → G.Adj a c → c ∉ S → c ∈ K) (hAK : ∀ a ∈ A, a ∉ S → a ∈ K) {m : ℕ}
     (hm : m = S.card - (S ∩ A).card) {u v : Fin m → V}
@@ -722,7 +721,7 @@ theorem sidePaths {G : SimpleGraph V} {A S : Finset V} {K : Set V}
       (Finset.disjoint_left.1 (hdisj i j hij) (List.mem_toFinset.2 hz))
 
 omit [Fintype V] in
-/-- Menger's combination of the paths of the two sides (`delta:combine`): "Diese `n - p` und
+/-- (`delta:combine`, p. 102) Menger's combination of the paths of the two sides: "Diese `n - p` und
 `n - q` Bögen zusammen ergeben `n` paarweise fremde Teilbögen von `K` zwischen `P` und `Q`". Each
 vertex `y` of `S` is the end of a path of the side of `P` (when `y ∉ P`) and of a path of the side
 of `Q` (when `y ∉ Q`); the path through `y` is the first, the reversed second, or the first
@@ -828,13 +827,12 @@ theorem hasDisjointPaths_of_sides {G : SimpleGraph V} {P Q S : Finset V} {K₁ K
   exact hDuniq _ _ z (hWD _ _ z (List.mem_toFinset.1 hzk)) (hWD _ _ z (List.mem_toFinset.1 hzl))
 
 omit [Fintype V] in
-/-- Menger's inductive step (`delta:K1-conn`, `delta:K1-deg`, `delta:combine`): a graph that is
-`n`-connected between disjoint `P` and `Q`, with a set `S` of `n` vertices that separates `P` and
-`Q` and contains a vertex `s` outside `P ∪ Q`, has `n` disjoint paths joining `P` and `Q` when
-every graph with fewer edges satisfies Satz δ. The sides `K₁` (`reachSide`) and `K₂`
-(`otherSide`) of `S` give the side graphs, each with fewer edges (`sideGraph_lt`) and
-connectivity (`sideGraph_isNConnectedBetween`); the induction gives their paths, which combine
-(`hasDisjointPaths_of_sides`). -/
+/-- Menger's inductive step (p. 102): a graph that is `n`-connected between disjoint `P` and `Q`,
+with a set `S` of `n` vertices that separates `P` and `Q` and contains a vertex `s` outside `P ∪ Q`,
+has `n` disjoint paths joining `P` and `Q` when every graph with fewer edges satisfies Satz δ. The sides `K₁`
+(`reachSide`) and `K₂` (`otherSide`) of `S` give the side graphs, each with fewer edges
+(`sideGraph_lt`) and connectivity (`sideGraph_isNConnectedBetween`); the induction gives their
+paths, which combine (`hasDisjointPaths_of_sides`). -/
 theorem hasDisjointPaths_of_separating {G : SimpleGraph V} {P Q S : Finset V}
     (hPQ : Disjoint P Q) {n : ℕ} (h : IsNConnectedBetween G P Q n)
     (hS : GraphSeparates G S P Q) (hSn : S.card = n) {s : V} (hsS : s ∈ S) (hsP : s ∉ P)

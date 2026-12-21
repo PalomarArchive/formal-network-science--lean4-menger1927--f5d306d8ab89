@@ -32,12 +32,15 @@ I:arc-characterization	remark	0
 I:arcs-irreducible	remark	0
 I:arcs-reducible	remark	1	satz:beta,I:arcs-irreducible
 satz:gamma	satz	1
-satz:delta	satz	1	delta:base-ge,delta:base-eq,delta:irreducible,delta:s,delta:S
+satz:delta	satz	1	delta:base-ge,delta:base-eq,delta:irreducible,delta:s,delta:S,delta:K1-conn,delta:K1-deg,delta:combine
 delta:base-ge	claim	0
 delta:base-eq	claim	0
 delta:irreducible	claim	0
 delta:s	claim	0
 delta:S	claim	0
+delta:K1-conn	claim	1
+delta:K1-deg	claim	0
+delta:combine	claim	0
 beta:system	claim	1	ext:menger1925-decomposition
 beta:closure-open	claim	0
 beta:Ck	claim	0
