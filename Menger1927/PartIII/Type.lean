@@ -199,8 +199,10 @@ zweiten Zahlenklasse"). They follow from `HasType p α n`: types are defined for
 and a point that has a genus is semiregular, so its genus is below `ω₁`
 (`theorem_III_genus_countable`).
 
-The proof is the paper's (pp. 114-115), with the derived sets of order `α - 1` in place of those of
-order `α`; see the module docstring. -/
+The proof is the paper's (pp. 114-115). Departure from the paper: from the choice of the `U(q)` on,
+the paper names the derived sets of order `α`, which gives no contradiction with the choice of
+`Z(p)`; the proof takes those of order `α - 1`. The `U(q)` are also chosen small near `A`, which the
+covering theorem needs for its condition 2). See the module docstring. -/
 theorem theorem_III_type (hX : IsCurve X) {α : Ordinal.{u}} (_hiso : ∃ β : Ordinal.{u}, α = β + 1)
     (_hα : α < ω₁) {p : X} {n : ℕ} (hp : HasType p α n) :
     ¬ ∀ U ∈ 𝓝 p, ∃ V, IsOpen V ∧ p ∈ V ∧ V ⊆ U ∧
@@ -279,8 +281,8 @@ uncountably many boundary points of type `(α, 1)` it is false: see `RemarkType2
 neighbourhood of a point `q` of type `(α, 1)` whose boundary has one point in its `(α - 1)`-th
 derived set, the boundary of `V = U + ΣUₙ` can have infinitely many.
 
-The proof modifies a given neighbourhood `V` at its boundary, as the paper does, but it adds some
-of the `U(q)` to `V` and removes others from it
+Departure from the paper: "mit Hilfe derselben Methode" would add every `U(q)` to `V`; the proof
+modifies `V` at its boundary too, but it adds some of the `U(q)` to `V` and removes others from it
 (`exists_isOpen_transfiniteDerivedSet_frontier_subset`). Every boundary point `q` outside the set
 `A` of the fewer than `n` points in question has arbitrarily small neighbourhoods `U(q)` whose
 boundary has at most one point `r` in its `(α - 1)`-th derived set, with `r` not on the boundary of
