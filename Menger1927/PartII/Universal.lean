@@ -1,6 +1,8 @@
 module
 
+public import Mathlib.SetTheory.Cardinal.Finite
 public import Mathlib.Topology.InductiveDimension.Functions
+public import Mathlib.Topology.Instances.Nat
 public import Mathlib.Topology.MetricSpace.Basic
 
 /-! # Part II (p. 105): classes without a universal member
@@ -25,11 +27,16 @@ open Topology
 namespace Menger1927
 
 /-- (`II:finite`, p. 105) "Unter den endlichen Mengen beispielsweise existiert sicherlich keine
-umfassendste": no finite metric space contains a topological image of every finite metric space. -/
+umfassendste": no finite metric space contains a topological image of every finite metric space. A
+space with one point more has no image in it. -/
 theorem finite_not_universal :
     ¬ ∃ (X : Type) (_ : MetricSpace X), Finite X ∧
       ∀ (Y : Type) [MetricSpace Y], Finite Y → ∃ f : Y → X, IsEmbedding f := by
-  sorry
+  rintro ⟨X, _, hX, h⟩
+  obtain ⟨f, hf⟩ := h (Set.Iio (Nat.card X + 1)) inferInstance
+  have hle := Nat.card_le_card_of_injective f hf.injective
+  have hcard : Nat.card (Set.Iio (Nat.card X + 1)) = Nat.card X + 1 := by simp
+  omega
 
 /-- (`II:finite-dim`, p. 105) "Ebensowenig gibt es einen endlichdimensionalen Raum, welcher alle
 endlichdimensionalen Räume topologisch enthalten würde": for every metric space of finite (small
