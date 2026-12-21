@@ -1,8 +1,6 @@
 module
 
-public import ContinuumTheory.Curve.Defs
-public import Mathlib.Analysis.Complex.Circle
-public import Mathlib.Topology.UnitInterval
+public import ContinuumTheory.Curve.OrderTwo
 
 /-! # Urysohn 1922 and Menger 1925: the curves of order at most two
 
@@ -23,6 +21,11 @@ ordinary points (*gewöhnliche Punkte*) being those of order `2`. This covers th
 most `2` with two end points or none, and does not exclude one end point, or infinitely many;
 Satz XXV (p. 304), on the curves with only ordinary points apart from finitely many end and branch
 points, assumes finitely many.
+
+The proof is `orderLE_two_classification` of the package `ContinuumTheory`. An arc between two
+non-cut points of the curve is the whole curve, or arcs from a point outside it to its two ends close
+it to a circle, which is then the whole curve: otherwise some point would be the end of three arcs
+that meet only in it, and so of order at least `3`.
 -/
 
 @[expose] public section
@@ -34,10 +37,12 @@ namespace External.Menger1925
 /-- **Theorem** (`II:kurven-order2`, p. 107; Urysohn 1922, Théorème I, p. 482; Menger 1925,
 *Kurven*, Satz XXIV, p. 303, for two end points or none). A curve all of whose points are of order
 at most `2` is a point, an arc (homeomorphic to `[0, 1]`) or a circle (homeomorphic to Mathlib's
-`Circle`). The point is the degenerate case: `IsCurve` holds for a space with a single point. -/
+`Circle`). The point is the degenerate case: `IsCurve` holds for a space with a single point. By an
+arc between two non-cut points, closed to a circle by arcs from a point outside it. -/
 theorem subsingleton_or_arc_or_circle_of_orderLE_two {Y : Type*} [MetricSpace Y] (hY : IsCurve Y)
     (h2 : ∀ y : Y, OrderLE y 2) :
     Subsingleton Y ∨ Nonempty (Y ≃ₜ unitInterval) ∨ Nonempty (Y ≃ₜ Circle) := by
-  sorry
+  obtain ⟨hc, hconn, -⟩ := hY
+  exact orderLE_two_classification h2
 
 end External.Menger1925
