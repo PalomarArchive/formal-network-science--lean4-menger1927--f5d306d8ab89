@@ -143,40 +143,21 @@ theorem genusLE_of_genus_lt {X : Type u} [TopologicalSpace X] {q : X} {β : Ordi
   rw [hγ] at h
   exact WithTop.coe_le_coe.2 (Order.lt_add_one_iff.1 (WithTop.coe_lt_coe.1 h))
 
-/-- **Theorem** (`thm:III-type`, p. 114) Let `α` be an isolated ordinal of the first or second
-number class. If `p` is a point of type `(α, n)` of the curve, then `p` is of type `≧ (1, n)` for
-the set of the points of genus `≧ α`: it does not have arbitrarily small open neighbourhoods whose
-frontiers contain fewer than `n` points of genus `≧ α`.
-
-The proof is the paper's (pp. 114-115), with the derived sets of order `α - 1` in place of those of
-order `α`; see the module docstring. -/
-theorem theorem_III_type (hX : IsCurve X) {α : Ordinal.{u}} (_hiso : ∃ β : Ordinal.{u}, α = β + 1)
-    (_hα : α < ω₁) {p : X} {n : ℕ} (hp : HasType p α n) :
-    ¬ ∀ U ∈ 𝓝 p, ∃ V, IsOpen V ∧ p ∈ V ∧ V ⊆ U ∧
-      (frontier V ∩ {q : X | (α : WithTop Ordinal.{u}) ≤ genus q}).encard < n := by
-  intro hsmall
-  have := hX.1
-  obtain ⟨-, β, rfl, htype⟩ := hp
-  -- `n = m + 1`, and `Z` is a neighbourhood of `p` such that the boundary of each neighbourhood of
-  -- `p` in `Z` has at least `n` points in its derived set of order `β = α - 1`.
-  obtain ⟨m, rfl⟩ : ∃ m, n = m + 1 := by
-    refine Nat.exists_eq_succ_of_ne_zero fun h0 => ?_
-    obtain ⟨V, -, -, -, hV⟩ := hsmall univ Filter.univ_mem
-    rw [h0, Nat.cast_zero] at hV
-    exact absurd hV not_lt_zero
-  have hZ : ¬ DerivedFrontierLE p β m := fun h => by
-    have := (htype m).1 h
-    exact absurd (Nat.cast_le.1 this) (by omega)
-  refine hZ fun Z hZp => ?_
+/-- (pp. 114-115) The construction in the proof of the Theorem: if a point `p` has arbitrarily small
+open neighbourhoods whose frontiers contain at most `m` points of genus `≧ α = β + 1`, it has
+arbitrarily small ones whose frontiers have `β`-th derived sets of at most `m` points, namely the
+sets `V = U + ΣUₙ`. -/
+theorem derivedFrontierLE_of_forall_encard_le [CompactSpace X] {β : Ordinal.{u}} {p : X} {m : ℕ}
+    (hsmall : ∀ U ∈ 𝓝 p, ∃ V, IsOpen V ∧ p ∈ V ∧ V ⊆ U ∧
+      (frontier V ∩ {q : X | ((β + 1 : Ordinal.{u}) : WithTop Ordinal.{u}) ≤ genus q}).encard ≤ m) :
+    DerivedFrontierLE p β m := by
+  intro Z hZp
   -- A neighbourhood `U₀` of `p` with closure in `Z`, whose boundary has, outside a set `A` of at
-  -- most `n - 1` points, only points of genus `< α`.
+  -- most `m` points, only points of genus `< α`.
   obtain ⟨Z', hZ'p, hZ'c, hZ'⟩ := exists_mem_nhds_isClosed_subset (interior_mem_nhds.2 hZp)
-  obtain ⟨U₀, hU₀, hpU₀, hU₀Z, hlt⟩ := hsmall Z' hZ'p
+  obtain ⟨U₀, hU₀, hpU₀, hU₀Z, hAm⟩ := hsmall Z' hZ'p
   set A := frontier U₀ ∩ {q : X | ((β + 1 : Ordinal.{u}) : WithTop Ordinal.{u}) ≤ genus q}
-  have hA : A.Finite := finite_of_encard_le_coe hlt.le
-  have hAm : A.encard ≤ m := by
-    rw [Nat.cast_add, Nat.cast_one] at hlt
-    exact (ENat.lt_add_one_iff (ENat.natCast_ne_top m)).1 hlt
+  have hA : A.Finite := finite_of_encard_le_coe hAm
   have hclZ : closure U₀ ⊆ interior Z := (hZ'c.closure_subset_iff.2 hU₀Z).trans hZ'
   -- The neighbourhoods `U(q)`.
   have hUq : ∀ q : X, ∃ W : Set X, q ∈ frontier U₀ \ A → IsOpen W ∧ q ∈ W ∧ W ⊆ interior Z ∧
@@ -207,6 +188,57 @@ theorem theorem_III_type (hX : IsCurve X) {α : Ordinal.{u}} (_hiso : ∃ β : O
     (union_subset subset_rfl (iUnion₂_subset fun q hq => ?_))
   rw [(hU q (hsF hq)).2.2.2.2]
   exact empty_subset A
+
+/-- **Theorem** (`thm:III-type`, p. 114) Let `α` be an isolated ordinal of the first or second
+number class. If `p` is a point of type `(α, n)` of the curve, then `p` is of type `≧ (1, n)` for
+the set of the points of genus `≧ α`: it does not have arbitrarily small open neighbourhoods whose
+frontiers contain fewer than `n` points of genus `≧ α`.
+
+The hypotheses `_hiso` and `_hα` are the paper's ("Es sei `α` eine isolierte Zahl der ersten oder
+zweiten Zahlenklasse"). They follow from `HasType p α n`: types are defined for isolated `α` only,
+and a point that has a genus is semiregular, so its genus is below `ω₁`
+(`theorem_III_genus_countable`).
+
+The proof is the paper's (pp. 114-115), with the derived sets of order `α - 1` in place of those of
+order `α`; see the module docstring. -/
+theorem theorem_III_type (hX : IsCurve X) {α : Ordinal.{u}} (_hiso : ∃ β : Ordinal.{u}, α = β + 1)
+    (_hα : α < ω₁) {p : X} {n : ℕ} (hp : HasType p α n) :
+    ¬ ∀ U ∈ 𝓝 p, ∃ V, IsOpen V ∧ p ∈ V ∧ V ⊆ U ∧
+      (frontier V ∩ {q : X | (α : WithTop Ordinal.{u}) ≤ genus q}).encard < n := by
+  intro hsmall
+  have := hX.1
+  obtain ⟨-, β, rfl, htype⟩ := hp
+  -- `n = m + 1`, and `p` has a neighbourhood `Z(p)` such that the boundary of each neighbourhood of
+  -- `p` in it has at least `n` points in its derived set of order `β = α - 1`.
+  obtain ⟨m, rfl⟩ : ∃ m, n = m + 1 := by
+    refine Nat.exists_eq_succ_of_ne_zero fun h0 => ?_
+    obtain ⟨V, -, -, -, hV⟩ := hsmall univ Filter.univ_mem
+    rw [h0, Nat.cast_zero] at hV
+    exact absurd hV not_lt_zero
+  have hZ : ¬ DerivedFrontierLE p β m := fun h => by
+    have := (htype m).1 h
+    exact absurd (Nat.cast_le.1 this) (by omega)
+  refine hZ (derivedFrontierLE_of_forall_encard_le fun U hU => ?_)
+  obtain ⟨V, hV, hpV, hVU, hlt⟩ := hsmall U hU
+  rw [Nat.cast_add, Nat.cast_one] at hlt
+  exact ⟨V, hV, hpV, hVU, (ENat.lt_add_one_iff (ENat.natCast_ne_top m)).1 hlt⟩
+
+/-- **Theorem** (`thm:III-type`, p. 114), for the type `(α, ω)`. If `p` is a point of type `(α, ω)`
+of the curve, `α` an isolated ordinal of the first or second number class, then for no finite `n`
+does `p` have arbitrarily small open neighbourhoods whose frontiers contain fewer than `n` points of
+genus `≧ α`. The paper states the Theorem for "einem Typus `(α, n)`", and its proof serves for
+`(α, ω)` too. -/
+theorem theorem_III_type_omega (hX : IsCurve X) {α : Ordinal.{u}}
+    (_hiso : ∃ β : Ordinal.{u}, α = β + 1) (_hα : α < ω₁) {p : X} (hp : HasType p α ⊤) (n : ℕ) :
+    ¬ ∀ U ∈ 𝓝 p, ∃ V, IsOpen V ∧ p ∈ V ∧ V ⊆ U ∧
+      (frontier V ∩ {q : X | (α : WithTop Ordinal.{u}) ≤ genus q}).encard < n := by
+  intro hsmall
+  have := hX.1
+  obtain ⟨-, β, rfl, htype⟩ := hp
+  refine ENat.natCast_ne_top n (top_le_iff.1 ((htype n).1
+    (derivedFrontierLE_of_forall_encard_le fun U hU => ?_)))
+  obtain ⟨V, hV, hpV, hVU, hlt⟩ := hsmall U hU
+  exact ⟨V, hV, hpV, hVU, hlt.le⟩
 
 /-- A point of genus at most `β + 1` that is not of type `(β + 1, m)` for any `m ≥ 2` has
 arbitrarily small open neighbourhoods whose frontiers have at most one point in their `β`-th derived

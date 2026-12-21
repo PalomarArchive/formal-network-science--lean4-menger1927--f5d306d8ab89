@@ -113,7 +113,7 @@ III:cantor-compact	cited	0
 III:cantor-noncompact	claim	0
 III:genus1	claim	0
 III:isolated-genus	claim	0
-III:genus-countable	claim	0
+III:genus-countable	claim	1	III:cantor
 III:boundary-rank	claim	0
 III:type-exists	claim	1	III:type-exists-cone
 III:type-exists-cone	claim	0

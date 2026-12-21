@@ -352,6 +352,7 @@ meta def paperResults : List (String × Name) :=
    ("III:genus-curves-literal", ``Menger1927.unitInterval_genusCurvesLiteral_counterexample),
    ("III:covering", ``External.Menger1924.exists_countable_cover),
    ("thm:III-type", ``Menger1927.theorem_III_type),
+   ("thm:III-type", ``Menger1927.theorem_III_type_omega),
    ("III:remark-type2", ``Menger1927.theorem_III_remark_type2),
    ("III:remark-type2-literal", ``Menger1927.RemarkType2Literal),
    ("III:remark-type2-literal", ``Menger1927.not_remarkType2Literal),

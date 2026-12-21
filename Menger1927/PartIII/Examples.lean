@@ -39,10 +39,10 @@ topology, and every notion here is topological. A curve in the plane is a set `K
 ## The proofs
 
 * The cone is Menger's construction. Its argument, which he leaves out, is the projection from `q`
-  onto the line of `A` (`ContinuumTheory.Order.PlaneFan`): it maps the frontier of a neighbourhood of
-  `q` cut out by a parallel to the line one-to-one into `A`, and the frontier of any neighbourhood of
-  `q` that contains no point of the line onto `A`, and a continuous image of a compact set has no
-  larger derived sets.
+  onto the line of `A` (`ContinuumTheory.Order.PlaneFan`): it maps the frontier of a neighbourhood
+  of `q` cut out by a parallel to the line one-to-one into `A`, and the frontier of any
+  neighbourhood of `q` that contains no point of the line onto `A`, and a continuous image of a
+  compact set has no larger derived sets.
 * "In ähnlicher Weise", for the types `(α, ω)`: segments from `q` towards the points of a linear
   set, shortened so that their ends converge to `q`. With whole segments the set `A` would have
   infinitely many points in its `(α - 1)`-th derived set, hence, being compact, a point in the
@@ -137,8 +137,8 @@ theorem theorem_III_type_exists {β : Ordinal.{0}} (hβ : β + 1 < ω₁) {n : �
 to `0`, the segment towards `(a, 0)` shortened to the part `a` of it, is a curve if the sets `A k`
 have finite derived sets of some orders, and the genus and the sizes of the derived sets of the
 frontiers at its vertex are those of the parts `[δ, ∞)`, `δ > 0`, of the union. Each other point
-lies over a point `a ≠ 0` of the union, and has genus at most `α` if `a` is not in the `α`-th derived
-set of the union. -/
+lies over a point `a ≠ 0` of the union, and has genus at most `α` if `a` is not in the `α`-th
+derived set of the union. -/
 theorem isCurve_nullFan {A : ℕ → Set ℝ} {c : ℕ → ℝ} {β : ℕ → Ordinal.{0}}
     (hAc : ∀ k, IsCompact (A k)) (hA : ∀ k, A k ⊆ Ioc 0 1)
     (hnull : ∀ U ∈ 𝓝 (0 : ℝ), {k | ¬ A k ⊆ U}.Finite)
@@ -306,12 +306,12 @@ theorem sineCurve_exists_nhds {y : ℝ} (h : ((0 : ℝ), y) ∈ sineCurve) {U : 
       (sineCurve_derivedSet_level (by linarith [hy.2]) ha)
       (sineCurve_derivedSet_level hb (by linarith [hy.1]))
 
-/-- Let `V` be an open set of the sine curve that contains `(0, y)` and no point of height
-`e ∈ [-1, 1]`. The derived set of its frontier contains a point `(0, w)` with `w` between `y` and `e`
+/-- Let `V` be an open set of the sine curve that contains `(0, y)` and no point of height `e`,
+`-1 ≤ e ≤ 1`. The derived set of its frontier contains a point `(0, w)` with `w` between `y` and `e`
 and other than `y`. Each arc of the curve between two consecutive extrema of `sin(1/x)` contains a
 subarc from the height `y` to the height `e`; those near the segment `x = 0` start in `V`, and leave
-it, so each contains a point of the frontier, and these points accumulate at a point of the
-segment. -/
+it, so each contains a point of the frontier, and these points accumulate at a point of the segment.
+-/
 theorem sineCurve_exists_mem_derivedSet {y e : ℝ} (hy : y ∈ Icc (-1 : ℝ) 1)
     (he : e ∈ Icc (-1 : ℝ) 1) (h : ((0 : ℝ), y) ∈ sineCurve) {V : Set sineCurve} (hV : IsOpen V)
     (hyV : ⟨((0 : ℝ), y), h⟩ ∈ V) (heV : ∀ z ∈ V, (z : ℝ × ℝ).2 ≠ e) :
@@ -486,8 +486,8 @@ theorem theorem_III_sine :
       rw [transfiniteDerivedSet_one, Nat.cast_one, one_le_encard_iff_nonempty]
       exact ⟨_, hd⟩
 
-/-- The points `(x, sin(1/x))`, `x > 0`, of the sine curve have arbitrarily small neighbourhoods, cut
-out by two vertical lines, whose frontiers have at most the two points over the ends of an
+/-- The points `(x, sin(1/x))`, `x > 0`, of the sine curve have arbitrarily small neighbourhoods,
+cut out by two vertical lines, whose frontiers have at most the two points over the ends of an
 interval. -/
 theorem sineCurve_exists_nhds_graph {x : ℝ} (hx : 0 < x) {U : Set sineCurve}
     (hU : U ∈ 𝓝 ⟨(x, Real.sin x⁻¹), mem_sineCurve_of_pos hx⟩) :
@@ -575,12 +575,12 @@ theorem sineCurve_graph {x : ℝ} (hx : 0 < x) :
       rw [transfiniteDerivedSet_zero, Nat.cast_ofNat, ← encard_pair hne]
       exact encard_le_encard (insert_subset hw₁ (singleton_subset_iff.2 hw₂))
 
-/-- The curve for the point of limit genus: the fan with vertex `p` over `0` and sets `A k` of numbers
-converging to `0`, the `k`-th derived set of `A k` being a point, with segments that shrink to `p`
-along with the numbers. A small neighbourhood of `p` leaves out only the segments over finitely many
-of the sets `A k`, so its frontier can be chosen with an empty derived set of finite order, and the
-order grows as the neighbourhood shrinks: `p` has genus `ω`. The other points lie over points
-of the sets `A k`, and have finite genus. -/
+/-- The curve for the point of limit genus: the fan with vertex `p` over `0` and sets `A k` of
+numbers converging to `0`, the `k`-th derived set of `A k` being a point, with segments that shrink
+to `p` along with the numbers. A small neighbourhood of `p` leaves out only the segments over
+finitely many of the sets `A k`, so its frontier can be chosen with an empty derived set of finite
+order, and the order grows as the neighbourhood shrinks: `p` has genus `ω`. The other points lie
+over points of the sets `A k`, and have finite genus. -/
 theorem exists_isCurve_genus_eq_omega0 :
     ∃ K : Set (ℝ × ℝ), IsCurve K ∧ ∃ p : K, Order.IsSuccLimit (ω : Ordinal.{0}) ∧
       genus p = ((ω : Ordinal.{0}) : WithTop Ordinal.{0}) ∧
