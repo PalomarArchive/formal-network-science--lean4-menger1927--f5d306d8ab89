@@ -1,0 +1,334 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Menger 1927: general theory of curves"
+  description: >-
+    A Lean 4 formalization of Karl Menger, "Zur allgemeinen Kurventheorie" (Fund. Math. 10, 96-115,
+    1927).
+
+
+    Proved: at a point of order n of a regular curve, n arcs end that are otherwise disjoint
+    (infinitely many at a point of infinite order), with the theorems on which this rests: Menger's
+    theorem for finite unions of arcs, that is, for finite graphs, and for compact spaces of regular
+    points. The Menger sponge contains every compact one-dimensional space, and the Sierpinski carpet
+    every plane set without interior points. For every n there are plane trees of order n that contain
+    all others, characterized by a subtree in which the points of order n are dense on every arc. The
+    points of a curve of genus greater than an ordinal alpha form an F-sigma set that contains a
+    continuum through each of its points, and at a point of type (alpha, n) small neighbourhoods have
+    at least n boundary points of genus at least alpha.
+
+
+    The results from the literature that the proofs use are proved too, among them R. L. Moore's
+    theorem on upper semicontinuous decompositions of the plane, Hurewicz's theorem on systems of
+    neighbourhoods and the embedding of the compact one-dimensional spaces into the sponge. The
+    claims of the paper that are false as printed are proved in corrected form, with a theorem that
+    refutes the printed one.
+  authors:
+    - "The-Anh Vu-Le"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "The-Anh Vu-Le"
+
+classification:
+  arxiv: ["math.GN", "math.CO"]
+  msc2020: ["54F50", "54F15", "54F45", "54F65", "54C25", "05C40", "57M15"]
+
+sources:
+  - title: "Zur allgemeinen Kurventheorie"
+    authors:
+      - "Karl Menger"
+    id: "doi:10.4064/fm-10-1-96-115"
+    type: "article"
+    location: "Fundamenta Mathematicae 10, 96-115 (1927)"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+  - title: "Grundzuege einer Theorie der Kurven"
+    authors:
+      - "Karl Menger"
+    id: "doi:10.1007/BF01206612"
+    type: "article"
+    location: "Mathematische Annalen 95, 277-306 (1925)"
+    relationship: "background"
+    note: >-
+      Satz XX and XXI (p. 300), on the decomposition of regular curves into small continua and their
+      local connectedness, proved by the source's arguments in Menger1927/External/Menger1925.
+  - title: "Ueber trennende Knotenpunkte in Graphen (nebst Anwendungen auf Determinanten und Matrizen)"
+    authors:
+      - "Denes Konig"
+    type: "article"
+    location: "Acta Scientiarum Mathematicarum (Szeged) 6, 155-179 (1933)"
+    relationship: "background"
+    note: >-
+      Not cited by the paper, which it postdates. It points out the gap in the paper's proof of the
+      theorem for finite graphs; the missing case is Konig's theorem on bipartite graphs, proved here
+      from Hall's theorem in Mathlib.
+  - title: "Allgemeine Raeume und Cartesische Raeume"
+    authors:
+      - "Karl Menger"
+    type: "article"
+    location: "Proceedings of the Academy of Amsterdam 29, 476-482 and 1125-1128 (1926)"
+    relationship: "background"
+    note: >-
+      The embedding of the compact one-dimensional spaces into the sponge, proved by another
+      argument: Noebeling's embedding theorem in three-space, by Hurewicz's category argument (in the
+      package DimensionTheory), then increasing functions of the coordinates.
+  - title: "Sur une courbe cantorienne qui contient une image biunivoque et continue de toute courbe donnee"
+    authors:
+      - "Waclaw Sierpinski"
+    type: "article"
+    location: "Comptes Rendus de l'Academie des Sciences de Paris 162, 629-632 (1916)"
+    relationship: "background"
+    note: "The universality of the carpet for the plane curves, proved by the source's argument."
+  - title: "Les dimensions d'un ensemble abstrait"
+    authors:
+      - "Maurice Frechet"
+    id: "doi:10.1007/BF01474158"
+    type: "article"
+    location: "Mathematische Annalen 68, 145-168 (1910)"
+    relationship: "background"
+    note: >-
+      The complements of countable dense sets of the plane are homeomorphic (p. 158), proved by the
+      source's argument after a linear change of coordinates that repairs a gap in it.
+  - title: "Concerning upper semi-continuous collections of continua"
+    authors:
+      - "R. L. Moore"
+    id: "doi:10.1090/S0002-9947-1925-1501320-8"
+    type: "article"
+    location: "Transactions of the American Mathematical Society 27, 416-428 (1925)"
+    relationship: "background"
+    note: >-
+      Theorem 22, on decompositions of the plane, proved by another argument: Janiszewski's theorems
+      pass to the decomposition space, which is a sphere by Kuratowski's characterization (in the
+      package ContinuumTheory).
+  - title: "Normalbereiche und Dimensionstheorie"
+    authors:
+      - "Witold Hurewicz"
+    id: "doi:10.1007/BF01209199"
+    type: "article"
+    location: "Mathematische Annalen 96, 736-764 (1927)"
+    relationship: "background"
+    note: "The Fundamentalsatz on systems of neighbourhoods, proved by the source's argument."
+  - title: "Einige Ueberdeckungssaetze der Punktmengenlehre"
+    authors:
+      - "Karl Menger"
+    type: "article"
+    location: "Sitzungsberichte der Akademie der Wissenschaften in Wien 133, 421-444 (1924)"
+    relationship: "background"
+    note: >-
+      The covering theorem used for the points of type (alpha, n), proved by the source's argument in
+      the form that the paper uses.
+  - title: "Sur la ramification des lignes cantoriennes"
+    authors:
+      - "Paul Urysohn"
+    type: "article"
+    location: "Comptes Rendus de l'Academie des Sciences de Paris 175, 481-483 (1922)"
+    relationship: "background"
+    note: >-
+      The curves of order at most two are the point, the arc and the circle, proved from the
+      characterization of the arc.
+
+related_formalizations:
+  - id: "https://www.isa-afp.org/entries/Menger.html"
+    relationship: "independent"
+    note: >-
+      Isabelle/HOL, C. Dittmann (2017): Menger's theorem for finite graphs, directed and undirected.
+      Not consulted.
+  - id: "https://github.com/rocq-community/graph-theory"
+    relationship: "independent"
+    note: "Rocq, C. Doczkal and D. Pous: Menger's theorem for finite graphs. Not consulted."
+  - id: "https://github.com/jtraverso/menger-hamiltonian"
+    relationship: "independent"
+    note: >-
+      Lean 4: Menger's theorem for finite simple graphs, by its README. Not built and not consulted.
+  - id: "https://github.com/TauCetiProject/TauCeti/pull/22086"
+    relationship: "independent"
+    note: "Lean 4, Tau Ceti: Menger's theorem for finite simple graphs, vertex form. Not consulted."
+  - id: "https://github.com/makai891124-prog/goldbach-verified-lean4-proofs"
+    relationship: "independent"
+    note: >-
+      Lean 4 (December 2026): n disjoint arcs between two disjoint closed sets in a continuous image of an
+      interval in the plane, or fewer than n separating points (PeanoMenger.lean). Read, not built and
+      not used.
+  - id: "https://github.com/DRMacIver/topology-by-example"
+    relationship: "independent"
+    note: >-
+      Lean 4 (December 2026): a universal dendrite of infinite order that contains every dendrite, the
+      Menger curve with a proof that its covering dimension is at most one, the embedding theorem of
+      Menger and Noebeling, and the theorem of Hahn and Mazurkiewicz. Read, not built and not used.
+  - id: "https://github.com/google-deepmind/formal-papers"
+    relationship: "independent"
+    note: >-
+      Lean 4 (December 2026), PaperLib/Topology: regular curves and their local connectedness, the order
+      of the points of a dendrite, the theorem of Hahn and Mazurkiewicz, the embedding theorem, the
+      dimension of Euclidean space and Hurewicz's compactification theorem. Read, not built and not used.
+  - id: "https://github.com/jrh13/hol-light"
+    relationship: "independent"
+    note: >-
+      HOL Light: the theorem of Hahn and Mazurkiewicz, the dimension of Euclidean space and the Jordan
+      curve theorem, which the packages of this formalization prove too. Not consulted.
+
+status:
+  scope: >-
+    Every mathematical claim of the paper is stated and proved: the introduction's description of the
+    curves, Part I (the theorem on n arcs with Satz alpha to epsilon, its examples and remarks), Part
+    II (universal sets, the sponge, the carpet, the tetrahedral curve, the universal trees, the
+    decomposition into a semicontinuum of arcs and a zero-dimensional set) and Part III (genus and
+    type), the claims that are false as printed in corrected form. The results from the literature
+    that the proofs use are proved, with no assumption. Not formalized: the open questions of p. 105
+    and pp. 107-108, an announcement on non-compact one-dimensional spaces (p. 106, footnote 1), and
+    the citations that only give context (the report's Section 9).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["claude-opus-5-5", "claude-opus-5-6"]
+      framework: "Claude Code 2.1.353 and 2.1.354, in the VS Code extension"
+      tool_setup: >-
+        The formalize-math-paper skill, version 4.8.1
+        (https://github.com/vltanh/formalize-math-paper): a main session that wrote the inventory and
+        coordinated sub-agents (55 in all, at most 17 at once):
+        statement writers and independent statement reviewers, provers working in parallel by sections
+        and in the worktrees of the two packages, independent reviewers of the proofs against the
+        paper and against the cited sources, a literature search, and an independent check of the
+        findings.
+      cost:
+        wall_time: "43.5 h elapsed, of which 3.8 h of work in two sittings; 19.6 h of sub-agent work"
+        spend_usd: "not tracked"
+        hardware: "local machine"
+      prompting_notes: >-
+        The maintainer asked for the formalization of the paper with the formalize-math-paper skill
+        and decided: all three parts, with every cited result proved; the general theory in packages of
+        its own; the closest correct version of each claim that is false as printed; fidelity to the
+        paper before anything else.
+  spend_usd: "not tracked"
+  notes: >-
+    The maintainer chose the paper and the decisions above; Claude Code, with Claude Opus 5.5 and
+    Claude Opus 5.6, wrote the formalization, the packages ContinuumTheory and DimensionTheory and the
+    documents, with independent agent reviews of the statements, the proofs, the findings and the
+    literature. No person has reviewed the proofs. See docs/Menger1927/CREDITS.md in the repository
+    at the submitted commit.
+
+fidelity:
+  divergences: >-
+    Readings. Spaces are metric spaces, a neighbourhood is an open set, and a curve may be a single
+    point unless a statement excludes it. The other readings are in docs/Menger1927/REPORT.md, Section 6.
+
+
+    Statements. The claims that are false as printed are stated in the closest correct form: the
+    characterizations of the universal trees (E8, E11) ask that the branch points be
+    dense on every arc of the subtree; the characterization of the curves of a genus (E13) has
+    "at most alpha" for "less than alpha" and closed neighbourhoods; the isolated order of the first empty
+    derived set (E12) is stated for compact sets; the remark of p. 115 (E16) is stated for
+    neighbourhoods with countably many boundary points of genus at least alpha. Each printed form is
+    refuted.
+
+
+    Proofs. The proofs follow the paper's, except where its argument is wrong or incomplete: the choice
+    of the nested separating sets in Satz beta (E7) and the reduction to finitely many
+    components (E3); the local connectedness of the annuli in Satz alpha (E2); Konig's
+    theorem for the bipartite case of Satz delta (E5) and the two sides of a separating set there
+    (E6); the induction of Satz delta runs on the finite graph of the space (E4);
+    the conditions on the choices that make the universal trees and on the arcs of the embedding
+    (E9, E10); derived sets of order alpha minus 1 and small neighbourhoods in the
+    theorem on types (E14, E15); and the modification of the neighbourhoods in the
+    remark of p. 115 (E16). The table is in docs/Menger1927/REPORT.md, Section 7.
+
+
+    Cited results. Moore's theorem, Menger's embedding theorem of 1926, the theorem of Hahn and
+    Mazurkiewicz and the universality of the Hilbert space and of the irrational numbers are proved by
+    other arguments than their sources', named in the report, Section 2.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "Claude Opus 5.5 sub-agents: the statements of the three parts, against the scan of the paper, before the proofs"
+    - "Claude Opus 5.6 sub-agents: the proofs of Part I, Part II, the trees and Part III against the paper's arguments, and the proofs of the cited results against their sources"
+    - "Claude Opus 5.6 sub-agents: the findings of the report, reworked from the scan; the report and the README, with the account of the literature, against the scan, the sources and the Lean code"
+  notes: >-
+    Independent agents checked the statements against the scan of the paper before they were proved,
+    compared the proofs with the paper's arguments and the proofs of the cited results with their
+    sources, and checked the findings of the report. No person has reviewed the work.
+
+alignment:
+  namespace: "Menger1927Challenge"
+  statements:
+    - source: "p. 97"
+      lean: "Menger1927Challenge.intro_one_dim"
+      module: "Menger1927.Challenge"
+      status: "proved"
+      note: "the one-dimensional continua are the curves"
+    - source: "Theorem, p. 98, first sentence"
+      lean: "Menger1927Challenge.theorem_I_leg"
+      module: "Menger1927.Challenge"
+      status: "proved"
+      note: "n arcs ending at a point of order n, otherwise disjoint"
+    - source: "Theorem, p. 98, second sentence"
+      lean: "Menger1927Challenge.theorem_I_omega"
+      module: "Menger1927.Challenge"
+      status: "proved"
+      note: "infinitely many such arcs, with diameters tending to 0, at a point of order omega"
+    - source: "Theorem, p. 98, third sentence"
+      lean: "Menger1927Challenge.theorem_I_order"
+      module: "Menger1927.Challenge"
+      status: "proved"
+      note: "the order of a point is the largest number of such arcs"
+    - source: "Satz beta, p. 100"
+      lean: "Menger1927Challenge.satz_beta"
+      module: "Menger1927.Challenge"
+      status: "proved"
+      note: "n disjoint arcs between finite sets in a compact space of regular points"
+    - source: "Satz delta, p. 101"
+      lean: "Menger1927Challenge.satz_delta"
+      module: "Menger1927.Challenge"
+      status: "proved"
+      note: "the same for finite unions of arcs, Menger's theorem for finite graphs"
+    - source: "p. 106"
+      lean: "Menger1927Challenge.mengerSponge_universal"
+      module: "Menger1927.Challenge"
+      status: "proved"
+      note: "the sponge is a universal curve for the compact one-dimensional spaces"
+    - source: "p. 106"
+      lean: "Menger1927Challenge.ncard_spongeCubes"
+      module: "Menger1927.Challenge"
+      status: "proved"
+      note: "compared theorem: the n-th step of the sponge has 20^n cubes"
+    - source: "pp. 106-107"
+      lean: "Menger1927Challenge.theorem_II_carpet"
+      module: "Menger1927.Challenge"
+      status: "proved"
+      note: "the carpet contains every plane set without interior points"
+    - source: "Theorem, p. 108, first part"
+      lean: "Menger1927Challenge.theorem_II_trees_universal"
+      module: "Menger1927.Challenge"
+      status: "proved"
+      note: "universal tree curves of every order in the plane"
+    - source: "Theorem, p. 108, third part, and p. 111"
+      lean: "Menger1927Challenge.theorem_II_trees_iff"
+      module: "Menger1927.Challenge"
+      status: "proved, corrected"
+      note: "the characterization of the universal tree curves, corrected (E8)"
+    - source: "p. 112"
+      lean: "Menger1927Challenge.theorem_III_genus_one"
+      module: "Menger1927.Challenge"
+      status: "proved"
+      note: "the regular points are the points of genus 1"
+    - source: "Theorem, p. 113"
+      lean: "Menger1927Challenge.theorem_III_genus"
+      module: "Menger1927.Challenge"
+      status: "proved"
+      note: "the points of genus greater than alpha"
+    - source: "Theorem, p. 114"
+      lean: "Menger1927Challenge.theorem_III_type"
+      module: "Menger1927.Challenge"
+      status: "proved"
+      note: "the points of genus at least alpha near a point of type (alpha, n)"
+
+acknowledgements: >-
+  Mathlib (topology, the small inductive dimension, ordinals and derived sets, Hall's theorem). The
+  packages ContinuumTheory and DimensionTheory, written for this work, for arcs, continua, curves,
+  dendrites, the plane and dimension. The libraries of the collection, NetworkScience and
+  NetSciGraphTheory.
