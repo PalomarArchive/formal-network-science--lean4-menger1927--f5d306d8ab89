@@ -26,10 +26,10 @@ namespace Menger1927
 variable {X : Type*} [MetricSpace X]
 
 /-- (`I:arc-characterization`, p. 100) The characterization of the arc that Menger recalls: a
-compact connected set `K` of a metric space is an arc from `a` to `b` exactly when `a ≠ b` are points
-of `K` and every other point of `K` separates `a` and `b` in `K` ("durch die Tatsache des Zerfallens
-nach Tilgung eines beliebigen einzelnen Punktes"). By the separation order of `K` (Lennes,
-Moore). -/
+compact connected set `K` of a metric space is an arc from `a` to `b` exactly when `a ≠ b` are
+points of `K` and every other point of `K` separates `a` and `b` in `K` ("durch die Tatsache des
+Zerfallens nach Tilgung eines beliebigen einzelnen Punktes"). By the separation order of `K`
+(Lennes, Moore). -/
 theorem isArc_iff_separatesIn {K : Set X} (hK : IsCompact K) (hKc : IsConnected K) {a b : X} :
     IsArc K a b ↔ a ∈ K ∧ b ∈ K ∧ a ≠ b ∧
       ∀ x ∈ K, x ≠ a → x ≠ b → SeparatesIn K {x} {a} {b} :=
