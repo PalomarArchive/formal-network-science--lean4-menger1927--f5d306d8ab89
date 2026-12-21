@@ -344,11 +344,11 @@ Misspelled words that change nothing are on pp. 96 ("selebig"), 97 ("Ungebungen"
   boundary is the topological frontier, and "arbitrarily small neighbourhoods with a property" means
   that every neighbourhood contains one with the property.
 - *Curves.* A curve is a compact connected space whose points have arbitrarily small neighbourhoods with
-  totally disconnected boundaries ([`IsCurve`](https://github.com/vltanh/lean4-continuum-theory/blob/a26c5b270e9056024bcc7347b0cf1199f499ad74/palomar/RegularCurves/Challenge.lean#L101)). The definition admits the one-point space, as the wording of
+  totally disconnected boundaries ([`IsCurve`](https://github.com/vltanh/lean4-continuum-theory/blob/a26c5b270e9056024bcc7347b0cf1199f499ad74/ContinuumTheory/Curve/Defs.lean#L30)). The definition admits the one-point space, as the wording of
   p. 96 does; by *Kurven*, p. 278, a continuum has more than one point. Statements that need more than one
   point say so, and a continuum contained in a set, in the theorems of Part III, has more than one point.
 - *Orders.* `OrderLE x n` says that `x` has arbitrarily small neighbourhoods with at most `n` boundary
-  points. The order `ω` (von wachsender Ordnung) is [`HasOrderOmega`](https://github.com/vltanh/lean4-continuum-theory/blob/a26c5b270e9056024bcc7347b0cf1199f499ad74/palomar/Dendrites/Challenge.lean#L98). In Part II orders range over
+  points. The order `ω` (von wachsender Ordnung) is [`HasOrderOmega`](https://github.com/vltanh/lean4-continuum-theory/blob/a26c5b270e9056024bcc7347b0cf1199f499ad74/ContinuumTheory/Order/Defs.lean#L44). In Part II orders range over
   `ℕ ∪ {ω}`, with `ω` as the top of `ℕ∞`, so that the tree curves of order `ω` are all the tree curves.
   "Kurve `n`-ter Ordnung" means that all points have order at most `n`. For the tetrahedral curve, that the
   order six is attained (p. 108) is stated as well.

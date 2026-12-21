@@ -213,9 +213,11 @@ def load_locations():
     for library, (checkout, _) in library_sources().items():
         for ilean in sorted((checkout / '.lake' / 'build' / 'lib' / 'lean').rglob('*.ilean')):
             data = json.loads(ilean.read_text(encoding='utf-8'))
-            # A library's build may also hold the outputs of the packages that it requires; only
-            # its own modules hold its declarations.
-            if not (checkout / library_file(checkout, data['module'])).is_file():
+            # Only the modules under the library's root count. Its build may also hold the outputs
+            # of the packages that it requires, and its Challenges and Solutions, which restate its
+            # definitions and which `lake build <Library>` does not compile.
+            if (data['module'].split('.')[0] != library
+                    or not (checkout / library_file(checkout, data['module'])).is_file()):
                 continue
             for name, ranges in data.get('decls', {}).items():
                 locations[name] = (data['module'], ranges[4] + 1)
