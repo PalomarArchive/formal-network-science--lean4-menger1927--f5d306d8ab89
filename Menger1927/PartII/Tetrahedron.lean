@@ -16,7 +16,7 @@ the tetrahedron, and the set obtained would be two-dimensional (see the docstrin
 `tetrahedralCurve`).
 
 * `tetrahedron_eq_union` (`II:tetra-split`): the decomposition of the tetrahedron.
-* `tetraStepPaper_eq`: the set that the paper's construction leaves after `n` steps is the union
+* `tetraStepPaper_eq` (`II:tetra-construction`): the set that the paper's construction leaves after `n` steps is the union
   `tetraStep n` of the tetrahedra of step `n`, so that `tetrahedralCurve` is the set that the
   construction leaves (`tetrahedralCurve_eq_iInter_tetraStepPaper`).
 * `tetrahedralCurve_order_six` (`II:tetrahedron`): the tetrahedral curve is a curve of order six.
@@ -79,7 +79,7 @@ theorem tetrahedron_eq_union :
       · exact fun i => (h i).1
       · exact h
 
-/-- (pp. 107-108) "Wir tilgen nun aus einem solchen Tetraeder das Innere dieses eingeschriebenen
+/-- (`II:tetra-construction`, pp. 107-108) "Wir tilgen nun aus einem solchen Tetraeder das Innere dieses eingeschriebenen
 Oktaeders, wiederholen dieses Verfahren in jedem der vier übrigbleibenden Tetraeder und fahren so ad
 infinitum fort": the set that this construction leaves after `n` steps (`tetraStepPaper n`, with
 the interior of an octahedron taken relative to the tetrahedron in which it is inscribed) is
