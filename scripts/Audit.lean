@@ -35,6 +35,7 @@ import all ContinuumTheory.Arc.Circle
 import all ContinuumTheory.Arc.CollapseGaps
 import all ContinuumTheory.Arc.Concat
 import all ContinuumTheory.Arc.Defs
+import all ContinuumTheory.Arc.Matching
 import all ContinuumTheory.Arc.OfPath
 import all ContinuumTheory.Arc.OrderIso
 import all ContinuumTheory.Arc.Subtype
@@ -55,13 +56,24 @@ import all ContinuumTheory.Curve.OrderTwo
 import all ContinuumTheory.Curve.Regular
 import all ContinuumTheory.Curve.Segments
 import all ContinuumTheory.Curve.TernaryDigits
+import all ContinuumTheory.Dendrite.Arc
+import all ContinuumTheory.Dendrite.ArcSystem
+import all ContinuumTheory.Dendrite.Basic
+import all ContinuumTheory.Dendrite.Circle
+import all ContinuumTheory.Dendrite.Components
+import all ContinuumTheory.Dendrite.Countable
 import all ContinuumTheory.Dendrite.Defs
+import all ContinuumTheory.Dendrite.DenseOnArcs
+import all ContinuumTheory.Dendrite.Interval
 import all ContinuumTheory.Dendrite.Limit
 import all ContinuumTheory.Dendrite.LimitCircle
 import all ContinuumTheory.Dendrite.LimitConnected
 import all ContinuumTheory.Dendrite.LimitInterval
 import all ContinuumTheory.Dendrite.LimitOrder
 import all ContinuumTheory.Dendrite.LimitTreeCurve
+import all ContinuumTheory.Dendrite.Order
+import all ContinuumTheory.Dendrite.Pruning
+import all ContinuumTheory.Dendrite.RareOrders
 import all ContinuumTheory.Order.CantorBendixson
 import all ContinuumTheory.Order.CantorRankOmega
 import all ContinuumTheory.Order.Defs
@@ -118,6 +130,7 @@ import all DimensionTheory.Euclidean.PoincareMiranda
 import all DimensionTheory.ZeroDimensional.Basic
 import all DimensionTheory.ZeroDimensional.Cantor
 import all Menger1927.Basic.Combinatorics.SimpleGraph.Konig
+import all Menger1927.Basic.Data.Set.Encard
 import all Menger1927.Bridge
 import all Menger1927.Defs
 import all Menger1927.External.Cantor1883.Rank
@@ -163,6 +176,15 @@ import all Menger1927.PartII.Trees
 import all Menger1927.PartII.Trees.Choices
 import all Menger1927.PartII.Trees.Limit
 import all Menger1927.PartII.Trees.Segments
+import all Menger1927.PartII.Trees.UniversalCharacterization
+import all Menger1927.PartII.Trees.UniversalComponents
+import all Menger1927.PartII.Trees.UniversalDecomposition
+import all Menger1927.PartII.Trees.UniversalEmbedding
+import all Menger1927.PartII.Trees.UniversalLiteral
+import all Menger1927.PartII.Trees.UniversalMatching
+import all Menger1927.PartII.Trees.UniversalNoOmega
+import all Menger1927.PartII.Trees.UniversalSystem
+import all Menger1927.PartII.Trees.UniversalTreeB
 import all Menger1927.PartII.Universal
 import all Menger1927.PartIII.Defs
 import all Menger1927.PartIII.Examples
@@ -309,9 +331,11 @@ meta def paperResults : List (String × Name) :=
    ("II:trees-B-circle", ``Menger1927.treeB_not_containsCircle),
    ("II:trees-B-dense", ``Menger1927.treeB_branchPoints_dense),
    ("II:trees-embed", ``Menger1927.treeB_universal),
+   ("II:trees-embed", ``Menger1927.IsTarget.exists_isEmbedding),
    ("II:trees-embed-arc", ``Menger1927.exists_isArc_isEndPoint),
    ("II:trees-components", ``Menger1927.isTreeCurve_closure_components),
    ("II:trees-unique", ``Menger1927.nonempty_homeomorph_of_dense_branchPoints),
+   ("II:trees-unique", ``Menger1927.IsTreeSystem.nonempty_homeomorph),
    ("II:trees-universal-B", ``Menger1927.treeB_embedding_of_universal),
    ("II:trees-literal", ``Menger1927.TreesIffLiteral),
    ("II:trees-literal", ``Menger1927.not_treesIffLiteral),
