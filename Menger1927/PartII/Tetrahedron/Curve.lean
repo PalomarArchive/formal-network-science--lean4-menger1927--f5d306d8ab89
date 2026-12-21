@@ -56,10 +56,6 @@ theorem tetraHalf_vertex_comm (i j : Fin 4) :
     tetraHalf i (tetraVertex j) = tetraHalf j (tetraVertex i) :=
   add_comm _ _
 
-theorem tetraHalf_vertex_self (i : Fin 4) : tetraHalf i (tetraVertex i) = tetraVertex i := by
-  rw [tetraHalf, ← add_smul]
-  norm_num
-
 /-- The address of a tetrahedron with a first letter added. -/
 theorem tetraAddr_cons {n : ℕ} (i : Fin 4) (w : Fin n → Fin 4) (j : Fin 4) :
     (tetraAddr (Fin.cons i w : Fin (n + 1) → Fin 4) j : ℝ) =

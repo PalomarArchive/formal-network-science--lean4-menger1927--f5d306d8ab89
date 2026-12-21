@@ -122,9 +122,6 @@ theorem pt_injective : Function.Injective pt := fun s t h => by
   rw [norm_pt, norm_pt] at h'
   exact neg_inj.mp (Real.exp_injective h')
 
-theorem pt_zero : pt 0 = 1 := by
-  simp [pt]
-
 theorem mem_spiral_iff {z : ℂ} : z ∈ spiral ↔ z = 0 ∨ ∃ t, 0 ≤ t ∧ pt t = z := by
   simp only [spiral, mem_insert_iff, mem_range, Subtype.exists, mem_Ici, pt, exists_prop]
 
@@ -213,9 +210,6 @@ theorem isArc_spiral : IsArc spiral 1 0 := by
 
 theorem spiralSegment_subset_spiralCurve : spiralSegment ⊆ spiralCurve :=
   subset_union_left
-
-theorem spiral_subset_spiralCurve : spiral ⊆ spiralCurve :=
-  subset_union_right
 
 /-! ### The points other than `0` -/
 
