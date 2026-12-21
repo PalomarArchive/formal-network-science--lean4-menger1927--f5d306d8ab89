@@ -137,7 +137,7 @@ theorem exists_mem_subsquare_of_notMem_interior {n : ℕ} {w : Fin n → Fin 2 �
 /-- (`II:carpet-construction`, p. 106) "Sie entsteht dadurch, dass man ein Quadrat von der
 Seitenlänge 1 in 9 homothetische Teilquadrate der Seitenlänge `1/3` teilt, das innerste dieser
 Quadrate (d. h. jenes, welches zum Rand des Ausgangsquadrates fremd ist), ohne seine Begrenzung
-tilgt, sodann dasselbe Verfahren in jedem der restlichen 8 Quadrate anwendet und so ad infinitum
+tilgt, sodann dasselbe Verfahren auf jedes der restlichen 8 Quadrate anwendet und so ad infinitum
 fortfährt": the set that this construction leaves after `n` steps (`carpetStepPaper n`) is
 `carpetStep n`, the union of the closed squares of side `3⁻ⁿ` whose addresses have all their digits
 in `carpetDigits`. The boundary of a removed square, which stays, lies in the neighbouring squares,

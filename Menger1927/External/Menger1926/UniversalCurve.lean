@@ -25,9 +25,13 @@ the six that share a face with it have two coordinates equal to `1` and the thir
 those that meet an edge of the cube, the description of Menger 1927, p. 106
 (`Menger1927.spongeDigits_iff`).
 
-The embedding is that of the package DimensionTheory for compact metric spaces of covering dimension
-at most `1`, by the theorem of G. Nöbeling (1931), into the points of the unit cube of which, at
-every level, at most one coordinate lies in the open middle thirds
+Menger's proof constructs, in the space and in the cube, homologous finite systems of neighbourhoods
+(*homologe finite Umgebungssysteme*) whose members have at most zero-dimensional intersections, and
+obtains the homeomorphism from a lemma on the kernels of such systems (erste Mitteilung,
+pp. 477-481; zweite Mitteilung, p. 1126). The proof here is another, shorter one. The embedding is
+that of the package DimensionTheory for compact metric spaces of covering dimension at most `1`, by
+the theorem of G. Nöbeling (1931), into the points of the unit cube of which, at every level, at
+most one coordinate lies in the open middle thirds
 (`HasCoveringDimensionLE.exists_isEmbedding_mengerCurve`). Such a point lies in the universal curve
 (`mengerCurve_subset_universalCurve`): the ternary digits of its coordinates can be chosen so that
 the digit `1` occurs at a level only if the coordinate lies in the open middle thirds of that level.
@@ -146,7 +150,7 @@ theorem mengerCurve_subset_universalCurve : mengerCurve ⊆ universalCurve := by
 is homeomorphic to a subset of the universal curve. One-dimensional is small inductive dimension
 `1`. Such a space has covering dimension at most `1`, and the embedding is the one that G. Nöbeling
 (1931) and W. Hurewicz (1933) obtain in `ℝ³`, followed by an increasing function of each
-coordinate. -/
+coordinate, in place of Menger's homologous systems of neighbourhoods. -/
 theorem exists_isEmbedding_universalCurve (Y : Type) [MetricSpace Y] [CompactSpace Y]
     (hY : smallInductiveDimension Y = 1) : ∃ f : Y → universalCurve, IsEmbedding f := by
   have h : HasSmallInductiveDimensionLT Y (1 + 1) := smallInductiveDimension_le_iff.1 hY.le

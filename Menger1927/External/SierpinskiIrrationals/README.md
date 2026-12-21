@@ -1,7 +1,8 @@
 # Sierpiński: the irrationals of the unit interval as a universal zero-dimensional space
 
 Menger 1927 cites this theorem on p. 105 as "einem Sierpińskischen Satz zufolge", without a
-reference.
+reference. It is attributed to W. Sierpiński, *Sur les ensembles connexes et non connexes*,
+Fundamenta Mathematicae 2 (1921), 81-95.
 
 ## The statement
 
@@ -12,6 +13,10 @@ topological image of every separable zero-dimensional space.
 | --- | --- |
 | `External.SierpinskiIrrationals.irrationalsUnitInterval` | the irrational points of `[0, 1]` |
 | `External.SierpinskiIrrationals.irrationalsUnitInterval_universal` | it has small inductive dimension `0`, and every separable metric space of small inductive dimension `0` embeds in it |
+
+The proof goes through the Cantor space, which contains every separable zero-dimensional metric
+space and is contained in every uncountable Polish space, of which the irrational points of `[0, 1]`
+are one.
 
 ## How Menger 1927 uses it
 

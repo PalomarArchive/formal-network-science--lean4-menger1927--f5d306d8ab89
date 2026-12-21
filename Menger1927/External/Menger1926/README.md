@@ -30,7 +30,13 @@ The subcubes kept are those that meet an edge of the cube, as Menger 1927 descri
 
 ## The proof
 
-The proof uses the package DimensionTheory. A compact metric space of small inductive dimension `1`
+The proof is not Menger's. He constructs, in the space and in the cube, homologous finite systems of
+neighbourhoods (*homologe finite Umgebungssysteme*) whose members have at most zero-dimensional
+intersections, and obtains the homeomorphism from a lemma on the kernels of such systems (erste
+Mitteilung, pp. 477-481; zweite Mitteilung, p. 1126). The proof here is shorter: it takes the
+embedding in `ℝ³` from later work and moves its image into the sponge.
+
+It uses the package DimensionTheory. A compact metric space of small inductive dimension `1`
 has covering dimension at most `1` (`HasSmallInductiveDimensionLT.hasCoveringDimensionLE`). By the
 theorem of G. Nöbeling (*Über eine n-dimensionale Universalmenge im R_{2n+1}*, Math. Ann. 104
 (1931), 71-80), in the proof of W. Hurewicz by the Baire category theorem, it embeds in `ℝ³` so that

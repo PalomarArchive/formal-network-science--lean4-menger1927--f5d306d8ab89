@@ -13,8 +13,8 @@ arc or a circle (`External.Menger1925.subsingleton_or_arc_or_circle_of_orderLE_t
 
 * `order2_finitely_many_types` (`II:order2`): the curves of order at most `2` fall into finitely
   many topological types.
-* `circle_universal_order2` (`II:order2`): the circle is a curve of order at most `2` that contains
-  a topological image of every curve of order at most `2`.
+* `circle_universal_order2` (`II:order2-circle`): the circle is a curve of order at most `2` that
+  contains a topological image of every curve of order at most `2`.
 
 Both follow from the theorem cited. The types are those of the point, of `[0, 1]` and of the circle;
 the circle is of order at most `2` (`Circle.orderLE_two` of the package `ContinuumTheory`), and

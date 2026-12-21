@@ -8,9 +8,10 @@ public import Mathlib.Topology.InductiveDimension.Functions
 
 /-! # Part II (p. 106): the sponge, a universal curve
 
-* `spongeDigits_iff` and `card_compl_spongeDigits` (`II:sponge-inner`): of the `27` subcubes of the
-  unit cube, the `7` that the construction removes (*die 7 inneren Würfel*) are those disjoint from
-  the edges of the cube, and the digits of the others are `spongeDigits`.
+* `spongeDigits_iff` (`II:sponge-inner`): the subcubes of the unit cube that the construction
+  removes (*die 7 inneren Würfel*) are those disjoint from the edges of the cube, and the digits of
+  the others are `spongeDigits`; `card_compl_spongeDigits` (`II:sponge-inner-count`): of the `27`
+  subcubes, `7` are removed.
 * `spongeStepPaper_eq` (`II:sponge-construction`): the set that the construction of p. 106 leaves
   after `n` steps, removing the inner cubes with their boundaries and adding back the boundaries of
   the others as far as they were removed, is `spongeStep n`, the union of the cubes of the `n`-th
@@ -91,7 +92,7 @@ theorem mem_spongeStep {n : ℕ} {x : EuclideanSpace ℝ (Fin 3)} :
     exact ⟨_, ⟨w, hw, rfl⟩, hx⟩
 
 /-- (`II:sponge-construction`, p. 106) "Diese 7 Würfel (wir wollen sie die 7 *inneren* Würfel
-nennen) nebst ihren Begrenzungen tilgen wir aus `W`. Zu jedem der 20 nicht getilgten Teilwürfel
+nennen) nebst ihren Begrenzungen tilgen wir aus `W`. Zu jedem der 20 nicht getilgten Würfel
 nehmen wir seine Begrenzung, soweit sie getilgt wurde, wieder hinzu und wiederholen in ihm diesen
 Vorgang der Teilung in 27 Teilwürfel und der Tilgung der 7 inneren": the set that this construction
 leaves after `n` steps (`spongeStepPaper n`) is `spongeStep n`, the union of the closed cubes of

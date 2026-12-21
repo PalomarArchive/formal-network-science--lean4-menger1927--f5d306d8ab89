@@ -11,9 +11,10 @@ and only if it is a continuous image of `[0, 1]`. Menger 1927 uses it on p. 111,
 reference, when it names the same curves in two ways: "jede im kleinen zusammenhängende Kurve …,
 oder, wie wir statt dessen auch sagen, jede stetig durchlaufbare … Kurve".
 
-The theorem is `isIntervalImage_iff` of the package `ContinuumTheory`: a locally connected continuum
-is a continuous image of the Cantor set, and the map extends over the gaps of the Cantor set by
-small paths; conversely, a continuous map of `[0, 1]` onto the space is a quotient map.
+The theorem is `isIntervalImage_iff` of the package `ContinuumTheory`, with a textbook proof
+(S. Willard, *General Topology*, Theorem 31.5): a locally connected continuum is a continuous image
+of the Cantor set, and the map extends over the gaps of the Cantor set by small paths; conversely, a
+continuous map of `[0, 1]` onto the space is a quotient map.
 -/
 
 @[expose] public section
