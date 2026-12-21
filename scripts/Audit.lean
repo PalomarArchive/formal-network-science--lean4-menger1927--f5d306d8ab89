@@ -97,6 +97,7 @@ import all ContinuumTheory.Plane.CountableDense
 import all ContinuumTheory.Plane.Decomposition
 import all ContinuumTheory.Plane.IncreasingExtension
 import all ContinuumTheory.Plane.JaniszewskiSpace
+import all ContinuumTheory.Plane.JordanCurve
 import all ContinuumTheory.Plane.MiddleCells
 import all ContinuumTheory.Plane.OnePointComplex
 import all ContinuumTheory.Plane.Sphere.Access
