@@ -88,7 +88,7 @@ II:tetra-split	claim	0
 II:tetra-construction	claim	0
 II:tetra-decomp	claim	0
 thm:II-trees	theorem	1	II:trees-choices,II:trees-B-tree,II:trees-embed
-thm:II-trees-segments	theorem	1	II:trees-choices,II:trees-B-tree
+thm:II-trees-segments	theorem	1	II:trees-choices,II:trees-B-tree,II:trees-embed
 thm:II-trees-iff	theorem	1	II:trees-embed,II:trees-unique,II:trees-universal-B
 II:trees-choices	claim	0
 II:trees-B-tree	claim	1	II:trees-B-lc,II:trees-B-circle
