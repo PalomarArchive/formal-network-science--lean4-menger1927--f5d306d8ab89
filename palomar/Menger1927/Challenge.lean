@@ -39,8 +39,7 @@ name both by their full names.
   has arbitrarily small neighbourhoods with finite boundaries, and of order `ω`
   (`HasOrderOmega x`) when it is regular and of order at most no natural number. For `n ∈ ℕ∞`,
   with `ω` as `⊤`, `OrderLEENat x n` and `HasOrderENat x n` are `OrderLE x n` and `HasOrder x n`
-  for finite `n`, and for `n = ω` say that `x` is regular, or of order `ω`. A branch point
-  (`IsBranchPoint x`) is a point that is not of order at most `2`.
+  for finite `n`, and for `n = ω` say that `x` is regular, or of order `ω`.
 * A curve (`IsCurve X`, pp. 96-97) is a compact connected space in which every point has arbitrarily
   small neighbourhoods with totally disconnected boundaries. The definition admits the one-point
   space. Menger's curves are the one-dimensional continua, which have more than one point, and
@@ -137,14 +136,11 @@ Part II (pp. 105-111).
   `n = ω`, every tree curve).
 * `theorem_II_trees_iff` (p. 108, with p. 111): for `n ≥ 2`, a tree curve `Y` contains a
   topological image of every tree curve of order `n` (for `n = ω`, of every tree curve) if and only
-  if it has a subset `B'` that is a tree curve, whose branch points are all of order `n` in `B'`,
-  and whose points of order `n` are dense in `B'`. For `n = 2` the condition says that `B'` is an
-  arc. The paper prints the condition without the clause on the branch points: that `B'` is a tree
-  curve in which the points of order `n` are dense. That condition is not sufficient for `n ≥ 4`.
-  The clause comes from Menger's derivation on p. 111: a universal tree curve of order `n`
-  contains a copy of his tree `B_n`, whose branch points are all of order `n` and dense.
-  For `n = 1` the statement fails (the tree curves of order at most `1` are the points), and the
-  paper's `n` are those of its trees `B_n`, `n ≥ 3`.
+  if it has a subset `B'` with more than one point that is a tree curve in which the points of order
+  `n` are dense on every arc. The paper asks only that these points be dense in `B'`. That condition
+  is not sufficient for `n ≥ 4`; for `n = 2` and `n = 3` it is equivalent to the one stated here.
+  For `n = 1` the theorem fails in either form (the tree curves of order at most `1` are the points,
+  and an arc contains them), and the paper's `n` are those of its trees `B_n`, `n ≥ 3`.
 
 Part III (pp. 111-115).
 
@@ -210,10 +206,6 @@ def IsRegularPoint {X : Type*} [TopologicalSpace X] (x : X) : Prop :=
 /-- `x` is of increasing order (order `ω`): regular, and of order at most no natural number. -/
 def HasOrderOmega {X : Type*} [TopologicalSpace X] (x : X) : Prop :=
   IsRegularPoint x ∧ ∀ n : ℕ, ¬ OrderLE x n
-
-/-- `x` is a branch point (Verzweigungspunkt): a point that is not of order at most `2`. -/
-def IsBranchPoint {X : Type*} [TopologicalSpace X] (x : X) : Prop :=
-  ¬ OrderLE x 2
 
 /-- `x` is of order at most `n`, for `n ∈ ℕ ∪ {ω}` with `ω` as `⊤`: `OrderLE x n` for finite `n`,
 and for `n = ω` that `x` is regular (a regular point is of finite order or of order `ω`). -/
@@ -469,15 +461,15 @@ theorem theorem_II_trees_universal (n : ℕ∞) :
   sorry
 
 /-- **Theorem** (p. 108, and p. 111), third part: for `n ≥ 2`, a tree curve contains a topological
-image of every tree curve of order `n` exactly when it has a subtree whose branch points are all of
-order `n` and whose points of order `n` are dense in it. -/
+image of every tree curve of order `n` exactly when it has a subtree, with more than one point, in
+which the points of order `n` are dense on every arc. -/
 theorem theorem_II_trees_iff (n : ℕ∞) (hn : 2 ≤ n) {Y : Type*} [MetricSpace Y]
     (hY : Menger1927.Spec.IsTreeCurve Y) :
     (∀ (Z : Type) [MetricSpace Z], Menger1927.Spec.IsTreeCurve Z →
         (∀ z : Z, Menger1927.Spec.OrderLEENat z n) → ∃ f : Z → Y, IsEmbedding f) ↔
-      ∃ B' : Set Y, Menger1927.Spec.IsTreeCurve B' ∧
-        (∀ z : B', Menger1927.Spec.IsBranchPoint z → Menger1927.Spec.HasOrderENat z n) ∧
-        Dense {z : B' | Menger1927.Spec.HasOrderENat z n} := by
+      ∃ B' : Set Y, Menger1927.Spec.IsTreeCurve B' ∧ B'.Nontrivial ∧
+        ∀ (A : Set B') (a b : B'), Menger1927.Spec.IsArc A a b →
+          A ⊆ closure (A ∩ {z | Menger1927.Spec.HasOrderENat z n}) := by
   sorry
 
 /-! ## Part III (pp. 111-115) -/

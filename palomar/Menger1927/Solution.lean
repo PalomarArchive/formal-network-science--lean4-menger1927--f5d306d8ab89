@@ -119,16 +119,16 @@ theorem theorem_II_trees_universal (n : ℕ∞) :
   Menger1927.theorem_II_trees_universal n
 
 /-- **Theorem** (p. 108, and p. 111), third part: for `n ≥ 2`, a tree curve contains a topological
-image of every tree curve of order `n` exactly when it has a subtree whose branch points are all of
-order `n` and whose points of order `n` are dense in it. -/
+image of every tree curve of order `n` exactly when it has a subtree, with more than one point, in
+which the points of order `n` are dense on every arc. -/
 theorem theorem_II_trees_iff (n : ℕ∞) (hn : 2 ≤ n) {Y : Type*} [MetricSpace Y]
     (hY : Menger1927.Spec.IsTreeCurve Y) :
     (∀ (Z : Type) [MetricSpace Z], Menger1927.Spec.IsTreeCurve Z →
         (∀ z : Z, Menger1927.Spec.OrderLEENat z n) → ∃ f : Z → Y, IsEmbedding f) ↔
-      ∃ B' : Set Y, Menger1927.Spec.IsTreeCurve B' ∧
-        (∀ z : B', Menger1927.Spec.IsBranchPoint z → Menger1927.Spec.HasOrderENat z n) ∧
-        Dense {z : B' | Menger1927.Spec.HasOrderENat z n} :=
-  Menger1927.theorem_II_trees_iff n hn hY
+      ∃ B' : Set Y, Menger1927.Spec.IsTreeCurve B' ∧ B'.Nontrivial ∧
+        ∀ (A : Set B') (a b : B'), Menger1927.Spec.IsArc A a b →
+          A ⊆ closure (A ∩ {z | Menger1927.Spec.HasOrderENat z n}) :=
+  Menger1927.theorem_II_trees_iff_arcs n hn hY
 
 /-! ## Part III (pp. 111-115) -/
 

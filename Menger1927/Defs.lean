@@ -86,10 +86,6 @@ def IsRegularPoint {X : Type*} [TopologicalSpace X] (x : X) : Prop :=
 def HasOrderOmega {X : Type*} [TopologicalSpace X] (x : X) : Prop :=
   IsRegularPoint x ∧ ∀ n : ℕ, ¬ OrderLE x n
 
-/-- `x` is a branch point (Verzweigungspunkt): a point that is not of order at most `2`. -/
-def IsBranchPoint {X : Type*} [TopologicalSpace X] (x : X) : Prop :=
-  ¬ OrderLE x 2
-
 /-- `x` is of order at most `n`, for `n ∈ ℕ ∪ {ω}` with `ω` as `⊤`: `OrderLE x n` for finite `n`,
 and for `n = ω` that `x` is regular (a regular point is of finite order or of order `ω`). -/
 def OrderLEENat {X : Type u} [TopologicalSpace X] (x : X) (n : ℕ∞) : Prop :=

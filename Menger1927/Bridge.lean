@@ -36,8 +36,6 @@ theorem isRegularPoint_iff {x : X} : IsRegularPoint x ↔ _root_.IsRegularPoint 
 
 theorem hasOrderOmega_iff {x : X} : HasOrderOmega x ↔ _root_.HasOrderOmega x := Iff.rfl
 
-theorem isBranchPoint_iff {x : X} : IsBranchPoint x ↔ _root_.IsBranchPoint x := Iff.rfl
-
 theorem orderLEENat_iff {x : X} {n : ℕ∞} : OrderLEENat x n ↔ _root_.OrderLEENat x n := Iff.rfl
 
 theorem hasOrderENat_iff {x : X} {n : ℕ∞} : HasOrderENat x n ↔ _root_.HasOrderENat x n := Iff.rfl
