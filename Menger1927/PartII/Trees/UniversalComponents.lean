@@ -37,8 +37,9 @@ theorem exists_isArc_isEndPoint {Y : Type*} [MetricSpace Y] (hY : IsTreeCurve Y)
 gelegenen Verzweigungspunkte von `b`"); `b - s` has countably many components, with diameters
 tending to `0` (for every `ε > 0` only finitely many have diameter at least `ε`) "oder insbesondere
 nur endlich viele Komponenten"; and the closure of each component is a tree curve ("deren
-abgeschlossene Hüllen `b_i` Bäume sind") that meets `s` in one point, a branch point of `b` (the
-point of `s` "zu `b_i` gehörig").
+abgeschlossene Hüllen `b_{i₁}` (`i = 1, 2, …`) Bäume sind") that meets `s` in one point, a branch
+point of `b` ("dem zu `b_{i₁}` gehörigen Punkt von `s`"). The scan prints "Verzweigunspunkte" and
+"deren abgeschlossenen Hülle".
 
 The paper gives no argument. The one used here: the component of a point `z` of `b - s` is the
 component of `z` in the complement of the first point of `s` on the arcs from `z` to `s`

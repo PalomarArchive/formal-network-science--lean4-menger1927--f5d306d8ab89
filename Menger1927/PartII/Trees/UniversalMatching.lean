@@ -6,11 +6,11 @@ public import Menger1927.PartII.Trees.UniversalSystem
 
 /-! # Part II (p. 110): one step of the embedding of a tree curve
 
-"Diesen Bogen nennen wir `s_{i₁}` und bilden ihn topologisch ab auf die in `D_{i₁}` gelegene Strecke
-`S_{i₁}`. … Die abzählbare Menge `t` der auf `s` gelegenen Verzweigungspunkte von `b` möge dabei in
-die Menge `T ⊂ S` übergehen. … Dabei ordnen wir jedem Baum `b_{i₁}`, welcher mit `s` einen Punkt `a`
-gemein hat, ein Dreieck zu, welches mit `S` jenen Punkt gemein hat, in welchen `a` bei der
-topologischen Abbildung von `s` auf `S` übergeführt wurde."
+"Die abzählbare Menge `t` der auf `s` gelegenen Verzweigungspunkte von `b` möge dabei in die Menge
+`T ⊂ S` übergehen. … Dabei ordnen wir jedem Baum `b_{i₁}`, welcher mit `s` einen Punkt `a` gemein
+hat, ein Dreieck zu, welches mit `S` jenen Punkt gemein hat, in welchen `a` bei der topologischen
+Abbildung von `s` auf `S` übergeführt wurde. … Diesen Bogen nennen wir `s_{i₁}` und bilden ihn
+topologisch ab auf die in `D_{i₁}` gelegene Strecke `S_{i₁}`."
 
 `IsDecomposition.exists_matching` carries this out for one arc `s` of a decomposition and an arc
 `S` in any metric space, with points `t k ∈ S`, `k ∈ K`, at which the triangles (or other sets) of
@@ -18,7 +18,7 @@ the next step are attached: `S` need not be a segment. The condition is that for
 `y` of the tree curve the points `z` of `S` at which at least as many sets are attached as `y`
 needs, two fewer than its order, are dense in `S`. If the branch points are dense, and as many sets
 are attached at each point `t k` as each branch point needs, every `k ∈ K` is used (`full`); this
-is the case of the uniqueness of p. 110-111.
+is the case of the uniqueness of pp. 110-111.
 
 The map of the arc is found by Cantor's back and forth argument (`IsArc.exists_matching`), which the
 paper leaves to the reader.
