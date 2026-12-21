@@ -24,12 +24,10 @@ Summe eines Semikontinuums bestehend aus abzählbar vielen Bögen und einer null
   sum is a semicontinuum (`MengerSystem.isSemicontinuum_sUnion`), and its complement is
   zero-dimensional (`MengerSystem.zeroDimensionalSpace_compl_sUnion`).
 
-The decomposition is read as: a countable family of arcs whose union is a semicontinuum, and whose
-complement has dimension at most `0`. "Nulldimensional" is read as dimension at most `0`, the
-empty set included: for an arc, the arcs of the paper's sketch may cover the whole curve. Since
-Menger's "Summe" need not be disjoint, the exact form holds too: for nonempty `X`, the complement of
-the union of the arcs, with one point of `X` added, has dimension `0`, and its union with the
-semicontinuum is `X`.
+The decomposition is stated as the paper's "Summe": a countable family of arcs whose union is a
+semicontinuum, and a set of dimension `0` whose union with it is the curve. The complement of the
+semicontinuum has dimension at most `0`, and may be empty: for an arc, the arcs of the paper's
+sketch may cover the whole curve.
 
 The paper's two names for the curves of `theorem_II_semicontinuum`, "im kleinen zusammenhängend"
 and "stetig durchlaufbar", agree by the Hahn–Mazurkiewicz theorem
@@ -52,11 +50,40 @@ private theorem exists_arcs_of_subsingleton (X : Type*) [TopologicalSpace X] [Su
   exact ⟨∅, countable_empty, fun _ h => absurd h (notMem_empty _), fun _ h => absurd h (by simp),
     smallInductiveDimension_le_iff.2 (inferInstance : ZeroDimensionalSpace _)⟩
 
+/-- If the complement of a set `S` of a nonempty space has dimension at most `0`, the space is the
+union of `S` and of a set of dimension `0`: the complement of `S`, or one point when the complement
+is empty. -/
+private theorem exists_smallInductiveDimension_eq_zero {X : Type*} [TopologicalSpace X] [Nonempty X]
+    {S : Set X} (h : smallInductiveDimension ↥Sᶜ ≤ 0) :
+    ∃ Z : Set X, smallInductiveDimension Z = 0 ∧ S ∪ Z = univ := by
+  have key : ∀ Z : Set X, Z.Nonempty → smallInductiveDimension Z ≤ 0 →
+      smallInductiveDimension Z = 0 := fun Z hZ hZ0 => by
+    refine hZ0.antisymm (not_lt.1 fun hlt => ?_)
+    have : smallInductiveDimension Z = ⊥ := WithBot.lt_coe_bot.1 hlt
+    exact not_isEmpty_iff.2 hZ.to_subtype (smallInductiveDimension_eq_bot.1 this)
+  rcases (Sᶜ).eq_empty_or_nonempty with hS | hS
+  · obtain ⟨x⟩ := ‹Nonempty X›
+    refine ⟨{x}, key _ (singleton_nonempty x) (smallInductiveDimension_le_iff.2
+      (inferInstance : ZeroDimensionalSpace ({x} : Set X))), ?_⟩
+    rw [compl_empty_iff.1 hS, univ_union]
+  · exact ⟨Sᶜ, key _ hS h, union_compl_self S⟩
+
+/-- A family of arcs whose union is a semicontinuum with a complement of dimension at most `0`
+represents a nonempty space as the sum of the semicontinuum and of a zero-dimensional set. -/
+private theorem exists_arcs_union_eq_univ {X : Type*} [TopologicalSpace X] [Nonempty X]
+    (h : ∃ 𝒜 : Set (Set X), 𝒜.Countable ∧ (∀ A ∈ 𝒜, ∃ a b, IsArc A a b) ∧
+      IsSemicontinuum (⋃₀ 𝒜) ∧ smallInductiveDimension ↥(⋃₀ 𝒜)ᶜ ≤ 0) :
+    ∃ 𝒜 : Set (Set X), 𝒜.Countable ∧ (∀ A ∈ 𝒜, ∃ a b, IsArc A a b) ∧
+      IsSemicontinuum (⋃₀ 𝒜) ∧ smallInductiveDimension ↥(⋃₀ 𝒜)ᶜ ≤ 0 ∧
+      ∃ Z : Set X, smallInductiveDimension Z = 0 ∧ ⋃₀ 𝒜 ∪ Z = univ := by
+  obtain ⟨𝒜, h₁, h₂, h₃, h₄⟩ := h
+  exact ⟨𝒜, h₁, h₂, h₃, h₄, exists_smallInductiveDimension_eq_zero h₄⟩
+
 /-- (`II:semicontinuum`, p. 111) Every locally connected curve all of whose points are semiregular
 (have arbitrarily small neighbourhoods with countable frontiers) is the union of a semicontinuum
-made of countably many arcs and of a set of dimension at most `0`: there is a countable family `𝒜`
-of arcs whose union is a semicontinuum, and the complement of that union has small inductive
-dimension at most `0`.
+made of countably many arcs and of a zero-dimensional set: there are a countable family `𝒜` of arcs
+whose union is a semicontinuum and a set of small inductive dimension `0` that together make up the
+curve. The complement of the semicontinuum has dimension at most `0`.
 
 The paper gives no argument for these curves, and its argument for the regular ones uses that the
 frontiers are finite. The argument here: the open sets with countable frontiers form a base, which
@@ -67,8 +94,10 @@ base, so its complement is zero-dimensional. -/
 theorem theorem_II_semicontinuum {X : Type*} [MetricSpace X] (hX : IsCurve X)
     [LocallyConnectedSpace X] (hsr : ∀ x : X, IsSemiregularPoint x) :
     ∃ 𝒜 : Set (Set X), 𝒜.Countable ∧ (∀ A ∈ 𝒜, ∃ a b, IsArc A a b) ∧
-      IsSemicontinuum (⋃₀ 𝒜) ∧ smallInductiveDimension ↥(⋃₀ 𝒜)ᶜ ≤ 0 := by
+      IsSemicontinuum (⋃₀ 𝒜) ∧ smallInductiveDimension ↥(⋃₀ 𝒜)ᶜ ≤ 0 ∧
+      ∃ Z : Set X, smallInductiveDimension Z = 0 ∧ ⋃₀ 𝒜 ∪ Z = univ := by
   obtain ⟨hcpt, hconn, -⟩ := hX
+  refine exists_arcs_union_eq_univ ?_
   rcases subsingleton_or_nontrivial X with hs | hnt
   · exact exists_arcs_of_subsingleton X
   -- A countable base of open sets with countable frontiers.
@@ -328,7 +357,8 @@ end MengerSystem
 System von Kontinua mit den oben (S. 102) angegebenen Eigenschaften zu bilden und in jedem dieser
 Kontinua je zwei Begrenzungspunkte durch einen Teilbogen zu verbinden. Die Summe aller dieser
 Bögen ist ein Semikontinuum mit nulldimensionalem Komplement": every regular curve is the union of a
-semicontinuum made of countably many arcs and of a set of dimension at most `0`.
+semicontinuum made of countably many arcs, with a complement of dimension at most `0`, and of a set
+of dimension `0`.
 
 The proof is the paper's: the system of continua of p. 102 (`exists_mengerSystem`), the arcs between
 the boundary points of its continua (`MengerSystem.exists_countable_arcs`), and the two properties
@@ -337,8 +367,10 @@ of their sum, for which the paper gives no argument (`MengerSystem.isSemicontinu
 has no arcs and is zero-dimensional. -/
 theorem semicontinuum_of_isRegularCurve {X : Type*} [MetricSpace X] (hX : IsRegularCurve X) :
     ∃ 𝒜 : Set (Set X), 𝒜.Countable ∧ (∀ A ∈ 𝒜, ∃ a b, IsArc A a b) ∧
-      IsSemicontinuum (⋃₀ 𝒜) ∧ smallInductiveDimension ↥(⋃₀ 𝒜)ᶜ ≤ 0 := by
+      IsSemicontinuum (⋃₀ 𝒜) ∧ smallInductiveDimension ↥(⋃₀ 𝒜)ᶜ ≤ 0 ∧
+      ∃ Z : Set X, smallInductiveDimension Z = 0 ∧ ⋃₀ 𝒜 ∪ Z = univ := by
   obtain ⟨⟨hcpt, hconn, -⟩, hreg⟩ := hX
+  refine exists_arcs_union_eq_univ ?_
   rcases subsingleton_or_nontrivial X with hs | hnt
   · exact exists_arcs_of_subsingleton X
   obtain ⟨S⟩ := exists_mengerSystem hreg inferInstance (finite_empty (α := X))
