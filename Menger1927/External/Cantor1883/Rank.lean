@@ -1,6 +1,7 @@
 module
 
 public import ContinuumTheory.Order.CantorBendixson
+public import ContinuumTheory.Order.CantorRankOmega
 public import Mathlib.Topology.CantorBendixson
 public import Mathlib.SetTheory.Cardinal.Aleph
 public import Mathlib.Topology.MetricSpace.Basic
@@ -52,7 +53,7 @@ separable complete space `ℝ`, the closed countable set `⋃ₙ (n + Cₙ)`, wi
 countable set whose `n`-th derived set is `{0}`, has nonempty `k`-th derived sets for every finite
 `k` and an empty `ω`-th derived set. -/
 theorem exists_isLeast_eq_omega0 :
-    ∃ A : Set ℝ, IsClosed A ∧ A.Countable ∧ IsLeast {β | iteratedDerivedSet A β = ∅} ω := by
-  sorry
+    ∃ A : Set ℝ, IsClosed A ∧ A.Countable ∧ IsLeast {β | iteratedDerivedSet A β = ∅} ω :=
+  exists_isClosed_countable_isLeast_omega0
 
 end External.Cantor1883
