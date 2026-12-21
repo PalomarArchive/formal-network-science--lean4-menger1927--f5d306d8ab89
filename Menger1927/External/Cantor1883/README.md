@@ -1,10 +1,18 @@
 # Cantor: countable closed sets have derived sets that vanish
 
-Menger 1927 cites it as "das Cantorsche Theorem", without a reference (p. 111). It is Cantor's
-theorem on the derived sets of countable closed sets, from G. Cantor, *Über unendliche, lineare
-Punktmannichfaltigkeiten*, Mathematische Annalen 21 (1883), with the decomposition of closed sets
-of I. Bendixson, *Quelques théorèmes de la théorie des ensembles de points*, Acta Mathematica 2
-(1883).
+Menger 1927 cites it as "das Cantorsche Theorem", without a reference (p. 111). It is Theorem C' of
+G. Cantor, *Ueber unendliche, lineare Punktmannichfaltigkeiten*, Nr. 6, Mathematische Annalen 23
+(1884), 453-488 (§ 17, p. 471): for a closed set of the first power there is a least number `α` of
+the first or second number class with empty `α`-th derived set. It carries over to closed sets
+Theorem C of § 16 on the sets with a countable first derived set, which is proved there
+(pp. 463-465). Cantor states Theorem C without proof in Nr. 5, Mathematische Annalen 21 (1883),
+545-591 (§ 3, pp. 551-552). The decomposition of closed sets into a perfect and a countable set is
+also in I. Bendixson, *Quelques théorèmes de la théorie des ensembles de points*, Acta Mathematica 2
+(1883), 415-429.
+
+That the least `α` has a predecessor ("eine isolierte Zahl") is Cantor's too (1884, § 16,
+pp. 468-469). He states it for every set with a countable first derived set, and proves it by
+Theorem I of § 15 (p. 454), which is about sets in a bounded part of the space.
 
 | Lean | Statement | Use in Menger 1927 |
 | --- | --- | --- |
@@ -15,4 +23,13 @@ of I. Bendixson, *Quelques théorèmes de la théorie des ensembles de points*, 
 The derived sets are Mathlib's `iteratedDerivedSet`; on closed sets they are Cantor's, and the
 paper's `transfiniteDerivedSet` (`transfiniteDerivedSet_eq_iteratedDerivedSet`). Menger states the
 theorem in a separable complete space, with "eine isolierte Zahl" for every closed countable set;
-every set he applies it to is a closed subset of a compact curve, hence compact.
+every set he applies it to is a closed subset of a compact curve, hence compact. In his *Bericht über
+die Dimensionstheorie*, Jahresbericht der Deutschen Mathematiker-Vereinigung 35 (1926), p. 129, he
+states the second part for compact sets.
+
+The proof counts the orders at which a point disappears, as Cantor's does: there are only countably
+many, so the derived sets of a countable closed set are constant from some order below `ω₁` on. The
+constant value is a perfect countable set, which is empty by Baire's theorem, where Cantor uses that
+a perfect set is uncountable (his Theorem A). At a limit order, the compact derived sets that precede
+it, if none is empty, have a common point; Cantor finds this point by successive subdivision of a
+bounded region (Theorem I).
