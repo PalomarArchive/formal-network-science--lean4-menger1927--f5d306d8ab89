@@ -81,6 +81,7 @@ II:order2-circle	cited	1	II:kurven-order2
 II:kurven-order2	cited	0
 II:tetrahedron	claim	0
 II:tetra-split	claim	0
+II:tetra-construction	claim	0
 II:tetra-decomp	claim	0
 thm:II-trees	theorem	1	II:trees-choices,II:trees-B-tree,II:trees-embed
 thm:II-trees-segments	theorem	1	II:trees-choices,II:trees-B-tree
