@@ -6,8 +6,8 @@ public import Mathlib.SetTheory.Cardinal.ENat
 /-! # Injections between countable sets, from their numbers of elements
 
 * `Set.exists_injOn_of_encard_le`: a countable set with at most as many elements as `t`, counted in
-  `ℕ∞`, has an injection into `t`, which is onto `t` when `t` is countable and the two numbers agree.
--/
+  `ℕ∞`, has an injection into `t`, which is onto `t` when `t` is countable and the two numbers
+  agree. -/
 
 @[expose] public section
 
@@ -23,7 +23,8 @@ theorem Set.exists_injOn_of_encard_le {α : Type u} {β : Type v} [Nonempty β] 
   have key : ∀ e : s ↪ t, ∃ f : α → β, (∀ a : s, f a = e a) ∧ Set.MapsTo f s t ∧ Set.InjOn f s := by
     intro e
     have hf : ∀ a : s, Function.extend Subtype.val (fun a : s => (e a : β))
-        (fun _ => Classical.arbitrary β) a = e a := fun a => Subtype.val_injective.extend_apply _ _ a
+        (fun _ => Classical.arbitrary β) a = e a := fun a =>
+      Subtype.val_injective.extend_apply _ _ a
     refine ⟨_, hf, fun a ha => ?_, fun a ha b hb hab => ?_⟩
     · exact hf ⟨a, ha⟩ ▸ (e ⟨a, ha⟩).2
     · exact congrArg Subtype.val (e.injective (Subtype.val_injective

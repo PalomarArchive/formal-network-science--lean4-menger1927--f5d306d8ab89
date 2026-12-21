@@ -12,13 +12,13 @@ die Menge `T ⊂ S` übergehen. … Dabei ordnen wir jedem Baum `b_{i₁}`, welc
 gemein hat, ein Dreieck zu, welches mit `S` jenen Punkt gemein hat, in welchen `a` bei der
 topologischen Abbildung von `s` auf `S` übergeführt wurde."
 
-`IsDecomposition.exists_matching` carries this out for one arc `s` of a decomposition and an arc `S` in
-any metric space, with points `t k ∈ S`, `k ∈ K`, at which the triangles (or other sets) of the next
-step are attached: `S` need not be a segment. The condition is that for each branch point `y` of the
-tree curve the points `z` of `S` at which at least as many sets are attached as `y` needs, two fewer
-than its order, are dense in `S`. If the branch points are dense, and as many sets are attached at
-each point `t k` as each branch point needs, every `k ∈ K` is used (`full`); this is the case of
-the uniqueness of p. 110-111.
+`IsDecomposition.exists_matching` carries this out for one arc `s` of a decomposition and an arc
+`S` in any metric space, with points `t k ∈ S`, `k ∈ K`, at which the triangles (or other sets) of
+the next step are attached: `S` need not be a segment. The condition is that for each branch point
+`y` of the tree curve the points `z` of `S` at which at least as many sets are attached as `y`
+needs, two fewer than its order, are dense in `S`. If the branch points are dense, and as many sets
+are attached at each point `t k` as each branch point needs, every `k ∈ K` is used (`full`); this
+is the case of the uniqueness of p. 110-111.
 
 The map of the arc is found by Cantor's back and forth argument (`IsArc.exists_matching`), which the
 paper leaves to the reader.
@@ -91,17 +91,19 @@ theorem IsDecomposition.exists_sets (hY : IsTreeCurve Y) {b : Set Y} {p : Y} {s 
     -- For each `m`, a countable dense set of points of `S` at which enough sets are attached.
     have hsepS : TopologicalSpace.IsSeparable S := hS.isCompact.isSeparable
     have hB : ∀ m : ℕ∞, ∃ B ⊆ {z ∈ S | z ≠ q ∧ z ≠ e' ∧ m ≤ attachedNumber K t z + 2},
-        B.Countable ∧ {z ∈ S | z ≠ q ∧ z ≠ e' ∧ m ≤ attachedNumber K t z + 2} ⊆ closure B := fun m =>
-      (hsepS.mono (sep_subset _ _)).exists_countable_dense_subset
+        B.Countable ∧ {z ∈ S | z ≠ q ∧ z ≠ e' ∧ m ≤ attachedNumber K t z + 2} ⊆ closure B :=
+      fun m => (hsepS.mono (sep_subset _ _)).exists_countable_dense_subset
     choose B hBS hBc hBd using hB
     have hB2 : S ⊆ closure (B 2) := by
       refine (hS.subset_closure_sdiff_of_countable ((countable_singleton e').insert q)).trans
         (closure_minimal (fun z hz => hBd 2 ⟨hz.1, fun h => hz.2 (Or.inl h),
           fun h => hz.2 (Or.inr h), le_add_self⟩) isClosed_closure)
     refine ⟨{y ∈ s | y ≠ p ∧ y ≠ e ∧ 3 ≤ cutNumber y} ∪ A₂, ⋃ m, B m,
-      (hbr.mono fun y (hy : y ∈ {y ∈ s | y ≠ p ∧ y ≠ e ∧ 3 ≤ cutNumber y}) => hy.2.2.2).union hA₂c, countable_iUnion hBc, ?_, ?_,
+      (hbr.mono fun y (hy : y ∈ {y ∈ s | y ≠ p ∧ y ≠ e ∧ 3 ≤ cutNumber y}) => hy.2.2.2).union hA₂c,
+        countable_iUnion hBc, ?_, ?_,
       fun y hy hp he h3 => Or.inl ⟨hy, hp, he, h3⟩, hA₂.trans (closure_mono subset_union_right), ?_,
-      fun z _ => hA₂.trans (closure_mono fun a ha => ⟨Or.inr ha, hA₂2 a ha _⟩), fun h => absurd h hf⟩
+      fun z _ => hA₂.trans (closure_mono fun a ha => ⟨Or.inr ha, hA₂2 a ha _⟩),
+      fun h => absurd h hf⟩
     · rintro y (hy | hy)
       · exact ⟨hy.1, fun h => h.elim hy.2.1 hy.2.2.1⟩
       · exact ⟨(hA₂s hy).1, fun h => (hA₂s hy).2 (Or.inl h)⟩
@@ -117,9 +119,9 @@ theorem IsDecomposition.exists_sets (hY : IsTreeCurve Y) {b : Set Y} {p : Y} {s 
         exact ⟨mem_iUnion.2 ⟨_, hw⟩, (hBS _ hw).2.2.2⟩
       · exact hB2.trans (closure_mono fun z hz => ⟨mem_iUnion.2 ⟨2, hz⟩, hA₂2 a ha _⟩)
 
-/-- One step of the embedding of p. 110: a bijection of the arc `s` of a decomposition onto an arc `S`,
-given by the set `Φ` of its pairs, and an injective assignment of numbers `k ∈ K` to the trees of the
-next step, such that the point at which the `k`-th tree is attached is mapped to `t k`. -/
+/-- One step of the embedding of p. 110: a bijection of the arc `s` of a decomposition onto an arc
+`S`, given by the set `Φ` of its pairs, and an injective assignment of numbers `k ∈ K` to the trees
+of the next step, such that the point at which the `k`-th tree is attached is mapped to `t k`. -/
 theorem IsDecomposition.exists_matching (hY : IsTreeCurve Y) {b : Set Y} {p : Y} {s : Set Y} {e : Y}
     {𝒞 : Set (Set Y)} (hs : IsDecomposition b p s e 𝒞) {S : Set Z} {q e' : Z} (hS : IsArc S q e')
     {K : Set ℕ} {t : ℕ → Z} (ht : ∀ k ∈ K, t k ∈ S ∧ t k ≠ q ∧ t k ≠ e')

@@ -11,11 +11,11 @@ each arc:
 
 * `IsTarget c S q e`: the arcs `S w` from `q w` to `e w` in the sets `c w`, and the sets
   `c (k :: w)` attached at inner points `q (k :: w)` of `S w`.
-* `IsTarget.exists_isEmbedding`: a tree curve `Y` with more than one point embeds in such a system, if
-  for every branch point `y` of `Y` the points of each arc `S w` at which at least as many sets of the
-  next step are attached as `y` needs, two fewer than its order, are dense in `S w`. If the branch
-  points of `Y` are dense, and exactly as many sets are attached at each point `q (k :: w)` as each
-  branch point of `Y` needs, the image contains all the arcs.
+* `IsTarget.exists_isEmbedding`: a tree curve `Y` with more than one point embeds in such a system,
+  if for every branch point `y` of `Y` the points of each arc `S w` at which at least as many sets
+  of the next step are attached as `y` needs, two fewer than its order, are dense in `S w`. If the
+  branch points of `Y` are dense, and exactly as many sets are attached at each point `q (k :: w)`
+  as each branch point of `Y` needs, the image contains all the arcs.
 
 The proof is that of pp. 109-110. The tree curve is decomposed into arcs `s w` and trees `b w`
 (`exists_isArcSystem`); each arc `s w` is mapped onto the arc `S w`, and the trees `b (k :: w)` are
@@ -51,8 +51,8 @@ def usedNumbers (c : List ℕ → Set Z) (w : List ℕ) : Set ℕ :=
 noncomputable def targetNumber (c : List ℕ → Set Z) (q : List ℕ → Z) (w : List ℕ) (z : Z) : ℕ∞ :=
   attachedNumber (usedNumbers c w) (fun k => q (k :: w)) z
 
-/-- (`II:trees-embed`, pp. 109-110, in general form.) A tree curve with more than one point embeds in
-a system of arcs with enough sets of the next step attached at the points of its arcs; the image
+/-- (`II:trees-embed`, pp. 109-110, in general form.) A tree curve with more than one point embeds
+in a system of arcs with enough sets of the next step attached at the points of its arcs; the image
 contains the arcs when exactly as many are attached as needed (`full`). -/
 theorem IsTarget.exists_isEmbedding (hY : IsTreeCurve Y) [Nontrivial Y] {c S : List ℕ → Set Z}
     {q e : List ℕ → Z} (hZ : IsTarget c S q e) (h0 : (c []).Nonempty)

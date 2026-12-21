@@ -11,9 +11,8 @@ public import Menger1927.PartII.Trees.UniversalEmbedding
   start, which comes with no triangle, gets a compact neighbourhood that contains the triangles of
   the first step (`treeSet`).
 * `IsTreeSystem.exists_isEmbedding`: every tree curve of order `n` embeds in `B_n`.
-* `IsTreeSystem.nonempty_homeomorph`: a tree curve whose branch points are all of order `n` and dense
-  is homeomorphic to `B_n`.
--/
+* `IsTreeSystem.nonempty_homeomorph`: a tree curve whose branch points are all of order `n` and
+  dense is homeomorphic to `B_n`. -/
 
 @[expose] public section
 
@@ -165,8 +164,8 @@ theorem targetNumber_add_two {w : List ℕ} {z : ℝ²} (hz : z ∈ T w) :
     obtain ⟨k, ⟨hk, hkv⟩, -⟩ := hT.existsUnique z hz v hv
     exact ⟨k, ⟨h.nonempty_treeSet _, hk⟩, hkv⟩
 
-/-- The embedding of pp. 109-110: every tree curve of order `n` embeds in `B_n`. If its branch points
-are all of order `n` and dense, the embedding is onto. -/
+/-- The embedding of pp. 109-110: every tree curve of order `n` embeds in `B_n`. If its branch
+points are all of order `n` and dense, the embedding is onto. -/
 theorem exists_isEmbedding (hn : 3 ≤ n) {Y : Type*} [MetricSpace Y] (hY : IsTreeCurve Y)
     [Nontrivial Y] (hYn : ∀ z : Y, cutNumber z ≤ n) {full : Prop}
     (hfull : full → Dense {z : Y | 3 ≤ cutNumber z} ∧ ∀ z : Y, 3 ≤ cutNumber z → cutNumber z = n) :
@@ -186,8 +185,8 @@ theorem exists_isEmbedding (hn : 3 ≤ n) {Y : Type*} [MetricSpace Y] (hY : IsTr
   refine closure_minimal ?_ (isCompact_range hf.continuous).isClosed
   refine iUnion_subset fun k => iUnion₂_subset fun w _ => hfs hfu w (h.nonempty_treeSet w)
 
-/-- (`II:trees-unique`, pp. 110-111, for `B_n`.) A tree curve whose branch points are all of order `n`
-and dense is homeomorphic to `B_n`. -/
+/-- (`II:trees-unique`, pp. 110-111, for `B_n`.) A tree curve whose branch points are all of order
+`n` and dense is homeomorphic to `B_n`. -/
 theorem nonempty_homeomorph (hn : 3 ≤ n) {Y : Type*} [MetricSpace Y] (hY : IsTreeCurve Y)
     (hYn : ∀ z : Y, 3 ≤ cutNumber z → cutNumber z = n) (hYd : Dense {z : Y | 3 ≤ cutNumber z}) :
     Nonempty (Y ≃ₜ treeB x y) := by

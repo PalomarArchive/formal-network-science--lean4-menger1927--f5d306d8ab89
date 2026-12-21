@@ -6,11 +6,11 @@ public import Menger1927.PartII.Trees.UniversalCharacterization
 /-! # Part II (p. 108 and p. 111): dense orders that are not dense on arcs
 
 `exists_dense_not_isEmbedding`: in a tree curve whose branch points are of order `ω` and dense, for
-example in `B_ω`, there is a subtree in which the points of prescribed orders are dense, and in which
-every arc contains an arc on which all points are of order at most `3`. So it contains no topological
-image of a tree curve in which the points of order greater than `3` are dense on every arc. This
-refutes the two characterizations as printed, which ask only for dense points of certain orders.
--/
+example in `B_ω`, there is a subtree in which the points of prescribed orders are dense, and in
+which every arc contains an arc on which all points are of order at most `3`. So it contains no
+topological image of a tree curve in which the points of order greater than `3` are dense on every
+arc. This refutes the two characterizations as printed, which ask only for dense points of certain
+orders. -/
 
 @[expose] public section
 
@@ -18,10 +18,11 @@ open Set Topology
 
 namespace Menger1927
 
-/-- In a tree curve whose branch points are of order `ω` and dense there is, for every sequence `H` of
-orders at least `3`, a subtree `P` whose points are of order at most `3` or of an order `H j`, in which
-the points of an order `H j` with `j ≥ J` are dense for every `J`, and which contains no topological
-image of a tree curve in which the points of order greater than `3` are dense on every arc. -/
+/-- In a tree curve whose branch points are of order `ω` and dense there is, for every sequence `H`
+of orders at least `3`, a subtree `P` whose points are of order at most `3` or of an order `H j`,
+in which the points of an order `H j` with `j ≥ J` are dense for every `J`, and which contains no
+topological image of a tree curve in which the points of order greater than `3` are dense on every
+arc. -/
 theorem exists_dense_not_isEmbedding {Y : Type*} [MetricSpace Y] (hY : IsTreeCurve Y) [Nontrivial Y]
     (hd : Dense {y : Y | IsBranchPoint y}) (hω : ∀ y : Y, IsBranchPoint y → HasOrderENat y ⊤)
     {H : ℕ → ℕ∞} (hH : ∀ j, 3 ≤ H j) :

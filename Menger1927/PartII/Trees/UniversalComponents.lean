@@ -6,10 +6,10 @@ public import ContinuumTheory.Dendrite.Countable
 
 The two statements on which the embedding of a tree curve into `B_n` rests:
 
-* `exists_isArc_isEndPoint` (`II:trees-embed-arc`): a tree curve with more than one point contains an
-  arc whose end points are end points of the tree curve;
-* `isTreeCurve_closure_components` (`II:trees-components`): the branch points on such an arc `s`, and
-  the components of the complement of `s`, whose closures are the trees `b_i`.
+* `exists_isArc_isEndPoint` (`II:trees-embed-arc`): a tree curve with more than one point contains
+  an arc whose end points are end points of the tree curve;
+* `isTreeCurve_closure_components` (`II:trees-components`): the branch points on such an arc `s`,
+  and the components of the complement of `s`, whose closures are the trees `b_i`.
 
 The paper states both without an argument. The proofs use the theory of dendrites of the package
 `ContinuumTheory`.

@@ -57,7 +57,8 @@ theorem subsingleton_of_orderLEENat {Y : Type*} [MetricSpace Y] (hY : IsTreeCurv
 /-- A tree curve with more than one point contains an arc, and so a topological image of every space
 that embeds in an arc. -/
 theorem exists_isEmbedding_of_isArc {X Y Z : Type*} [MetricSpace X] [MetricSpace Y]
-    [TopologicalSpace Z] (hY : IsTreeCurve Y) [Nontrivial Y] {A : Set X} {a b : X} (hA : IsArc A a b)
+    [TopologicalSpace Z] (hY : IsTreeCurve Y) [Nontrivial Y] {A : Set X} {a b : X}
+      (hA : IsArc A a b)
     (hZ : ∃ f : Z → A, IsEmbedding f) : ∃ f : Z → Y, IsEmbedding f := by
   have := hY.isDendrite
   obtain ⟨u, v, huv⟩ := exists_pair_ne Y

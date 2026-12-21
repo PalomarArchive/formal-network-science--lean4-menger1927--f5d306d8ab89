@@ -9,20 +9,20 @@ public import Menger1927.PartII.Trees.UniversalDecomposition
 definierter Baum …, so ordnen wir den abgeschlossenen Hüllen der Komponenten von
 `b_{i₁ … i_{k-1}} - s_{i₁ … i_{k-1}}` Dreiecke des `k`-ten Schrittes von `B_ω` zu."
 
-* `IsNumbering 𝒞 s C r`: the closures `𝒞` of the components of the complement of an arc `s`, numbered as
-  `C k`, with `C k = ∅` for the numbers that are not used, and their points `r k` on `s`.
+* `IsNumbering 𝒞 s C r`: the closures `𝒞` of the components of the complement of an arc `s`,
+  numbered as `C k`, with `C k = ∅` for the numbers that are not used, and their points `r k` on
+  `s`.
 * `exists_isArcSystem`: a rule that numbers the trees of the next step at each step of the
   decomposition yields a system of arcs (`IsArcSystem`) that exhausts the tree curve.
 
-The paper lets `s_{i₁ … i_k}` be any arc from the point at which `b_{i₁ … i_k}` is attached to an end
-point of that tree. Then the trees `b_{i₁}, b_{i₁ i₂}, …` of a branch need not shrink to a point: if
-the arcs leave a given arc `[x, y]` of `b` at points `p₁, p₂, …` that converge to an inner point of
-it, all these trees contain the rest of `[x, y]`, and the map of p. 110, which assigns to a point
-outside the arcs the intersection of the corresponding triangles, is not injective. Here each arc is
-led through the first point, in a sequence with points inside every arc of `b`, that the tree
-contains besides the point at which it is attached; then the trees of a branch have at most one
-common point.
--/
+The paper lets `s_{i₁ … i_k}` be any arc from the point at which `b_{i₁ … i_k}` is attached to an
+end point of that tree. Then the trees `b_{i₁}, b_{i₁ i₂}, …` of a branch need not shrink to a
+point: if the arcs leave a given arc `[x, y]` of `b` at points `p₁, p₂, …` that converge to an
+inner point of it, all these trees contain the rest of `[x, y]`, and the map of p. 110, which
+assigns to a point outside the arcs the intersection of the corresponding triangles, is not
+injective. Here each arc is led through the first point, in a sequence with points inside every arc
+of `b`, that the tree contains besides the point at which it is attached; then the trees of a
+branch have at most one common point. -/
 
 @[expose] public section
 
@@ -94,7 +94,8 @@ theorem exists_isArcSystem (hY : IsTreeCurve Y) [Nontrivial Y] {Q : List ℕ →
   obtain ⟨-, p₀, -, -, hp₀, -⟩ := exists_isArc_isEndPoint hY
   obtain ⟨d, hd⟩ := exists_seq_mem_cutInterval_ne (X := Y)
   -- One step, at every address and for every pair of a set and a point.
-  have hstep' : ∀ (w : List ℕ) (b : Set Y) (p : Y), ∃ (s : Set Y) (e : Y) (C : ℕ → Set Y) (r : ℕ → Y),
+  have hstep' : ∀ (w : List ℕ) (b : Set Y) (p : Y), ∃ (s : Set Y) (e : Y) (C : ℕ → Set Y)
+    (r : ℕ → Y),
       (Q w ∧ IsTwig b p → (∃ 𝒞, IsDecomposition b p s e 𝒞 ∧ IsNumbering 𝒞 s C r) ∧
         (∀ n, d n ∈ b → d n ≠ p → (∀ m < n, d m ∈ b → d m = p) → d n ∈ s) ∧
         P w b p s e C r ∧ ∀ k, (C k).Nonempty → Q (k :: w)) ∧
@@ -152,7 +153,8 @@ theorem exists_isArcSystem (hY : IsTreeCurve Y) [Nontrivial Y] {Q : List ℕ →
     have : p w ∈ C w (b w) (p w) k ∩ S w (b w) (p w) := ⟨hx, hs.isArc.left_mem⟩
     rw [hr] at this
     exact hrp (mem_singleton_iff.1 this).symm
-  refine ⟨b, fun w => S w (b w) (p w), p, fun w => E w (b w) (p w), ⟨fun w => ?_, fun w => ?_, hcons,
+  refine ⟨b, fun w => S w (b w) (p w), p, fun w => E w (b w) (p w),
+    ⟨fun w => ?_, fun w => ?_, hcons,
     hinter, ?_, hnot, fun w ε hε => ?_, fun u x hx y hy => ?_⟩, rfl, fun w x hx => ?_,
     fun w hw => (hempty w hw).1, fun w hw => ⟨(hne w hw).1, (hne w hw).2, (hstepw w hw).2.2.1⟩⟩
   · by_cases hw : (b w).Nonempty
@@ -174,7 +176,8 @@ theorem exists_isArcSystem (hY : IsTreeCurve Y) [Nontrivial Y] {Q : List ℕ →
       exact absurd hk (not_le.2 hε)
     by_cases hw : (b w).Nonempty
     · obtain ⟨⟨𝒞, hs, hC⟩, -⟩ := hstepw w hw
-      refine Set.Finite.of_finite_image (f := fun k => b (k :: w)) ((hs.finite_le_diam ε hε).subset ?_) ?_
+      refine Set.Finite.of_finite_image (f := fun k => b (k :: w))
+        ((hs.finite_le_diam ε hε).subset ?_) ?_
       · rintro _ ⟨k, hk, rfl⟩
         exact ⟨hC.mem k (hdne k hk), hk⟩
       · intro k hk l _ hkl

@@ -5,14 +5,14 @@ public import Menger1927.PartII.Trees.UniversalComponents
 
 /-! # Part II (p. 110): one step of the decomposition of a tree curve into arcs
 
-The embedding of p. 110 decomposes a tree curve `b` step by step: it chooses an arc `s` of `b`, then
-in each closure `b_i` of a component of `b - s` an arc `s_i` from the point at which `b_i` meets `s` to
-an end point of `b_i`, and so on.
+The embedding of p. 110 decomposes a tree curve `b` step by step: it chooses an arc `s` of `b`,
+then in each closure `b_i` of a component of `b - s` an arc `s_i` from the point at which `b_i`
+meets `s` to an end point of `b_i`, and so on.
 
-* `IsTwig b p`: the trees that occur: `b` is a subtree of the tree curve `Y`, with more than one point,
-  `p` is an end point of `b`, and `b - {p}` is open in `Y`.
-* `IsDecomposition b p s e 𝒞`: `s` is an arc of `b` from `p` to `e`, and `𝒞` is the set of the closures
-  of the components of `b - s`, with the properties that the embedding uses.
+* `IsTwig b p`: the trees that occur: `b` is a subtree of the tree curve `Y`, with more than one
+  point, `p` is an end point of `b`, and `b - {p}` is open in `Y`.
+* `IsDecomposition b p s e 𝒞`: `s` is an arc of `b` from `p` to `e`, and `𝒞` is the set of the
+  closures of the components of `b - s`, with the properties that the embedding uses.
 * `IsTwig.exists_isDecomposition`: a twig `b` has such a decomposition, whose arc contains a given
   point of `b`. It is `isTreeCurve_closure_components` (`II:trees-components`), applied to `b`.
 -/
@@ -39,8 +39,8 @@ structure IsTwig (b : Set Y) (p : Y) : Prop where
   /-- `p` is an end point of `b`. -/
   isEndPoint : ∃ h : p ∈ b, IsEndPoint (⟨p, h⟩ : b)
 
-/-- One step of the decomposition of p. 110: an arc `s` of `b` from `p` to `e`, and the set `𝒞` of the
-closures of the components of `b - s`. -/
+/-- One step of the decomposition of p. 110: an arc `s` of `b` from `p` to `e`, and the set `𝒞` of
+the closures of the components of `b - s`. -/
 structure IsDecomposition (b : Set Y) (p : Y) (s : Set Y) (e : Y) (𝒞 : Set (Set Y)) : Prop where
   /-- `s` is an arc from `p` to `e`. -/
   isArc : IsArc s p e
@@ -50,7 +50,8 @@ structure IsDecomposition (b : Set Y) (p : Y) (s : Set Y) (e : Y) (𝒞 : Set (S
   countable : 𝒞.Countable
   /-- Their diameters tend to `0`. -/
   finite_le_diam : ∀ ε > 0, {B ∈ 𝒞 | ε ≤ Metric.diam B}.Finite
-  /-- Each of them is a twig, attached at the one point it has in common with `s`, a branch point. -/
+  /-- Each of them is a twig, attached at the one point it has in common with `s`, a branch point.
+  -/
   isTwig : ∀ B ∈ 𝒞, ∃ r ∈ s, r ≠ p ∧ r ≠ e ∧ 3 ≤ cutNumber r ∧ B ∩ s = {r} ∧ IsTwig B r
   /-- They lie in `b`. -/
   subset : ∀ B ∈ 𝒞, B ⊆ b
@@ -146,7 +147,8 @@ theorem IsTwig.exists_isDecomposition (hY : IsTreeCurve Y) {b : Set Y} {p y : Y}
     obtain ⟨r, hr, hcl, hinter, hrC, h3, hCc, hCo, hCs⟩ := hdata C hC
     have hrp : r ≠ p' := hne3 h3 hpe1
     have hBr : ι C \ {(r : Y)} = (↑) '' C := by
-      rw [← image_singleton, ← image_sdiff Subtype.val_injective, hcl, insert_sdiff_self_of_notMem hrC]
+      rw [← image_singleton, ← image_sdiff Subtype.val_injective, hcl,
+        insert_sdiff_self_of_notMem hrC]
     have hrB : (r : Y) ∈ ι C := ⟨r, hcl ▸ mem_insert _ _, rfl⟩
     refine ⟨r, mem_image_of_mem _ hr, fun h => hrp (Subtype.ext h),
       fun h => hne3 h3 he' (Subtype.ext h), hnhds r hrp ▸ h3, ?_, ?_⟩

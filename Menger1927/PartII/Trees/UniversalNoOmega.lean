@@ -9,13 +9,13 @@ public import Menger1927.PartII.Trees.UniversalCharacterization
 Punkte wachsender Ordnung topologisch enthalten." The paper gives no argument. The one used here
 follows the embedding of p. 110:
 
-* `IsDecomposition.exists_isNumbering`: the trees of the next step, numbered, with the points at which
-  they are attached.
-* `IsTreeCurve.exists_isTarget`: a tree curve `B` with more than one point is itself a system of arcs
-  like the segments and triangles of `B_n`: the arcs `S w`, with trees attached at their branch
-  points, two fewer than the order.
-* `exists_isEmbedding_of_denseOnArcs`: if for every `m` the points of order greater than `m` are dense
-  on every arc of `B`, every tree curve without points of order `ω` embeds in `B`.
+* `IsDecomposition.exists_isNumbering`: the trees of the next step, numbered, with the points at
+  which they are attached.
+* `IsTreeCurve.exists_isTarget`: a tree curve `B` with more than one point is itself a system of
+  arcs like the segments and triangles of `B_n`: the arcs `S w`, with trees attached at their
+  branch points, two fewer than the order.
+* `exists_isEmbedding_of_denseOnArcs`: if for every `m` the points of order greater than `m` are
+  dense on every arc of `B`, every tree curve without points of order `ω` embeds in `B`.
 * `exists_noOmega_denseOnArcs`: every tree curve whose branch points are of order `ω` and dense
   contains such a tree curve `B` without points of order `ω`.
 -/
@@ -28,8 +28,8 @@ namespace Menger1927
 
 variable {Y : Type*} [MetricSpace Y]
 
-/-- The trees of the next step of a decomposition can be numbered, and at each inner point of the arc
-there are two fewer of them than the order of the point. -/
+/-- The trees of the next step of a decomposition can be numbered, and at each inner point of the
+arc there are two fewer of them than the order of the point. -/
 theorem IsDecomposition.exists_isNumbering {b : Set Y} {p : Y} {s : Set Y} {e : Y}
     {𝒞 : Set (Set Y)} (hs : IsDecomposition b p s e 𝒞) :
     ∃ (C : ℕ → Set Y) (r : ℕ → Y), IsNumbering 𝒞 s C r ∧
@@ -92,8 +92,8 @@ theorem IsDecomposition.exists_isNumbering {b : Set Y} {p : Y} {s : Set Y} {e : 
         rw [(hr _ D hD rfl).2.2.2] at h
         exact (mem_singleton_iff.1 h).symm
 
-/-- A tree curve with more than one point is a system of arcs in which the number of trees attached at
-an inner point of an arc is two less than the order of the point. -/
+/-- A tree curve with more than one point is a system of arcs in which the number of trees attached
+at an inner point of an arc is two less than the order of the point. -/
 theorem IsTreeCurve.exists_isTarget (hY : IsTreeCurve Y) [Nontrivial Y] :
     ∃ (c S : List ℕ → Set Y) (q e : List ℕ → Y), IsTarget c S q e ∧ (c []).Nonempty ∧
       ∀ w, (c w).Nonempty → ∀ z ∈ S w, z ≠ q w → z ≠ e w →
