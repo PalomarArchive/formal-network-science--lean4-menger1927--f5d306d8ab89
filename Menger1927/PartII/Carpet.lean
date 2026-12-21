@@ -5,6 +5,8 @@ public import Menger1927.External.Moore1925.Decomposition
 public import Menger1927.External.Sierpinski1916.Carpet
 public import Menger1927.PartII.CarpetSquares
 public import Menger1927.PartII.Defs
+public import Menger1927.PartII.EmptyInterior
+public import Menger1927.PartII.Ternary
 public import Mathlib.Topology.GDelta.Basic
 
 /-! # Part II (pp. 106-107): the Sierpiński carpet contains every plane set without interior points
@@ -45,6 +47,29 @@ local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
 namespace Menger1927
 
+/-- The digits of the kept squares, described by the coordinates that are not `1`: there is
+one. -/
+theorem mem_carpetDigits_iff_exists (d : Fin 2 → Fin 3) : d ∈ carpetDigits ↔ ∃ i, d i ≠ 1 := by
+  simp only [carpetDigits, Finset.mem_filter, Finset.mem_univ, true_and]
+  exact Function.ne_iff
+
+/-- The digits of the kept squares: those with at most one coordinate equal to `1`. -/
+theorem mem_carpetDigits (d : Fin 2 → Fin 3) :
+    d ∈ carpetDigits ↔ ∀ i j, d i = 1 → d j = 1 → i = j := by
+  rw [mem_carpetDigits_iff_exists]
+  by_cases h0 : d 0 = 1 <;> by_cases h1 : d 1 = 1 <;>
+    simp [Fin.forall_fin_two, Fin.exists_fin_two, h0, h1]
+
+/-- The boundary of the unit square is that of the square with the empty address. -/
+theorem frontier_ternaryCube_zero (w : Fin 0 → Fin 2 → Fin 3) :
+    frontier (ternaryCube w) = unitSquareBoundary := by
+  ext x
+  rw [ternaryCube_eq, Ternary.mem_frontier_cube]
+  have h : x ∈ Ternary.cube w ↔ ∀ i, 0 ≤ x i ∧ x i ≤ 1 :=
+    forall_congr' fun i => by simp [Ternary.corner_zero]
+  refine and_congr h ?_
+  simp [Ternary.corner_zero]
+
 /-- (`II:carpet-inner`, p. 106) The innermost of the nine subsquares, "jenes, welches zum Rand des
 Ausgangsquadrates fremd ist", is the one with digits `(1, 1)`: the subsquare of the unit square
 with digits `d` meets the boundary of the unit square exactly when `d ∈ carpetDigits`. This is the
@@ -52,7 +77,62 @@ bridge between the paper's description of the removed square and the digits that
 carpet. -/
 theorem carpetDigits_iff (d : Fin 2 → Fin 3) :
     d ∈ carpetDigits ↔ (ternaryCube ![d] ∩ unitSquareBoundary).Nonempty := by
-  sorry
+  have h := not_disjoint_frontier_iff ![d]
+  rw [frontier_ternaryCube_zero, Set.not_disjoint_iff_nonempty_inter] at h
+  rw [h, mem_carpetDigits_iff_exists]
+  exact Iff.rfl
+
+/-- The squares of the paper's construction are those whose digits are all in `carpetDigits`: a
+subsquare meets the boundary of the subdivided square exactly when its digit is in
+`carpetDigits`. -/
+theorem mem_carpetAddressesPaper {n : ℕ} (w : Fin n → Fin 2 → Fin 3) :
+    w ∈ carpetAddressesPaper n ↔ ∀ k, w k ∈ carpetDigits := by
+  induction n with
+  | zero => exact iff_of_true (mem_univ w) fun k => k.elim0
+  | succ n ih =>
+    rw [Fin.forall_fin_succ', mem_carpetDigits_iff_exists, ← not_disjoint_frontier_iff]
+    exact and_congr (ih (Fin.init w)) Iff.rfl
+
+/-- The union of the squares of the `n`-th step, by addresses. -/
+theorem mem_carpetStep {n : ℕ} {x : ℝ²} :
+    x ∈ carpetStep n ↔ ∃ w : Fin n → Fin 2 → Fin 3, (∀ k, w k ∈ carpetDigits) ∧
+      x ∈ ternaryCube w := by
+  constructor
+  · rintro ⟨_, ⟨w, hw, rfl⟩, hx⟩
+    exact ⟨w, hw, hx⟩
+  · rintro ⟨w, hw, hx⟩
+    exact ⟨_, ⟨w, hw, rfl⟩, hx⟩
+
+/-- A point of the boundary of the innermost subsquare lies in one of the other subsquares. -/
+theorem exists_mem_subsquare_of_notMem_interior {n : ℕ} {w : Fin n → Fin 2 → Fin 3}
+    {d : Fin 2 → Fin 3} (hd : ∀ i, d i = 1) {x : ℝ²}
+    (hx : x ∈ ternaryCube (Fin.snoc (α := fun _ => Fin 2 → Fin 3) w d))
+    (hxi : x ∉ interior (ternaryCube (Fin.snoc (α := fun _ => Fin 2 → Fin 3) w d))) :
+    ∃ e ∈ carpetDigits, x ∈ ternaryCube (Fin.snoc (α := fun _ => Fin 2 → Fin 3) w e) := by
+  have hfr : x ∈ frontier (Ternary.cube (Fin.snoc (α := fun _ => Fin 2 → Fin 3) w d)) := by
+    rw [(Ternary.isClosed_cube _).frontier_eq]
+    exact ⟨hx, hxi⟩
+  obtain ⟨hx, i, hi⟩ := Ternary.mem_frontier_cube.1 hfr
+  rw [Ternary.corner_init, Fin.init_snoc, Fin.snoc_last, hd i, Fin.val_one, Nat.cast_one] at hi
+  have hx := Ternary.mem_cube_init.1 hx
+  rw [Fin.init_snoc, Fin.snoc_last] at hx
+  -- The digit `0` or `2` in the direction `i`.
+  obtain ⟨a, ha, ha1, ha2⟩ : ∃ a : Fin 3, a ≠ 1 ∧
+      Ternary.corner w i + ((a : ℕ) : ℝ) * (3 ^ (n + 1) : ℝ)⁻¹ ≤ x i ∧
+      x i ≤ Ternary.corner w i + (((a : ℕ) : ℝ) + 1) * (3 ^ (n + 1) : ℝ)⁻¹ := by
+    have hpos : (0 : ℝ) < (3 ^ (n + 1) : ℝ)⁻¹ := by positivity
+    rcases hi with hi | hi
+    · refine ⟨0, by decide, ?_, ?_⟩ <;> rw [Fin.val_zero, Nat.cast_zero] <;> linarith
+    · refine ⟨2, by decide, ?_, ?_⟩ <;> rw [Fin.val_two, Nat.cast_ofNat] <;> linarith
+  refine ⟨Function.update d i a, (mem_carpetDigits_iff_exists _).2 ⟨i, by simpa using ha⟩,
+    Ternary.mem_cube_init.2 fun j => ?_⟩
+  rw [Fin.init_snoc, Fin.snoc_last]
+  by_cases hj : j = i
+  · subst hj
+    rw [Function.update_self]
+    exact ⟨ha1, ha2⟩
+  · rw [Function.update_of_ne hj]
+    exact hx j
 
 /-- (`II:carpet-construction`, p. 106) "Sie entsteht dadurch, dass man ein Quadrat von der
 Seitenlänge 1 in 9 homothetische Teilquadrate der Seitenlänge `1/3` teilt, das innerste dieser
@@ -60,9 +140,50 @@ Quadrate (d. h. jenes, welches zum Rand des Ausgangsquadrates fremd ist), ohne s
 tilgt, sodann dasselbe Verfahren in jedem der restlichen 8 Quadrate anwendet und so ad infinitum
 fortfährt": the set that this construction leaves after `n` steps (`carpetStepPaper n`) is
 `carpetStep n`, the union of the closed squares of side `3⁻ⁿ` whose addresses have all their digits
-in `carpetDigits`. -/
+in `carpetDigits`. The boundary of a removed square, which stays, lies in the neighbouring squares,
+and the interior of a removed square meets no other square of the same subdivision. -/
 theorem carpetStepPaper_eq (n : ℕ) : carpetStepPaper n = carpetStep n := by
-  sorry
+  induction n with
+  | zero =>
+    ext x
+    have h := iUnion_step_eq carpetDigits 0
+    rw [show carpetStep 0 = _ from h, Ternary.mem_step_zero]
+    exact Iff.rfl
+  | succ n ih =>
+    rw [carpetStepPaper, ih]
+    apply Subset.antisymm
+    · rintro x ⟨hx, hxr⟩
+      obtain ⟨w, hw, hxw⟩ := mem_carpetStep.1 hx
+      obtain ⟨d, hd⟩ := Ternary.exists_mem_cube_snoc hxw
+      obtain ⟨e, he, hxe⟩ : ∃ e ∈ carpetDigits,
+          x ∈ ternaryCube (Fin.snoc (α := fun _ => Fin 2 → Fin 3) w e) := by
+        by_cases hdD : d ∈ carpetDigits
+        · exact ⟨d, hdD, hd⟩
+        have hd1 : ∀ i, d i = 1 := by
+          simpa only [mem_carpetDigits_iff_exists, not_exists, not_not] using hdD
+        refine exists_mem_subsquare_of_notMem_interior hd1 hd fun hint => hxr ?_
+        refine mem_iUnion.2 ⟨_, mem_iUnion.2 ⟨?_, mem_iUnion.2 ⟨?_, hint⟩⟩⟩
+        · rw [Fin.init_snoc]
+          exact (mem_carpetAddressesPaper w).2 hw
+        · by_contra hdisj
+          obtain ⟨i, hi⟩ := (not_disjoint_frontier_iff _).1 hdisj
+          rw [Fin.snoc_last] at hi
+          exact hi (hd1 i)
+      refine mem_carpetStep.2 ⟨_, Fin.forall_fin_succ'.2 ⟨fun k => ?_, ?_⟩, hxe⟩
+      · rw [Fin.snoc_castSucc]
+        exact hw k
+      · rw [Fin.snoc_last]
+        exact he
+    · intro x hx
+      obtain ⟨v, hv, hxv⟩ := mem_carpetStep.1 hx
+      refine ⟨mem_carpetStep.2 ⟨Fin.init v, fun k => hv _,
+        Ternary.cube_subset_cube_init v hxv⟩, fun hxr => ?_⟩
+      simp only [mem_iUnion] at hxr
+      obtain ⟨u, -, hu, hxu⟩ := hxr
+      have huv : u ≠ v := by
+        rintro rfl
+        exact ((mem_carpetAddressesPaper u).2 hv).2 hu
+      exact Set.disjoint_left.1 (Ternary.disjoint_interior_cube huv) hxu hxv
 
 /-- (`II:carpet-bridge`, p. 106) Sierpiński's curve as the paper describes it is the carpet of
 Sierpiński 1916, as `External.Sierpinski1916` defines it. -/
@@ -72,11 +193,21 @@ theorem sierpinskiCarpet_eq_carpet : sierpinskiCarpet = External.Sierpinski1916.
 durchlaufbare Kurve konstruiert, von der er nachwies, dass sie alle ebenen Kurven enthält": the
 carpet is a curve and a continuous image of `[0, 1]`, and every subset of the plane that is a curve
 has a topological embedding into it. The paper cites the embedding to Sierpiński 1916
-(`External.Sierpinski1916`). -/
+(`External.Sierpinski1916`), whose plane curves are the plane continua without interior points: a
+curve of the plane is one (`interior_eq_empty_of_isCurve`). That the carpet is a curve and a
+continuous image of `[0, 1]` is `isCurve_and_isIntervalImage_digitSet`. -/
 theorem carpet_contains_plane_curves :
     (IsCurve sierpinskiCarpet ∧ IsIntervalImage sierpinskiCarpet) ∧
       ∀ K : Set ℝ², IsCurve K → ∃ f : K → sierpinskiCarpet, IsEmbedding f := by
-  sorry
+  have h : sierpinskiCarpet = Ternary.digitSet (carpetDigits : Set (Fin 2 → Fin 3)) :=
+    iInter_steps_eq carpetDigits
+  have hcurve := isCurve_and_isIntervalImage_digitSet (D := (carpetDigits : Set (Fin 2 → Fin 3)))
+    mem_carpetDigits
+  rw [← h] at hcurve
+  refine ⟨hcurve, fun K hK => ?_⟩
+  rw [sierpinskiCarpet_eq_carpet]
+  exact External.Sierpinski1916.carpet_universal.2 K (isCompact_iff_compactSpace.2 hK.1)
+    (isConnected_iff_connectedSpace.2 hK.2.1) (interior_eq_empty_of_isCurve le_rfl hK)
 
 /-- (`II:carpet-reduction`, p. 107) "Jede ebene Menge ohne inneren Punkt ist ja offenbar enthalten
 in einer Menge, deren Komplement abzählbar und in der Ebene dicht ist": every subset of the plane
