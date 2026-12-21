@@ -12,7 +12,7 @@ the unit interval.
 
 | Lean | Statement |
 | --- | --- |
-| [`External.HahnMazurkiewicz.locallyConnectedSpace_iff_isIntervalImage`](IntervalImage.lean#L29) | a compact connected metric space is locally connected exactly when it is a continuous image of `[0, 1]` (`IsIntervalImage`) |
+| [`External.HahnMazurkiewicz.locallyConnectedSpace_iff_isIntervalImage`](IntervalImage.lean#L29) | a compact connected metric space is locally connected exactly when it is a continuous image of `[0, 1]` ([`IsIntervalImage`](https://github.com/vltanh/lean4-continuum-theory/blob/a26c5b270e9056024bcc7347b0cf1199f499ad74/palomar/PeanoContinua/Challenge.lean#L95)) |
 
 The proof is a textbook one (S. Willard, *General Topology*, Theorem 31.5): a locally connected
 continuum is a continuous image of the Cantor set, and the map extends over the gaps of the Cantor

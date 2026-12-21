@@ -37,12 +37,12 @@ Mitteilung, pp. 477-481; zweite Mitteilung, p. 1126). The proof here is shorter:
 embedding in `ℝ³` from later work and moves its image into the sponge.
 
 It uses the package DimensionTheory. A compact metric space of small inductive dimension `1`
-has covering dimension at most `1` (`HasSmallInductiveDimensionLT.hasCoveringDimensionLE`). By the
+has covering dimension at most `1` ([`HasSmallInductiveDimensionLT.hasCoveringDimensionLE`](https://github.com/vltanh/lean4-dimension-theory/blob/2be87ab87f27fbc5a54bfe0fa419f0c2a7640cf8/DimensionTheory/Covering/Inductive.lean#L171)). By the
 theorem of G. Nöbeling (*Über eine n-dimensionale Universalmenge im R_{2n+1}*, Math. Ann. 104
 (1931), 71-80), in the proof of W. Hurewicz by the Baire category theorem, it embeds in `ℝ³` so that
 no point of the image has two rational coordinates. An increasing function of one variable, whose
 preimages of the open middle thirds of each level are small and lie close to rational numbers,
-carries the image into the sponge (`HasCoveringDimensionLE.exists_isEmbedding_mengerCurve`). The
+carries the image into the sponge ([`HasCoveringDimensionLE.exists_isEmbedding_mengerCurve`](https://github.com/vltanh/lean4-dimension-theory/blob/2be87ab87f27fbc5a54bfe0fa419f0c2a7640cf8/DimensionTheory/Embedding/MengerSponge.lean#L97)). The
 sponge of the package is described by the open middle thirds; a choice of ternary digits shows that
 it lies in the universal curve.
 

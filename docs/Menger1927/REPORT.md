@@ -70,14 +70,14 @@ Nöbeling's theorem in DimensionTheory.
 
 | Fact | Where | In the formalization |
 | --- | --- | --- |
-| Two points of a connected open subset of a locally connected continuum are joined by an arc in it | p. 101 ("folglich auch ein Teilbogen"), p. 103 | ContinuumTheory, `ContinuumTheory.PeanoContinuum.ArcConnected` |
-| A closed set with finite frontier in a continuum has finitely many components | p. 99 | ContinuumTheory, `ContinuumTheory.Curve.Regular` (Hilfssatz B of *Kurven*, p. 300) |
+| Two points of a connected open subset of a locally connected continuum are joined by an arc in it | p. 101 ("folglich auch ein Teilbogen"), p. 103 | ContinuumTheory, [`ContinuumTheory.PeanoContinuum.ArcConnected`](https://github.com/vltanh/lean4-continuum-theory/blob/a26c5b270e9056024bcc7347b0cf1199f499ad74/ContinuumTheory/PeanoContinuum/ArcConnected.lean) |
+| A closed set with finite frontier in a continuum has finitely many components | p. 99 | ContinuumTheory, [`ContinuumTheory.Curve.Regular`](https://github.com/vltanh/lean4-continuum-theory/blob/a26c5b270e9056024bcc7347b0cf1199f499ad74/ContinuumTheory/Curve/Regular.lean) (Hilfssatz B of *Kurven*, p. 300) |
 | A bipartite graph in which no `n - 1` vertices meet all edges has `n` disjoint edges | p. 102, hidden in "offenbar" (E5) | [`SimpleGraph.exists_disjoint_edges_of_forall_card_lt`](../../Menger1927/Basic/Combinatorics/SimpleGraph/Konig.lean#L31), from Hall's theorem in Mathlib |
-| The dimension of `ℝⁿ` is `n` | p. 105 ("Ebensowenig gibt es einen endlichdimensionalen Raum …") | DimensionTheory, `DimensionTheory.Euclidean.Dimension` |
+| The dimension of `ℝⁿ` is `n` | p. 105 ("Ebensowenig gibt es einen endlichdimensionalen Raum …") | DimensionTheory, [`DimensionTheory.Euclidean.Dimension`](https://github.com/vltanh/lean4-dimension-theory/blob/2be87ab87f27fbc5a54bfe0fa419f0c2a7640cf8/DimensionTheory/Euclidean/Dimension.lean) |
 | A plane curve has no interior points | p. 106 | [`interior_eq_empty_of_isCurve`](../../Menger1927/PartII/EmptyInterior.lean#L23) |
 | A continuum is an arc from `a` to `b` when it falls apart without any one of its other points | p. 100 | [`isArc_iff_not_isPreconnected_sdiff`](../../Menger1927/PartI/Remarks.lean#L43) |
-| A locally connected continuum that contains no circle is a regular curve | p. 109, for `B_n` | ContinuumTheory, `ContinuumTheory.Dendrite.LimitTreeCurve` |
-| Two countable dense subsets of an interval are order isomorphic | p. 110 | ContinuumTheory, `ContinuumTheory.Arc.Matching` |
+| A locally connected continuum that contains no circle is a regular curve | p. 109, for `B_n` | ContinuumTheory, [`ContinuumTheory.Dendrite.LimitTreeCurve`](https://github.com/vltanh/lean4-continuum-theory/blob/a26c5b270e9056024bcc7347b0cf1199f499ad74/ContinuumTheory/Dendrite/LimitTreeCurve.lean) |
+| Two countable dense subsets of an interval are order isomorphic | p. 110 | ContinuumTheory, [`ContinuumTheory.Arc.Matching`](https://github.com/vltanh/lean4-continuum-theory/blob/a26c5b270e9056024bcc7347b0cf1199f499ad74/ContinuumTheory/Arc/Matching.lean) |
 
 ### Does the paper use each cited result correctly?
 
@@ -126,7 +126,7 @@ The statement of Satz β allows any compact space of regular points; the proof b
 general case follows: only finitely many components meet the finite set `P ∪ Q`, and a finite set that
 separates `P` and `Q` in their union separates them in `K`. The last step needs an argument, because
 other components of `K` can accumulate on that union; it uses that the separating points are regular
-(`SeparatesIn.univ_of_unionComponents`). [`satz_beta`](../../Menger1927/PartI/SatzBeta.lean#L270) is proved as stated.
+([`SeparatesIn.univ_of_unionComponents`](https://github.com/vltanh/lean4-continuum-theory/blob/a26c5b270e9056024bcc7347b0cf1199f499ad74/ContinuumTheory/Separation/Components.lean#L163)). [`satz_beta`](../../Menger1927/PartI/SatzBeta.lean#L270) is proved as stated.
 
 ### E4. The irreducible part of an ordinary space (p. 101)
 
@@ -344,11 +344,11 @@ Misspelled words that change nothing are on pp. 96 ("selebig"), 97 ("Ungebungen"
   boundary is the topological frontier, and "arbitrarily small neighbourhoods with a property" means
   that every neighbourhood contains one with the property.
 - *Curves.* A curve is a compact connected space whose points have arbitrarily small neighbourhoods with
-  totally disconnected boundaries (`IsCurve`). The definition admits the one-point space, as the wording of
+  totally disconnected boundaries ([`IsCurve`](https://github.com/vltanh/lean4-continuum-theory/blob/a26c5b270e9056024bcc7347b0cf1199f499ad74/palomar/RegularCurves/Challenge.lean#L101)). The definition admits the one-point space, as the wording of
   p. 96 does; by *Kurven*, p. 278, a continuum has more than one point. Statements that need more than one
   point say so, and a continuum contained in a set, in the theorems of Part III, has more than one point.
 - *Orders.* `OrderLE x n` says that `x` has arbitrarily small neighbourhoods with at most `n` boundary
-  points. The order `ω` (von wachsender Ordnung) is `HasOrderOmega`. In Part II orders range over
+  points. The order `ω` (von wachsender Ordnung) is [`HasOrderOmega`](https://github.com/vltanh/lean4-continuum-theory/blob/a26c5b270e9056024bcc7347b0cf1199f499ad74/palomar/Dendrites/Challenge.lean#L98). In Part II orders range over
   `ℕ ∪ {ω}`, with `ω` as the top of `ℕ∞`, so that the tree curves of order `ω` are all the tree curves.
   "Kurve `n`-ter Ordnung" means that all points have order at most `n`. For the tetrahedral curve, that the
   order six is attained (p. 108) is stated as well.
@@ -608,6 +608,12 @@ Universal curves:
   81–91](https://doi.org/10.1007/BF01457922), answers the question of p. 107 whether there is a universal
   regular curve: there is none (Satz 2 and footnote 7). The same holds for the rational curves (footnote 7,
   after H. Reschovsky†).
+- Two notes of G. Nöbeling are on the curves of bounded order of p. 107: *Über Universalkurven endlicher
+  Ordnung*, Anzeiger Akad. Wiss. Wien, math.-naturw. Kl. 67 (1930), 162†, of which only the title is known
+  here ([zbMATH 2564366](https://zbmath.org/2564366)), and *Eine reguläre Kurve, die jede Kurve
+  beschränkter Ordnung topologisch enthält*, Ergebnisse eines math. Kolloquiums 2 (1931), 20†, which
+  sketches a proof that such a curve exists, according to its review ([zbMATH
+  2557733](https://zbmath.org/2557733)).
 - J. H. Roberts, [Fund. Math. 14 (1929), 327–333](https://doi.org/10.4064/fm-14-1-327-333)†, answers the
   question of p. 108 on decompositions in the negative.
 - The sponge and the carpet have topological characterizations: R. D. Anderson, [Ann. of Math. 67
@@ -676,7 +682,8 @@ the following was built or used here.
   meet there that are simply branched at the point. No later work on it was found. A first case is that of
   the curves, where the order of Part I gives the arcs and the two orders can be compared.
 - *Universal curves of order `n`* (p. 107). The circle is one for `n = 2`. Whether there is one for `n ≥ 3`
-  was not settled by the literature found.
+  was not settled by the literature that could be read; Nöbeling's note of 1930† on universal curves of
+  finite order may settle it (Section 10).
 - *The Sierpiński triangle and the tetrahedral curve* (pp. 107–108). Menger asks whether the triangle
   contains all plane curves of order `3`, and proposes to examine what the tetrahedral curve contains. No
   publication on either was found.

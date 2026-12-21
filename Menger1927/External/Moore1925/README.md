@@ -36,7 +36,7 @@ projection onto the decomposition space is a proper map with the members as its 
 member `{∞}`. Preimages of connected sets under the extended map are connected, so that Janiszewski's
 two theorems on the separation of the sphere by closed sets pass to the compactified decomposition
 space, which is therefore a sphere; without its point at infinity it is a plane. The general theorem
-is `IsProperMap.nonempty_homeomorph_plane` of the package ContinuumTheory
+is [`IsProperMap.nonempty_homeomorph_plane`](https://github.com/vltanh/lean4-continuum-theory/blob/a26c5b270e9056024bcc7347b0cf1199f499ad74/ContinuumTheory/Plane/Decomposition.lean#L255) of the package ContinuumTheory
 (`ContinuumTheory/Plane/Decomposition.lean`).
 
 ## How Menger 1927 uses it
