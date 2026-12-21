@@ -36,11 +36,12 @@ from `A`, and the `U(q)` are small compared with the distance from `q` to `A`.
   compact curve), `A` is finite, and the selected sets are those of a countable set `s ⊆ F - A` of
   points; "almost all" means all but finitely many, so a finite selection is allowed (and needed
   when `A = ∅`, where the empty set is a neighbourhood of `A`).
-* Condition 2) cannot hold for arbitrary `U(q)` (all equal to the whole space, say). The paper
-  chooses the `U(q)` among arbitrarily small neighbourhoods of `q`, so it may take them small near
-  `A`. The smallness assumed here is that `U(q)` lies within the distance from `q` to each point of
-  `A`: `U(q) ⊆ ball q (dist q a)` for every `a ∈ A`, which for nonempty `A` says
-  `U(q) ⊆ ball q (infDist q A)` and for empty `A` says nothing.
+* Condition 2) can fail for arbitrary `U(q)`: for `F = [0, 1]`, `A = {0}` and
+  `U(q) = (q/2, 2q) ∪ (9/10, 1]`, infinitely many `U(q)` are needed to cover `F - A`, and each
+  contains the point `1`. The paper chooses the `U(q)` among arbitrarily small neighbourhoods of
+  `q`, so it may take them small near `A`. The smallness assumed here is that `U(q)` lies within the
+  distance from `q` to each point of `A`: `U(q) ⊆ ball q (dist q a)` for every `a ∈ A`, which for
+  nonempty `A` says `U(q) ⊆ ball q (infDist q A)` and for empty `A` says nothing.
 -/
 
 @[expose] public section

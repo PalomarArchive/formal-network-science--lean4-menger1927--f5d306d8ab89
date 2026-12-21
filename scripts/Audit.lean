@@ -378,6 +378,7 @@ meta def paperResults : List (String × Name) :=
    ("III:genus-curves", ``Menger1927.genusLE_of_hasGenusDecomposition),
    ("III:genus-curves-literal", ``Menger1927.GenusCurvesLiteral),
    ("III:genus-curves-literal", ``Menger1927.not_genusCurvesLiteral),
+   ("III:genus-curves-literal", ``Menger1927.not_genusCurves_open),
    ("III:genus-curves-literal", ``Menger1927.unitInterval_genusCurvesLiteral_counterexample),
    ("III:covering", ``External.Menger1924.exists_countable_cover),
    ("thm:III-type", ``Menger1927.theorem_III_type),

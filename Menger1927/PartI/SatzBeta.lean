@@ -151,13 +151,13 @@ separates `P` and `Q` in `K`. Menger takes the finitely many sets `S` of `n - 1`
 of `G_k` separating `P` and `Q` in `G_k`, and says of their sets `C_k(S)`: "Jede dieser Mengen
 `C(S_i^k)` ist ferner offenbar in irgend einer der Mengen `C(S_j^{k-1})` enthalten" (p. 105). This
 fails, since `G_k` and `G_{k-1}` are chosen independently, and a set separating `P` and `Q` in `G_k`
-need not separate them in `G_{k-1}`. For example, let `K` be the union of two arcs from `p` to `q`,
-with only their ends in common, and of four arcs joining a point `s` to two points `a`, `a'` of the
-first and two points `b`, `b'` of the second; let `P = {p}`, `Q = {q}` and `n = 2`, and let one
-continuum of step `k`, far from `p` and `q`, contain `s`, the four arcs and the segments `a a'` and
-`b b'`. If `G_k` leaves out these two segments, `{s}` separates `p` and `q` in `G_k`; if `G_{k-1}`
-contains the two arcs from `p` to `q`, only `{p}` and `{q}` do so there, and `C_k(s)` is in neither
-`C_{k-1}(p)` nor `C_{k-1}(q)`.
+need not separate them in `G_{k-1}`. For example, let `n = 2`, and let `K` be the union of two arcs
+from `p` to `q`, with only their ends in common, of four arcs joining a point `s` to two points `a`,
+`a'` of the first and two points `b`, `b'` of the second, of two arcs from `p` to the two points of
+`P`, and of two arcs from `q` to the two points of `Q`. Let one continuum of step `k`, far from `p`
+and `q`, contain `s`, the four arcs at `s` and the segments `a a'` and `b b'`. If `G_k` leaves out
+these two segments, `{s}` separates `P` and `Q` in `G_k`; if `G_{k-1}` is `K`, only `{p}` and `{q}`
+do so there, and `C_k(s)` is in neither `C_{k-1}(p)` nor `C_{k-1}(q)`.
 
 Departure from the paper: `S` ranges here over all sets of fewer than `n` points of `K` whose
 `C_k(S)` separates `P` and `Q` in `K`. For every `k` there are finitely many sets `C_k(S)`, unions
