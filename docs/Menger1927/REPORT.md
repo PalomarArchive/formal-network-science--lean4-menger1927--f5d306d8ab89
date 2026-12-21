@@ -608,12 +608,13 @@ Universal curves:
   81–91](https://doi.org/10.1007/BF01457922), answers the question of p. 107 whether there is a universal
   regular curve: there is none (Satz 2 and footnote 7). The same holds for the rational curves (footnote 7,
   after H. Reschovsky†).
-- Two notes of G. Nöbeling are on the curves of bounded order of p. 107: *Über Universalkurven endlicher
-  Ordnung*, Anzeiger Akad. Wiss. Wien, math.-naturw. Kl. 67 (1930), 162†, of which only the title is known
-  here ([zbMATH 2564366](https://zbmath.org/2564366)), and *Eine reguläre Kurve, die jede Kurve
-  beschränkter Ordnung topologisch enthält*, Ergebnisse eines math. Kolloquiums 2 (1931), 20†, which
-  sketches a proof that such a curve exists, according to its review ([zbMATH
-  2557733](https://zbmath.org/2557733)).
+- G. Nöbeling, *Über Universalkurven endlicher Ordnung*, Anzeiger Akad. Wiss. Wien, math.-naturw. Kl. 67
+  (1930), 162–163, sketches a proof that for every `n` there is a regular curve that contains a topological
+  image of every regular curve of order at most `n`. He says nothing of the order of this curve, except that
+  the circle is one for `n = 2`, so the question of p. 107 on curves of order `n` stays open there. According
+  to its review ([zbMATH 2557733](https://zbmath.org/2557733)), his note *Eine reguläre Kurve, die jede Kurve
+  beschränkter Ordnung topologisch enthält*, Ergebnisse eines math. Kolloquiums 2 (1931), 20†, sketches the
+  existence of a curve as in its title, a regular curve that contains all curves of bounded order.
 - J. H. Roberts, [Fund. Math. 14 (1929), 327–333](https://doi.org/10.4064/fm-14-1-327-333)†, answers the
   question of p. 108 on decompositions in the negative.
 - The sponge and the carpet have topological characterizations: R. D. Anderson, [Ann. of Math. 67
@@ -682,8 +683,8 @@ the following was built or used here.
   meet there that are simply branched at the point. No later work on it was found. A first case is that of
   the curves, where the order of Part I gives the arcs and the two orders can be compared.
 - *Universal curves of order `n`* (p. 107). The circle is one for `n = 2`. Whether there is one for `n ≥ 3`
-  was not settled by the literature that could be read; Nöbeling's note of 1930† on universal curves of
-  finite order may settle it (Section 10).
+  was not settled by the literature found; Nöbeling's note of 1930 has a regular curve that contains them all,
+  without a bound on its order (Section 10).
 - *The Sierpiński triangle and the tetrahedral curve* (pp. 107–108). Menger asks whether the triangle
   contains all plane curves of order `3`, and proposes to examine what the tetrahedral curve contains. No
   publication on either was found.
