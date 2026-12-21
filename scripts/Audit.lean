@@ -40,6 +40,7 @@ import all ContinuumTheory.Arc.OrderIso
 import all ContinuumTheory.Arc.Subtype
 import all ContinuumTheory.Continuum.BoundaryBumping
 import all ContinuumTheory.Continuum.ClosedComponent
+import all ContinuumTheory.Continuum.CompactQuotient
 import all ContinuumTheory.Continuum.Condensed
 import all ContinuumTheory.Continuum.CutPoint
 import all ContinuumTheory.Continuum.Defs
@@ -65,7 +66,9 @@ import all ContinuumTheory.Order.CantorBendixson
 import all ContinuumTheory.Order.CantorRankOmega
 import all ContinuumTheory.Order.Defs
 import all ContinuumTheory.Order.DerivedSet
+import all ContinuumTheory.Order.DerivedSetLocal
 import all ContinuumTheory.Order.DerivedSetMap
+import all ContinuumTheory.Order.FrontierModification
 import all ContinuumTheory.Order.Genus
 import all ContinuumTheory.Order.GenusBounds
 import all ContinuumTheory.Order.LinearSet
@@ -166,6 +169,8 @@ import all Menger1927.PartIII.Examples
 import all Menger1927.PartIII.Genus
 import all Menger1927.PartIII.GenusCurves
 import all Menger1927.PartIII.Type
+import all Menger1927.PartIII.TypeExample.Function
+import all Menger1927.PartIII.TypeExample.Space
 import all Menger1927.Solution
 
 /-!
@@ -347,7 +352,10 @@ meta def paperResults : List (String × Name) :=
    ("III:genus-curves-literal", ``Menger1927.unitInterval_genusCurvesLiteral_counterexample),
    ("III:covering", ``External.Menger1924.exists_countable_cover),
    ("thm:III-type", ``Menger1927.theorem_III_type),
-   ("III:remark-type2", ``Menger1927.theorem_III_remark_type2)]
+   ("III:remark-type2", ``Menger1927.theorem_III_remark_type2),
+   ("III:remark-type2-literal", ``Menger1927.RemarkType2Literal),
+   ("III:remark-type2-literal", ``Menger1927.not_remarkType2Literal),
+   ("III:remark-type2-literal", ``Menger1927.TypeExample.exists_curve)]
 
 /-- The theorems that Palomar's comparator checks (`theorem_names` of
 `palomar/Menger1927/comparator.json`), as the Solution restates them. -/
