@@ -59,11 +59,7 @@ theorem mem_tetraOctahedron_iff {x : ℝ³} :
   refine convexHull_min ?_ hconv hx
   rintro _ ⟨j, k, hjk, rfl⟩
   rw [mem_ofPred_eq, tetraCoord_midpoint, tetraCoord_vertex, tetraCoord_vertex]
-  rcases eq_or_ne i j with rfl | hij
-  · rw [ite_eq_left rfl, ite_eq_right hjk]
-    norm_num
-  · rw [ite_eq_right hij]
-    split_ifs <;> norm_num
+  grind
 
 /-- The octahedron inscribed in the tetrahedron with address `w`, in barycentric coordinates. -/
 theorem mem_tetraPieceOctahedron_iff {n : ℕ} {w : Fin n → Fin 4} {x : ℝ³} :
@@ -80,8 +76,7 @@ theorem mem_tetraPieceOctahedron_iff {n : ℕ} {w : Fin n → Fin 4} {x : ℝ³}
       rw [smul_smul, inv_mul_cancel₀ (by positivity), one_smul, sub_add_cancel]
     refine ⟨(2 ^ n : ℝ) • (x - v), mem_tetraOctahedron_iff.2 fun i => ?_, hx⟩
     have hi := tetraCoord_address w i ((2 ^ n : ℝ) • (x - v))
-    rw [← hv, hx] at hi
-    constructor <;> linarith [(h i).1, (h i).2]
+    grind
 
 /-- The interior of the inscribed octahedron relative to the tetrahedron, in barycentric
 coordinates. A point of the tetrahedron with a coordinate that is `1 / 2` relative to the
@@ -132,20 +127,7 @@ theorem mem_tetraPiece_snoc_iff {n : ℕ} {w : Fin n → Fin 4} {i : Fin 4} {x :
       x ∈ tetraPiece w ∧ tetraAddr w i + 1 / 2 ≤ 2 ^ n * tetraCoord i x := by
   simp only [mem_tetraPiece_iff, tetraAddr_succ, Fin.snoc_castSucc, Fin.snoc_last, pow_succ]
   push_cast
-  constructor
-  · refine fun h => ⟨fun j => ?_, ?_⟩
-    · have hj := h j
-      have h0 : (0 : ℝ) ≤ if i = j then 1 else 0 := by split_ifs <;> norm_num
-      linarith
-    · have hi := h i
-      rw [ite_eq_left rfl] at hi
-      linarith
-  · rintro ⟨h, hi⟩ j
-    rcases eq_or_ne i j with rfl | hij
-    · rw [ite_eq_left rfl]
-      linarith
-    · rw [ite_eq_right hij]
-      linarith [h j]
+  grind
 
 /-- Removing from a tetrahedron the interior of its inscribed octahedron, relative to the
 tetrahedron, leaves its four corner tetrahedra ("die vier übrigbleibenden Tetraeder", p. 108). -/
@@ -154,12 +136,7 @@ theorem tetraPiece_diff_tetraRemoved {n : ℕ} (w : Fin n → Fin 4) :
   ext x
   simp only [mem_sdiff, mem_tetraRemoved_iff, mem_iUnion, mem_tetraPiece_snoc_iff, not_and,
     not_forall, not_lt]
-  constructor
-  · rintro ⟨hx, h⟩
-    obtain ⟨i, hi⟩ := h hx
-    exact ⟨i, hx, hi⟩
-  · rintro ⟨i, hx, hi⟩
-    exact ⟨hx, fun _ => ⟨i, hi⟩⟩
+  grind
 
 /-- What is removed from one tetrahedron of a step meets no other tetrahedron of the step: a common
 point of the two is a vertex of the first, and the interior of the octahedron contains no vertex. -/
@@ -169,7 +146,6 @@ theorem notMem_tetraRemoved_of_ne {n : ℕ} {w w' : Fin n → Fin 4} (hne : w �
   rw [mem_tetraRemoved_iff] at h
   obtain ⟨j, hj⟩ := exists_two_pow_mul_tetraCoord_eq hne
   have h1 := h.2 j
-  rw [hj x h.1 hx j, ite_eq_left rfl] at h1
-  linarith
+  grind
 
 end Menger1927

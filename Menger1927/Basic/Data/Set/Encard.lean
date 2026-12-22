@@ -23,26 +23,16 @@ theorem Set.exists_injOn_of_encard_le {α : Type u} {β : Type v} [Nonempty β] 
   have key : ∀ e : s ↪ t, ∃ f : α → β, (∀ a : s, f a = e a) ∧ Set.MapsTo f s t ∧ Set.InjOn f s := by
     intro e
     have hf : ∀ a : s, Function.extend Subtype.val (fun a : s => (e a : β))
-        (fun _ => Classical.arbitrary β) a = e a := fun a =>
-      Subtype.val_injective.extend_apply _ _ a
+        (fun _ => Classical.arbitrary β) a = e a := by simp_all
     refine ⟨_, hf, fun a ha => ?_, fun a ha b hb hab => ?_⟩
     · exact hf ⟨a, ha⟩ ▸ (e ⟨a, ha⟩).2
-    · exact congrArg Subtype.val (e.injective (Subtype.val_injective
-        ((hf ⟨a, ha⟩).symm.trans (hab.trans (hf ⟨b, hb⟩)))))
-  have hs' : lift.{v} #s ≤ ℵ₀ := by
-    rw [lift_le_aleph0]
-    exact mk_le_aleph0_iff.2 hs.to_subtype
-  have hse : toENat (lift.{v} #s) = s.encard := by
-    rw [toENat_lift]
-    rfl
-  have hte : toENat (lift.{u} #t) = t.encard := by
-    rw [toENat_lift]
-    rfl
+    grind
+  have hs' : lift.{v} #s ≤ ℵ₀ := by simp_all
+  have hse : toENat (lift.{v} #s) = s.encard := by simp_all
+  have hte : toENat (lift.{u} #t) = t.encard := by simp_all
   rw [← hse, ← hte] at h ⊢
   by_cases ht : t.Countable ∧ toENat (lift.{u} #t) ≤ toENat (lift.{v} #s)
-  · have ht' : lift.{u} #t ≤ ℵ₀ := by
-      rw [lift_le_aleph0]
-      exact mk_le_aleph0_iff.2 ht.1.to_subtype
+  · have ht' : lift.{u} #t ≤ ℵ₀ := by simp_all
     obtain ⟨e⟩ := lift_mk_eq'.1 ((toENat_eq_iff_of_le_aleph0 hs' ht').1 (h.antisymm ht.2))
     obtain ⟨f, hf, hf₁, hf₂⟩ := key e.toEmbedding
     refine ⟨f, hf₁, hf₂, fun _ _ b hb => ⟨e.symm ⟨b, hb⟩, (e.symm ⟨b, hb⟩).2, ?_⟩⟩

@@ -141,9 +141,7 @@ theorem finite_le_diam {ε : ℝ} (hε : 0 < ε) :
   obtain ⟨M, hM⟩ := exists_nat_one_div_lt hε
   refine ((List.finite_length_lt (Fin M) K).image (List.map Fin.val)).subset ?_
   rintro w ⟨hw, hd⟩
-  have hlen : w.length < K := by
-    by_contra hlt
-    exact not_lt.mpr hd (hK w hw (not_lt.mp hlt))
+  have hlen : w.length < K := by grind
   -- The entries of the address are less than `M`.
   have hent : ∀ w : List ℕ, w ≠ [] → ε ≤ Metric.diam (Δ w) → ∀ k ∈ w, k < M := by
     intro w
@@ -163,8 +161,7 @@ theorem finite_le_diam {ε : ℝ} (hε : 0 < ε) :
         · exact ih (List.cons_ne_nil m w)
             (hd.trans (Metric.diam_mono (h.Δ_subset k m w) (h.isCompact_Δ m w).isBounded)) j hj
   refine ⟨w.pmap Fin.mk (hent w hw hd), ?_, ?_⟩
-  · rw [mem_ofPred_eq, List.length_pmap]
-    exact hlen
+  · grind
   · rw [List.map_pmap, List.pmap_eq_map, List.map_id']
 
 /-- For every choice of the construction, the segments `S_w`, parametrized from `x w` to `y w`, are
@@ -189,14 +186,10 @@ theorem exists_isArcTree (hn : 3 ≤ n) :
       obtain ⟨-, rfl⟩ := List.cons.inj hju
       exact ⟨hs.1, hs.2, hsx.symm⟩
   choose τ hτ using hτ
-  have hrange : ∀ w z, z ∈ range (γ w) → (z : ℝ²) ∈ segment ℝ (x w) (y w) := by
-    rintro w _ ⟨s, rfl⟩
-    exact hmem w s
+  have hrange : ∀ w z, z ∈ range (γ w) → (z : ℝ²) ∈ segment ℝ (x w) (y w) := by grind
   have hγ0 : ∀ w, (γ w 0 : ℝ²) = x w := fun w => AffineMap.lineMap_apply_zero _ _
   let D : List ℕ → Set (treeB x y) := fun w => if w = [] then univ else Subtype.val ⁻¹' Δ w
-  have hD : ∀ k w, D (k :: w) = Subtype.val ⁻¹' Δ (k :: w) := fun k w =>
-    ite_eq_right (List.cons_ne_nil k w)
-  have hD0 : D [] = univ := ite_eq_left rfl
+  have hD : ∀ k w, D (k :: w) = Subtype.val ⁻¹' Δ (k :: w) := by grind
   refine ⟨γ, τ, D, ?_, fun w s => rfl⟩
   exact {
     continuous := fun w =>
@@ -209,20 +202,17 @@ theorem exists_isArcTree (hn : 3 ≤ n) :
     lt_one := fun k w => (hτ (k :: w) k w rfl).2.1
     isClosed := by
       rintro (- | ⟨k, w⟩)
-      · rw [hD0]
-        exact isClosed_univ
+      · grind
       · rw [hD]
         exact (h.isCompact_Δ k w).isClosed.preimage continuous_subtypeVal
     range_subset := by
       rintro (- | ⟨k, w⟩)
-      · rw [hD0]
-        exact subset_univ _
+      · grind
       · rw [hD]
         exact fun z hz => h.segment_subset_Δ k w (hrange _ z hz)
     subset := by
       rintro k (- | ⟨m, w⟩)
-      · rw [hD0]
-        exact subset_univ _
+      · grind
       · rw [hD, hD]
         exact preimage_mono (h.Δ_subset k m w)
     inter_range := by
@@ -280,8 +270,7 @@ theorem hasOrderENat (hn : 3 ≤ n) (k : ℕ) (w : List ℕ) (hz : x (k :: w) �
     rw [← hx m, ← hx k]
     exact ⟨fun hm => by rw [hm], fun hm => hA.injective w (Subtype.ext hm)⟩
   rw [h2, h.encard_eq k w, (h.isMSet w).encard_add_two] at h1
-  have h3 : (⟨x (k :: w), hz⟩ : treeB x y) = γ w (τ (k :: w)) := Subtype.ext (hx k).symm
-  rwa [h3]
+  grind
 
 /-- A branch point of `B_n` is a point of one of the sets `T w`, the vertex of a triangle. -/
 theorem exists_mem_T (hn : 3 ≤ n) {z : treeB x y} (hz : IsBranchPoint z) :

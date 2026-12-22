@@ -104,8 +104,7 @@ theorem cone_hasType {A : Set (ℝ × ℝ)} (hA : IsCompact A) (hAL : ∀ a ∈ 
     exact_mod_cast hn
   rw [cone_eq_planeFan hAL]
   have hr : ∀ a ∈ Prod.fst '' A, (0 : ℝ) ≤ 1 := fun _ _ => zero_le_one
-  have hsep : ∀ δ > (0 : ℝ), {a ∈ Prod.fst '' A | δ ≤ 1} ⊆ Prod.fst '' A := fun _ _ =>
-    sep_subset _ _
+  have hsep : ∀ δ > (0 : ℝ), {a ∈ Prod.fst '' A | δ ≤ 1} ⊆ Prod.fst '' A := by grind
   refine ⟨isCurve_planeFan hA' (hA'.isClosed.countable_of_iteratedDerivedSet_eq_empty he) hne
     continuousOn_const, mem_planeFan_vertex hne, ?_⟩
   refine hasType_of_derivedFrontierLE_iff (by exact_mod_cast hn)
@@ -156,11 +155,7 @@ theorem isCurve_nullFan {A : ℕ → Set ℝ} {c : ℕ → ℝ} {β : ℕ → Or
     (countable_iUnion fun k => (hAc k).isClosed.countable_of_iteratedDerivedSet_eq_empty
       (iteratedDerivedSet_eq_empty_of_eq_singleton (hc k)
         (Order.lt_add_one_iff.2 le_rfl))).insert 0
-  have hr : ∀ a ∈ insert 0 (⋃ k, A k), 0 ≤ id a := by
-    rintro a (rfl | ha)
-    · exact le_rfl
-    · obtain ⟨k, hk⟩ := mem_iUnion.1 ha
-      exact (hA k hk).1.le
+  have hr : ∀ a ∈ insert 0 (⋃ k, A k), 0 ≤ id a := by grind [mem_iUnion]
   have hq : ((0, 1) : ℝ × ℝ).2 ≠ 0 := one_ne_zero
   refine ⟨isCurve_planeFan hT hTc (insert_nonempty _ _) continuousOn_id,
     mem_planeFan_vertex (insert_nonempty _ _),
@@ -239,11 +234,7 @@ theorem sineCurve_derivedSet_level {e : ℝ} (he₁ : e ≠ 1) (he₂ : e ≠ -1
   have hcos : Real.cos (w : ℝ × ℝ).1⁻¹ ≠ 0 := by
     intro hc
     have h := Real.sin_sq_add_cos_sq (w : ℝ × ℝ).1⁻¹
-    rw [hc, hsin] at h
-    have h' : (e - 1) * (e + 1) = 0 := by linarith
-    rcases mul_eq_zero.1 h' with h' | h'
-    · exact he₁ (by linarith)
-    · exact he₂ (by linarith)
+    grind
   have hd := (Real.hasDerivAt_sin (w : ℝ × ℝ).1⁻¹).comp (w : ℝ × ℝ).1 (hasDerivAt_inv h0.ne')
   have hne := hd.eventually_ne (c := e)
     (mul_ne_zero hcos (neg_ne_zero.2 (inv_ne_zero (pow_ne_zero 2 h0.ne'))))
@@ -253,8 +244,7 @@ theorem sineCurve_derivedSet_level {e : ℝ} (he₁ : e ≠ 1) (he₂ : e ≠ -1
   have hev := (hfst.continuousAt (x := w)).eventually (hne.and (lt_mem_nhds h0))
   obtain ⟨z, ⟨⟨hz, hz0⟩, hze⟩, hzw⟩ := accPt_iff_nhds.1 hw _ hev
   have hz' := sineCurve_eq_of_pos z.2 hz0
-  refine hz (fun h => hzw (Subtype.ext ?_)) ((congrArg Prod.snd hz').symm.trans hze)
-  rw [hz', sineCurve_eq_of_pos w.2 h0, mem_singleton_iff.1 h]
+  grind
 
 /-- The points `(0, y)` of the sine curve have arbitrarily small neighbourhoods, cut out by two
 horizontal lines at heights `a < y < b` other than `±1` and by a vertical line, such that the first
@@ -282,8 +272,7 @@ theorem sineCurve_exists_nhds {y : ℝ} (h : ((0 : ℝ), y) ∈ sineCurve) {U : 
   · rw [Metric.mem_ball, Prod.dist_eq, max_lt_iff, Real.dist_eq, Real.dist_eq, abs_lt, abs_lt]
     obtain ⟨h1, h2, h3⟩ := hz
     have h0 := sineCurve_fst_nonneg z
-    have h1' : (z : ℝ × ℝ).1 < ε := h1
-    exact ⟨⟨by linarith, by linarith⟩, by linarith, by linarith⟩
+    grind
   · have hsub : frontier ({z : sineCurve | (z : ℝ × ℝ).1 < ε} ∩
         (fun z : sineCurve => (z : ℝ × ℝ).2) ⁻¹' Ioo a b) ⊆
         {z | (z : ℝ × ℝ).1 = ε} ∪ ({z | (z : ℝ × ℝ).2 = a} ∪ {z | (z : ℝ × ℝ).2 = b}) := by
@@ -322,10 +311,7 @@ theorem sineCurve_exists_mem_derivedSet {y e : ℝ} (hy : y ∈ Icc (-1 : ℝ) 1
   let γ : ℝ → ℝ × ℝ := fun t => (t⁻¹, Real.sin t)
   have hτ : Tendsto τ atTop atTop :=
     ((tendsto_natCast_atTop_atTop.comp (tendsto_add_atTop_nat 1)).atTop_mul_const (by positivity))
-  have hτ1 : ∀ n, 2 * Real.pi ≤ τ n := fun n => by
-    have : (1 : ℝ) ≤ (n + 1 : ℕ) := by exact_mod_cast Nat.le_add_left 1 n
-    simp only [τ]
-    nlinarith
+  have hτ1 : ∀ n, 2 * Real.pi ≤ τ n := fun n => by aesop
   have hsinτ : ∀ n s, Real.sin (s + τ n) = Real.sin s := fun n s =>
     Real.sin_add_nat_mul_two_pi s (n + 1)
   -- a point of the arc over `[arcsin y, arcsin e] + τ n`
@@ -351,9 +337,7 @@ theorem sineCurve_exists_mem_derivedSet {y e : ℝ} (hy : y ∈ Icc (-1 : ℝ) 1
   have hstart : ∀ᶠ n in atTop, ∀ hn : γ (Real.arcsin y + τ n) ∈ sineCurve,
       (⟨_, hn⟩ : sineCurve) ∈ V := by
     obtain ⟨W, hW, hWV⟩ := isOpen_induced_iff.1 hV
-    have hyW : ((0 : ℝ), y) ∈ W := by
-      rw [← hWV] at hyV
-      exact hyV
+    have hyW : ((0 : ℝ), y) ∈ W := by grind
     have hlim : Tendsto (fun n => γ (Real.arcsin y + τ n)) atTop (𝓝 (0, y)) := by
       refine Tendsto.prodMk_nhds
         (tendsto_inv_atTop_zero.comp (tendsto_atTop_add_const_left _ _ hτ)) ?_
@@ -392,9 +376,7 @@ theorem sineCurve_exists_mem_derivedSet {y e : ℝ} (hy : y ∈ Icc (-1 : ℝ) 1
     intro U hU
     obtain ⟨n, hn⟩ := (htend.eventually hU).exists
     refine ⟨f (φ n), ⟨hn, hfV _⟩, fun hn' => ?_⟩
-    have := hf0 (φ n)
-    rw [hn'] at this
-    exact lt_irrefl _ this
+    grind
   refine ⟨w, hw, ?_, hwS, hacc⟩
   rintro rfl
   have hmem := (isClosed_iff_derivedSet_subset _).1 isClosed_frontier hacc
@@ -436,17 +418,14 @@ theorem theorem_III_sine :
       rw [transfiniteDerivedSet_one, ← Subtype.val_injective.encard_image]
       refine (encard_le_encard (t := {((0 : ℝ), a), ((0 : ℝ), b)}) ?_).trans
         ((encard_insert_le _ _).trans (by rw [encard_singleton, one_add_one_eq_two]; rfl))
-      rintro _ ⟨w, hw, rfl⟩
-      exact hd hw
+      grind
     · obtain ⟨w₁, hw₁, hne₁, hS₁, hd₁⟩ := sineCurve_exists_mem_derivedSet ⟨hy₁.le, hy₂.le⟩
         (e := 1) ⟨by norm_num, le_rfl⟩ h hV hyV fun z hz => (hVU hz).1
       obtain ⟨w₂, hw₂, hne₂, hS₂, hd₂⟩ := sineCurve_exists_mem_derivedSet ⟨hy₁.le, hy₂.le⟩
         (e := -1) ⟨le_rfl, by norm_num⟩ h hV hyV fun z hz => (hVU hz).2
       rw [uIcc_of_le hy₂.le] at hw₁
       rw [uIcc_of_ge hy₁.le] at hw₂
-      have hne : (⟨((0 : ℝ), w₁), hS₁⟩ : sineCurve) ≠ ⟨((0 : ℝ), w₂), hS₂⟩ := fun heq => by
-        have h12 : w₁ = w₂ := congrArg (fun z : sineCurve => (z : ℝ × ℝ).2) heq
-        exact hne₁ (le_antisymm (h12.trans_le hw₂.2) hw₁.1)
+      have hne : (⟨((0 : ℝ), w₁), hS₁⟩ : sineCurve) ≠ ⟨((0 : ℝ), w₂), hS₂⟩ := fun heq => by grind
       rw [transfiniteDerivedSet_one, Nat.cast_ofNat, ← encard_pair hne]
       exact encard_le_encard (insert_subset hd₁ (singleton_subset_iff.2 hd₂))
   · intro y hy
@@ -536,9 +515,7 @@ theorem sineCurve_exists_mem_frontier {x x' : ℝ} (hx : 0 < x) (hx' : 0 < x') {
   obtain ⟨w, hw, t, ht, hwt⟩ := exists_mem_frontier_of_continuousOn_uIcc (V := V) hg
     (fun t ht => mem_sineCurve_of_pos (hpos t ht)) hxV fun hmem => hx'V _ hmem rfl
   refine ⟨w, hw, hwt ▸ ht, fun hwx => ?_⟩
-  have htx : t = x := by rw [← hwx, hwt]
-  have hwp : w = ⟨(x, Real.sin x⁻¹), mem_sineCurve_of_pos hx⟩ :=
-    Subtype.ext (by rw [hwt, htx])
+  have hwp : w = ⟨(x, Real.sin x⁻¹), mem_sineCurve_of_pos hx⟩ := by grind
   rw [hV.frontier_eq] at hw
   exact hw.2 (hwp ▸ hxV)
 
@@ -653,9 +630,7 @@ theorem theorem_III_limit_isolated :
       ∃ U ∈ 𝓝 p, ∀ q ∈ U, q ≠ p → genus q < genus p := by
   obtain ⟨K, hK, p, hω, hp, hlt⟩ := exists_isCurve_genus_eq_omega0
   refine ⟨K, hK, p, ⟨ω, hω, hp⟩, fun q => ?_, univ, Filter.univ_mem, fun q _ hq => ?_⟩
-  · rcases eq_or_ne q p with rfl | hq
-    · exact le_rfl
-    · exact hp ▸ (hlt q hq).le
+  · grind
   · exact hp ▸ hlt q hq
 
 end Menger1927

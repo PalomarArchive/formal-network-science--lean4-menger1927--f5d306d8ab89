@@ -14,7 +14,7 @@ members.
 | --- | --- |
 | [`External.Moore1925.IsUpperSemicontinuous`](Decomposition.lean#L48) | every open set containing a member contains every member that meets some smaller open set containing it |
 | [`External.Moore1925.DecompositionSpace`](Decomposition.lean#L58) | the quotient that identifies the points of each member, with the quotient topology |
-| [`External.Moore1925.nonempty_decompositionSpace_homeomorph_plane`](Decomposition.lean#L155) | Moore's theorem, Theorem 22 (p. 425) |
+| [`External.Moore1925.nonempty_decompositionSpace_homeomorph_plane`](Decomposition.lean#L154) | Moore's theorem, Theorem 22 (p. 425) |
 
 Moore defines upper semicontinuity with distances (p. 416): "A collection of continua is said to be
 an upper semi-continuous collection if for each element g of the collection G and each positive
@@ -36,7 +36,7 @@ projection onto the decomposition space is a proper map with the members as its 
 member `{∞}`. Preimages of connected sets under the extended map are connected, so that Janiszewski's
 two theorems on the separation of the sphere by closed sets pass to the compactified decomposition
 space, which is therefore a sphere; without its point at infinity it is a plane. The general theorem
-is [`IsProperMap.nonempty_homeomorph_plane`](https://github.com/vltanh/lean4-continuum-theory/blob/a26c5b270e9056024bcc7347b0cf1199f499ad74/ContinuumTheory/Plane/Decomposition.lean#L255) of the package ContinuumTheory
+is [`IsProperMap.nonempty_homeomorph_plane`](https://github.com/vltanh/lean4-continuum-theory/blob/c3016646a5a7141e73d5a685b98130f06a20fd33/ContinuumTheory/Plane/Decomposition.lean#L248) of the package ContinuumTheory
 (`ContinuumTheory/Plane/Decomposition.lean`).
 
 ## How Menger 1927 uses it
@@ -45,6 +45,6 @@ In the proof sketch of the universality of the Sierpiński carpet (pp. 106-107),
 of Vietoris: the points of the set `M` and the closed squares removed to form it make an upper
 semicontinuous decomposition of the open square into continua that do not separate the plane, so
 that its decomposition space is homeomorphic to the plane, and `M` is carried onto the complement of
-a countable dense set ([`Menger1927.carpetDecomposition_homeomorph_plane`](../../PartII/Carpet.lean#L348) and the statements after
+a countable dense set ([`Menger1927.carpetDecomposition_homeomorph_plane`](../../PartII/Carpet.lean#L331) and the statements after
 it, in [`Menger1927/PartII/Carpet.lean`](../../PartII/Carpet.lean)). The open square is homeomorphic to the plane, which is how
 the theorem applies to it.

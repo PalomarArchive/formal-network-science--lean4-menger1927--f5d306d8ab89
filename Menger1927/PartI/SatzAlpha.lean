@@ -68,8 +68,7 @@ theorem finite_connectedComponents_annulus (hX : IsRegularCurve X) {p : X} {U : 
     rw [hR, annulus, sdiff_eq]
     refine (frontier_inter_subset _ _).trans (union_subset_union ?_ ?_)
     · exact inter_subset_left.trans frontier_closure_subset
-    · rw [frontier_compl]
-      exact inter_subset_right
+    simp_all
   have hfin : (frontier R).Finite :=
     ((finite_of_encard_eq_coe (hU.encard_frontier k)).union
       (finite_of_encard_eq_coe (hU.encard_frontier (k + 1)))).subset hfront
@@ -132,8 +131,7 @@ private theorem image_val_connectedComponentIn {Y : Type*} [TopologicalSpace Y] 
       obtain ⟨w, hw, hwz⟩ := connectedComponentIn_subset _ _ hz
       rwa [← Subtype.val_injective hwz]
   · rw [connectedComponentIn_eq_empty hy, connectedComponentIn_eq_empty, image_empty]
-    rintro ⟨w, hw, hwy⟩
-    exact hy (Subtype.val_injective hwy ▸ hw)
+    grind
 
 /-- (`I:Rk-open-comp`, p. 100) "Die Komponenten der Menge `R_k - E` sind wegen des Zusammenhanges im
 kleinen von `R` und der endlichen Komponentenzahl von `R_k` nach einem bekannten Satz in `R_k`
@@ -189,12 +187,7 @@ theorem nbhd_of_separating (hX : IsRegularCurve X) {p : X} {U : ℕ → Set X} {
     refine Or.inr (mem_iUnion.2 ⟨x, mem_iUnion.2 ⟨?_, mem_iUnion.2 ⟨hxB, hy⟩⟩⟩)
     exact connectedComponentIn_nonempty_iff.1 ⟨y, hy⟩
   have hWcases : ∀ y ∈ W, y ∈ U (k + 1) ∨ ∃ x, (C x ∩ frontier (U (k + 1))).Nonempty ∧ y ∈ C x := by
-    intro y hy
-    rcases hy with hy | hy
-    · exact Or.inl hy
-    · simp only [mem_iUnion] at hy
-      obtain ⟨x, -, hxB, hy⟩ := hy
-      exact Or.inr ⟨x, hxB, hy⟩
+    grind [mem_iUnion]
   -- Each component of `R_k - E` is open in `R_k`: the trace on `R_k` of an open set of `R`.
   have hcomp_open : ∀ y, ∃ O, IsOpen O ∧ (y ∈ R \ E → y ∈ O) ∧ O ∩ R ⊆ C y := by
     intro y
@@ -204,8 +197,7 @@ theorem nbhd_of_separating (hX : IsRegularCurve X) {p : X} {U : ℕ → Set X} {
       rw [← hOeq] at this
       exact this
     · have : (⟨z, hzR⟩ : R) ∈ ((↑) ⁻¹' O : Set R) := hzO
-      rw [hOeq] at this
-      exact this
+      grind
   -- A component of `R_k - E` meeting `B_{k+1}` misses `B_k`, so it lies in `U k - U (k + 1)`.
   have hCsub : ∀ x, (C x ∩ frontier (U (k + 1))).Nonempty → C x ⊆ U k \ U (k + 1) := by
     rintro x ⟨b, hbC, hbB⟩
@@ -213,11 +205,7 @@ theorem nbhd_of_separating (hX : IsRegularCurve X) {p : X} {U : ℕ → Set X} {
     have hbM₂ : b ∈ M₂ := hB ⟨hbB, (hCRE hbC).2⟩
     have hCM₁ : ∀ z ∈ C x, z ∉ M₁ := by
       intro z hzC hzM₁
-      have hcover : C x ⊆ (closure M₂)ᶜ ∪ (closure M₁)ᶜ := by
-        intro t ht
-        rcases (hM ▸ hCRE ht : t ∈ M₁ ∪ M₂) with htM | htM
-        · exact Or.inl (disjoint_left.1 h₂ htM)
-        · exact Or.inr (disjoint_right.1 h₁ htM)
+      have hcover : C x ⊆ (closure M₂)ᶜ ∪ (closure M₁)ᶜ := by grind
       obtain ⟨t, htC, htu, htv⟩ := isPreconnected_connectedComponentIn _ _
         isClosed_closure.isOpen_compl isClosed_closure.isOpen_compl hcover
         ⟨z, hzC, disjoint_left.1 h₂ hzM₁⟩ ⟨b, hbC, disjoint_right.1 h₁ hbM₂⟩
@@ -251,8 +239,7 @@ theorem nbhd_of_separating (hX : IsRegularCurve X) {p : X} {U : ℕ → Set X} {
       by_cases hzU1 : z ∈ U (k + 1)
       · exact Or.inl hzU1
       · have hzC : z ∈ C y := hOR ⟨hzO, subset_closure hzU, hzU1⟩
-        rw [← hCeq hyC] at hzC
-        exact hmemW x z hxB hzC
+        grind
   refine ⟨hWo, Or.inl (hU.mem (k + 1)), hWU, ?_⟩
   -- The frontier of `W` lies in `E`.
   intro y hy
@@ -274,9 +261,7 @@ theorem nbhd_of_separating (hX : IsRegularCurve X) {p : X} {U : ℕ → Set X} {
     rcases hWcases z hzW with hz | ⟨x, hxB, hzC⟩
     · exact hzO.2 (subset_closure hz)
     · have hzCy : z ∈ C y := hOR ⟨hzO.1, (connectedComponentIn_subset _ _ hzC).1⟩
-      have hCxy : C x = C y := by
-        rw [hCeq hzC, ← hCeq hzCy]
-      exact hyW (hmemW x y hxB (hCxy ▸ mem_connectedComponentIn hyRE))
+      grind
 
 /-- (`I:Rk-conn`, p. 100) "Für jedes `k` ist dann also die Menge `R_k` zwischen `B_k` und
 `B_{k+1}` `n_k`-punktig zusammenhängend." A finite set of fewer than `n k` points separating

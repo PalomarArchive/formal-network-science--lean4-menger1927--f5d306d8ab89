@@ -362,8 +362,7 @@ theorem theorem_II_trees_iff (n : ℕ∞) (hn : 2 ≤ n) {Y : Type*} [MetricSpac
     · obtain ⟨x, rfl⟩ := e.surjective z
       exact ((he x n).1).2 (hXn x (((he x n).2.2).1 hz))
     · refine (e.surjective.denseRange.dense_image e.continuous hXd).mono ?_
-      rintro _ ⟨x, hx, rfl⟩
-      exact ((he x n).1).2 hx
+      grind
   rcases hn.eq_or_lt with rfl | hn
   · -- The case of an arc.
     have hseg := segment_isTreeCurve hab

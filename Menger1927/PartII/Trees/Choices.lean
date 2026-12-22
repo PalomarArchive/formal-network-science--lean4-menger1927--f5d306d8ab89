@@ -53,8 +53,7 @@ theorem exists_seq_of_forall_exists {α : Type*} [Inhabited α] {R : ℕ → (�
   have hf : ∀ k, f k = G k fun m => if m < k then f m else default := by
     intro k
     have h1 : f k = F k fun m _ => f m := Nat.lt_wfRel.wf.fix_eq F k
-    rw [h1]
-    simp only [F, dite_eq_ite]
+    grind
   refine ⟨f, fun k => ?_⟩
   have h2 := hG k fun m => if m < k then f m else default
   rw [← hf k] at h2
@@ -78,8 +77,7 @@ theorem isClosed_treeSector (q σ δ x : ℝ) : IsClosed (treeSector q σ δ x) 
 theorem eq_of_mem_treeSector {q σ δ x : ℝ} {p : ℝ × ℝ} (hp : p ∈ treeSector q σ δ x)
     (h0 : p.2 = 0) : p = (q, 0) := by
   have h1 := hp.2.2
-  rw [h0, zero_mul, zero_mul, add_zero, abs_nonpos_iff, sub_eq_zero] at h1
-  exact Prod.ext h1 h0
+  grind
 
 theorem vertex_mem_treeSector {q σ δ x : ℝ} (hx : 0 ≤ x) : (q, 0) ∈ treeSector q σ δ x := by
   refine ⟨le_rfl, hx, ?_⟩
@@ -113,15 +111,7 @@ theorem treeSector_eq_convexHull {q σ δ x : ℝ} (hδ : 0 < δ) (hx : 0 < x) :
     · rw [Fin.sum_univ_three] at key
       simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Prod.smul_mk,
         Prod.mk_add_mk, smul_eq_mul] at key
-      convert key using 1
-      refine Prod.ext ?_ ?_
-      · simp only
-        field_simp
-        rw [hm]
-        ring
-      · simp only
-        field_simp
-        ring
+      grind
     · intro i _
       fin_cases i
       · simp only [Fin.zero_eta, Matrix.cons_val_zero, sub_nonneg]
@@ -132,8 +122,7 @@ theorem treeSector_eq_convexHull {q σ δ x : ℝ} (hδ : 0 < δ) (hx : 0 < x) :
         exact div_nonneg (by linarith) (by positivity)
     · rw [Fin.sum_univ_three]
       simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
-      field_simp
-      ring
+      grind
     · intro i _
       refine subset_convexHull ℝ _ ?_
       fin_cases i <;> simp
@@ -143,8 +132,7 @@ theorem treeSector_eq_convexHull {q σ δ x : ℝ} (hδ : 0 < δ) (hx : 0 < x) :
       have : q + x * (σ - q - δ) - (q + x * (σ - q)) = -(x * δ) := by ring
       simp only [this, abs_neg, abs_of_pos (mul_pos hx hδ), le_refl]
     · refine ⟨hx.le, le_rfl, ?_⟩
-      have : q + x * (σ - q + δ) - (q + x * (σ - q)) = x * δ := by ring
-      simp only [this, abs_of_pos (mul_pos hx hδ), le_refl]
+      grind
 
 /-- The vertices of a sector are not on a line. -/
 theorem affineIndependent_treeSector {q σ δ x : ℝ} (hδ : 0 < δ) (hx : 0 < x) :
@@ -156,10 +144,7 @@ theorem affineIndependent_treeSector {q σ δ x : ℝ} (hδ : 0 < δ) (hx : 0 < 
   obtain ⟨r', hr'⟩ := hv (q + x * (σ - q + δ), x) (by simp)
   simp only [vadd_eq_add, Prod.smul_mk, Prod.mk_add_mk, smul_eq_mul, Prod.mk.injEq,
     add_zero] at hr hr'
-  have hv₂ : v₂ ≠ 0 := by
-    rintro rfl
-    rw [mul_zero] at hr
-    exact hx.ne' hr.2
+  have hv₂ : v₂ ≠ 0 := by grind
   have hrr : r = r' := mul_right_cancel₀ hv₂ (hr.2.symm.trans hr'.2)
   subst hrr
   have : x * δ = 0 := by linarith [hr.1, hr'.1]
@@ -170,10 +155,7 @@ theorem exists_treeSector_subset {q σ δ : ℝ} {N : Set (ℝ × ℝ)} (hN : N 
     ∃ x > 0, treeSector q σ δ x ⊆ N := by
   obtain ⟨r, hr, hrN⟩ := Metric.mem_nhds_iff.mp hN
   set M := |σ - q| + |δ| + 1 with hM
-  have hM1 : 1 ≤ M := by
-    have := abs_nonneg (σ - q)
-    have := abs_nonneg δ
-    linarith
+  have hM1 : 1 ≤ M := by grind
   have hM0 : 0 < M := by linarith
   refine ⟨r / (2 * M), by positivity, ?_⟩
   rintro ⟨s, h⟩ ⟨h0, h1, h2⟩
@@ -227,8 +209,7 @@ theorem exists_planeCoordinates {a b c : ℝ²} (hab : a ≠ b) (hc : c ∉ line
   have hdim : Module.finrank ℝ (ℝ × ℝ) = Module.finrank ℝ ℝ² := by
     rw [Module.finrank_prod, Module.finrank_self, finrank_euclideanSpace, Fintype.card_fin]
   exact ⟨(L.linearEquivOfInjective hinj hdim).toContinuousLinearEquiv, fun p => by
-    simp only [LinearEquiv.coe_toContinuousLinearEquiv', LinearMap.linearEquivOfInjective_apply,
-      hL]⟩
+    simp_all⟩
 
 /-! ### One set `m_n(S, D)` -/
 
@@ -256,10 +237,7 @@ theorem exists_isMSet {n : ℕ∞} {a b c c' : ℝ²} {T T' D : Set ℝ²} (hab 
   -- The coordinates, as an affine map and as a homeomorphism.
   let φ : ℝ × ℝ →ᵃ[ℝ] ℝ² := E.toLinearEquiv.toLinearMap.toAffineMap + AffineMap.const ℝ _ a
   let Φ : ℝ × ℝ ≃ₜ ℝ² := E.toHomeomorph.trans (Homeomorph.addRight a)
-  have hφ : ∀ p, φ p = p.1 • (b - a) + p.2 • (c - a) + a := fun p => by
-    rw [← hE p]
-    rfl
-  have hΦ : ∀ p, Φ p = φ p := fun p => rfl
+  have hφ : ∀ p, φ p = p.1 • (b - a) + p.2 • (c - a) + a := by aesop
   have hφi : Function.Injective φ := Φ.injective
   have hφc : Continuous φ := Φ.continuous
   -- The coordinates of the points of `T` and of `T'`.
@@ -518,19 +496,12 @@ theorem exists_parallel_set {n : ℕ∞} (hn : 3 ≤ n) {a b : ℝ²} (hab : a �
     · have h2 : (1 / 2 : ℝ) ^ j ≤ (1 / 2) ^ (i + 1) :=
         pow_le_pow_of_le_one (by norm_num) (by norm_num) h1
       rw [pow_succ] at h2
-      refine le_trans ?_ (le_abs_self _)
-      linarith
+      grind
     · have h2 : (1 / 2 : ℝ) ^ i ≤ (1 / 2) ^ (j + 1) :=
         pow_le_pow_of_le_one (by norm_num) (by norm_num) h1
       rw [pow_succ] at h2
-      refine le_trans ?_ (neg_le_abs _)
-      linarith
-  have hfi : Function.Injective f := fun i j hij => by
-    by_contra hne
-    have h1 := hdist i j hne
-    rw [hij, dist_self] at h1
-    have : 0 < (1 / 2 : ℝ) ^ j / 2 * ‖b - a‖ := by positivity
-    linarith
+      grind
+  have hfi : Function.Injective f := fun i j hij => by aesop
   refine ⟨c, c + (b - a), f '' N, hc, ⟨1, by rw [one_smul, add_sub_cancel_left]⟩, ?_, ?_, ?_,
     N.to_countable.image f, ?_⟩
   · rintro _ ⟨j, -, rfl⟩
@@ -580,16 +551,11 @@ theorem exists_isTreeSystem_of_ne {n : ℕ∞} (hn : 3 ≤ n) {a b : ℝ²} (hab
   let S : List ℕ → State := fun w => List.rec
     ⟨(a, b, univ), hab, by rw [interior_univ]; exact subset_univ _⟩
     (fun k w s => child s w.length k) w
-  have hS : ∀ k w, S (k :: w) = child (S w) w.length k := fun k w => rfl
   refine ⟨fun w => (S w).1.1, fun w => (S w).1.2.1, fun w => (S w).1.2.2,
     fun w => T (S w) w.length, fun w => T' (S w) w.length,
     fun w => List.casesOn w a fun k w => t' (S w) w.length k, ⟨hab, fun w => ?_, ?_⟩, rfl, rfl⟩
-  · have h1 : (if w = [] then univ else (S w).1.2.2) = (S w).1.2.2 := by
-      rcases w with - | ⟨k, w⟩
-      · rfl
-      · exact ite_eq_right (List.cons_ne_nil k w)
-    simp only [h1]
-    exact hM (S w) w.length
+  · have h1 : (if w = [] then univ else (S w).1.2.2) = (S w).1.2.2 := by aesop
+    grind
   · intro ε hε
     obtain ⟨K, hK⟩ := exists_nat_one_div_lt hε
     refine ⟨K + 1, fun w hw hKw => ?_⟩

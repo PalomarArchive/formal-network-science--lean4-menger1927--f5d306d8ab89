@@ -67,8 +67,7 @@ theorem isArc_image_Icc {X : Type*} [TopologicalSpace X] [T2Space X] {f : ℝ �
   have hγ : Function.Injective γ := by
     intro s t hst
     have h := hinj (hmem s) (hmem t) hst
-    have hba : b - a ≠ 0 := sub_ne_zero.mpr hab.ne'
-    exact Subtype.ext (mul_right_cancel₀ hba (by linarith))
+    grind
   have hrange : range γ = f '' Icc a b := by
     apply Subset.antisymm
     · rintro _ ⟨t, rfl⟩
@@ -78,9 +77,7 @@ theorem isArc_image_Icc {X : Type*} [TopologicalSpace X] [T2Space X] {f : ℝ �
       · rw [div_le_one (by linarith)]
         linarith [hx.2]
       · change f (a + (x - a) / (b - a) * (b - a)) = f x
-        rw [div_mul_cancel₀ _ (by linarith : b - a ≠ 0)]
-        congr 1
-        ring
+        grind
   rw [← hrange]
   exact γ.isArc_range hγ
 
@@ -146,7 +143,6 @@ theorem pt_nat_mul_two_pi_add_pi (n : ℕ) :
 theorem exists_nat_exp_lt {ε : ℝ} (hε : 0 < ε) : ∃ n : ℕ, Real.exp (-(n * (2 * π))) < ε := by
   obtain ⟨n, hn⟩ := exists_nat_gt (-Real.log ε)
   refine ⟨n, ?_⟩
-  have hn0 : (0 : ℝ) ≤ n := n.cast_nonneg
   calc Real.exp (-(n * (2 * π))) ≤ Real.exp (-n) :=
         Real.exp_le_exp.2 (by nlinarith [Real.two_le_pi])
     _ < Real.exp (Real.log ε) := Real.exp_lt_exp.2 (by linarith)
@@ -256,8 +252,7 @@ theorem isRegularPoint_spiralCurve_of_ne_zero (x : spiralCurve) (hx : (x : ℂ) 
     (isOrdinaryCurve_of_isArc isArc_spiralSegment).exists_arcGraph hfin inter_subset_left
   obtain ⟨Γ₂, h₂, hV₂⟩ := (isOrdinaryCurve_of_isArc hP).exists_arcGraph hfin inter_subset_right
   obtain ⟨Γ, hΓ, -⟩ := ArcGraph.exists_union Γ₁ Γ₂ (by
-    rw [h₁, h₂]
-    exact subset_inter hV₁ hV₂)
+    grind)
   rw [h₁, h₂] at hΓ
   set W : Set ℂ := {z | Real.exp (-T) < ‖z‖} with hWdef
   have hW : IsOpen W := isOpen_lt continuous_const continuous_norm
@@ -280,8 +275,7 @@ theorem isRegularPoint_spiralCurve_of_ne_zero (x : spiralCurve) (hx : (x : ℂ) 
       · exact ⟨Or.inr (mem_spiral_iff.2 (Or.inr ⟨t, ht.1, rfl⟩)), hzW⟩
   have hx' : x ∈ Γ.space := by
     have h : x ∈ spiralCurve ∩ W := ⟨hxK, hxW⟩
-    rw [hK] at h
-    exact h.1
+    grind
   exact (isRegularPoint_iff_of_inter_eq hW hxW hK hxK hx').2 (Γ.isRegularPoint ⟨x, hx'⟩)
 
 /-! ### The point `0` -/
@@ -290,7 +284,6 @@ theorem isRegularPoint_spiralCurve_of_ne_zero (x : spiralCurve) (hx : (x : ℂ) 
 theorem Spiral.mem_pair_of_norm_eq {z : ℂ} (hz : z ∈ spiralCurve) (n : ℕ)
     (hnorm : ‖z‖ = Real.exp (-(n * (2 * π)))) :
     z ∈ ({(Real.exp (-(n * (2 * π))) : ℂ), -(Real.exp (-(n * (2 * π))) : ℂ)} : Set ℂ) := by
-  set ρ := Real.exp (-(n * (2 * π))) with hρ
   rcases hz with ⟨y, -, rfl⟩ | hz
   · rw [Complex.norm_real, Real.norm_eq_abs] at hnorm
     rcases (abs_eq (Real.exp_pos _).le).1 hnorm with rfl | rfl
@@ -373,8 +366,7 @@ theorem hasOrder_spiralCurve_zero (h : (0 : ℂ) ∈ spiralCurve) :
     exact ⟨_, hq.preimage_val (hsub i)⟩
   · change Subtype.val ⁻¹' _ ∩ Subtype.val ⁻¹' _ = _
     rw [← preimage_inter, hdisj hij]
-    ext ⟨z, hz⟩
-    simp [Subtype.ext_iff]
+    grind
 
 /-- Menger's curve of p. 99 is a regular curve. -/
 theorem isRegularCurve_spiralCurve : IsRegularCurve spiralCurve := by

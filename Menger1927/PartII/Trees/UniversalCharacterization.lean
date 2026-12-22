@@ -85,8 +85,7 @@ theorem IsTreeCurve.denseOnArcs_of_dense {X : Type*} [MetricSpace X] (hX : IsTre
   · have hn3 : 3 ≤ n := by
       rw [← two_add_one_eq_three]
       exact Order.add_one_le_of_lt hn
-    have h3 : {z : X | cutNumber z = n} ⊆ {z | 3 ≤ cutNumber z} := fun z hz =>
-      hn3.trans_eq (show cutNumber z = n from hz).symm
+    have h3 : {z : X | cutNumber z = n} ⊆ {z | 3 ≤ cutNumber z} := by grind
     exact (denseOnArcs_three_le_cutNumber (hd.mono h3)).mono hXn
 
 /-- A tree curve with more than one point contains an arc, and so a topological image of every space

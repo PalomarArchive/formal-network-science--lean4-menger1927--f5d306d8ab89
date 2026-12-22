@@ -42,17 +42,12 @@ theorem exists_disjoint_edges_of_forall_card_lt {P Q : Finset V} {n : ℕ}
   rw [← hd] at hSd
   rw [mem_powerset] at hSP
   -- The hypothesis applied to `P` and to `(P \ S) ∪ N S`, which meet every edge from `P` to `Q`.
-  have hnP : n ≤ P.card := by
-    by_contra hlt
-    obtain ⟨p, hp, -, -, hpT, -, -⟩ := h P (by omega)
-    exact hpT hp
+  have hnP : n ≤ P.card := by grind
   have hnS : n ≤ (P \ S).card + (N S).card := by
     by_contra hlt
     obtain ⟨p, hp, q, hq, hpT, hqT, hpq⟩ := h ((P \ S) ∪ N S)
       ((card_union_le _ _).trans_lt (by omega))
-    by_cases hpS : p ∈ S
-    · exact hqT (mem_union_right _ (mem_filter.2 ⟨hq, p, hpS, hpq⟩))
-    · exact hpT (mem_union_left _ (mem_sdiff.2 ⟨hp, hpS⟩))
+    grind
   have hcardS : (P \ S).card = P.card - S.card := card_sdiff_of_subset hSP
   have hSPc := card_le_card hSP
   have hnd : n + d ≤ P.card := by omega
@@ -66,17 +61,11 @@ theorem exists_disjoint_edges_of_forall_card_lt {P Q : Finset V} {n : ℕ}
     have hsub : (N (s.image Subtype.val)).disjSum (univ : Finset (Fin d)) ⊆ s.biUnion t := by
       intro x hx
       rcases x with q | i
-      · rw [inl_mem_disjSum] at hx
-        obtain ⟨hq, p, hp, hpq⟩ := mem_filter.1 hx
-        obtain ⟨p', hp', rfl⟩ := mem_image.1 hp
-        exact mem_biUnion.2 ⟨p', hp', inl_mem_disjSum.2
-          (mem_filter.2 ⟨hq, p', mem_singleton_self _, hpq⟩)⟩
+      · aesop
       · exact mem_biUnion.2 ⟨p0, hp0, inr_mem_disjSum.2 (mem_univ _)⟩
     have hle : (s.image Subtype.val).card - (N (s.image Subtype.val)).card ≤ d :=
       le_sup (f := fun S => S.card - (N S).card) (mem_powerset.2 (by
-        intro x hx
-        obtain ⟨p, -, rfl⟩ := mem_image.1 hx
-        exact p.2))
+        grind))
     rw [card_image_of_injective _ Subtype.val_injective] at hle
     have := card_le_card hsub
     rw [card_disjSum, card_univ, Fintype.card_fin] at this
@@ -91,8 +80,7 @@ theorem exists_disjoint_edges_of_forall_card_lt {P Q : Finset V} {n : ℕ}
     · intro p hp
       have hp' : ¬ (f p).isLeft = true := (mem_filter.1 hp).2
       rcases hfp : f p with q | i
-      · rw [hfp] at hp'
-        exact absurd rfl hp'
+      · grind
       · exact mem_map_of_mem _ (mem_univ i)
   have hAB : A.card + (univ.filter fun p : P => ¬ (f p).isLeft = true).card = P.card := by
     rw [hA, card_filter_add_card_filter_not, card_univ, Fintype.card_coe]
@@ -107,21 +95,15 @@ theorem exists_disjoint_edges_of_forall_card_lt {P Q : Finset V} {n : ℕ}
     · simp only [v', hf, Sum.elim_inl, id_eq, true_and]
       rw [hf] at hfp
       obtain ⟨hq, p', hp', hpq⟩ := mem_filter.1 (inl_mem_disjSum.1 hfp)
-      rw [mem_singleton.1 hp'] at hpq
-      exact ⟨hq, hpq⟩
-    · rw [hf] at hl
-      exact absurd hl (by simp)
+      grind
+    grind
   let e : Fin n ↪ A := (Fin.castLEEmb hnA).trans A.equivFin.symm.toEmbedding
   refine ⟨fun i => (e i).1.1, fun i => v' (e i).1, fun i => ?_, ?_, ?_⟩
-  · obtain ⟨-, hq, hpq⟩ := hv' (e i).1 (e i).2
-    exact ⟨(e i).1.2, hq, hpq⟩
+  · grind
   · intro i j hij
     exact e.injective (Subtype.val_injective (Subtype.val_injective hij))
   · intro i j hij
     apply e.injective
-    apply Subtype.val_injective
-    apply hfinj
-    rw [(hv' _ (e i).2).1, (hv' _ (e j).2).1]
-    exact congrArg Sum.inl hij
+    grind
 
 end SimpleGraph

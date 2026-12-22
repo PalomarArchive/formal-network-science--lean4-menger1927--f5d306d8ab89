@@ -127,8 +127,7 @@ theorem IsUpperSemicontinuous.image_homeomorph {Y : Type*} [TopologicalSpace Y]
   rintro _ ⟨D, hD, rfl⟩ U hU hDU
   obtain ⟨V, hV, hDV, hVU⟩ := h D hD (e ⁻¹' U) (hU.preimage e.continuous) (image_subset_iff.1 hDU)
   refine ⟨e '' V, e.isOpenMap V hV, image_mono hDV, ?_⟩
-  rintro _ ⟨E, hE, rfl⟩ ⟨_, ⟨x, hxE, rfl⟩, hxV⟩
-  exact image_subset_iff.2 (hVU E hE ⟨x, hxE, e.injective.mem_set_image.1 hxV⟩)
+  simp_all
 
 /-- A homeomorphism carries a collection to one with a homeomorphic decomposition space. -/
 def DecompositionSpace.congr {Y : Type*} [TopologicalSpace Y] (e : X ≃ₜ Y) (𝒟 : Set (Set X)) :

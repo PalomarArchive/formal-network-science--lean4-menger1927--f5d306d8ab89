@@ -39,35 +39,35 @@ paper ([`REPORT.md`](docs/Menger1927/REPORT.md), Sections 9 and 11).
 
 The theorems marked ★ are in the Challenge,
 [`palomar/Menger1927/Challenge.lean`](palomar/Menger1927/Challenge.lean), where
-[`theorem_II_trees_iff_arcs`](Menger1927/PartII/Trees.lean#L418) is [`Menger1927Challenge.theorem_II_trees_iff`](palomar/Menger1927/Challenge.lean#L466); the library's own
+[`theorem_II_trees_iff_arcs`](Menger1927/PartII/Trees.lean#L417) is [`Menger1927Challenge.theorem_II_trees_iff`](palomar/Menger1927/Challenge.lean#L466); the library's own
 [`theorem_II_trees_iff`](Menger1927/PartII/Trees.lean#L346) is the equivalent form with the branch points.
 
 | Paper | Lean | Statement |
 | --- | --- | --- |
 | p. 97 | [`intro_one_dim`](Menger1927/Introduction.lean#L47) ★ | the one-dimensional continua are the curves |
-| Theorem, p. 98 | [`theorem_I_leg`](Menger1927/PartI/Theorem.lean#L334) ★, [`theorem_I_omega`](Menger1927/PartI/Theorem.lean#L358) ★, [`theorem_I_order`](Menger1927/PartI/Theorem.lean#L449) ★ | a regular curve has `n` arcs ending at each point of order `n`, otherwise disjoint; infinitely many, with diameters tending to `0`, at a point of order `ω`; and the order is the largest such `n` |
-| Satz α, p. 99 | [`satz_alpha`](Menger1927/PartI/SatzAlpha.lean#L319) | `n` disjoint arcs between the boundaries of two successive neighbourhoods of the point |
-| Satz β, p. 100 | [`satz_beta`](Menger1927/PartI/SatzBeta.lean#L270) ★ | a compact space of regular points that no `n - 1` points separate between finite sets `P` and `Q` contains `n` disjoint arcs from `P` to `Q` |
+| Theorem, p. 98 | [`theorem_I_leg`](Menger1927/PartI/Theorem.lean#L331) ★, [`theorem_I_omega`](Menger1927/PartI/Theorem.lean#L355) ★, [`theorem_I_order`](Menger1927/PartI/Theorem.lean#L442) ★ | a regular curve has `n` arcs ending at each point of order `n`, otherwise disjoint; infinitely many, with diameters tending to `0`, at a point of order `ω`; and the order is the largest such `n` |
+| Satz α, p. 99 | [`satz_alpha`](Menger1927/PartI/SatzAlpha.lean#L304) | `n` disjoint arcs between the boundaries of two successive neighbourhoods of the point |
+| Satz β, p. 100 | [`satz_beta`](Menger1927/PartI/SatzBeta.lean#L262) ★ | a compact space of regular points that no `n - 1` points separate between finite sets `P` and `Q` contains `n` disjoint arcs from `P` to `Q` |
 | Satz γ, p. 100 | [`satz_gamma`](Menger1927/PartI/SatzGamma.lean#L27) | nested closed sets that separate `A` and `B` in a locally connected compact space have an intersection that separates them |
-| Satz δ, p. 101 | [`satz_delta`](Menger1927/PartI/SatzDelta.lean#L153) ★ | Satz β for finite unions of arcs: Menger's theorem for finite graphs |
-| p. 106 | [`mengerSponge_universal`](Menger1927/PartII/Sponge.lean#L167) ★, [`ncard_spongeCubes`](Menger1927/PartII/Sponge.lean#L141) ★ | the sponge is a curve, a continuous image of `[0, 1]`, and contains every compact one-dimensional space |
-| pp. 106–107 | [`theorem_II_carpet`](Menger1927/PartII/Carpet.lean#L463) ★ | the carpet contains every plane set without interior points |
+| Satz δ, p. 101 | [`satz_delta`](Menger1927/PartI/SatzDelta.lean#L139) ★ | Satz β for finite unions of arcs: Menger's theorem for finite graphs |
+| p. 106 | [`mengerSponge_universal`](Menger1927/PartII/Sponge.lean#L164) ★, [`ncard_spongeCubes`](Menger1927/PartII/Sponge.lean#L141) ★ | the sponge is a curve, a continuous image of `[0, 1]`, and contains every compact one-dimensional space |
+| pp. 106–107 | [`theorem_II_carpet`](Menger1927/PartII/Carpet.lean#L444) ★ | the carpet contains every plane set without interior points |
 | p. 107 | [`order2_finitely_many_types`](Menger1927/PartII/OrderTwo.lean#L36), [`circle_universal_order2`](Menger1927/PartII/OrderTwo.lean#L55) | a curve of order at most `2` is a point, an arc or a circle, and embeds in the circle |
-| pp. 107–108 | [`tetrahedralCurve_order_six`](Menger1927/PartII/Tetrahedron.lean#L131) | the tetrahedral curve is a curve of order `6` |
+| pp. 107–108 | [`tetrahedralCurve_order_six`](Menger1927/PartII/Tetrahedron.lean#L120) | the tetrahedral curve is a curve of order `6` |
 | Theorem, p. 108 | [`theorem_II_trees_universal`](Menger1927/PartII/Trees.lean#L293) ★, [`theorem_II_trees_segments`](Menger1927/PartII/Trees.lean#L223) | for every `n ≤ ω`, a plane tree curve of order `n` contains all the others; for `n ≥ 2` it can be a union of countably many segments and a zero-dimensional set of end points |
-| Theorem, p. 108 | [`theorem_II_trees_iff_arcs`](Menger1927/PartII/Trees.lean#L418) ★, [`theorem_II_trees_iff`](Menger1927/PartII/Trees.lean#L346), [`treesIffLiteral_iff`](Menger1927/PartII/Trees.lean#L500) | for `n ≥ 2`, the universal trees of order `n` are those with a subtree of more than one point in which the points of order `n` are dense on every arc; or, equivalently, one whose branch points are all of order `n` and dense. The printed condition, that the points of order `n` are dense in the subtree, suffices for `n = 2` and `n = 3` only |
+| Theorem, p. 108 | [`theorem_II_trees_iff_arcs`](Menger1927/PartII/Trees.lean#L417) ★, [`theorem_II_trees_iff`](Menger1927/PartII/Trees.lean#L346), [`treesIffLiteral_iff`](Menger1927/PartII/Trees.lean#L499) | for `n ≥ 2`, the universal trees of order `n` are those with a subtree of more than one point in which the points of order `n` are dense on every arc; or, equivalently, one whose branch points are all of order `n` and dense. The printed condition, that the points of order `n` are dense in the subtree, suffices for `n = 2` and `n = 3` only |
 | p. 111 | [`nonempty_homeomorph_of_dense_branchPoints`](Menger1927/PartII/Trees.lean#L252) | the trees whose branch points are all of order `n` and dense are homeomorphic |
-| p. 111 | [`theorem_II_semicontinuum`](Menger1927/PartII/Semicontinuum.lean#L94) | a locally connected curve whose points have arbitrarily small neighbourhoods with countable boundaries is a union of countably many arcs, connected together, and a zero-dimensional set |
-| p. 112 | [`theorem_III_genus_one`](Menger1927/PartIII/Genus.lean#L80) ★, [`theorem_III_type_exists`](Menger1927/PartIII/Examples.lean#L124), [`theorem_III_type_exists_omega`](Menger1927/PartIII/Examples.lean#L183) | the regular points are those of genus `1`; for every isolated `α < ω₁`, points of every type `(α, n)`, `n ≥ 1`, and `(α, ω)` exist |
+| p. 111 | [`theorem_II_semicontinuum`](Menger1927/PartII/Semicontinuum.lean#L93) | a locally connected curve whose points have arbitrarily small neighbourhoods with countable boundaries is a union of countably many arcs, connected together, and a zero-dimensional set |
+| p. 112 | [`theorem_III_genus_one`](Menger1927/PartIII/Genus.lean#L80) ★, [`theorem_III_type_exists`](Menger1927/PartIII/Examples.lean#L123), [`theorem_III_type_exists_omega`](Menger1927/PartIII/Examples.lean#L178) | the regular points are those of genus `1`; for every isolated `α < ω₁`, points of every type `(α, n)`, `n ≥ 1`, and `(α, ω)` exist |
 | Theorem, p. 113 | [`theorem_III_genus`](Menger1927/PartIII/Genus.lean#L217) ★ | the points of genus greater than `α` form the empty set or an `F_σ` that contains a continuum through each of its points |
-| Theorem, p. 114 | [`theorem_III_type`](Menger1927/PartIII/Type.lean#L206) ★ | at a point of type `(α, n)`, small neighbourhoods have at least `n` points of genus at least `α` on their boundaries |
-| p. 115 | [`theorem_III_remark_type2`](Menger1927/PartIII/Type.lean#L294), [`remarkType2Literal_iff`](Menger1927/PartIII/Type.lean#L379) | the sharpening of that theorem to the points of type at least `(α, 2)`, for the neighbourhoods with countably many boundary points of genus at least `α`; the printed form, for all neighbourhoods, holds for `α = 1` only |
+| Theorem, p. 114 | [`theorem_III_type`](Menger1927/PartIII/Type.lean#L204) ★ | at a point of type `(α, n)`, small neighbourhoods have at least `n` points of genus at least `α` on their boundaries |
+| p. 115 | [`theorem_III_remark_type2`](Menger1927/PartIII/Type.lean#L290), [`remarkType2Literal_iff`](Menger1927/PartIII/Type.lean#L374) | the sharpening of that theorem to the points of type at least `(α, 2)`, for the neighbourhoods with countably many boundary points of genus at least `α`; the printed form, for all neighbourhoods, holds for `α = 1` only |
 
 Every claim of the paper with its Lean name and its dependencies is in
 [`REPORT.md`](docs/Menger1927/REPORT.md), Section 8.
 
 Satz δ is the origin of Menger's theorem in graph theory. Its formulation here is the paper's, for
-unions of finitely many arcs in a metric space. The graph form is [`menger_graph`](Menger1927/PartI/Delta/Graph.lean#L868): in a finite simple
+unions of finitely many arcs in a metric space. The graph form is [`menger_graph`](Menger1927/PartI/Delta/Graph.lean#L784): in a finite simple
 graph in which no `n - 1` vertices separate two disjoint sets `P` and `Q` of vertices, `n` vertex-disjoint
 paths join `P` and `Q`.
 

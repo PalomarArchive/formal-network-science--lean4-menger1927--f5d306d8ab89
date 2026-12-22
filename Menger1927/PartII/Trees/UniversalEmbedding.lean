@@ -83,27 +83,22 @@ theorem IsTarget.exists_isEmbedding (hY : IsTreeCurve Y) [Nontrivial Y] {c S : L
       (p w, q w) ∈ Φ) ∧ (¬ (b w).Nonempty → Φ = ∅) := by
     intro w
     by_cases hw : (b w).Nonempty
-    · obtain ⟨Φ, h⟩ := (hstep w hw).2.2
-      exact ⟨Φ, fun _ => h, fun h' => absurd hw h'⟩
+    · grind
     · exact ⟨∅, fun h => absurd h hw, fun _ => rfl⟩
   choose Φ hΦ hΦ0 using hΦ
   have hmatch : IsArcSystem.IsMatching b s p S q Φ := by
     refine ⟨fun w => ?_, fun w => ?_, fun w => ?_, fun w => ?_, fun w => ?_, fun k w hk => ?_⟩
     all_goals by_cases hw : (b w).Nonempty
     · exact (hΦ w hw).2.2.1
-    · rw [hΦ0 w hw]
-      exact isCompact_empty
+    · grind
     · exact (hΦ w hw).2.2.2.1
     · rw [hΦ0 w hw, hs0 w hw, image_empty]
     · exact (hΦ w hw).2.2.2.2.1.subset
-    · rw [hΦ0 w hw, image_empty]
-      exact empty_subset _
+    · grind
     · exact (hΦ w hw).2.2.2.2.2.1
-    · rw [hΦ0 w hw]
-      exact injOn_empty _
+    · simp_all
     · exact (hΦ w hw).2.2.2.2.2.2.1
-    · rw [hΦ0 w hw]
-      exact injOn_empty _
+    · simp_all
     · exact ⟨(hΦ w hw).1 k hk, (hΦ _ hk).2.2.2.2.2.2.2⟩
     · exact absurd (hk.mono (hsys.cons_subset k w)) hw
   obtain ⟨f, hf, hfΦ, hfs⟩ := hsys.exists_isEmbedding hZ.isArcSystem hmatch hb hcov
@@ -139,9 +134,6 @@ theorem IsTarget.exists_isEmbedding (hY : IsTreeCurve Y) [Nontrivial Y] {c S : L
       | cons k w ih =>
         intro hk
         exact (hΦ w (ih (hk.mono (hZ.isArcSystem.cons_subset k w)))).2.1 hfu k hk
-    intro z hz
-    rw [← (hΦ w (hbw w hw)).2.2.2.2.1] at hz
-    obtain ⟨a, ha, rfl⟩ := hz
-    exact ⟨a.1, hfΦ w a ha⟩
+    grind
 
 end Menger1927

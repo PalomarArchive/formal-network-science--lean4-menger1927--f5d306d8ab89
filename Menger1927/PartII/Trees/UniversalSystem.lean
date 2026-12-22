@@ -127,21 +127,17 @@ theorem exists_isArcSystem (hY : IsTreeCurve Y) [Nontrivial Y] {Q : List ℕ →
         refine ⟨hQ' k hk, ?_⟩
         obtain ⟨r, -, -, -, -, hr, htw⟩ := hs.isTwig _ (hC.mem k hk)
         rw [hC.inter_eq k hk] at hr
-        rw [hbcons, hpcons, singleton_injective hr]
-        exact htw
-      · rw [(hbad w (b w) (p w) h).2 k] at hk
-        exact absurd hk not_nonempty_empty
+        simp_all
+      simp_all
   have hstepw : ∀ w, (b w).Nonempty → _ := fun w hw => hgood w (b w) (p w) (hne w hw)
   have hempty : ∀ w, ¬ (b w).Nonempty → S w (b w) (p w) = ∅ ∧ ∀ k, b (k :: w) = ∅ := fun w hw =>
     hbad w (b w) (p w) fun h => hw h.2.nontrivial.nonempty
-  have hnew : ∀ {w x}, x ∈ b w → (b w).Nonempty := fun hx => ⟨_, hx⟩
   have hcons : ∀ k w, b (k :: w) ⊆ b w := by
     intro k w x hx
     by_cases hw : (b w).Nonempty
     · obtain ⟨⟨𝒞, hs, hC⟩, -⟩ := hstepw w hw
       exact hs.subset _ (hC.mem k ⟨x, hx⟩) hx
-    · rw [(hempty w hw).2 k] at hx
-      exact absurd hx (notMem_empty x)
+    grind
   have hinter : ∀ k w, b (k :: w) ∩ S w (b w) (p w) ⊆ {p (k :: w)} := by
     rintro k w x ⟨hx, hxs⟩
     obtain ⟨⟨𝒞, hs, hC⟩, -⟩ := hstepw w ⟨x, hcons k w hx⟩
@@ -152,8 +148,7 @@ theorem exists_isArcSystem (hY : IsTreeCurve Y) [Nontrivial Y] {Q : List ℕ →
     obtain ⟨⟨𝒞, hs, hC⟩, -⟩ := hstepw w ⟨_, hcons k w hx⟩
     obtain ⟨r, -, hrp, -, -, hr, -⟩ := hs.isTwig _ (hC.mem k ⟨_, hx⟩)
     have : p w ∈ C w (b w) (p w) k ∩ S w (b w) (p w) := ⟨hx, hs.isArc.left_mem⟩
-    rw [hr] at this
-    exact hrp (mem_singleton_iff.1 this).symm
+    grind
   refine ⟨b, fun w => S w (b w) (p w), p, fun w => E w (b w) (p w),
     ⟨fun w => ?_, fun w => ?_, hcons,
     hinter, ?_, hnot, fun w ε hε => ?_, fun u x hx y hy => ?_⟩, rfl, fun w x hx => ?_,
@@ -165,8 +160,7 @@ theorem exists_isArcSystem (hY : IsTreeCurve Y) [Nontrivial Y] {Q : List ℕ →
   · by_cases hw : (b w).Nonempty
     · obtain ⟨⟨𝒞, hs, hC⟩, -⟩ := hstepw w hw
       exact hs.arc_subset
-    · rw [(hempty w hw).1]
-      exact empty_subset _
+    grind
   · rintro k l w hkl x ⟨hx, hx'⟩
     obtain ⟨⟨𝒞, hs, hC⟩, -⟩ := hstepw w ⟨x, hcons k w hx⟩
     exact hinter k w ⟨hx, hs.inter_subset _ (hC.mem k ⟨x, hx⟩) _ (hC.mem l ⟨x, hx'⟩)

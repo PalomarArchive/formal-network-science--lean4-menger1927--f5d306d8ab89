@@ -32,10 +32,7 @@ namespace Menger1927
 /-- The inner products of the vertices of the tetrahedron. -/
 theorem inner_tetraVertex (i j : Fin 4) :
     ⟪tetraVertex i, tetraVertex j⟫ = if i = j then 3 / 8 else -(1 / 8 : ℝ) := by
-  have hc : (2 * √2)⁻¹ * (2 * √2)⁻¹ = (1 / 8 : ℝ) := by
-    rw [← mul_inv, show 2 * √2 * (2 * √2) = 4 * (√2 * √2) by ring,
-      Real.mul_self_sqrt (by norm_num)]
-    norm_num
+  have hc : (2 * √2)⁻¹ * (2 * √2)⁻¹ = (1 / 8 : ℝ) := by grind
   simp only [tetraVertex, PiLp.inner_apply, Fin.sum_univ_three]
   generalize (2 * √2)⁻¹ = c at hc
   fin_cases i <;> fin_cases j <;> simp [-one_div, -mul_eq_mul_left_iff, -mul_eq_mul_right_iff] <;>
@@ -67,10 +64,7 @@ theorem sum_tetraCoord (x : ℝ³) : ∑ i, tetraCoord i x = 1 := by
 
 /-- A point is the combination of the vertices with its barycentric coordinates as weights. -/
 theorem sum_tetraCoord_smul (x : ℝ³) : ∑ i, tetraCoord i x • tetraVertex i = x := by
-  have hc : (2 * √2)⁻¹ * (2 * √2)⁻¹ = (1 / 8 : ℝ) := by
-    rw [← mul_inv, show 2 * √2 * (2 * √2) = 4 * (√2 * √2) by ring,
-      Real.mul_self_sqrt (by norm_num)]
-    norm_num
+  have hc : (2 * √2)⁻¹ * (2 * √2)⁻¹ = (1 / 8 : ℝ) := by grind
   simp only [tetraCoord, add_smul, Finset.sum_add_distrib, ← Finset.smul_sum, sum_tetraVertex,
     smul_zero, zero_add]
   ext k
@@ -134,11 +128,9 @@ theorem mem_tetraOctahedron_of_le {x : ℝ³} (h₀ : ∀ i, 0 ≤ tetraCoord i 
   generalize tetraCoord 3 x = s3 at *
   -- Six nonnegative weights of the midpoints, with the prescribed sums at the vertices.
   obtain ⟨p, hp0, hp1, hp⟩ : ∃ p, p ≤ s0 + s1 ∧ p ≤ s2 + s3 ∧ (p = s0 + s1 ∨ p = s2 + s3) := by
-    rcases le_total (s0 + s1) (s2 + s3) with h | h
-    exacts [⟨_, le_rfl, h, Or.inl rfl⟩, ⟨_, h, le_rfl, Or.inr rfl⟩]
+    grind
   obtain ⟨q, hq0, hq1, hq⟩ : ∃ q, q ≤ s0 + s2 ∧ q ≤ s1 + s3 ∧ (q = s0 + s2 ∨ q = s1 + s3) := by
-    rcases le_total (s0 + s2) (s1 + s3) with h | h
-    exacts [⟨_, le_rfl, h, Or.inl rfl⟩, ⟨_, h, le_rfl, Or.inr rfl⟩]
+    grind
   let w : Fin 6 → ℝ := ![s0 + s1 - p, s2 + s3 - p, s0 + s2 - q, s1 + s3 - q,
     s0 + s3 - 1 + p + q, s1 + s2 - 1 + p + q]
   let z : Fin 6 → ℝ³ := ![midpoint ℝ (tetraVertex 0) (tetraVertex 1),
@@ -199,8 +191,7 @@ theorem tetraAddr_eq_sum {n : ℕ} (w : Fin n → Fin 4) (i : Fin 4) :
     simp only [Fin.val_castSucc, Fin.val_last, Nat.cast_ofNat, Nat.cast_ite, Nat.cast_one,
       Nat.cast_zero, mul_add]
     have h2 : (2 : ℝ) ^ (n + 1) ≠ 0 := by positivity
-    rw [mul_inv_cancel_left₀ h2, pow_succ]
-    ring
+    grind
 
 theorem sum_tetraAddr {n : ℕ} (w : Fin n → Fin 4) : ∑ i, tetraAddr w i + 1 = 2 ^ n := by
   induction n with
@@ -209,8 +200,7 @@ theorem sum_tetraAddr {n : ℕ} (w : Fin n → Fin 4) : ∑ i, tetraAddr w i + 1
     simp only [tetraAddr_succ, Finset.sum_add_distrib, ← Finset.mul_sum, Finset.sum_ite_eq,
       Finset.mem_univ, ite_true]
     have := ih fun k : Fin n => w k.castSucc
-    rw [pow_succ]
-    omega
+    grind
 
 /-- An address is determined by `tetraAddr`: the parities give its last letter. -/
 theorem tetraAddr_injective {n : ℕ} :
@@ -222,9 +212,7 @@ theorem tetraAddr_injective {n : ℕ} :
     have hlast : w (Fin.last n) = w' (Fin.last n) := by
       have h1 := congrFun h (w (Fin.last n))
       rw [tetraAddr_succ, tetraAddr_succ, ite_eq_left rfl] at h1
-      by_contra hne
-      rw [ite_eq_right (Ne.symm hne)] at h1
-      omega
+      grind
     have hinit : (fun k : Fin n => w k.castSucc) = fun k : Fin n => w' k.castSucc := by
       refine ih (funext fun i => ?_)
       have h1 := congrFun h i
@@ -252,13 +240,10 @@ theorem tetraCoord_address {n : ℕ} (w : Fin n → Fin 4) (i : Fin 4) (y : ℝ�
         1 / 8 * (2 ^ ((k : ℕ) + 1) : ℝ)⁻¹ := by
     intro k
     rw [inner_tetraVertex]
-    rcases eq_or_ne (w k) i with h | h
-    · rw [ite_eq_left h, ite_eq_left h.symm]; ring
-    · rw [ite_eq_right h, ite_eq_right h.symm]; ring
+    grind
   rw [tetraAddr_eq_sum, tetraCoord, tetraCoord, inner_add_right, real_inner_smul_right, inner_sum]
   simp only [real_inner_smul_right, hterm, Finset.sum_sub_distrib, ← Finset.mul_sum, hgeom]
-  field_simp
-  ring
+  grind
 
 /-- The tetrahedron with address `w` is given by lower bounds of the barycentric coordinates. -/
 theorem mem_tetraPiece_iff {n : ℕ} {w : Fin n → Fin 4} {x : ℝ³} :
@@ -273,8 +258,7 @@ theorem mem_tetraPiece_iff {n : ℕ} {w : Fin n → Fin 4} {x : ℝ³} :
       rw [smul_smul, inv_mul_cancel₀ (by positivity), one_smul, sub_add_cancel]
     refine ⟨(2 ^ n : ℝ) • (x - v), mem_tetrahedron_iff.2 fun i => ?_, hx⟩
     have hi := tetraCoord_address w i ((2 ^ n : ℝ) • (x - v))
-    rw [← hv, hx] at hi
-    linarith [h i]
+    grind
 
 /-! ### Common points of tetrahedra of the same step -/
 
@@ -297,11 +281,7 @@ theorem exists_two_pow_mul_tetraCoord_eq {n : ℕ} {w w' : Fin n → Fin 4} (hne
   have hjx : (tetraAddr w j : ℝ) + 1 ≤ 2 ^ n * tetraCoord j x :=
     le_trans (by exact_mod_cast hj) (hx' j)
   have hle : ∀ i ∈ Finset.univ, (tetraAddr w i : ℝ) + (if i = j then 1 else 0) ≤
-      2 ^ n * tetraCoord i x := by
-    intro i _
-    split_ifs with h
-    · rw [h]; exact hjx
-    · rw [add_zero]; exact hx i
+      2 ^ n * tetraCoord i x := by grind
   have heq := (Finset.sum_eq_sum_iff_of_le hle).1 (by
     rw [Finset.sum_add_distrib, Finset.sum_ite_eq' Finset.univ j, ite_eq_left (Finset.mem_univ j),
       hsum, ← Finset.mul_sum, sum_tetraCoord, mul_one])
@@ -329,9 +309,7 @@ theorem exists_eq_of_tetraAddr_add {n : ℕ} (w₁ w₂ w₃ : Fin n → Fin 4) 
   | zero =>
     have h := h₂ j₁
     simp only [tetraAddr_zero, ite_true] at h
-    by_contra! hne
-    rw [ite_eq_right hne.1] at h
-    omega
+    grind
   | succ n ih =>
     simp only [tetraAddr_succ] at h₂ h₃
     generalize hu₁ : tetraAddr (fun k : Fin n => w₁ k.castSucc) = u₁ at h₂ h₃
@@ -345,45 +323,31 @@ theorem exists_eq_of_tetraAddr_add {n : ℕ} (w₁ w₂ w₃ : Fin n → Fin 4) 
       have h2 : a₂ = j₂ := by
         by_contra hne
         have := h₂ a₂
-        rw [ite_eq_left rfl, ite_eq_right hne] at this
-        split_ifs at this <;> omega
+        grind
       have h3 : a₃ = j₃ := by
         by_contra hne
         have := h₃ a₃
-        rw [ite_eq_left rfl, ite_eq_right hne] at this
-        split_ifs at this <;> omega
+        grind
       subst h2 h3
       refine ih (fun k => w₁ k.castSucc) (fun k => w₂ k.castSucc) (fun k => w₃ k.castSucc)
         (fun i => ?_) fun i => ?_
       · have := h₂ i
         rw [hu₁, hu₂]
-        simp only [eq_comm (a := i)] at this ⊢
-        split_ifs at this ⊢ <;> omega
+        grind
       · have := h₃ i
         rw [hu₁, hu₃]
-        simp only [eq_comm (a := i)] at this ⊢
-        split_ifs at this ⊢ <;> omega
+        grind
     · have h2 : j₂ = a₁ ∨ j₂ = j₁ := by
         by_contra! hne
         have h := h₂ j₂
         have h' := h₂ a₁
-        have h'' := h₂ j₁
-        rw [ite_eq_right hne.1.symm, ite_eq_right hne.2, ite_eq_left rfl] at h
-        rw [ite_eq_left rfl, ite_eq_right h1, ite_eq_right hne.1.symm] at h'
-        rw [ite_eq_right h1, ite_eq_left rfl, ite_eq_right hne.2.symm] at h''
-        split_ifs at h h' h'' <;> omega
+        grind
       have h3 : j₃ = a₁ ∨ j₃ = j₁ := by
         by_contra! hne
         have h' := h₃ a₁
         have h'' := h₃ j₁
-        rw [ite_eq_left rfl, ite_eq_right h1, ite_eq_right hne.1.symm] at h'
-        rw [ite_eq_right h1, ite_eq_left rfl, ite_eq_right hne.2.symm] at h''
-        split_ifs at h' h'' <;> omega
-      rcases h2 with h2 | h2
-      · rcases h3 with h3 | h3
-        · exact Or.inr (Or.inr (h2.trans h3.symm))
-        · exact Or.inr (Or.inl h3.symm)
-      · exact Or.inl h2.symm
+        grind
+      grind
 
 /-- No point lies in three different tetrahedra of the same step. -/
 theorem not_three_tetraPiece {n : ℕ} {w₁ w₂ w₃ : Fin n → Fin 4} (h₁₂ : w₁ ≠ w₂) (h₁₃ : w₁ ≠ w₃)

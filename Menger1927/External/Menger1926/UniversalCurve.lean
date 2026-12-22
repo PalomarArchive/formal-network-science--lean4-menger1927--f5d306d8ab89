@@ -76,12 +76,9 @@ theorem exists_ternary_digits {t : ℝ} (ht : t ∈ Icc (0 : ℝ) 1) (n : ℕ) :
       ∃ m : ℕ, m < 3 ^ n ∧ ∑ k : Fin n, ((w k : ℕ) : ℝ) / 3 ^ ((k : ℕ) + 1) = m / 3 ^ n := by
   induction n with
   | zero =>
-    refine ⟨Fin.elim0, ?_, ?_, fun k ↦ k.elim0, 0, by simp, by simp⟩
-    · simpa using ht.1
-    · simpa using ht.2
+    simp_all
   | succ n ih =>
     obtain ⟨w, h₁, h₂, hw, m, hm, hsum⟩ := ih
-    have h3 : (0 : ℝ) < 3 ^ (n + 1) := pow_pos three_pos _
     have hinv : (3 ^ n : ℝ)⁻¹ = 3 / 3 ^ (n + 1) := by
       rw [pow_succ', ← div_div, div_self three_ne_zero, one_div]
     have hdiv : (m : ℝ) / 3 ^ n = 3 * m / 3 ^ (n + 1) := by
@@ -102,21 +99,14 @@ theorem exists_ternary_digits {t : ℝ} (ht : t ∈ Icc (0 : ℝ) 1) (n : ℕ) :
         simp only [Fin.snoc_castSucc, Fin.snoc_last, Fin.val_castSucc, Fin.val_last]
         rw [hsum, hdiv, ← add_div]
       refine ⟨Fin.snoc w d, hs ▸ hd₁, ?_, fun k ↦ ?_, 3 * m + d, ?_, ?_⟩
-      · rw [hs, inv_eq_one_div, ← add_div]
-        exact hd₂
+      · grind
       · induction k using Fin.lastCases with
         | last =>
-          rw [Fin.snoc_last, Fin.val_last]
-          exact hd
+          simp_all
         | cast k =>
-          rw [Fin.snoc_castSucc, Fin.val_castSucc]
-          exact hw k
-      · have := d.2
-        rw [pow_succ']
-        lia
-      · rw [hs]
-        push_cast
-        rfl
+          simp_all
+      · grind
+      grind
     by_cases ht₁ : t ≤ (3 * m + 1 : ℝ) / 3 ^ (n + 1)
     · refine key 0 ?_ ?_ fun h ↦ absurd h (by decide)
       · simpa using h₁
@@ -143,8 +133,7 @@ theorem mengerCurve_subset_universalCurve : mengerCurve ⊆ universalCurve := by
   choose w h₁ h₂ hw _ using fun i ↦ exists_ternary_digits (hx i) (n + 1)
   refine ⟨cube fun k i ↦ w i k, ⟨fun k i ↦ w i k, fun k ↦ ?_, rfl⟩, fun i ↦ ⟨h₁ i, h₂ i⟩⟩
   refine Finset.mem_filter.2 ⟨Finset.mem_univ _, Finset.card_le_one.2 fun i hi j hj ↦ ?_⟩
-  by_contra hij
-  exact hxn k i j hij (hw i k (Finset.mem_filter.1 hi).2) (hw j k (Finset.mem_filter.1 hj).2)
+  grind
 
 /-- **Theorem** (`II:menger1926`, p. 106; Menger 1926). Every compact one-dimensional metric space
 is homeomorphic to a subset of the universal curve. One-dimensional is small inductive dimension

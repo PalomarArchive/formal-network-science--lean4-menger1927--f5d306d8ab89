@@ -41,9 +41,7 @@ omit [MetricSpace Z] in
 theorem exists_mem_of_three_le {K : Set ℕ} {t : ℕ → Z} {z : Z} {m : ℕ∞} (hm : 3 ≤ m)
     (h : m ≤ attachedNumber K t z + 2) : ∃ k ∈ K, t k = z := by
   by_contra hne
-  have : {k ∈ K | t k = z} = ∅ := by
-    ext k
-    exact ⟨fun hk => hne ⟨k, hk⟩, fun hk => absurd hk (notMem_empty k)⟩
+  have : {k ∈ K | t k = z} = ∅ := by grind
   rw [attachedNumber, this, encard_empty, zero_add] at h
   exact absurd (hm.trans h) (by norm_num)
 
@@ -69,8 +67,7 @@ theorem IsDecomposition.exists_sets (hY : IsTreeCurve Y) {b : Set Y} {p : Y} {s 
       fun y hy hp he h3 => ⟨hy, hp, he, h3⟩, hs.isArc.subset_closure_three_le_cutNumber hd,
       fun a ha => (hlabel a ha.2.2.2).trans (closure_mono ?_), ?_,
       fun _ => ⟨fun a ha => ha.2.2.2, fun k hk => mem_image_of_mem t hk⟩⟩
-    · rintro _ ⟨k, hk, rfl⟩
-      exact ⟨(ht k hk).1, fun h => h.elim (ht k hk).2.1 (ht k hk).2.2⟩
+    · grind
     · rintro z ⟨-, hz⟩
       obtain ⟨k, hk, rfl⟩ := exists_mem_of_three_le ha.2.2.2 hz
       exact ⟨mem_image_of_mem t hk, hz⟩
@@ -78,8 +75,7 @@ theorem IsDecomposition.exists_sets (hY : IsTreeCurve Y) {b : Set Y} {p : Y} {s 
       refine (hs.isArc.subset_closure_three_le_cutNumber hd).trans (closure_mono fun a ha => ?_)
       exact ⟨ha, (heq a ha.2.2.2 k hk).ge⟩
   · -- The branch points on `s`, and a countable dense set of other inner points of `s`.
-    have hD : ({p, e} ∪ {y : Y | 3 ≤ cutNumber y}).Countable :=
-      ((countable_singleton e).insert p).union hbr
+    have hD : ({p, e} ∪ {y : Y | 3 ≤ cutNumber y}).Countable := by simp_all
     obtain ⟨A₂, hA₂s, hA₂c, hA₂d⟩ := (TopologicalSpace.IsSeparable.of_separableSpace
       (s \ ({p, e} ∪ {y : Y | 3 ≤ cutNumber y}))).exists_countable_dense_subset
     have hA₂ : s ⊆ closure A₂ := (hs.isArc.subset_closure_sdiff_of_countable hD).trans
@@ -104,12 +100,9 @@ theorem IsDecomposition.exists_sets (hY : IsTreeCurve Y) {b : Set Y} {p : Y} {s 
       fun y hy hp he h3 => Or.inl ⟨hy, hp, he, h3⟩, hA₂.trans (closure_mono subset_union_right), ?_,
       fun z _ => hA₂.trans (closure_mono fun a ha => ⟨Or.inr ha, hA₂2 a ha _⟩),
       fun h => absurd h hf⟩
-    · rintro y (hy | hy)
-      · exact ⟨hy.1, fun h => h.elim hy.2.1 hy.2.2.1⟩
-      · exact ⟨(hA₂s hy).1, fun h => (hA₂s hy).2 (Or.inl h)⟩
+    · grind
     · refine iUnion_subset fun m z hz => ?_
-      have := hBS m hz
-      exact ⟨this.1, fun h => h.elim this.2.1 this.2.2.1⟩
+      grind
     · rintro a (ha | ha)
       · refine (hlabel a ha.2.2.2).trans (closure_minimal (fun z hz => ?_) isClosed_closure)
         obtain ⟨k, hk, hkz⟩ := exists_mem_of_three_le ha.2.2.2 hz.2
@@ -183,8 +176,7 @@ theorem IsDecomposition.exists_matching (hY : IsTreeCurve Y) {b : Set Y} {p : Y}
     have : {D' ∈ 𝒞 | f (u D') D' = f (u D) D} = {D} := by
       ext D'
       refine ⟨fun h => hinj h.1 hD h.2, ?_⟩
-      rintro rfl
-      exact ⟨hD, rfl⟩
+      grind
     rw [this, sUnion_singleton]
   have hused : ∀ k, (⋃₀ {D ∈ 𝒞 | f (u D) D = k}).Nonempty → ∃ D ∈ 𝒞, f (u D) D = k ∧
       ⋃₀ {D ∈ 𝒞 | f (u D) D = k} = D := by
@@ -206,12 +198,10 @@ theorem IsDecomposition.exists_matching (hY : IsTreeCurve Y) {b : Set Y} {p : Y}
     rw [hDk, hr k D hD hfD, hu D hD]
   · obtain ⟨D, hD, hfD, hDk⟩ := hused k hk
     obtain ⟨D', hD', hfD', hDl⟩ := hused l (h ▸ hk)
-    have : D = D' := hDk.symm.trans (h.trans hDl)
-    exact hkl (hfD.symm.trans (this ▸ hfD'))
+    grind
   · obtain ⟨D, hD, hfD, -⟩ := hused k hk
     have h := (hf (u D) (huA D hD)).1 ⟨hD, huD D hD⟩
-    rw [hfD] at h
-    exact ⟨h.1, u D, Prod.ext (hr k D hD hfD).symm h.2.symm⟩
+    grind
   · have hkB := (hfullA hfu).2 k hk
     obtain ⟨v, hv⟩ : t k ∈ range δ := hδS ▸ (hBS hkB).1
     have hvA : γ v ∈ A := (hmem v).2 (hv ▸ hkB)

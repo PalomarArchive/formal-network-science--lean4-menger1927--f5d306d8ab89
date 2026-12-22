@@ -55,10 +55,8 @@ theorem mem_carpetDigits_iff_exists (d : Fin 2 → Fin 3) : d ∈ carpetDigits �
 
 /-- The digits of the kept squares: those with at most one coordinate equal to `1`. -/
 theorem mem_carpetDigits (d : Fin 2 → Fin 3) :
-    d ∈ carpetDigits ↔ ∀ i j, d i = 1 → d j = 1 → i = j := by
-  rw [mem_carpetDigits_iff_exists]
-  by_cases h0 : d 0 = 1 <;> by_cases h1 : d 1 = 1 <;>
-    simp [Fin.forall_fin_two, Fin.exists_fin_two, h0, h1]
+    d ∈ carpetDigits ↔ ∀ i j, d i = 1 → d j = 1 → i = j :=
+  External.Sierpinski1916.mem_keptDigits d
 
 /-- The boundary of the unit square is that of the square with the empty address. -/
 theorem frontier_ternaryCube_zero (w : Fin 0 → Fin 2 → Fin 3) :
@@ -96,12 +94,8 @@ theorem mem_carpetAddressesPaper {n : ℕ} (w : Fin n → Fin 2 → Fin 3) :
 /-- The union of the squares of the `n`-th step, by addresses. -/
 theorem mem_carpetStep {n : ℕ} {x : ℝ²} :
     x ∈ carpetStep n ↔ ∃ w : Fin n → Fin 2 → Fin 3, (∀ k, w k ∈ carpetDigits) ∧
-      x ∈ ternaryCube w := by
-  constructor
-  · rintro ⟨_, ⟨w, hw, rfl⟩, hx⟩
-    exact ⟨w, hw, hx⟩
-  · rintro ⟨w, hw, hx⟩
-    exact ⟨_, ⟨w, hw, rfl⟩, hx⟩
+      x ∈ ternaryCube w :=
+  (Set.ext_iff.1 (iUnion_step_eq carpetDigits n) x).trans Ternary.mem_step
 
 /-- A point of the boundary of the innermost subsquare lies in one of the other subsquares. -/
 theorem exists_mem_subsquare_of_notMem_interior {n : ℕ} {w : Fin n → Fin 2 → Fin 3}
@@ -127,12 +121,7 @@ theorem exists_mem_subsquare_of_notMem_interior {n : ℕ} {w : Fin n → Fin 2 �
   refine ⟨Function.update d i a, (mem_carpetDigits_iff_exists _).2 ⟨i, by simpa using ha⟩,
     Ternary.mem_cube_init.2 fun j => ?_⟩
   rw [Fin.init_snoc, Fin.snoc_last]
-  by_cases hj : j = i
-  · subst hj
-    rw [Function.update_self]
-    exact ⟨ha1, ha2⟩
-  · rw [Function.update_of_ne hj]
-    exact hx j
+  grind
 
 /-- (`II:carpet-construction`, p. 106) "Sie entsteht dadurch, dass man ein Quadrat von der
 Seitenlänge 1 in 9 homothetische Teilquadrate der Seitenlänge `1/3` teilt, das innerste dieser
@@ -170,10 +159,8 @@ theorem carpetStepPaper_eq (n : ℕ) : carpetStepPaper n = carpetStep n := by
           rw [Fin.snoc_last] at hi
           exact hi (hd1 i)
       refine mem_carpetStep.2 ⟨_, Fin.forall_fin_succ'.2 ⟨fun k => ?_, ?_⟩, hxe⟩
-      · rw [Fin.snoc_castSucc]
-        exact hw k
-      · rw [Fin.snoc_last]
-        exact he
+      · simp_all
+      simp_all
     · intro x hx
       obtain ⟨v, hv, hxv⟩ := mem_carpetStep.1 hx
       refine ⟨mem_carpetStep.2 ⟨Fin.init v, fun k => hv _,
@@ -254,13 +241,10 @@ theorem sUnion_carpetDecomposition : ⋃₀ carpetDecomposition = univ := by
 theorem carpetDecomposition_pairwiseDisjoint : carpetDecomposition.PairwiseDisjoint id := by
   rintro _ (⟨Q, hQ, rfl⟩ | ⟨x, hx, rfl⟩) _ (⟨Q', hQ', rfl⟩ | ⟨y, hy, rfl⟩) hne
   · refine Disjoint.preimage _ (CarpetSquares.carpetRemovedSquares_pairwiseDisjoint hQ hQ' ?_)
-    rintro rfl
-    exact hne rfl
+    grind
   · exact disjoint_singleton_right.2 fun h => hy.2 ⟨Q, hQ, h⟩
   · exact disjoint_singleton_left.2 fun h => hx.2 ⟨Q', hQ', h⟩
-  · refine disjoint_singleton.2 ?_
-    rintro rfl
-    exact hne rfl
+  grind
 
 /-- The decomposition of the open square into the points of `M` and the removed squares is upper
 semicontinuous. Let `U` be an open set that contains the member `D`. As `D` is compact, `U` contains
@@ -309,8 +293,7 @@ theorem carpetDecomposition_usc : IsUpperSemicontinuous carpetDecomposition := b
         inv_anti₀ (by positivity) (pow_le_pow_right₀ (by norm_num) hn)
       refine hδU (Metric.mem_thickening_iff.2 ⟨d, hd, ?_⟩)
       linarith [dist_triangle p z d]
-    · rw [singleton_subset_iff, ← mem_singleton_iff.1 hzE]
-      exact hsub hzD
+    grind
 
 /-- (`II:carpet-usc`, p. 107) "Die Punkte des offenen Quadrates zusammen mit den abgeschlossenen
 Teilquadraten, die zur Bildung von `M` aus dem Quadrat getilgt wurden, stellen nämlich eine
@@ -356,8 +339,7 @@ theorem carpetDecomposition_homeomorph_plane :
   · rw [← image_sUnion, h_cover, image_univ, φ.surjective.range_eq]
   · rintro _ ⟨D, hD, rfl⟩ _ ⟨E, hE, rfl⟩ hne
     refine (disjoint_image_iff φ.injective).2 (h_disjoint hD hE ?_)
-    rintro rfl
-    exact hne rfl
+    grind
   · rintro _ ⟨D, hD, rfl⟩
     obtain ⟨hc, hconn, -⟩ := h_members D hD
     exact ⟨(Subtype.isCompact_iff.2 hc).image φ.continuous,
@@ -431,8 +413,7 @@ theorem carpetM_embedding (h : DecompositionSpace carpetDecomposition ≃ₜ ℝ
     rfl
   · have hy : ι x ∈ DecompositionSpace.mk carpetDecomposition ⁻¹'
         {DecompositionSpace.mk carpetDecomposition (ι y)} := hxy
-    rw [hfib] at hy
-    exact hι.injective hy
+    grind
   · rw [← image_compl_eq h.bijective]
     refine Subset.antisymm ?_ ?_
     · rintro _ ⟨x, rfl⟩

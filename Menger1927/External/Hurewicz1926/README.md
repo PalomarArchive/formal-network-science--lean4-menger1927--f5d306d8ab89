@@ -19,4 +19,4 @@ argument holds for such domains. The open sets whose frontiers are in such a dom
 with Menger's two conditions, so Menger's statement contains Theorem III for the whole space. The
 proof is Hurewicz's (§ 4, Satz XVI to XX): the closed component of a point to which the system
 does not contract is a continuum with more than one point, made of such points. Its general lemmas
-are in [`ContinuumTheory.Continuum.ClosedComponent`](https://github.com/vltanh/lean4-continuum-theory/blob/a26c5b270e9056024bcc7347b0cf1199f499ad74/ContinuumTheory/Continuum/ClosedComponent.lean).
+are in [`ContinuumTheory.Continuum.ClosedComponent`](https://github.com/vltanh/lean4-continuum-theory/blob/c3016646a5a7141e73d5a685b98130f06a20fd33/ContinuumTheory/Continuum/ClosedComponent.lean).

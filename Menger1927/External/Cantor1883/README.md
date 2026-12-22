@@ -21,7 +21,7 @@ Theorem I of § 15 (p. 454), which is about sets in a bounded part of the space.
 | [`External.Cantor1883.exists_isLeast_eq_omega0`](Rank.lean#L75) | a closed countable set of real numbers whose least such ordinal is `ω` | shows that the isolatedness needs compactness |
 
 The derived sets are Mathlib's `iteratedDerivedSet`; on closed sets they are Cantor's, and the
-paper's [`transfiniteDerivedSet`](https://github.com/vltanh/lean4-continuum-theory/blob/a26c5b270e9056024bcc7347b0cf1199f499ad74/ContinuumTheory/Order/Genus.lean#L46) ([`transfiniteDerivedSet_eq_iteratedDerivedSet`](https://github.com/vltanh/lean4-continuum-theory/blob/a26c5b270e9056024bcc7347b0cf1199f499ad74/ContinuumTheory/Order/Genus.lean#L51)). Menger states the
+paper's [`transfiniteDerivedSet`](https://github.com/vltanh/lean4-continuum-theory/blob/c3016646a5a7141e73d5a685b98130f06a20fd33/ContinuumTheory/Order/Genus.lean#L46) ([`transfiniteDerivedSet_eq_iteratedDerivedSet`](https://github.com/vltanh/lean4-continuum-theory/blob/c3016646a5a7141e73d5a685b98130f06a20fd33/ContinuumTheory/Order/Genus.lean#L51)). Menger states the
 theorem in a separable complete space, with "eine isolierte Zahl" for every closed countable set;
 every set he applies it to is a closed subset of a compact curve, hence compact. In his *Bericht
 über die Dimensionstheorie*, Jahresbericht der Deutschen Mathematiker-Vereinigung 35 (1926), p.

@@ -94,8 +94,7 @@ theorem intro_curve_subspace {X : Type*} [MetricSpace X] {K : Set X} (hK : IsCom
       (continuous_subtypeVal.continuousAt.preimage_mem_nhds (Metric.ball_mem_nhds x hε))
     obtain ⟨O, hOo, rfl⟩ := isOpen_induced_iff.1 hV'o
     have hxO : x ∈ O := hxV'
-    have hWB : K ∩ O ⊆ Metric.ball x ε := fun y hy =>
-      hV'B (show (⟨y, hy.1⟩ : K) ∈ ((↑) ⁻¹' O : Set K) from hy.2)
+    have hWB : K ∩ O ⊆ Metric.ball x ε := by grind
     -- The frontier in `K` of its open set `K ∩ O`, as a set of `X`, is totally disconnected.
     have hF : IsTotallyDisconnected (K ∩ (closure (K ∩ O) \ O)) := by
       have h := IsEmbedding.subtypeVal.isTotallyDisconnected_image.2 hV'fr
@@ -129,8 +128,7 @@ theorem intro_curve_subspace {X : Type*} [MetricSpace X] {K : Set X} (hK : IsCom
     refine ⟨V, hVo, hWV ⟨hx, hxO⟩, hVU, fun t hts ht => hF t (hts.trans ?_) ht⟩
     rintro y ⟨hyfr, hyK⟩
     rw [hVo.frontier_eq] at hyfr
-    have hyO : y ∉ O := fun hyO => hyfr.2 (hWV ⟨hyK, hyO⟩)
-    exact ⟨hyK, hVcl y hyK hyfr.1 hyO, hyO⟩
+    grind
   · intro h
     refine ⟨isCompact_iff_compactSpace.1 hK, isConnected_iff_connectedSpace.1 hKc,
       fun x U hU => ?_⟩

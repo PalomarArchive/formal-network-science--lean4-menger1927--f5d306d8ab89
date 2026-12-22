@@ -98,10 +98,7 @@ private theorem exists_arcGraph_union {P Q : Set X} (hP : P.Finite) (hQ : Q.Fini
   -- `P ∪ Q` and of the one-point continua.
   let K : Fin (S.m k) → Set X := fun i => if (S.C k i).Nontrivial then G.G k i else ∅
   let T : Set X := (P ∪ Q) ∪ ⋃ i ∈ {i | ¬ (S.C k i).Nontrivial}, G.G k i
-  have hKG : ∀ i, K i ⊆ G.G k i := fun i => by
-    by_cases hi : (S.C k i).Nontrivial
-    · simp only [K, ite_eq_left hi, subset_rfl]
-    · simp only [K, ite_eq_right hi, empty_subset]
+  have hKG : ∀ i, K i ⊆ G.G k i := fun i => by grind
   have hT : T.Finite := (hP.union hQ).union ((Set.toFinite _).biUnion fun i hi =>
     ((not_nontrivial_iff.1 hi).anti (G.subset k i)).finite)
   obtain ⟨Γ, hΓ, hTV⟩ := IsOrdinaryCurve.exists_arcGraph_iUnion (K := K) (fun i => by
@@ -192,14 +189,11 @@ theorem exists_separating_of_finite_connectedComponents [CompactSpace X]
       push Not at hcon
       refine hnot ⟨hPV.trans Γ.vertex_subset_space, hQV.trans Γ.vertex_subset_space, hPQ, ?_, ?_,
         fun E hE hcard hsep => hcon E hE hcard hsep⟩
-      · rw [hP.isClosed.closure_eq]
-        exact inter_subset_left
-      · rw [hQ.isClosed.closure_eq]
-        exact inter_subset_left
+      · simp_all
+      simp_all
     obtain ⟨E, -, hE, hsep⟩ := hex
     refine ⟨E, hE, satz_epsilon S G k ?_⟩
-    rw [← hΓ]
-    exact hsep
+    grind
   -- The finitely many sets `C_k(S)` separating `P` and `Q`, `S` with fewer than `n` points.
   let 𝓕 : ℕ → Set (Set X) := fun k =>
     {C | (∃ E : Finset X, E.card < n ∧ C = ⋃ s ∈ E, S.star k s) ∧ SeparatesIn univ C P Q}
@@ -207,9 +201,7 @@ theorem exists_separating_of_finite_connectedComponents [CompactSpace X]
     refine (finite_range fun I : Set (Fin (S.m k)) => ⋃ i ∈ I, S.C k i).subset ?_
     rintro _ ⟨⟨E, -, rfl⟩, -⟩
     refine ⟨{i | ∃ s ∈ E, s ∈ S.C k i}, ?_⟩
-    ext x
-    simp only [MengerSystem.star, mem_iUnion, mem_ofPred_eq, exists_prop]
-    tauto
+    aesop
   -- Each set of step `k + 1` lies in the set of step `k` for the same `S`.
   have hstar : ∀ k s, S.star (k + 1) s ⊆ S.star k s := fun k s x hx => by
     obtain ⟨j, hsj, hxj⟩ := mem_iUnion₂.1 hx
@@ -316,47 +308,6 @@ theorem satz_beta [CompactSpace X] (hreg : ∀ x : X, IsRegularPoint x) {P Q : S
   refine hsep (E.map (Function.Embedding.subtype _)) (subset_univ _) (by rwa [Finset.card_map]) ?_
   rwa [Finset.coe_map, Function.Embedding.coe_subtype]
 
-/-- `n` disjoint arcs are `n`-point connected between the `n`-tuples of their end points: a set of
-fewer than `n` points misses one of the arcs, which is connected and joins the two sides. -/
-private theorem isNPointConnected_iUnion_arcs {n : ℕ} {A : Fin n → Set X} {a b : Fin n → X}
-    (hA : ∀ i, IsArc (A i) (a i) (b i)) (hdisj : Pairwise (fun i j => Disjoint (A i) (A j))) :
-    IsNPointConnected (⋃ i, A i) (range a) (range b) n := by
-  classical
-  refine ⟨range_subset_iff.2 fun i => mem_iUnion.2 ⟨i, (hA i).left_mem⟩,
-    range_subset_iff.2 fun i => mem_iUnion.2 ⟨i, (hA i).right_mem⟩, ?_, ?_, ?_, ?_⟩
-  · rw [disjoint_left]
-    rintro _ ⟨i, rfl⟩ ⟨j, hj⟩
-    by_cases hij : i = j
-    · subst hij
-      exact (hA i).ne hj.symm
-    · exact disjoint_left.1 (hdisj hij) (hA i).left_mem (hj ▸ (hA j).right_mem)
-  · rw [(finite_range a).isClosed.closure_eq]
-    exact inter_subset_left
-  · rw [(finite_range b).isClosed.closure_eq]
-    exact inter_subset_left
-  · intro E _ hcard hsep
-    -- Some arc misses `E`.
-    obtain ⟨i, hi⟩ : ∃ i, Disjoint (A i) E := by
-      by_contra hcon
-      push Not at hcon
-      have hmeet : ∀ i, ∃ e ∈ E, e ∈ A i := fun i => by
-        obtain ⟨e, he₁, he₂⟩ := not_disjoint_iff.1 (hcon i)
-        exact ⟨e, he₂, he₁⟩
-      choose f hfE hfA using hmeet
-      have hinj : Function.Injective f := fun i j hij => by
-        by_contra hne
-        exact disjoint_left.1 (hdisj hne) (hfA i) (hij ▸ hfA j)
-      have := Finset.card_le_card_of_injOn f (s := Finset.univ) (fun i _ => hfE i) hinj.injOn
-      simp only [Finset.card_univ, Fintype.card_fin] at this
-      omega
-    obtain ⟨M₁, M₂, hM, h₁, h₂, hA₁, hB₂⟩ := hsep
-    have ha := hA₁ ⟨⟨i, rfl⟩, disjoint_left.1 hi (hA i).left_mem⟩
-    have hb := hB₂ ⟨⟨i, rfl⟩, disjoint_left.1 hi (hA i).right_mem⟩
-    rcases (hA i).isConnected.isPreconnected.subset_or_subset_of_separated h₁ h₂
-        (fun z hz => hM ▸ ⟨mem_iUnion.2 ⟨i, hz⟩, disjoint_left.1 hi hz⟩) with hAi | hAi
-    · exact disjoint_left.1 h₁ (subset_closure (hAi (hA i).right_mem)) hb
-    · exact disjoint_left.1 h₁ (subset_closure ha) (hAi (hA i).left_mem)
-
 /-- (`I:arcs-irreducible`, p. 100, first part) "So wie der einfache Bogen zwischen seinen
 Endpunkten irreduzibel zusammenhängend ist, so sind `n` Bögen irreduzibel `n`-punktig
 zusammenhängend zwischen den beiden `n`-Tupeln ihrer Endpunkte."
@@ -370,70 +321,18 @@ end point is not `n`-point connected between the `n`-tuples by definition. -/
 theorem isIrreduciblyNPointConnected_iUnion_arcs {n : ℕ} {A : Fin n → Set X} {a b : Fin n → X}
     (hA : ∀ i, IsArc (A i) (a i) (b i)) (hdisj : Pairwise (fun i j => Disjoint (A i) (A j))) :
     IsIrreduciblyNPointConnected (⋃ i, A i) (range a) (range b) n := by
-  classical
-  refine ⟨isNPointConnected_iUnion_arcs hA hdisj, fun M' hM' hc => ?_⟩
-  obtain ⟨haM, hbM, -, -, -, hsep⟩ := hc
-  obtain ⟨x, hxM, hxM'⟩ := exists_of_ssubset hM'
-  obtain ⟨i, hxi⟩ := mem_iUnion.1 hxM
-  have hxa : x ≠ a i := fun h => hxM' (h ▸ haM ⟨i, rfl⟩)
-  have hxb : x ≠ b i := fun h => hxM' (h ▸ hbM ⟨i, rfl⟩)
-  obtain ⟨A₁, A₂, h₁, h₂, h₁₂, h₁₂'⟩ := (hA i).exists_split hxi hxa hxb
-  -- The other ends `b j`, `j ≠ i`.
-  set E : Finset X := (Finset.univ.erase i).image b with hE
-  have hEcard : E.card < n := by
-    refine Finset.card_image_le.trans_lt ?_
-    rw [Finset.card_erase_of_mem (Finset.mem_univ i), Finset.card_univ, Fintype.card_fin]
-    have := i.2
-    omega
-  have hEM : (E : Set X) ⊆ M' := by
-    intro y hy
-    obtain ⟨j, -, rfl⟩ := Finset.mem_image.1 hy
-    exact hbM ⟨j, rfl⟩
-  have hmemE : ∀ j, j ≠ i → b j ∈ (E : Set X) := fun j hj =>
-    Finset.mem_coe.2 (Finset.mem_image.2 ⟨j, Finset.mem_erase.2 ⟨hj, Finset.mem_univ j⟩, rfl⟩)
-  -- `L`: the first piece of `A i` and the other arcs.
-  set L : Set X := A₁ ∪ ⋃ j ∈ {j | j ≠ i}, A j with hL
-  have hLc : IsClosed L :=
-    h₁.isClosed.union ((Set.toFinite _).isClosed_biUnion fun j _ => (hA j).isClosed)
-  have hA₂i : A₂ ⊆ A i := h₁₂ ▸ subset_union_right
-  have hLA₂ : ∀ y ∈ M', y ∈ L → y ∈ A₂ → False := by
-    intro y hyM hyL hy₂
-    rcases hyL with hy₁ | hy
-    · have : y ∈ A₁ ∩ A₂ := ⟨hy₁, hy₂⟩
-      rw [h₁₂', mem_singleton_iff] at this
-      exact hxM' (this ▸ hyM)
-    · obtain ⟨j, hj, hyj⟩ := mem_iUnion₂.1 hy
-      exact disjoint_left.1 (hdisj hj) hyj (hA₂i hy₂)
-  refine hsep E hEM hEcard ⟨(M' ∩ L) \ E, (M' ∩ A₂) \ E, ?_, ?_, ?_, ?_, ?_⟩
-  · rw [← union_sdiff_distrib, ← inter_union_distrib_left]
-    congr 1
-    refine inter_eq_left.2 fun y hy => ?_
-    obtain ⟨j, hyj⟩ := mem_iUnion.1 (hM'.1 hy)
-    by_cases hji : j = i
-    · subst hji
-      rw [← h₁₂] at hyj
-      rcases hyj with h | h
-      · exact Or.inl (Or.inl h)
-      · exact Or.inr h
-    · exact Or.inl (Or.inr (mem_iUnion₂.2 ⟨j, hji, hyj⟩))
-  · rw [disjoint_left]
-    intro y hycl hy
-    exact hLA₂ y hy.1.1 (closure_minimal (sdiff_subset.trans inter_subset_right) hLc hycl) hy.1.2
-  · rw [disjoint_left]
-    intro y hy hycl
-    exact hLA₂ y hy.1.1 hy.1.2
-      (closure_minimal (sdiff_subset.trans inter_subset_right) h₂.isClosed hycl)
-  · rintro _ ⟨⟨j, rfl⟩, hjE⟩
-    refine ⟨⟨haM ⟨j, rfl⟩, ?_⟩, hjE⟩
-    by_cases hji : j = i
-    · subst hji
-      exact Or.inl h₁.left_mem
-    · exact Or.inr (mem_iUnion₂.2 ⟨j, hji, (hA j).left_mem⟩)
-  · rintro _ ⟨⟨j, rfl⟩, hjE⟩
-    by_cases hji : j = i
-    · subst hji
-      exact ⟨⟨hbM ⟨j, rfl⟩, h₂.right_mem⟩, hjE⟩
-    · exact absurd (hmemE j hji) hjE
+  have hends : ∀ i, ∀ x ∈ A i, (∀ j, a j = x → i = j) ∧ ∀ j, b j = x → i = j := fun i x hx =>
+    ⟨fun j hj => by_contra fun h => disjoint_left.1 (hdisj h) hx (hj ▸ (hA j).left_mem),
+      fun j hj => by_contra fun h => disjoint_left.1 (hdisj h) hx (hj ▸ (hA j).right_mem)⟩
+  have h := isIrreduciblyNPointConnected_union_iUnion_arcs (finite_range a) (finite_range b)
+    (disjoint_left.2 (by
+      rintro _ ⟨i, rfl⟩ ⟨j, hj⟩
+      obtain rfl := (hends i _ (hA i).left_mem).2 j hj
+      exact (hA i).ne hj.symm)) hA mem_range_self mem_range_self hdisj (by
+      grind)
+  rwa [union_eq_right.2 (union_subset
+    (range_subset_iff.2 fun i => mem_iUnion.2 ⟨i, (hA i).left_mem⟩)
+    (range_subset_iff.2 fun i => mem_iUnion.2 ⟨i, (hA i).right_mem⟩))] at h
 
 /-- (`I:arcs-reducible`, p. 100) "Jede andere zwischen den beiden `n`-Tupeln
 `n`-punktig zusammenhängende regulär-eindimensionale Menge ist hingegen hinsichtlich dieser
@@ -469,8 +368,7 @@ theorem exists_ssubset_nPointConnected {M P Q : Set X} (hM : IsCompact M)
   set a : Fin n → X := fun i => a' i with hadef
   set b : Fin n → X := fun i => b' i with hbdef
   have hA : ∀ i, IsArc (A i) (a i) (b i) := fun i => (hab' i).image_val
-  have hdisj : Pairwise (fun i j => Disjoint (A i) (A j)) := fun i j hij =>
-    (disjoint_image_iff Subtype.val_injective).2 (hdisj' hij)
+  have hdisj : Pairwise (fun i j => Disjoint (A i) (A j)) := by simp_all
   -- The end points of the arcs are the points of `P` and of `Q`.
   have hinja : Function.Injective a := fun i j hij => by
     by_contra hne

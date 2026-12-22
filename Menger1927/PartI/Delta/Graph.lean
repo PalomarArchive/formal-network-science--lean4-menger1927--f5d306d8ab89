@@ -90,22 +90,8 @@ theorem exists_prefix_first_mem (S : Finset V) {u v : V} (w : G.Walk u v) :
     · exact absurd hyS huS
     obtain ⟨x, hxS, w', hsub, hd⟩ := ih ⟨y, hy, hyS⟩
     refine ⟨x, hxS, .cons hadj w', ?_, ?_⟩
-    · rw [Walk.support_cons, Walk.support_cons]
-      exact List.cons_subset_cons _ hsub
-    · intro d hd'
-      rw [Walk.darts_cons, List.mem_cons] at hd'
-      rcases hd' with rfl | hd'
-      · exact huS
-      · exact hd d hd'
-
-omit [Fintype V] [DecidableEq V] in
-/-- Both ends of an edge of a walk lie on the walk. -/
-theorem mem_support_of_mem_edges {u v : V} (w : G.Walk u v) {e : Sym2 V} (he : e ∈ w.edges)
-    {y : V} (hy : y ∈ e) : y ∈ w.support := by
-  obtain ⟨d, hd, rfl⟩ := List.mem_map.1 he
-  rcases Sym2.mem_iff.1 hy with rfl | rfl
-  · exact w.dart_fst_mem_support_of_mem_darts hd
-  · exact w.dart_snd_mem_support_of_mem_darts hd
+    · grind
+    simp_all
 
 omit [Fintype V] [DecidableEq V] in
 /-- A walk between distinct vertices begins with an edge. -/
@@ -123,11 +109,7 @@ theorem forall_mem_support_of_adj {R : V → Prop} (hR : ∀ x y, H.Adj x y → 
   induction w with
   | nil => intro hu y hy; rw [Walk.support_nil, List.mem_singleton] at hy; exact hy ▸ hu
   | @cons u c v hadj w ih =>
-    intro hu y hy
-    rw [Walk.support_cons, List.mem_cons] at hy
-    rcases hy with rfl | hy
-    · exact hu
-    · exact ih (hR _ _ hadj) y hy
+    grind
 
 omit [Fintype V] [DecidableEq V] in
 /-- Walking from a vertex of `K` along darts that start outside `S`, where `K` is closed under
@@ -147,8 +129,7 @@ theorem darts_fst_mem_of_closed {K : Set V} {S : Finset V}
       | nil => simp at hd'
       | cons hadj' w' =>
         exact hK u c hu hadj (hd ⟨(c, _), hadj'⟩ (by simp))
-    exact ih hc (fun d' hd'' => hd d' (by rw [Walk.darts_cons]; exact List.mem_cons_of_mem _ hd''))
-      d hd'
+    simp_all
 
 end Walks
 
@@ -163,8 +144,7 @@ omit [Fintype V] [DecidableEq V] in
 theorem exists_walk_of_not_graphSeparates (h : ¬ GraphSeparates G T P Q) :
     ∃ p ∈ P, p ∉ T ∧ ∃ q ∈ Q, q ∉ T ∧ ∃ w : G.Walk p q, ∀ y ∈ w.support, y ∉ T := by
   unfold GraphSeparates at h
-  push Not at h
-  exact h
+  simp_all
 
 omit [Fintype V] [DecidableEq V] in
 /-- A walk from `P` to `Q` that avoids `T` shows that `T` does not separate `P` and `Q`. -/
@@ -275,7 +255,7 @@ omit [Fintype V] [DecidableEq V] in
 /-- A walk that avoids `T` uses no edge with an end in `T`. -/
 theorem not_mem_of_mem_edges {u v : V} (w : G.Walk u v) (hw : ∀ y ∈ w.support, y ∉ T)
     {e : Sym2 V} (he : e ∈ w.edges) : ∀ y ∈ e, y ∉ T :=
-  fun y hy => hw y (mem_support_of_mem_edges w he hy)
+  fun y hy => hw y (Walk.mem_support_of_mem_edges he hy)
 
 end Separation
 
@@ -310,10 +290,7 @@ theorem exists_paths_of_card_edgeFinset_eq (G : SimpleGraph V) [DecidableRel G.A
   have hjoin : ∀ e ∈ G.edgeFinset, ∃ p ∈ P, ∃ q ∈ Q, s(p, q) = e := by
     intro e he
     obtain ⟨T, hTc, hT⟩ := exists_cover (G.edgeFinset.erase e)
-    have hTn : T.card < n := by
-      have h1 := card_erase_of_mem he
-      have h2 : 0 < G.edgeFinset.card := card_pos.2 ⟨e, he⟩
-      omega
+    have hTn : T.card < n := by grind
     obtain ⟨p, hp, hpT, q, hq, hqT, w, hw⟩ := h.exists_walk hTn
     have hwe : ∀ e' ∈ w.edges, e' = e := by
       intro e' he'
@@ -324,9 +301,7 @@ theorem exists_paths_of_card_edgeFinset_eq (G : SimpleGraph V) [DecidableRel G.A
     obtain ⟨x, -, -, hpx⟩ := exists_adj_of_ne w (hne hp hq)
     obtain ⟨x', -, -, hqx⟩ := exists_adj_of_ne w.reverse (hne hp hq).symm
     rw [Walk.edges_reverse, List.mem_reverse] at hqx
-    have hpe : p ∈ e := hwe _ hpx ▸ Sym2.mem_mk_left p x
-    have hqe : q ∈ e := hwe _ hqx ▸ Sym2.mem_mk_left q x'
-    exact ⟨p, hp, q, hq, ((Sym2.mem_and_mem_iff (hne hp hq)).1 ⟨hpe, hqe⟩).symm⟩
+    grind
   -- Two edges share no vertex.
   have hdisj : ∀ e₁ ∈ G.edgeFinset, ∀ e₂ ∈ G.edgeFinset, e₁ ≠ e₂ → ∀ y ∈ e₁, y ∉ e₂ := by
     intro e₁ he₁ e₂ he₂ h₁₂ y hy₁ hy₂
@@ -335,8 +310,7 @@ theorem exists_paths_of_card_edgeFinset_eq (G : SimpleGraph V) [DecidableRel G.A
       have h1 := card_erase_of_mem he₁
       have h2 := card_erase_of_mem (mem_erase.2 ⟨h₁₂.symm, he₂⟩)
       have h3 := card_insert_le y T
-      have h4 : 1 < G.edgeFinset.card := one_lt_card.2 ⟨e₁, he₁, e₂, he₂, h₁₂⟩
-      omega
+      grind
     obtain ⟨p, hp, hpT, q, hq, hqT, w, hw⟩ := h.exists_walk hTn
     obtain ⟨x, -, -, hpx⟩ := exists_adj_of_ne w (hne hp hq)
     by_cases h1 : s(p, x) = e₁
@@ -348,33 +322,19 @@ theorem exists_paths_of_card_edgeFinset_eq (G : SimpleGraph V) [DecidableRel G.A
     exact not_mem_of_mem_edges w hw hpx z hz (mem_insert_of_mem hzT)
   -- The `n` edges, numbered.
   choose pe hpe qe hqe hpqe using hjoin
-  have hends : ∀ (e : Sym2 V) (p q : V), s(p, q) = e → p ∈ e ∧ q ∈ e := by
-    rintro e p q rfl
-    exact ⟨Sym2.mem_mk_left _ _, Sym2.mem_mk_right _ _⟩
   let ε : Fin n ≃ G.edgeFinset := (G.edgeFinset.equivFinOfCardEq hcard).symm
-  have hpε : ∀ i, pe (ε i) (ε i).2 ∈ (ε i : Sym2 V) := fun i =>
-    (hends _ _ _ (hpqe _ (ε i).2)).1
-  have hqε : ∀ i, qe (ε i) (ε i).2 ∈ (ε i : Sym2 V) := fun i =>
-    (hends _ _ _ (hpqe _ (ε i).2)).2
-  have hεne : ∀ i j, i ≠ j → (ε i : Sym2 V) ≠ ε j := fun i j hij heq =>
-    hij (ε.injective (Subtype.ext heq))
+  have hpε : ∀ i, pe (ε i) (ε i).2 ∈ (ε i : Sym2 V) := by grind
+  have hqε : ∀ i, qe (ε i) (ε i).2 ∈ (ε i : Sym2 V) := by grind
+  have hεne : ∀ i j, i ≠ j → (ε i : Sym2 V) ≠ ε j := by simp_all
   refine hasDisjointPaths_of_edges hPQ (u := fun i => pe (ε i) (ε i).2)
     (v := fun i => qe (ε i) (ε i).2) (fun i => ⟨hpe _ (ε i).2, hqe _ (ε i).2, ?_⟩) ?_ ?_
   · have := (ε i).2
     rw [← hpqe _ (ε i).2, mem_edgeFinset] at this
     exact this
   · intro i j hij
-    by_contra hne'
-    have hij' : pe (ε i) (ε i).2 = pe (ε j) (ε j).2 := hij
-    refine hdisj _ (ε i).2 _ (ε j).2 (hεne i j hne') _ (hpε i) ?_
-    rw [hij']
-    exact hpε j
+    grind
   · intro i j hij
-    by_contra hne'
-    have hij' : qe (ε i) (ε i).2 = qe (ε j) (ε j).2 := hij
-    refine hdisj _ (ε i).2 _ (ε j).2 (hεne i j hne') _ (hqε i) ?_
-    rw [hij']
-    exact hqε j
+    grind
 
 /-! ### An irreducible subgraph and its vertex outside `P ∪ Q` -/
 
@@ -394,9 +354,7 @@ theorem exists_irreducible (G : SimpleGraph V) {P Q : Finset V} {n : ℕ}
   refine ⟨G', hG'G, hG', fun e he hdel => hmin _ ⟨(deleteEdges_le _).trans hG'G, hdel⟩ ?_⟩
   have hlt : G'.deleteEdges {e} < G' := by
     refine lt_of_le_of_ne (deleteEdges_le _) fun heq => ?_
-    have : e ∈ (G'.deleteEdges {e}).edgeSet := by rw [heq]; exact he
-    rw [edgeSet_deleteEdges] at this
-    exact this.2 rfl
+    simp_all
   exact Set.ncard_lt_ncard (edgeSet_ssubset_edgeSet.2 hlt)
 
 omit [Fintype V] in
@@ -413,9 +371,7 @@ theorem IsNConnectedBetween.deleteEdges_of_mem_right {G : SimpleGraph V} {P Q : 
     intro he
     obtain ⟨d, hd', hde⟩ := List.mem_map.1 he
     have : d.fst ∈ s(a, b) := by rw [← hde]; exact Sym2.mem_mk_left _ _
-    rcases Sym2.mem_iff.1 this with h' | h'
-    · exact hd d hd' (h' ▸ ha)
-    · exact hd d hd' (h' ▸ hb)
+    grind
   refine not_graphSeparates_of_walk hp hpT hxQ (hw x (hsub w'.end_mem_support))
     (w'.transfer _ ?_) ?_
   · intro e he
@@ -469,8 +425,7 @@ theorem exists_vertex_not_mem (G : SimpleGraph V) [DecidableRel G.Adj] {P Q : Fi
   apply hirr e (mem_edgeFinset.1 he)
   apply HasDisjointPaths.isNConnectedBetween
   refine hasDisjointPaths_of_edges hPQ (fun i => ⟨(huv i).1, (huv i).2.1, ?_⟩) hu hv
-  rw [deleteEdges_adj]
-  exact ⟨(huv i).2.2, fun h' => heM (mem_image.2 ⟨i, mem_univ _, (Set.mem_singleton_iff.1 h')⟩)⟩
+  simp_all
 
 omit [Fintype V] in
 /-- Menger's separating set (`delta:S`): "In `K' - s` sind `n - 1` Punkte ... so dass `P` und `Q`
@@ -497,10 +452,8 @@ theorem exists_separating (G : SimpleGraph V) {P Q : Finset V} {n : ℕ}
       (fun h' => hqS (mem_insert_of_mem h')) (w.transfer _ ?_) ?_ hT
     · intro e he
       rw [edgeSet_deleteEdges]
-      exact ⟨w.edges_subset_edgeSet he, fun hse => hsw (mem_support_of_mem_edges w he hse)⟩
-    · intro y hy hyT
-      rw [Walk.support_transfer] at hy
-      exact hall y hy (mem_insert_of_mem hyT)
+      exact ⟨w.edges_subset_edgeSet he, fun hse => hsw (Walk.mem_support_of_mem_edges he hse)⟩
+    simp_all
   refine ⟨insert s T, mem_insert_self s T, ?_, hsep⟩
   have h1 := card_insert_le s T
   have h2 : n ≤ (insert s T).card := by
@@ -557,10 +510,7 @@ theorem reachSide_closed {a c : V} (ha : a ∈ reachSide G S P) (hac : G.Adj a c
     c ∈ reachSide G S P := by
   obtain ⟨p, hp, w, hw⟩ := ha
   refine ⟨p, hp, w.concat hac, fun y hy => ?_⟩
-  rw [Walk.support_concat, List.mem_append, List.mem_singleton] at hy
-  rcases hy with hy | rfl
-  · exact hw y hy
-  · exact hcS
+  aesop
 
 omit [Fintype V] [DecidableEq V] in
 /-- An edge from `K_2` to a vertex outside `S` ends in `K_2`. -/
@@ -610,9 +560,7 @@ theorem sideGraph_isNConnectedBetween {G : SimpleGraph V} {A B S : Finset V} {K 
     (hKcl : ∀ a c, a ∈ K → G.Adj a c → c ∉ S → c ∈ K) (hAK : ∀ a ∈ A, a ∉ S → a ∈ K) :
     IsNConnectedBetween (sideGraph G K (S ∩ A)) (A \ S) (S \ A) (n - (S ∩ A).card) := by
   intro T₁ hT₁ hsep
-  have hT : (T₁ ∪ S ∩ A).card < n := by
-    have := card_union_le T₁ (S ∩ A)
-    omega
+  have hT : (T₁ ∪ S ∩ A).card < n := by grind
   obtain ⟨a, ha, haT, b, hb, hbT, w, hw⟩ := h.exists_walk hT
   have haS : a ∉ S := fun h' => haT (mem_union_right _ (mem_inter.2 ⟨h', ha⟩))
   have hmeet : ∃ y ∈ w.support, y ∈ S := by
@@ -622,8 +570,7 @@ theorem sideGraph_isNConnectedBetween {G : SimpleGraph V} {A B S : Finset V} {K 
   obtain ⟨x, hxS, w', hsub, hd⟩ := exists_prefix_first_mem S w hmeet
   have hw' : ∀ y ∈ w'.support, y ∉ T₁ ∪ S ∩ A := fun y hy => hw y (hsub hy)
   have hK := darts_fst_mem_of_closed hKcl w' (hAK a ha haS) hd
-  have hxA : x ∉ A := fun hxA =>
-    hw' x w'.end_mem_support (mem_union_right _ (mem_inter.2 ⟨hxS, hxA⟩))
+  have hxA : x ∉ A := by simp_all
   refine not_graphSeparates_of_walk (mem_sdiff.2 ⟨ha, haS⟩) (fun h' => haT (mem_union_left _ h'))
     (mem_sdiff.2 ⟨hxS, hxA⟩) (fun h' => hw' x w'.end_mem_support (mem_union_left _ h'))
     (w'.transfer _ ?_) ?_ hsep
@@ -632,9 +579,7 @@ theorem sideGraph_isNConnectedBetween {G : SimpleGraph V} {A B S : Finset V} {K 
     exact ⟨d.adj, Or.inl (hK d hd'),
       fun h' => hw' _ (w'.dart_fst_mem_support_of_mem_darts hd') (mem_union_right _ h'),
       fun h' => hw' _ (w'.dart_snd_mem_support_of_mem_darts hd') (mem_union_right _ h')⟩
-  · intro y hy hyT
-    rw [Walk.support_transfer] at hy
-    exact hw' y hy (mem_union_left _ hyT)
+  aesop
 
 omit [Fintype V] in
 /-- Part of Menger's degree count for a side (`sideGraph_lt`): the graph on the side of `A` has an
@@ -644,20 +589,13 @@ theorem exists_sideGraph_adj {G : SimpleGraph V} {A B S : Finset V} {K : Set V} 
     (h : IsNConnectedBetween G A B n) (hSn : S.card = n) {s : V} (hsS : s ∈ S) (hsA : s ∉ A)
     (hAB : Disjoint A B) (hAK : ∀ a ∈ A, a ∉ S → a ∈ K) :
     ∃ a b, (sideGraph G K (S ∩ A)).Adj a b := by
-  have hn : (S.erase s).card < n := by
-    have h1 := card_erase_of_mem hsS
-    have h2 : 0 < S.card := card_pos.2 ⟨s, hsS⟩
-    omega
+  have hn : (S.erase s).card < n := by grind
   obtain ⟨a, ha, haT, b, hb, -, w, hw⟩ := h.exists_walk hn
   have haS : a ∉ S := fun h' => haT (mem_erase.2 ⟨fun h'' => hsA (h'' ▸ ha), h'⟩)
   obtain ⟨c, hac, hc, -⟩ :=
     exists_adj_of_ne w fun hab => Finset.disjoint_left.1 hAB ha (hab ▸ hb)
   refine ⟨a, c, hac, Or.inl (hAK a ha haS), fun h' => haS (mem_inter.1 h').1, fun h' => ?_⟩
-  obtain ⟨hcS, hcA⟩ := mem_inter.1 h'
-  have hcs : c = s := by
-    by_contra hcs
-    exact hw c hc (mem_erase.2 ⟨hcs, hcS⟩)
-  exact hsA (hcs ▸ hcA)
+  grind
 
 omit [Fintype V] [DecidableEq V] in
 /-- (`delta:K1-deg`, p. 102) Menger's degree count for a side: "Anderseits ist `K_1` ein Raum von
@@ -687,31 +625,22 @@ theorem sidePaths {G : SimpleGraph V} {A S : Finset V} {K : Set V}
     by_contra hne
     refine Finset.disjoint_left.1 (hdisj i j hne) (List.mem_toFinset.2 (w i).end_mem_support)
       (List.mem_toFinset.2 ?_)
-    rw [hij]
-    exact (w j).end_mem_support
+    simp_all
   have himage : univ.image v = S \ A := by
     refine eq_of_subset_of_card_le (fun y hy => ?_) ?_
-    · obtain ⟨i, -, rfl⟩ := mem_image.1 hy
-      exact (hw i).2.1
+    · grind
     · rw [card_image_of_injective _ hvinj, card_univ, Fintype.card_fin, card_sdiff, inter_comm,
         hm]
   have hsurj : ∀ y ∈ S, y ∉ A → ∃ i, v i = y := by
     intro y hyS hyA
     have : y ∈ univ.image v := himage ▸ mem_sdiff.2 ⟨hyS, hyA⟩
-    obtain ⟨i, -, hi⟩ := mem_image.1 this
-    exact ⟨i, hi⟩
+    grind
   refine ⟨hsurj, fun i z hz => ?_⟩
   have hR : ∀ y ∈ (w i).support, y ∈ K ∨ (y ∈ S ∧ y ∉ A) := by
     refine forall_mem_support_of_adj (R := fun y => y ∈ K ∨ (y ∈ S ∧ y ∉ A)) ?_ (w i)
       (Or.inl (hAK _ (mem_sdiff.1 (hw i).1).1 (mem_sdiff.1 (hw i).1).2))
     rintro x y ⟨hxy, hK, -, hyR⟩
-    by_cases hy : y ∈ K
-    · exact Or.inl hy
-    have hx : x ∈ K := hK.resolve_right hy
-    have hyS : y ∈ S := by
-      by_contra hyS
-      exact hy (hKcl x y hx hxy hyS)
-    exact Or.inr ⟨hyS, fun hyA => hyR (mem_inter.2 ⟨hyS, hyA⟩)⟩
+    grind
   rcases hR z hz with hzK | ⟨hzS, hzA⟩
   · exact Or.inl hzK
   obtain ⟨j, rfl⟩ := hsurj z hzS hzA
@@ -744,16 +673,8 @@ theorem hasDisjointPaths_of_sides {G : SimpleGraph V} {P Q S : Finset V} {K₁ K
   -- The vertices that the path through `y` may use.
   let D : V → V → Prop := fun y z => (z ∈ S ∧ z = y) ∨
     (z ∈ K₁ ∧ ∃ i, v₁ i = y ∧ z ∈ (w₁ i).support) ∨ (z ∈ K₂ ∧ ∃ j, v₂ j = y ∧ z ∈ (w₂ j).support)
-  have hD₁ : ∀ i, ∀ z ∈ (w₁ i).support, D (v₁ i) z := by
-    intro i z hz
-    rcases hsupp₁ i z hz with hzK | rfl
-    · exact Or.inr (Or.inl ⟨hzK, i, rfl, hz⟩)
-    · exact Or.inl ⟨(mem_sdiff.1 (hw₁ i).2.1).1, rfl⟩
-  have hD₂ : ∀ j, ∀ z ∈ (w₂ j).support, D (v₂ j) z := by
-    intro j z hz
-    rcases hsupp₂ j z hz with hzK | rfl
-    · exact Or.inr (Or.inr ⟨hzK, j, rfl, hz⟩)
-    · exact Or.inl ⟨(mem_sdiff.1 (hw₂ j).2.1).1, rfl⟩
+  have hD₁ : ∀ i, ∀ z ∈ (w₁ i).support, D (v₁ i) z := by grind
+  have hD₂ : ∀ j, ∀ z ∈ (w₂ j).support, D (v₂ j) z := by grind
   have hDuniq : ∀ y y' z, D y z → D y' z → y = y' := by
     rintro y y' z (⟨hzS, rfl⟩ | ⟨hzK, i, rfl, hzi⟩ | ⟨hzK, j, rfl, hzj⟩)
       (⟨hzS', rfl⟩ | ⟨hzK', i', rfl, hzi'⟩ | ⟨hzK', j', rfl, hzj'⟩)
@@ -800,12 +721,7 @@ theorem hasDisjointPaths_of_sides {G : SimpleGraph V} {P Q S : Finset V} {K₁ K
       have hb' : a ∈ (w₂ j).support := by
         have := List.mem_of_mem_tail hb
         simpa using this
-      rcases hsupp₁ i a ha with haK | rfl
-      · rcases hsupp₂ j a hb' with haK' | rfl
-        · exact hK₁₂ _ haK haK'
-        · exact hp₂.1 hb
-      · rw [← hji] at hb
-        exact hp₂.1 hb
+      grind
     · intro z hz
       rw [Walk.support_append, Walk.support_copy, Walk.support_mapLe_eq_support,
         Walk.support_mapLe_eq_support, List.mem_append] at hz

@@ -10,11 +10,6 @@ public meta import Lean.DocString
 --   { find Menger1927 -name '*.lean'; cd palomar && find . -name Solution.lean; } |
 --     sed 's#^\./##; s/\.lean$//; s#/#.#g; s/^/import all /' | sort
 import all NetworkScience
-import all NetworkScience.Count.Basic
-import all NetworkScience.Count.Configurations
-import all NetworkScience.Count.Directed
-import all NetworkScience.Count.Multigraphs
-import all NetworkScience.Count.SimpleGraphs
 import all NetworkScience.ForMathlib.Algebra.BigOperators.FinPairs
 import all NetworkScience.ForMathlib.Algebra.BigOperators.Sym2
 import all NetworkScience.ForMathlib.Combinatorics.ClassCount

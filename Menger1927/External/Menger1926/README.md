@@ -25,8 +25,8 @@ The subcubes kept are those that meet an edge of the cube, as Menger 1927 descri
 | Lean | Statement |
 | --- | --- |
 | [`External.Menger1926.universalCurve`](UniversalCurve.lean#L66) | the universal curve, with the cubes `cube w` and their digits `edgeDigits` |
-| [`External.Menger1926.mengerCurve_subset_universalCurve`](UniversalCurve.lean#L140) | the points of the unit cube of which, at every level, at most one coordinate lies in the open middle thirds belong to the universal curve |
-| [`External.Menger1926.exists_isEmbedding_universalCurve`](UniversalCurve.lean#L154) | every compact metric space of small inductive dimension `1` has a topological embedding into the universal curve |
+| [`External.Menger1926.mengerCurve_subset_universalCurve`](UniversalCurve.lean#L130) | the points of the unit cube of which, at every level, at most one coordinate lies in the open middle thirds belong to the universal curve |
+| [`External.Menger1926.exists_isEmbedding_universalCurve`](UniversalCurve.lean#L143) | every compact metric space of small inductive dimension `1` has a topological embedding into the universal curve |
 
 ## The proof
 
@@ -37,12 +37,12 @@ Mitteilung, pp. 477-481; zweite Mitteilung, p. 1126). The proof here is shorter:
 embedding in `ℝ³` from later work and moves its image into the sponge.
 
 It uses the package DimensionTheory. A compact metric space of small inductive dimension `1`
-has covering dimension at most `1` ([`HasSmallInductiveDimensionLT.hasCoveringDimensionLE`](https://github.com/vltanh/lean4-dimension-theory/blob/2be87ab87f27fbc5a54bfe0fa419f0c2a7640cf8/DimensionTheory/Covering/Inductive.lean#L171)). By the
+has covering dimension at most `1` ([`HasSmallInductiveDimensionLT.hasCoveringDimensionLE`](https://github.com/vltanh/lean4-dimension-theory/blob/cb731e1d761bbcb59654c574a0f7b81c7d01bdc3/DimensionTheory/Covering/Inductive.lean#L166)). By the
 theorem of G. Nöbeling (*Über eine n-dimensionale Universalmenge im R_{2n+1}*, Math. Ann. 104
 (1931), 71-80), in the proof of W. Hurewicz by the Baire category theorem, it embeds in `ℝ³` so that
 no point of the image has two rational coordinates. An increasing function of one variable, whose
 preimages of the open middle thirds of each level are small and lie close to rational numbers,
-carries the image into the sponge ([`HasCoveringDimensionLE.exists_isEmbedding_mengerCurve`](https://github.com/vltanh/lean4-dimension-theory/blob/2be87ab87f27fbc5a54bfe0fa419f0c2a7640cf8/DimensionTheory/Embedding/MengerSponge.lean#L97)). The
+carries the image into the sponge ([`HasCoveringDimensionLE.exists_isEmbedding_mengerCurve`](https://github.com/vltanh/lean4-dimension-theory/blob/cb731e1d761bbcb59654c574a0f7b81c7d01bdc3/DimensionTheory/Embedding/MengerSponge.lean#L95)). The
 sponge of the package is described by the open middle thirds; a choice of ternary digits shows that
 it lies in the universal curve.
 
@@ -50,4 +50,4 @@ it lies in the universal curve.
 
 For the theorem of p. 106 (`thm:II-sponge`): the sponge `∏ I_n` contains a homeomorphic image of
 every compact one-dimensional space. The sponge of the paper is this universal curve
-([`Menger1927.mengerSponge_eq_universalCurve`](../../PartII/Sponge.lean#L159), in [`Menger1927/PartII/Sponge.lean`](../../PartII/Sponge.lean)).
+([`Menger1927.mengerSponge_eq_universalCurve`](../../PartII/Sponge.lean#L156), in [`Menger1927/PartII/Sponge.lean`](../../PartII/Sponge.lean)).

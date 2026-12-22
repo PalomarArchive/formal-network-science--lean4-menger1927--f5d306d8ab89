@@ -92,11 +92,9 @@ theorem abs_crossingStep_sub_le {g h : ℝ → ℝ} (hg : IsCrossingApprox g) (h
     exact mul_le_mul_of_nonneg_left (hc _) (by norm_num)
   rcases le_total x (2 / 3) with hx' | hx'
   · rw [crossingStep_of_mem hg hx hx', crossingStep_of_mem hh hx hx']
-    have := abs_le.1 (hc (3 * x - 1))
-    exact abs_le.2 ⟨by linarith, by linarith⟩
+    grind
   · rw [crossingStep_of_ge hg hx', crossingStep_of_ge hh hx']
-    have := abs_le.1 (hc (3 * x - 2))
-    exact abs_le.2 ⟨by linarith, by linarith⟩
+    grind
 
 /-- There is a continuous function `g`, equal to `0` up to `0` and to `1` from `1` on, whose graph
 over `[0, 1]` is made of three smaller copies of itself: the uniform limit of the iterates of
@@ -124,8 +122,7 @@ theorem exists_crossing_function :
       have h₂ := (hG 0).le_one x
       have h₃ := (hG 1).nonneg x
       have h₄ := (hG 1).le_one x
-      rw [pow_zero, mul_one]
-      exact abs_le.2 ⟨by linarith, by linarith⟩
+      grind
     | succ n ih =>
       intro x
       rw [hGs n, hGs (n + 1)]
@@ -175,28 +172,20 @@ theorem exists_crossing_value (m : ℕ) (a : ℤ) : ∃ b : ℤ, g (a / 3 ^ m) =
       simp
   | succ m ih =>
     have h3 : (3 : ℝ) ^ m ≠ 0 := by positivity
-    have e₁ : 3 * ((a : ℝ) / 3 ^ (m + 1)) = a / 3 ^ m := by
-      rw [pow_succ]
-      field_simp
-    have e₂ : (a : ℝ) / 3 ^ m - 1 = ((a - 3 ^ m : ℤ) : ℝ) / 3 ^ m := by
-      push_cast
-      field_simp
-    have e₃ : (a : ℝ) / 3 ^ m - 2 = ((a - 2 * 3 ^ m : ℤ) : ℝ) / 3 ^ m := by
-      push_cast
-      field_simp
+    have e₁ : 3 * ((a : ℝ) / 3 ^ (m + 1)) = a / 3 ^ m := by grind
+    have e₂ : (a : ℝ) / 3 ^ m - 1 = ((a - 3 ^ m : ℤ) : ℝ) / 3 ^ m := by grind
+    have e₃ : (a : ℝ) / 3 ^ m - 2 = ((a - 2 * 3 ^ m : ℤ) : ℝ) / 3 ^ m := by grind
     obtain ⟨b₁, hb₁⟩ := ih a
     obtain ⟨b₂, hb₂⟩ := ih (a - 3 ^ m)
     obtain ⟨b₃, hb₃⟩ := ih (a - 2 * 3 ^ m)
     refine ⟨2 * b₁ - b₂ + 2 * b₃, ?_⟩
     rw [hgs, crossingStep, e₁, e₂, e₃, hb₁, hb₂, hb₃, pow_succ]
-    push_cast
-    field_simp
+    grind
 
 theorem crossing_half : g (1 / 2) = 1 / 2 := by
   have h := hgs (1 / 2)
   rw [crossingStep_of_mem hg (by norm_num) (by norm_num)] at h
-  norm_num at h
-  linarith
+  grind
 
 /-- Values below `1/3 (2/3)^k` are taken below `(1/3)^k` only. -/
 theorem lt_of_crossing_lt (k : ℕ) : ∀ x, g x < 1 / 3 * (2 / 3) ^ k → x < (1 / 3) ^ k := by
@@ -248,17 +237,14 @@ theorem mem_Ioo (h : CrossingPair n s t) : s ∈ Ioo 0 1 ∧ t ∈ Ioo 0 1 := by
   | right => constructor <;> constructor <;> norm_num
   | step i hi _ ih =>
     have hi' : (i : ℝ) ≤ 2 := by exact_mod_cast (by omega : i ≤ 2)
-    have h0 : (0 : ℝ) ≤ i := Nat.cast_nonneg i
-    obtain ⟨⟨h₁, h₂⟩, h₃, h₄⟩ := ih
-    refine ⟨⟨?_, ?_⟩, ?_, ?_⟩ <;> linarith
+    grind
 
 theorem sub_eq (h : CrossingPair n s t) : t - s = 1 / 2 * (1 / 3) ^ n := by
   induction h with
   | left => norm_num
   | right => norm_num
   | step i hi _ ih =>
-    rw [pow_succ]
-    linarith
+    grind
 
 theorem lt (h : CrossingPair n s t) : s < t := by
   have := h.sub_eq
@@ -292,8 +278,7 @@ theorem _root_.Menger1927.TypeExample.eq_of_third_eq {x y : ℝ} (hx : x ∈ Ioo
   have h₂ : (j : ℝ) < i + 1 := by linarith [hx.2, hy.1]
   have h₃ : i < j + 1 := by exact_mod_cast h₁
   have h₄ : j < i + 1 := by exact_mod_cast h₂
-  obtain rfl : i = j := by omega
-  exact ⟨rfl, by linarith⟩
+  grind
 
 /-- A point `1/6`, `1/3`, `2/3` or `5/6` is not a point of a pair of positive level. -/
 theorem _root_.Menger1927.TypeExample.third_ne {x : ℝ} (hx : x ∈ Ioo (0 : ℝ) 1) (hx2 : x ≠ 1 / 2)
@@ -314,8 +299,7 @@ theorem unique (h : CrossingPair n s t) (h' : CrossingPair m s' t') :
     | step i hi h' =>
       have h₁ := third_ne h'.mem_Ioo.1 h'.ne_half.1 hi
       have h₂ := third_ne h'.mem_Ioo.2 h'.ne_half.2 hi
-      exact ⟨fun h => absurd h.symm h₁.1, fun h => absurd h.symm h₂.2.2.1, h₂.1.symm,
-        h₁.2.2.1.symm⟩
+      grind
   | right =>
     cases h' with
     | left => norm_num
@@ -323,8 +307,7 @@ theorem unique (h : CrossingPair n s t) (h' : CrossingPair m s' t') :
     | step i hi h' =>
       have h₁ := third_ne h'.mem_Ioo.1 h'.ne_half.1 hi
       have h₂ := third_ne h'.mem_Ioo.2 h'.ne_half.2 hi
-      exact ⟨fun h => absurd h.symm h₁.2.1, fun h => absurd h.symm h₂.2.2.2, h₂.2.1.symm,
-        h₁.2.2.2.symm⟩
+      grind
   | step i hi h ih =>
     cases h' with
     | left =>
@@ -368,9 +351,7 @@ theorem value {g : ℝ → ℝ} (hg : IsCrossingApprox g) (hgs : ∀ x, g x = cr
   | left =>
     have h₁ : g (1 / 6) = 1 / 3 := by
       rw [hgs, crossingStep_of_le hg (by norm_num)]
-      norm_num
-      rw [hhalf]
-      norm_num
+      grind
     have h₂ : g (2 / 3) = 1 / 3 := by
       rw [hgs, crossingStep_of_ge hg le_rfl, hg.zero _ (by norm_num)]
       norm_num
@@ -381,27 +362,22 @@ theorem value {g : ℝ → ℝ} (hg : IsCrossingApprox g) (hgs : ∀ x, g x = cr
       norm_num
     have h₂ : g (5 / 6) = 2 / 3 := by
       rw [hgs, crossingStep_of_ge hg (by norm_num)]
-      norm_num
-      rw [hhalf]
-      norm_num
+      grind
     exact ⟨h₁.trans h₂.symm, 2, by rw [h₁]; norm_num⟩
   | @step n s t i hi h ih =>
     obtain ⟨⟨h₁, h₂⟩, h₃, h₄⟩ := h.mem_Ioo
     obtain ⟨heq, b, hb⟩ := ih
     have e₀ : ∀ x : ℝ, 0 < x → x < 1 → g ((x + (0 : ℕ)) / 3) = 2 / 3 * g x := fun x hx0 hx1 => by
       rw [hgs, crossingStep_of_le hg (by push_cast; linarith)]
-      push_cast
-      ring_nf
+      grind
     have e₁ : ∀ x : ℝ, 0 < x → x < 1 → g ((x + (1 : ℕ)) / 3) = 2 / 3 - 1 / 3 * g x :=
       fun x hx0 hx1 => by
         rw [hgs, crossingStep_of_mem hg (by push_cast; linarith) (by push_cast; linarith)]
-        push_cast
-        ring_nf
+        grind
     have e₂ : ∀ x : ℝ, 0 < x → x < 1 → g ((x + (2 : ℕ)) / 3) = 1 / 3 + 2 / 3 * g x :=
       fun x hx0 hx1 => by
         rw [hgs, crossingStep_of_ge hg (by push_cast; linarith)]
-        push_cast
-        ring_nf
+        grind
     have h3 : (3 : ℝ) ^ (n + 1) ≠ 0 := by positivity
     interval_cases i
     · rw [e₀ s h₁ h₂, e₀ t h₃ h₄, ← heq, hb]
@@ -478,10 +454,7 @@ theorem exists_crossingPair (n : ℕ) : ∀ x ∈ Ioo (0 : ℝ) 1, (∀ (m : ℕ
       refine hx3 (m + 1) (a + i * 3 ^ m) ?_
       have h3 : (3 : ℝ) ^ m ≠ 0 := by positivity
       rw [pow_succ]
-      push_cast
-      rw [sub_eq_iff_eq_add] at ha
-      field_simp at ha ⊢
-      linarith
+      grind
     exact ⟨m + 1, by omega, _, _, h.step i hi, by linarith, by linarith⟩
 
 end Menger1927.TypeExample

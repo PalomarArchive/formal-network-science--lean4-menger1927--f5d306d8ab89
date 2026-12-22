@@ -40,11 +40,7 @@ theorem IsDecomposition.exists_isNumbering {b : Set Y} {p : Y} {s : Set Y} {e : 
   obtain ⟨f, hf⟩ := countable_iff_exists_injOn.1 hs.countable
   have hsU : ∀ D ∈ 𝒞, ⋃₀ {D' ∈ 𝒞 | f D' = f D} = D := by
     intro D hD
-    have : {D' ∈ 𝒞 | f D' = f D} = {D} := by
-      ext D'
-      refine ⟨fun h => hf h.1 hD h.2, ?_⟩
-      rintro rfl
-      exact ⟨hD, rfl⟩
+    have : {D' ∈ 𝒞 | f D' = f D} = {D} := by aesop
     rw [this, sUnion_singleton]
   have hused : ∀ k, (⋃₀ {D ∈ 𝒞 | f D = k}).Nonempty → ∃ D ∈ 𝒞, f D = k ∧
       ⋃₀ {D ∈ 𝒞 | f D = k} = D := by
@@ -56,8 +52,7 @@ theorem IsDecomposition.exists_isNumbering {b : Set Y} {p : Y} {s : Set Y} {e : 
     · obtain ⟨D, hD, rfl⟩ := h
       obtain ⟨r, hrs, hrp, hre, -, hDr, -⟩ := hs.isTwig D hD
       refine ⟨r, fun D' hD' h => ?_⟩
-      rw [hf hD' hD h]
-      exact ⟨hrs, hrp, hre, hDr⟩
+      grind
     · exact ⟨p, fun D hD h' => absurd ⟨D, hD, h'⟩ h⟩
   choose r hr using hr
   have hne : ∀ D ∈ 𝒞, D.Nonempty := fun D hD =>
@@ -68,16 +63,12 @@ theorem IsDecomposition.exists_isNumbering {b : Set Y} {p : Y} {s : Set Y} {e : 
     fun k hk => ?_, fun z hz hzp hze => ?_⟩
   · obtain ⟨D, hD, -, hDk⟩ := hused k hk
     exact hDk.symm ▸ hD
-  · obtain ⟨D, hD, hfD, hDk⟩ := hused k hk
-    rw [hDk]
-    exact (hr k D hD hfD).2.2.2
+  · aesop
   · obtain ⟨D, hD, hfD, hDk⟩ := hused k hk
     obtain ⟨D', hD', hfD', hDl⟩ := hused l (h ▸ hk)
-    have : D = D' := hDk.symm.trans (h.trans hDl)
-    exact hkl (hfD.symm.trans (this ▸ hfD'))
+    grind
   · obtain ⟨D, hD, hfD, -⟩ := hused k hk
-    have := hr k D hD hfD
-    exact ⟨this.1, this.2.1, this.2.2.1⟩
+    grind
   · rw [← hs.encard z hz hzp hze, attachedNumber,
       ← (hf.mono (sep_subset 𝒞 fun B => z ∈ B)).encard_image]
     congr 2
@@ -91,8 +82,7 @@ theorem IsDecomposition.exists_isNumbering {b : Set Y} {p : Y} {s : Set Y} {e : 
       refine ⟨?_, ?_⟩
       · exact (hne D hD).mono (hsU D hD).ge
       · have h : z ∈ D ∩ s := ⟨hzD, hz⟩
-        rw [(hr _ D hD rfl).2.2.2] at h
-        exact (mem_singleton_iff.1 h).symm
+        grind
 
 /-- A tree curve with more than one point is a system of arcs in which the number of trees attached
 at an inner point of an arc is two less than the order of the point. -/
@@ -129,8 +119,7 @@ theorem exists_isEmbedding_of_forall_denseOnArcs {B : Type*} [MetricSpace B] (hB
       S w ⊆ closure {z ∈ S w | cutNumber y ≤ targetNumber c q w z + 2} := by
     intro w hw y hy
     refine ((hd y hy).subset_closure (hZ.isArc w hw)).trans (closure_mono fun z hz => ⟨hz.1, ?_⟩)
-    rw [hnum w hw z hz.1 hz.2.1 hz.2.2.1]
-    exact hz.2.2.2
+    grind
   obtain ⟨f, hf, -, -⟩ := hZ.exists_isEmbedding hY h0 hlabel (full := False) False.elim
   exact ⟨f, hf⟩
 

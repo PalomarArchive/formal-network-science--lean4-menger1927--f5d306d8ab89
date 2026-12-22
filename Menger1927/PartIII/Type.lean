@@ -167,8 +167,7 @@ theorem derivedFrontierLE_of_forall_encard_le [CompactSpace X] {β : Ordinal.{u}
     · have hN : interior Z ∩ ⋂ a ∈ A, Metric.ball q (dist q a) ∈ 𝓝 q := by
         refine Filter.inter_mem (isOpen_interior.mem_nhds (hclZ (frontier_subset_closure hq.1)))
           ((Filter.biInter_mem hA).2 fun a ha => Metric.ball_mem_nhds q (dist_pos.2 ?_))
-        rintro rfl
-        exact hq.2 ha
+        grind
       have hgenus : GenusLE q β := genusLE_of_genus_lt (not_le.1 fun h => hq.2 ⟨hq.1, h⟩)
       obtain ⟨W, hWo, hqW, hWN, hW⟩ := hgenus _ hN
       exact ⟨W, fun _ => ⟨hWo, hqW, hWN.trans inter_subset_left, fun a ha =>
@@ -186,8 +185,7 @@ theorem derivedFrontierLE_of_forall_encard_le [CompactSpace X] {β : Ordinal.{u}
     (encard_le_encard ?_).trans hAm⟩
   refine (transfiniteDerivedSet_frontier_union_biUnion_subset hU₀ hA hUs h1 h2 β).trans
     (union_subset subset_rfl (iUnion₂_subset fun q hq => ?_))
-  rw [(hU q (hsF hq)).2.2.2.2]
-  exact empty_subset A
+  grind
 
 /-- **Theorem** (`thm:III-type`, p. 114) Let `α` be an isolated ordinal of the first or second
 number class. If `p` is a point of type `(α, n)` of the curve, then `p` is of type `≧ (1, n)` for
@@ -215,8 +213,7 @@ theorem theorem_III_type (hX : IsCurve X) {α : Ordinal.{u}} (_hiso : ∃ β : O
   obtain ⟨m, rfl⟩ : ∃ m, n = m + 1 := by
     refine Nat.exists_eq_succ_of_ne_zero fun h0 => ?_
     obtain ⟨V, -, -, -, hV⟩ := hsmall univ Filter.univ_mem
-    rw [h0, Nat.cast_zero] at hV
-    exact absurd hV not_lt_zero
+    simp_all
   have hZ : ¬ DerivedFrontierLE p β m := fun h => by
     have := (htype m).1 h
     exact absurd (Nat.cast_le.1 this) (by omega)
@@ -239,8 +236,7 @@ theorem theorem_III_type_omega (hX : IsCurve X) {α : Ordinal.{u}}
   obtain ⟨-, β, rfl, htype⟩ := hp
   refine ENat.natCast_ne_top n (top_le_iff.1 ((htype n).1
     (derivedFrontierLE_of_forall_encard_le fun U hU => ?_)))
-  obtain ⟨V, hV, hpV, hVU, hlt⟩ := hsmall U hU
-  exact ⟨V, hV, hpV, hVU, hlt.le⟩
+  grind
 
 /-- A point of genus at most `β + 1` that is not of type `(β + 1, m)` for any `m ≥ 2` has
 arbitrarily small open neighbourhoods whose frontiers have at most one point in their `β`-th derived
@@ -303,8 +299,7 @@ theorem theorem_III_remark_type2 (hX : IsCurve X) {α : Ordinal.{u}}
   obtain ⟨m, rfl⟩ : ∃ m, n = m + 1 := by
     refine Nat.exists_eq_succ_of_ne_zero fun h0 => ?_
     obtain ⟨V, -, -, -, -, hV⟩ := hsmall univ Filter.univ_mem
-    rw [h0, Nat.cast_zero] at hV
-    exact absurd hV not_lt_zero
+    simp_all
   have hZ : ¬ DerivedFrontierLE p β m := fun h => by
     have := (htype m).1 h
     exact absurd (Nat.cast_le.1 this) (by omega)
@@ -381,7 +376,6 @@ theorem remarkType2Literal_iff {α : Ordinal.{0}} (hiso : ∃ β : Ordinal.{0}, 
   refine ⟨fun h => by_contra fun h1 => not_remarkType2Literal hiso hα h1 hn h, ?_⟩
   intro h1 X _ hX p hp hsmall
   refine theorem_III_remark_type2 hX hiso hα hp fun U hU => ?_
-  obtain ⟨V, hV, hpV, hVU, hlt⟩ := hsmall U hU
-  exact ⟨V, hV, hpV, hVU, Or.inl h1, hlt⟩
+  grind
 
 end Menger1927

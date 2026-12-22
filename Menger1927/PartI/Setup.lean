@@ -64,8 +64,7 @@ theorem exists_min_frontier {p : X} (hp : IsRegularPoint p) {W : Set X} (hW : W 
   rcases (frontier V').finite_or_infinite with hfin | hinf
   · rw [← hfin.cast_ncard_eq]
     exact_mod_cast Nat.find_min' hex ⟨V', hV'o, hpV', hV'W, hfin.cast_ncard_eq.symm⟩
-  · rw [hinf.encard_eq]
-    exact le_top
+  simp_all
 
 /-- One step of the construction of p. 99: inside an open neighbourhood `U` of the regular point
 `p`, a neighbourhood `W` of `p` in the ball of radius `1 / (k + 1)` whose closure lies in `U`, and
@@ -237,8 +236,7 @@ theorem exists_isMengerSequence (hX : IsRegularCurve X) (p : X) :
       rcases Nat.lt_or_gt_of_ne hne with h | h
       · exact hm'.2 m h hm.1
       · exact hm.2 m' h hm'.1
-    rw [← hmm']
-    exact hk₀ _ (Nat.le_add_left _ _)
+    grind
   · refine ⟨U, n, hseq, fun m hm => absurd ⟨m, hm⟩ hord, fun hω => ⟨?_, ?_⟩⟩
     · refine monotone_nat_of_le_succ fun k => ?_
       have := hseq.le_encard_frontier k (U (k + 1)) (hseq.isOpen _) (hseq.mem _)

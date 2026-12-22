@@ -36,15 +36,7 @@ theorem isNConnectedBetween_of_isNPointConnected (Γ : ArcGraph X) {P Q : Set X}
   classical
   obtain ⟨-, -, -, -, -, hsep⟩ := h
   have hmap : ∀ {S : Set X} {S' : Finset Γ.V}, (∀ v, v ∈ S' ↔ (v : X) ∈ S) → S ⊆ Γ.V →
-      (S'.map (Function.Embedding.subtype _) : Set X) = S := by
-    intro S S' hS' hSV
-    ext x
-    rw [Finset.coe_map, mem_image]
-    constructor
-    · rintro ⟨v, hv, rfl⟩
-      exact (hS' v).1 hv
-    · intro hx
-      exact ⟨⟨x, hSV hx⟩, (hS' _).2 hx, rfl⟩
+      (S'.map (Function.Embedding.subtype _) : Set X) = S := by aesop
   intro T hT hTsep
   have := Γ.separatesIn_of_forall_walk T P' Q' hTsep
   rw [hmap hP' hPV, hmap hQ' hQV] at this
@@ -70,9 +62,7 @@ theorem exists_path_first_last {V : Type*} [DecidableEq V] {G : SimpleGraph V} {
       ∀ y ∈ u.support, y ∈ S → y = b := by
     intro a b u S hd y hy hyS
     rw [← u.map_fst_darts_append, List.mem_append, List.mem_map, List.mem_singleton] at hy
-    rcases hy with ⟨d, hd', rfl⟩ | rfl
-    · exact absurd hyS (hd d hd')
-    · rfl
+    grind
   have hsub : ∀ y ∈ w₂.bypass.support, y ∈ w₁.support := fun y hy => by
     have := hsub₂ (w₂.support_bypass_subset_support hy)
     rwa [SimpleGraph.Walk.support_reverse, List.mem_reverse] at this
@@ -120,16 +110,10 @@ theorem exists_disjoint_arcs (Γ : ArcGraph X) {P Q : Set X} (hPV : P ⊆ Γ.V) 
     intro y hy hy'
     exact this (List.mem_toFinset.2 (hsub i (List.mem_toFinset.1 hy)))
       (List.mem_toFinset.2 (hsub j (List.mem_toFinset.1 hy')))
-  · intro i x hx hxPQ
-    obtain ⟨y, hy, rfl⟩ := hAV i x hx (hxPQ.elim (fun h' => hPV h') (fun h' => hQV h'))
-    rcases hxPQ with hyP | hyQ
-    · exact Or.inl (congrArg Subtype.val ((hends i y hy).1 ((hP'm y).2 hyP)))
-    · exact Or.inr (congrArg Subtype.val ((hends i y hy).2 ((hQ'm y).2 hyQ)))
+  · grind
   · intro i x hx hxPQ hdeg
     refine hAloc i x hx (fun h' => hxPQ (Or.inl ?_)) (fun h' => hxPQ (Or.inr ?_)) hdeg
-    · rw [h']
-      exact (hP'm _).1 (hp i)
-    · rw [h']
-      exact (hQ'm _).1 (hq i)
+    · grind
+    grind
 
 end Menger1927

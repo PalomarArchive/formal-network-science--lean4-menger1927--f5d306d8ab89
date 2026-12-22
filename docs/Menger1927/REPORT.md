@@ -50,10 +50,10 @@ type.
 | A curve of order at most `2` is a point, an arc or a circle | p. 107 | P. Urysohn, C. R. 175 (1922), Théorème I, p. 482; in part *Kurven*, Satz XXIV, p. 303 | [`External.Menger1925.subsingleton_or_arc_or_circle_of_orderLE_two`](../../Menger1927/External/Menger1925/OrderTwo.lean#L42) | from the characterization of the arc: a point where a third arc leaves an arc or a circle has order at least `3` |
 | The irrationals of `[0, 1]` contain every separable zero-dimensional space | p. 105 | W. Sierpiński, Fund. Math. 2 (1921) | [`External.SierpinskiIrrationals.irrationalsUnitInterval_universal`](../../Menger1927/External/SierpinskiIrrationals/Embedding.lean#L41) | through the Cantor space |
 | The Hilbert space contains every separable metric space | p. 105 | P. Urysohn, Math. Ann. 92 (1924) | [`External.Urysohn.hilbertSpace_universal`](../../Menger1927/External/Urysohn/HilbertSpace.lean#L28) | through the Hilbert cube, by the distances to a dense sequence |
-| The universal curve of `ℝ³` contains every compact one-dimensional space | p. 106 | Menger, Proc. Akad. Amsterdam 29 (1926) | [`External.Menger1926.exists_isEmbedding_universalCurve`](../../Menger1927/External/Menger1926/UniversalCurve.lean#L154) | Nöbeling's embedding in `ℝ³` (1931), by Hurewicz's category argument, followed by increasing functions of the coordinates; Menger compares homologous systems of neighbourhoods |
-| The carpet contains every plane curve | p. 106 | W. Sierpiński, C. R. 162 (1916) | [`External.Sierpinski1916.carpet_universal`](../../Menger1927/External/Sierpinski1916/Carpet.lean#L398) | the source's |
+| The universal curve of `ℝ³` contains every compact one-dimensional space | p. 106 | Menger, Proc. Akad. Amsterdam 29 (1926) | [`External.Menger1926.exists_isEmbedding_universalCurve`](../../Menger1927/External/Menger1926/UniversalCurve.lean#L143) | Nöbeling's embedding in `ℝ³` (1931), by Hurewicz's category argument, followed by increasing functions of the coordinates; Menger compares homologous systems of neighbourhoods |
+| The carpet contains every plane curve | p. 106 | W. Sierpiński, C. R. 162 (1916) | [`External.Sierpinski1916.carpet_universal`](../../Menger1927/External/Sierpinski1916/Carpet.lean#L128) | the source's |
 | The complements of the countable dense subsets of the plane are homeomorphic | p. 107 | M. Fréchet, Math. Ann. 68 (1910), p. 158 | [`External.Frechet.nonempty_homeomorph_compl_of_countable_dense`](../../Menger1927/External/Frechet/PlaneSets.lean#L40) | the source's, after a linear change of coordinates that it needs (below) |
-| The decomposition space of an upper semicontinuous decomposition of the plane into bounded continua that do not separate it is a plane | p. 107 | R. L. Moore, Trans. Amer. Math. Soc. 27 (1925), Theorem 22, p. 425 | [`External.Moore1925.nonempty_decompositionSpace_homeomorph_plane`](../../Menger1927/External/Moore1925/Decomposition.lean#L155) | Janiszewski's theorems pass to the decomposition space, which is then a sphere by Kuratowski's characterization; Moore verifies his axioms for the plane |
+| The decomposition space of an upper semicontinuous decomposition of the plane into bounded continua that do not separate it is a plane | p. 107 | R. L. Moore, Trans. Amer. Math. Soc. 27 (1925), Theorem 22, p. 425 | [`External.Moore1925.nonempty_decompositionSpace_homeomorph_plane`](../../Menger1927/External/Moore1925/Decomposition.lean#L154) | Janiszewski's theorems pass to the decomposition space, which is then a sphere by Kuratowski's characterization; Moore verifies his axioms for the plane |
 | The locally connected continua are the continuous images of `[0, 1]` | pp. 106, 111 | H. Hahn (1914); S. Mazurkiewicz, Fund. Math. 1 (1920) | [`External.HahnMazurkiewicz.locallyConnectedSpace_iff_isIntervalImage`](../../Menger1927/External/HahnMazurkiewicz/IntervalImage.lean#L29) | a textbook proof through the Cantor set (Willard, *General Topology*, 31.5) |
 | A countable closed set has an empty derived set of some order below `ω₁` | p. 111 | G. Cantor, Math. Ann. 23 (1884), Theorem C′, p. 471, and pp. 468–469; stated in Math. Ann. 21 (1883), pp. 551–552 | [`External.Cantor1883.exists_isLeast_iteratedDerivedSet_eq_empty`](../../Menger1927/External/Cantor1883/Rank.lean#L57), [`External.Cantor1883.exists_isLeast_iteratedDerivedSet_eq_empty_of_isCompact`](../../Menger1927/External/Cantor1883/Rank.lean#L65) | the source's count, in which each point disappears at one order; that a nonempty perfect set is uncountable is Baire's theorem, where Cantor has a theorem of his own. For the isolated order, a decreasing sequence of nonempty compact sets has a common point, where Cantor subdivides a bounded region |
 | The Fundamentalsatz on systems of neighbourhoods | p. 113 | W. Hurewicz, Math. Ann. 96 (1926); *Kurven*, p. 287 | [`External.Hurewicz1926.fundamentalsatz`](../../Menger1927/External/Hurewicz1926/Fundamentalsatz.lean#L87) | the source's (Satz XVI to XX, pp. 751–752, and Theorem III, p. 759, with footnote 25) |
@@ -70,14 +70,14 @@ Nöbeling's theorem in DimensionTheory.
 
 | Fact | Where | In the formalization |
 | --- | --- | --- |
-| Two points of a connected open subset of a locally connected continuum are joined by an arc in it | p. 101 ("folglich auch ein Teilbogen"), p. 103 | ContinuumTheory, [`ContinuumTheory.PeanoContinuum.ArcConnected`](https://github.com/vltanh/lean4-continuum-theory/blob/a26c5b270e9056024bcc7347b0cf1199f499ad74/ContinuumTheory/PeanoContinuum/ArcConnected.lean) |
-| A closed set with finite frontier in a continuum has finitely many components | p. 99 | ContinuumTheory, [`ContinuumTheory.Curve.Regular`](https://github.com/vltanh/lean4-continuum-theory/blob/a26c5b270e9056024bcc7347b0cf1199f499ad74/ContinuumTheory/Curve/Regular.lean) (Hilfssatz B of *Kurven*, p. 300) |
+| Two points of a connected open subset of a locally connected continuum are joined by an arc in it | p. 101 ("folglich auch ein Teilbogen"), p. 103 | ContinuumTheory, [`ContinuumTheory.PeanoContinuum.ArcConnected`](https://github.com/vltanh/lean4-continuum-theory/blob/c3016646a5a7141e73d5a685b98130f06a20fd33/ContinuumTheory/PeanoContinuum/ArcConnected.lean) |
+| A closed set with finite frontier in a continuum has finitely many components | p. 99 | ContinuumTheory, [`ContinuumTheory.Curve.Regular`](https://github.com/vltanh/lean4-continuum-theory/blob/c3016646a5a7141e73d5a685b98130f06a20fd33/ContinuumTheory/Curve/Regular.lean) (Hilfssatz B of *Kurven*, p. 300) |
 | A bipartite graph in which no `n - 1` vertices meet all edges has `n` disjoint edges | p. 102, hidden in "offenbar" (E5) | [`SimpleGraph.exists_disjoint_edges_of_forall_card_lt`](../../Menger1927/Basic/Combinatorics/SimpleGraph/Konig.lean#L31), from Hall's theorem in Mathlib |
-| The dimension of `ℝⁿ` is `n` | p. 105 ("Ebensowenig gibt es einen endlichdimensionalen Raum …") | DimensionTheory, [`DimensionTheory.Euclidean.Dimension`](https://github.com/vltanh/lean4-dimension-theory/blob/2be87ab87f27fbc5a54bfe0fa419f0c2a7640cf8/DimensionTheory/Euclidean/Dimension.lean) |
+| The dimension of `ℝⁿ` is `n` | p. 105 ("Ebensowenig gibt es einen endlichdimensionalen Raum …") | DimensionTheory, [`DimensionTheory.Euclidean.Dimension`](https://github.com/vltanh/lean4-dimension-theory/blob/cb731e1d761bbcb59654c574a0f7b81c7d01bdc3/DimensionTheory/Euclidean/Dimension.lean) |
 | A plane curve has no interior points | p. 106 | [`interior_eq_empty_of_isCurve`](../../Menger1927/PartII/EmptyInterior.lean#L23) |
 | A continuum is an arc from `a` to `b` when it falls apart without any one of its other points | p. 100 | [`isArc_iff_not_isPreconnected_sdiff`](../../Menger1927/PartI/Remarks.lean#L43) |
-| A locally connected continuum that contains no circle is a regular curve | p. 109, for `B_n` | ContinuumTheory, [`ContinuumTheory.Dendrite.LimitTreeCurve`](https://github.com/vltanh/lean4-continuum-theory/blob/a26c5b270e9056024bcc7347b0cf1199f499ad74/ContinuumTheory/Dendrite/LimitTreeCurve.lean) |
-| Two countable dense subsets of an interval are order isomorphic | p. 110 | ContinuumTheory, [`ContinuumTheory.Arc.Matching`](https://github.com/vltanh/lean4-continuum-theory/blob/a26c5b270e9056024bcc7347b0cf1199f499ad74/ContinuumTheory/Arc/Matching.lean) |
+| A locally connected continuum that contains no circle is a regular curve | p. 109, for `B_n` | ContinuumTheory, [`ContinuumTheory.Dendrite.LimitTreeCurve`](https://github.com/vltanh/lean4-continuum-theory/blob/c3016646a5a7141e73d5a685b98130f06a20fd33/ContinuumTheory/Dendrite/LimitTreeCurve.lean) |
+| Two countable dense subsets of an interval are order isomorphic | p. 110 | ContinuumTheory, [`ContinuumTheory.Arc.Matching`](https://github.com/vltanh/lean4-continuum-theory/blob/c3016646a5a7141e73d5a685b98130f06a20fd33/ContinuumTheory/Arc/Matching.lean) |
 
 ### Does the paper use each cited result correctly?
 
@@ -117,7 +117,7 @@ Komponentenzahl von `R_k` nach einem bekannten Satz". The known theorem, Hahn's,
 subsets of a locally connected space, and a closed subset of such a space need not be locally connected,
 even when it is connected: the closure of the graph of `sin(1/x)` in a square is not. `R_k` is
 locally connected because its points are regular, so that its components are regular curves or points,
-by Satz XXI of *Kurven*. The claim holds ([`isOpen_connectedComponentIn_annulus`](../../Menger1927/PartI/SatzAlpha.lean#L148)).
+by Satz XXI of *Kurven*. The claim holds ([`isOpen_connectedComponentIn_annulus`](../../Menger1927/PartI/SatzAlpha.lean#L146)).
 
 ### E3. Satz β starts from finitely many components (pp. 100 and 102)
 
@@ -126,7 +126,7 @@ The statement of Satz β allows any compact space of regular points; the proof b
 general case follows: only finitely many components meet the finite set `P ∪ Q`, and a finite set that
 separates `P` and `Q` in their union separates them in `K`. The last step needs an argument, because
 other components of `K` can accumulate on that union; it uses that the separating points are regular
-([`SeparatesIn.univ_of_unionComponents`](https://github.com/vltanh/lean4-continuum-theory/blob/a26c5b270e9056024bcc7347b0cf1199f499ad74/ContinuumTheory/Separation/Components.lean#L163)). [`satz_beta`](../../Menger1927/PartI/SatzBeta.lean#L270) is proved as stated.
+([`SeparatesIn.univ_of_unionComponents`](https://github.com/vltanh/lean4-continuum-theory/blob/c3016646a5a7141e73d5a685b98130f06a20fd33/ContinuumTheory/Separation/Components.lean#L149)). [`satz_beta`](../../Menger1927/PartI/SatzBeta.lean#L262) is proved as stated.
 
 ### E4. The irreducible part of an ordinary space (p. 101)
 
@@ -135,7 +135,7 @@ and `Q`, and treats it as a space of the same kind, a sum of finitely many arcs.
 `Q` by definition, so it can have isolated points: when `K` consists of two arcs from the two points of
 `P` to the one point of `Q` and `n = 1`, every irreducible part is one arc and an isolated point. The
 induction has to run over finite unions of arcs together with finitely many isolated points, and it does
-so without change ([`exists_irreducible_part`](../../Menger1927/PartI/SatzDelta.lean#L309), [`satz_delta_arcGraph`](../../Menger1927/PartI/SatzDelta.lean#L143)). *Kurventheorie* (1932), p. 223,
+so without change ([`exists_irreducible_part`](../../Menger1927/PartI/SatzDelta.lean#L293), [`satz_delta_arcGraph`](../../Menger1927/PartI/SatzDelta.lean#L129)). *Kurventheorie* (1932), p. 223,
 defines irreducibility so that the part need not contain all of `P` and `Q`.
 
 ### E5. The piece `s` outside `P + Q` (p. 102)
@@ -150,7 +150,7 @@ pp. 222–228, in Nöbeling's elaboration, is the same induction without this st
 separating set of `n` elements that contains neither all of `P` nor all of `Q`, and that may lie in
 `P ∪ Q`. The choice of this set is on p. 225, which was not legible in the copy read; Kőnig's note calls the
 proof complete, on Menger's word. Satz δ holds. The formal proof uses Kőnig's theorem, derived from Hall's
-theorem, in this case ([`exists_vertex_not_mem`](../../Menger1927/PartI/Delta/Graph.lean#L440)).
+theorem, in this case ([`exists_vertex_not_mem`](../../Menger1927/PartI/Delta/Graph.lean#L396)).
 
 ### E6. The two sides of the separating set (p. 102)
 
@@ -161,8 +161,8 @@ through points of `S.P`, and then those of the two sides together need not be di
 and the connectivity that the paper states still holds. The contradiction there must come from a set of
 fewer than `n` points that separates `P` and `Q`; the paper says "`P - P.S` und `Q - S.Q`". That `K₁` has
 a degree smaller than `g` needs an argument too: if the other side had no connected piece, `S` without
-`s` would separate `P` and `Q`. The formal proof does this on the graph of the space ([`sideGraph`](../../Menger1927/PartI/Delta/Graph.lean#L529),
-[`sideGraph_isNConnectedBetween`](../../Menger1927/PartI/Delta/Graph.lean#L608), [`sideGraph_lt`](../../Menger1927/PartI/Delta/Graph.lean#L667), [`hasDisjointPaths_of_sides`](../../Menger1927/PartI/Delta/Graph.lean#L730)). Kőnig's proof of 1933
+`s` would separate `P` and `Q`. The formal proof does this on the graph of the space ([`sideGraph`](../../Menger1927/PartI/Delta/Graph.lean#L482),
+[`sideGraph_isNConnectedBetween`](../../Menger1927/PartI/Delta/Graph.lean#L558), [`sideGraph_lt`](../../Menger1927/PartI/Delta/Graph.lean#L605), [`hasDisjointPaths_of_sides`](../../Menger1927/PartI/Delta/Graph.lean#L659)). Kőnig's proof of 1933
 (pp. 175–176) and the proof in *Kurventheorie* (pp. 226–228) have the same corrections, without a comment on
 the paper's text.
 
@@ -181,7 +181,7 @@ neither of the sets `C_{k-1}(p)` and `C_{k-1}(q)`.
 
 Satz β holds, and the rest of the argument works when the sets `S` range over those for which `C_k(S)`
 separates `P` and `Q` in `K` instead of those that separate them in `G_k`
-([`exists_separating_of_finite_connectedComponents`](../../Menger1927/PartI/SatzBeta.lean#L169)). Then `C_{k+1}(S) ⊆ C_k(S)`, there are finitely many
+([`exists_separating_of_finite_connectedComponents`](../../Menger1927/PartI/SatzBeta.lean#L166)). Then `C_{k+1}(S) ⊆ C_k(S)`, there are finitely many
 sets `C_k(S)` at each step, and the nested sequence, the intersection of at most `n - 1` points and the
 use of Satz γ are the paper's. In 1981 Menger described the choice of the decreasing sequence with the
 words "Observing for m = 1, 2, ... proper precautions" (J. Graph Theory 5, p. 348).
@@ -191,12 +191,12 @@ words "Observing for m = 1, 2, ... proper precautions" (J. Graph Theory 5, p. 34
 The theorem says that a tree curve `B` contains all tree curves of order `n` if and only if it has a
 subtree `B'` "in dem die Punkte `n`-ter bzw. `ω`-ter Ordnung von `B'` dicht liegen". The condition is
 necessary. It is sufficient for `n = 2` and `n = 3`, and for no `n ≥ 4`, `ω` included
-([`treesIffLiteral_iff`](../../Menger1927/PartII/Trees.lean#L500)). `B_ω` has a subtree in which the points of order `n` are dense, while every arc
+([`treesIffLiteral_iff`](../../Menger1927/PartII/Trees.lean#L499)). `B_ω` has a subtree in which the points of order `n` are dense, while every arc
 of it contains an arc whose points all have order at most `3`. Since the points of order `n` are dense on
 every arc of `B_n`, this subtree does not contain `B_n`.
 
 The theorem holds, for `n ≥ 2`, when `B'` has more than one point and the points of order `n` of `B'` are
-dense on every arc of `B'` ([`theorem_II_trees_iff_arcs`](../../Menger1927/PartII/Trees.lean#L418), the form of the Challenge). It holds as well when
+dense on every arc of `B'` ([`theorem_II_trees_iff_arcs`](../../Menger1927/PartII/Trees.lean#L417), the form of the Challenge). It holds as well when
 the branch points of `B'` are all of order `n` and dense in `B'` ([`theorem_II_trees_iff`](../../Menger1927/PartII/Trees.lean#L346)), which is what
 the derivation on p. 111 gives: a universal tree contains a copy of `B_n`, and `B_n` has this property. In
 *Kurventheorie* (1932), p. 322, Menger states the criterion with points that are dense "auf jedem Teilbogen",
@@ -241,10 +241,10 @@ choice open. The embedding exists as stated ([`treeB_universal`](../../Menger192
 
 The trees without points of order `ω` that contain all such trees are said to be characterized by a
 subtree "in dem für jedes `n` die Verzweigungspunkte von einer Ordnung `> n` dicht liegen". The
-condition is not sufficient, for the reason of E8 ([`not_universalNoOmegaIffLiteral`](../../Menger1927/PartII/Trees.lean#L648)). It is
+condition is not sufficient, for the reason of E8 ([`not_universalNoOmegaIffLiteral`](../../Menger1927/PartII/Trees.lean#L647)). It is
 when the subtree has more than one point and these branch points are dense on every arc of it
-([`universal_noOmega_iff`](../../Menger1927/PartII/Trees.lean#L600)), as in *Kurventheorie*, p. 322. The
-existence of such trees holds as stated ([`exists_universal_noOmega`](../../Menger1927/PartII/Trees.lean#L567)).
+([`universal_noOmega_iff`](../../Menger1927/PartII/Trees.lean#L599)), as in *Kurventheorie*, p. 322. The
+existence of such trees holds as stated ([`exists_universal_noOmega`](../../Menger1927/PartII/Trees.lean#L566)).
 
 ### E12. The order of the first empty derived set (p. 111)
 
@@ -282,7 +282,7 @@ an `α`-th derived set of fewer than `n` points contradicts nothing. Read with `
 is possible because the points `q` have a genus less than the isolated number `α`, the argument gives the
 contradiction. *Kurventheorie*, p. 302, states a more general form of the theorem and refers for its proof to
 the method of the theorem on the genus (pp. 301–302), where the derived sets have the right order for isolated
-`α`. The theorem holds as stated ([`theorem_III_type`](../../Menger1927/PartIII/Type.lean#L206)).
+`α`. The theorem holds as stated ([`theorem_III_type`](../../Menger1927/PartIII/Type.lean#L204)).
 
 ### E15. The choice of the neighbourhoods `U(q)` (p. 114)
 
@@ -303,13 +303,13 @@ applies it to such a system (p. 302).
 "Es sei noch erwähnt, dass man mit Hilfe derselben Methode zeigen kann", that at a point of type
 `(α, n)` not only the set of the points of genus `≧ α` but "sogar die Menge aller Punkte von einem
 Typus `≧ (α, 2)`" is of type `≧ (1, n)`. As printed this holds for `α = 1` only
-([`remarkType2Literal_iff`](../../Menger1927/PartIII/Type.lean#L379)): for every isolated `α` with `1 < α < ω₁` and every `n ≥ 1` there is a curve
+([`remarkType2Literal_iff`](../../Menger1927/PartIII/Type.lean#L374)): for every isolated `α` with `1 < α < ω₁` and every `n ≥ 1` there is a curve
 with a point of type `(α, n)` that has arbitrarily small neighbourhoods whose boundaries contain no point
-of a type `≧ (α, 2)` ([`TypeExample.exists_curve`](../../Menger1927/PartIII/TypeExample/Space.lean#L896), [`not_remarkType2Literal`](../../Menger1927/PartIII/Type.lean#L357)). The boundaries of these
+of a type `≧ (α, 2)` ([`TypeExample.exists_curve`](../../Menger1927/PartIII/TypeExample/Space.lean#L860), [`not_remarkType2Literal`](../../Menger1927/PartIII/Type.lean#L352)). The boundaries of these
 neighbourhoods contain uncountably many points of type `(α, 1)`.
 
 The remark holds, for every isolated `α`, for the neighbourhoods whose boundaries contain only countably
-many points of genus `≧ α` ([`theorem_III_remark_type2`](../../Menger1927/PartIII/Type.lean#L294)). The method of the theorem, adding the `U(q)` to
+many points of genus `≧ α` ([`theorem_III_remark_type2`](../../Menger1927/PartIII/Type.lean#L290)). The method of the theorem, adding the `U(q)` to
 `U`, does not give this. A point `q` of type `(α, 1)` has neighbourhoods whose boundaries have one point
 in their `(α - 1)`-th derived sets, and infinitely many of these can remain on the new boundary. The formal
 proof adds some of the `U(q)` and removes others, one after the other. Chapter IX of
@@ -339,22 +339,22 @@ Misspelled words that change nothing are on pp. 96 ("selebig"), 97 ("Ungebungen"
 
 | Where | Missing hypothesis | Without it | In the formalization |
 | --- | --- | --- | --- |
-| p. 103, the ordinary curve `G` in a regular curve | `G` contains the finite set `E`, also when `E` is one point | the paper asks only for arcs between the points of `E`, so that `G` can miss a single boundary point; the sets `K'` and `K''` in the proof of Satz ε can then meet | conclusion of [`exists_ordinaryCurve_joining`](../../Menger1927/PartI/SatzEpsilon.lean#L335) |
+| p. 103, the ordinary curve `G` in a regular curve | `G` contains the finite set `E`, also when `E` is one point | the paper asks only for arcs between the points of `E`, so that `G` can miss a single boundary point; the sets `K'` and `K''` in the proof of Satz ε can then meet | conclusion of [`exists_ordinaryCurve_joining`](../../Menger1927/PartI/SatzEpsilon.lean#L326) |
 | p. 103, the same | the curve has more than one point | a point contains no arc | `Nontrivial` |
-| p. 108, the trees of order `n` | `n ≥ 2` for the last two parts of the theorem | the trees of order `≤ 1` are points | hypothesis of [`theorem_II_trees_segments`](../../Menger1927/PartII/Trees.lean#L223), [`theorem_II_trees_iff`](../../Menger1927/PartII/Trees.lean#L346) and [`theorem_II_trees_iff_arcs`](../../Menger1927/PartII/Trees.lean#L418) |
+| p. 108, the trees of order `n` | `n ≥ 2` for the last two parts of the theorem | the trees of order `≤ 1` are points | hypothesis of [`theorem_II_trees_segments`](../../Menger1927/PartII/Trees.lean#L223), [`theorem_II_trees_iff`](../../Menger1927/PartII/Trees.lean#L346) and [`theorem_II_trees_iff_arcs`](../../Menger1927/PartII/Trees.lean#L417) |
 | p. 111, Cantor's theorem | the set is compact, for the isolated order | E12 | [`External.Cantor1883.exists_isLeast_iteratedDerivedSet_eq_empty_of_isCompact`](../../Menger1927/External/Cantor1883/Rank.lean#L65) |
 | p. 112, the segments from `q` to a linear set `A` | `A` is closed and bounded | for `A = {1, 1/2, 1/3, …}` the union of the segments is not closed | hypothesis of [`cone_hasType`](../../Menger1927/PartIII/Examples.lean#L87) |
 | p. 112, the curve `y = sin(1/x)` | `x` is bounded, for example `0 < x ≦ 1` | the set is not compact, so it is not a curve; types are local, so what is said of them holds | Section 6 |
 | p. 113, the Fundamentalsatz | the system of neighbourhoods is not empty | the empty system in a one-point space | hypothesis of [`External.Hurewicz1926.fundamentalsatz`](../../Menger1927/External/Hurewicz1926/Fundamentalsatz.lean#L87) |
-| p. 115, the remark | a condition on the boundaries | E16 | [`theorem_III_remark_type2`](../../Menger1927/PartIII/Type.lean#L294) |
+| p. 115, the remark | a condition on the boundaries | E16 | [`theorem_III_remark_type2`](../../Menger1927/PartIII/Type.lean#L290) |
 
 ## 5. Redundant hypotheses
 
 | Result | Hypothesis that is not needed | Lean |
 | --- | --- | --- |
 | Satz γ | finitely many components of `R`; `A` and `B` closed | kept, as in the paper; the docstring of [`satz_gamma`](../../Menger1927/PartI/SatzGamma.lean#L27) says so |
-| Satz ε | the standing assumptions on `K` (compact, regular points, finitely many components) | dropped: [`satz_epsilon`](../../Menger1927/PartI/SatzEpsilon.lean#L465) needs only the system of continua and the curves |
-| The characterizations of the universal trees | that the ambient space is a tree curve (pp. 108, 111), and that it has no point of order `ω` (p. 111) | kept, as in the paper: [`theorem_II_trees_iff`](../../Menger1927/PartII/Trees.lean#L346), [`universal_noOmega_iff`](../../Menger1927/PartII/Trees.lean#L600) |
+| Satz ε | the standing assumptions on `K` (compact, regular points, finitely many components) | dropped: [`satz_epsilon`](../../Menger1927/PartI/SatzEpsilon.lean#L449) needs only the system of continua and the curves |
+| The characterizations of the universal trees | that the ambient space is a tree curve (pp. 108, 111), and that it has no point of order `ω` (p. 111) | kept, as in the paper: [`theorem_II_trees_iff`](../../Menger1927/PartII/Trees.lean#L346), [`universal_noOmega_iff`](../../Menger1927/PartII/Trees.lean#L599) |
 
 ## 6. How the formalization reads the paper
 
@@ -362,11 +362,11 @@ Misspelled words that change nothing are on pp. 96 ("selebig"), 97 ("Ungebungen"
   boundary is the topological frontier, and "arbitrarily small neighbourhoods with a property" means
   that every neighbourhood contains one with the property.
 - *Curves.* A curve is a compact connected space whose points have arbitrarily small neighbourhoods with
-  totally disconnected boundaries ([`IsCurve`](https://github.com/vltanh/lean4-continuum-theory/blob/a26c5b270e9056024bcc7347b0cf1199f499ad74/ContinuumTheory/Curve/Defs.lean#L30)). The definition admits the one-point space, as the wording of
+  totally disconnected boundaries ([`IsCurve`](https://github.com/vltanh/lean4-continuum-theory/blob/c3016646a5a7141e73d5a685b98130f06a20fd33/ContinuumTheory/Curve/Defs.lean#L30)). The definition admits the one-point space, as the wording of
   p. 96 does; by *Kurven*, p. 278, a continuum has more than one point. Statements that need more than one
   point say so, and a continuum contained in a set, in the theorems of Part III, has more than one point.
 - *Orders.* `OrderLE x n` says that `x` has arbitrarily small neighbourhoods with at most `n` boundary
-  points. The order `ω` (von wachsender Ordnung) is [`HasOrderOmega`](https://github.com/vltanh/lean4-continuum-theory/blob/a26c5b270e9056024bcc7347b0cf1199f499ad74/ContinuumTheory/Order/Defs.lean#L44). In Part II orders range over
+  points. The order `ω` (von wachsender Ordnung) is [`HasOrderOmega`](https://github.com/vltanh/lean4-continuum-theory/blob/c3016646a5a7141e73d5a685b98130f06a20fd33/ContinuumTheory/Order/Defs.lean#L44). In Part II orders range over
   `ℕ ∪ {ω}`, with `ω` as the top of `ℕ∞`, so that the tree curves of order `ω` are all the tree curves.
   "Kurve `n`-ter Ordnung" means that all points have order at most `n`. For the tetrahedral curve, that the
   order six is attained (p. 108) is stated as well.
@@ -379,7 +379,7 @@ Misspelled words that change nothing are on pp. 96 ("selebig"), 97 ("Ungebungen"
 - *The sponge, the carpet, the tetrahedral curve.* They are the intersections of the unions of the
   cubes, squares or tetrahedra of each step. The constructions as described, removing the inner parts
   and adding boundaries back, are defined too and give the same sets ([`spongeStepPaper_eq`](../../Menger1927/PartII/Sponge.lean#L102),
-  [`carpetStepPaper_eq`](../../Menger1927/PartII/Carpet.lean#L145), [`tetraStepPaper_eq`](../../Menger1927/PartII/Tetrahedron.lean#L89)). For the tetrahedral curve "das Innere" of the octahedron
+  [`carpetStepPaper_eq`](../../Menger1927/PartII/Carpet.lean#L134), [`tetraStepPaper_eq`](../../Menger1927/PartII/Tetrahedron.lean#L78)). For the tetrahedral curve "das Innere" of the octahedron
   is taken relative to the tetrahedron: with the interior in `ℝ³`, faces of dimension two would remain.
 - *Finite-dimensional spaces.* "Ebensowenig gibt es einen endlichdimensionalen Raum …" (p. 105) is
   stated with a compact finite-dimensional space without image in the given one. For arbitrary metric
@@ -404,17 +404,17 @@ Statements that are corrected: E8, E11, E12, E13 and E16.
 
 | Result | The paper's argument | The formalization's | Why it is necessary | Item |
 | --- | --- | --- | --- | --- |
-| Satz β ([`satz_beta`](../../Menger1927/PartI/SatzBeta.lean#L270)) | the sets `C(S)` for the separating sets `S` of `G_k` are nested from step to step | the sets `C_k(S)` that separate `P` and `Q` in `K`; the nested sequence by Kőnig's lemma, then Satz γ as in the paper | the step is false | E7 |
+| Satz β ([`satz_beta`](../../Menger1927/PartI/SatzBeta.lean#L262)) | the sets `C(S)` for the separating sets `S` of `G_k` are nested from step to step | the sets `C_k(S)` that separate `P` and `Q` in `K`; the nested sequence by Kőnig's lemma, then Satz γ as in the paper | the step is false | E7 |
 | Satz β, reduction | begins with finitely many components | the union of the components that meet `P ∪ Q` | the case is missing | E3 |
-| `R_k - E` has open components ([`isOpen_connectedComponentIn_annulus`](../../Menger1927/PartI/SatzAlpha.lean#L148)) | from the local connectedness of `R` and the finitely many components of `R_k` | from Satz XXI of *Kurven* for the components of `R_k` | the reasons given do not suffice | E2 |
-| Satz δ, the piece `s` ([`exists_vertex_not_mem`](../../Menger1927/PartI/Delta/Graph.lean#L440)) | "offenbar" | Kőnig's theorem in the bipartite case | the step is unproved | E5 |
-| Satz δ, the two sides ([`sideGraph`](../../Menger1927/PartI/Delta/Graph.lean#L529), [`hasDisjointPaths_of_sides`](../../Menger1927/PartI/Delta/Graph.lean#L730)) | the parts `K_1` and `K_2` of `K' - S` | the same without the pieces that end in `S.P`, respectively `S.Q` | the arcs of the two sides need not be disjoint otherwise | E6 |
-| Satz δ, the claims on spaces ([`n_le_degree`](../../Menger1927/PartI/SatzDelta.lean#L255), [`eq_iUnion_arcs_of_degree_eq`](../../Menger1927/PartI/SatzDelta.lean#L269), [`exists_irreducible_part`](../../Menger1927/PartI/SatzDelta.lean#L309)) | used in the induction | the induction uses their forms for graphs; for spaces they are derived from Satz δ | the induction has no meaning on the spaces themselves in the representation by graphs, which also covers the isolated points | E4 |
+| `R_k - E` has open components ([`isOpen_connectedComponentIn_annulus`](../../Menger1927/PartI/SatzAlpha.lean#L146)) | from the local connectedness of `R` and the finitely many components of `R_k` | from Satz XXI of *Kurven* for the components of `R_k` | the reasons given do not suffice | E2 |
+| Satz δ, the piece `s` ([`exists_vertex_not_mem`](../../Menger1927/PartI/Delta/Graph.lean#L396)) | "offenbar" | Kőnig's theorem in the bipartite case | the step is unproved | E5 |
+| Satz δ, the two sides ([`sideGraph`](../../Menger1927/PartI/Delta/Graph.lean#L482), [`hasDisjointPaths_of_sides`](../../Menger1927/PartI/Delta/Graph.lean#L659)) | the parts `K_1` and `K_2` of `K' - S` | the same without the pieces that end in `S.P`, respectively `S.Q` | the arcs of the two sides need not be disjoint otherwise | E6 |
+| Satz δ, the claims on spaces ([`n_le_degree`](../../Menger1927/PartI/SatzDelta.lean#L239), [`eq_iUnion_arcs_of_degree_eq`](../../Menger1927/PartI/SatzDelta.lean#L253), [`exists_irreducible_part`](../../Menger1927/PartI/SatzDelta.lean#L293)) | used in the induction | the induction uses their forms for graphs; for spaces they are derived from Satz δ | the induction has no meaning on the spaces themselves in the representation by graphs, which also covers the isolated points | E4 |
 | The trees `B_n` ([`IsTreeSystem`](../../Menger1927/PartII/Defs.lean#L308)) | conditions 1) to 3) | with the conditions that the triangles of a branch shrink, that a triangle meets its segment only in its vertex, and that `T` avoids the end points | without them the properties claimed for `B_n` fail | E9 |
 | The embedding in `B_ω` ([`exists_isArcSystem`](../../Menger1927/PartII/Trees/UniversalSystem.lean#L85)) | arbitrary arcs `s_{i₁ … i_k}` | arcs that exhaust the tree | the map is not injective for some choices | E10 |
-| The theorem on types ([`theorem_III_type`](../../Menger1927/PartIII/Type.lean#L206)) | derived sets of order `α` | of order `α - 1` | the argument gives no contradiction as printed | E14 |
+| The theorem on types ([`theorem_III_type`](../../Menger1927/PartIII/Type.lean#L204)) | derived sets of order `α` | of order `α - 1` | the argument gives no contradiction as printed | E14 |
 | The same | one neighbourhood `U(q)` for each `q`, of any size | the `U(q)` lie in balls that do not reach `A` | the selection with property 2) need not exist otherwise | E15 |
-| The remark on types ([`theorem_III_remark_type2`](../../Menger1927/PartIII/Type.lean#L294)) | "mit Hilfe derselben Methode", which adds all `U(q)` | some of the `U(q)` are added and others removed, one after the other | the method gives sets whose derived boundary can be infinite, and the printed statement is false | E16 |
+| The remark on types ([`theorem_III_remark_type2`](../../Menger1927/PartIII/Type.lean#L290)) | "mit Hilfe derselben Methode", which adds all `U(q)` | some of the `U(q)` are added and others removed, one after the other | the method gives sets whose derived boundary can be infinite, and the printed statement is false | E16 |
 
 Where the paper gives no argument ("offenbar", "man sieht leicht", or a claim alone), the formal
 proof supplies one, and the docstring says which. The cited results are proved by the arguments of
@@ -432,74 +432,74 @@ Mathlib, the packages and the library.
 | `intro:one-dim` | 97 | [`intro_one_dim`](../../Menger1927/Introduction.lean#L47) |  |
 | `intro:curve-subspace` | 96 | [`intro_curve_subspace`](../../Menger1927/Introduction.lean#L86) |  |
 | `I:at-most-n` | 97–98 | [`not_exists_leg_succ_of_hasOrder`](../../Menger1927/PartI/Setup.lean#L31) |  |
-| `thm:I` | 98 | [`theorem_I_leg`](../../Menger1927/PartI/Theorem.lean#L334) | [`External.Hahn1921.isOpen_connectedComponentIn`](../../Menger1927/External/Hahn1921/ComponentsOpen.lean#L18), [`External.Menger1925.exists_finite_decomposition`](../../Menger1927/External/Menger1925/Decomposition.lean#L39), [`External.Menger1925.locallyConnectedSpace_of_isRegularCurve`](../../Menger1927/External/Menger1925/Decomposition.lean#L137) |
-| `thm:I-omega` | 98 | [`theorem_I_omega`](../../Menger1927/PartI/Theorem.lean#L358) | [`External.Hahn1921.isOpen_connectedComponentIn`](../../Menger1927/External/Hahn1921/ComponentsOpen.lean#L18), [`External.Menger1925.exists_finite_decomposition`](../../Menger1927/External/Menger1925/Decomposition.lean#L39), [`External.Menger1925.locallyConnectedSpace_of_isRegularCurve`](../../Menger1927/External/Menger1925/Decomposition.lean#L137) |
-| `thm:I-order` | 98 | [`theorem_I_order`](../../Menger1927/PartI/Theorem.lean#L449) | [`External.Hahn1921.isOpen_connectedComponentIn`](../../Menger1927/External/Hahn1921/ComponentsOpen.lean#L18), [`External.Menger1925.exists_finite_decomposition`](../../Menger1927/External/Menger1925/Decomposition.lean#L39), [`External.Menger1925.locallyConnectedSpace_of_isRegularCurve`](../../Menger1927/External/Menger1925/Decomposition.lean#L137) |
+| `thm:I` | 98 | [`theorem_I_leg`](../../Menger1927/PartI/Theorem.lean#L331) | [`External.Hahn1921.isOpen_connectedComponentIn`](../../Menger1927/External/Hahn1921/ComponentsOpen.lean#L18), [`External.Menger1925.exists_finite_decomposition`](../../Menger1927/External/Menger1925/Decomposition.lean#L39), [`External.Menger1925.locallyConnectedSpace_of_isRegularCurve`](../../Menger1927/External/Menger1925/Decomposition.lean#L137) |
+| `thm:I-omega` | 98 | [`theorem_I_omega`](../../Menger1927/PartI/Theorem.lean#L355) | [`External.Hahn1921.isOpen_connectedComponentIn`](../../Menger1927/External/Hahn1921/ComponentsOpen.lean#L18), [`External.Menger1925.exists_finite_decomposition`](../../Menger1927/External/Menger1925/Decomposition.lean#L39), [`External.Menger1925.locallyConnectedSpace_of_isRegularCurve`](../../Menger1927/External/Menger1925/Decomposition.lean#L137) |
+| `thm:I-order` | 98 | [`theorem_I_order`](../../Menger1927/PartI/Theorem.lean#L442) | [`External.Hahn1921.isOpen_connectedComponentIn`](../../Menger1927/External/Hahn1921/ComponentsOpen.lean#L18), [`External.Menger1925.exists_finite_decomposition`](../../Menger1927/External/Menger1925/Decomposition.lean#L39), [`External.Menger1925.locallyConnectedSpace_of_isRegularCurve`](../../Menger1927/External/Menger1925/Decomposition.lean#L137) |
 | `I:spiral` | 99 | [`spiral_example`](../../Menger1927/PartI/Examples.lean#L39) |  |
 | `I:brouwer` | 99 | [`brouwer_example`](../../Menger1927/PartI/Examples.lean#L57) |  |
-| `I:setup` | 99 | [`exists_isMengerSequence`](../../Menger1927/PartI/Setup.lean#L178) |  |
-| `I:setup-order` | 99 | [`IsMengerSequence.eventually_eq_of_hasOrder`](../../Menger1927/PartI/Setup.lean#L134) |  |
-| `I:setup-omega` | 99 | [`IsMengerSequence.monotone_and_tendsto`](../../Menger1927/PartI/Setup.lean#L156) |  |
-| `I:arc-at-p` | 98–99 | [`exists_isArc_end`](../../Menger1927/PartI/Theorem.lean#L477) |  |
-| `satz:alpha` | 99 | [`satz_alpha`](../../Menger1927/PartI/SatzAlpha.lean#L319) | [`External.Hahn1921.isOpen_connectedComponentIn`](../../Menger1927/External/Hahn1921/ComponentsOpen.lean#L18), [`External.Menger1925.exists_finite_decomposition`](../../Menger1927/External/Menger1925/Decomposition.lean#L39), [`External.Menger1925.locallyConnectedSpace_of_isRegularCurve`](../../Menger1927/External/Menger1925/Decomposition.lean#L137) |
+| `I:setup` | 99 | [`exists_isMengerSequence`](../../Menger1927/PartI/Setup.lean#L177) |  |
+| `I:setup-order` | 99 | [`IsMengerSequence.eventually_eq_of_hasOrder`](../../Menger1927/PartI/Setup.lean#L133) |  |
+| `I:setup-omega` | 99 | [`IsMengerSequence.monotone_and_tendsto`](../../Menger1927/PartI/Setup.lean#L155) |  |
+| `I:arc-at-p` | 98–99 | [`exists_isArc_end`](../../Menger1927/PartI/Theorem.lean#L468) |  |
+| `satz:alpha` | 99 | [`satz_alpha`](../../Menger1927/PartI/SatzAlpha.lean#L304) | [`External.Hahn1921.isOpen_connectedComponentIn`](../../Menger1927/External/Hahn1921/ComponentsOpen.lean#L18), [`External.Menger1925.exists_finite_decomposition`](../../Menger1927/External/Menger1925/Decomposition.lean#L39), [`External.Menger1925.locallyConnectedSpace_of_isRegularCurve`](../../Menger1927/External/Menger1925/Decomposition.lean#L137) |
 | `I:Rk-closed` | 99 | [`isClosed_annulus`](../../Menger1927/PartI/SatzAlpha.lean#L37) |  |
 | `I:Rk-compact` | 99 | [`isCompact_annulus`](../../Menger1927/PartI/SatzAlpha.lean#L43) |  |
 | `I:Rk-regular` | 99 | [`annulus_isRegularPoint`](../../Menger1927/PartI/SatzAlpha.lean#L51) |  |
 | `I:Rk-components` | 99 | [`finite_connectedComponents_annulus`](../../Menger1927/PartI/SatzAlpha.lean#L59) |  |
-| `I:Rk-open-comp` | 100 | [`isOpen_connectedComponentIn_annulus`](../../Menger1927/PartI/SatzAlpha.lean#L148) | [`External.Hahn1921.isOpen_connectedComponentIn`](../../Menger1927/External/Hahn1921/ComponentsOpen.lean#L18), [`External.Menger1925.locallyConnectedSpace_of_isRegularCurve`](../../Menger1927/External/Menger1925/Decomposition.lean#L137) |
-| `I:Rk-nbhd` | 100 | [`nbhd_of_separating`](../../Menger1927/PartI/SatzAlpha.lean#L172) | [`External.Hahn1921.isOpen_connectedComponentIn`](../../Menger1927/External/Hahn1921/ComponentsOpen.lean#L18), [`External.Menger1925.locallyConnectedSpace_of_isRegularCurve`](../../Menger1927/External/Menger1925/Decomposition.lean#L137) |
-| `I:Rk-conn` | 100 | [`annulus_nPointConnected`](../../Menger1927/PartI/SatzAlpha.lean#L285) | [`External.Hahn1921.isOpen_connectedComponentIn`](../../Menger1927/External/Hahn1921/ComponentsOpen.lean#L18), [`External.Menger1925.locallyConnectedSpace_of_isRegularCurve`](../../Menger1927/External/Menger1925/Decomposition.lean#L137) |
-| `satz:beta` | 100 | [`satz_beta`](../../Menger1927/PartI/SatzBeta.lean#L270) | [`External.Hahn1921.isOpen_connectedComponentIn`](../../Menger1927/External/Hahn1921/ComponentsOpen.lean#L18), [`External.Menger1925.exists_finite_decomposition`](../../Menger1927/External/Menger1925/Decomposition.lean#L39) |
+| `I:Rk-open-comp` | 100 | [`isOpen_connectedComponentIn_annulus`](../../Menger1927/PartI/SatzAlpha.lean#L146) | [`External.Hahn1921.isOpen_connectedComponentIn`](../../Menger1927/External/Hahn1921/ComponentsOpen.lean#L18), [`External.Menger1925.locallyConnectedSpace_of_isRegularCurve`](../../Menger1927/External/Menger1925/Decomposition.lean#L137) |
+| `I:Rk-nbhd` | 100 | [`nbhd_of_separating`](../../Menger1927/PartI/SatzAlpha.lean#L170) | [`External.Hahn1921.isOpen_connectedComponentIn`](../../Menger1927/External/Hahn1921/ComponentsOpen.lean#L18), [`External.Menger1925.locallyConnectedSpace_of_isRegularCurve`](../../Menger1927/External/Menger1925/Decomposition.lean#L137) |
+| `I:Rk-conn` | 100 | [`annulus_nPointConnected`](../../Menger1927/PartI/SatzAlpha.lean#L270) | [`External.Hahn1921.isOpen_connectedComponentIn`](../../Menger1927/External/Hahn1921/ComponentsOpen.lean#L18), [`External.Menger1925.locallyConnectedSpace_of_isRegularCurve`](../../Menger1927/External/Menger1925/Decomposition.lean#L137) |
+| `satz:beta` | 100 | [`satz_beta`](../../Menger1927/PartI/SatzBeta.lean#L262) | [`External.Hahn1921.isOpen_connectedComponentIn`](../../Menger1927/External/Hahn1921/ComponentsOpen.lean#L18), [`External.Menger1925.exists_finite_decomposition`](../../Menger1927/External/Menger1925/Decomposition.lean#L39) |
 | `I:arc-characterization` | 100 | [`isArc_iff_not_isPreconnected_sdiff`](../../Menger1927/PartI/Remarks.lean#L43) |  |
-| `I:arcs-irreducible` | 100 | [`isIrreduciblyNPointConnected_iUnion_arcs`](../../Menger1927/PartI/SatzBeta.lean#L370) |  |
-| `I:arcs-reducible` | 100 | [`exists_ssubset_nPointConnected`](../../Menger1927/PartI/SatzBeta.lean#L452) | [`External.Hahn1921.isOpen_connectedComponentIn`](../../Menger1927/External/Hahn1921/ComponentsOpen.lean#L18), [`External.Menger1925.exists_finite_decomposition`](../../Menger1927/External/Menger1925/Decomposition.lean#L39) |
+| `I:arcs-irreducible` | 100 | [`isIrreduciblyNPointConnected_iUnion_arcs`](../../Menger1927/PartI/SatzBeta.lean#L321) |  |
+| `I:arcs-reducible` | 100 | [`exists_ssubset_nPointConnected`](../../Menger1927/PartI/SatzBeta.lean#L351) | [`External.Hahn1921.isOpen_connectedComponentIn`](../../Menger1927/External/Hahn1921/ComponentsOpen.lean#L18), [`External.Menger1925.exists_finite_decomposition`](../../Menger1927/External/Menger1925/Decomposition.lean#L39) |
 | `satz:gamma` | 100 | [`satz_gamma`](../../Menger1927/PartI/SatzGamma.lean#L27) | [`External.Hahn1921.isOpen_connectedComponentIn`](../../Menger1927/External/Hahn1921/ComponentsOpen.lean#L18) |
-| `satz:delta` | 101 | [`satz_delta_arcGraph`](../../Menger1927/PartI/SatzDelta.lean#L143), [`satz_delta`](../../Menger1927/PartI/SatzDelta.lean#L153) |  |
-| `delta:base-ge` | 101 | [`n_le_degree`](../../Menger1927/PartI/SatzDelta.lean#L255), [`card_edgeFinset_ge`](../../Menger1927/PartI/Delta/Graph.lean#L288) |  |
-| `delta:base-eq` | 101 | [`eq_iUnion_arcs_of_degree_eq`](../../Menger1927/PartI/SatzDelta.lean#L269), [`exists_paths_of_card_edgeFinset_eq`](../../Menger1927/PartI/Delta/Graph.lean#L304) |  |
-| `delta:irreducible` | 101 | [`exists_irreducible_part`](../../Menger1927/PartI/SatzDelta.lean#L309), [`exists_irreducible`](../../Menger1927/PartI/Delta/Graph.lean#L387) |  |
-| `delta:s` | 102 | [`exists_pointPiece_not_mem`](../../Menger1927/PartI/SatzDelta.lean#L431), [`exists_vertex_not_mem`](../../Menger1927/PartI/Delta/Graph.lean#L440) |  |
-| `delta:S` | 102 | [`exists_separating_pointPieces`](../../Menger1927/PartI/SatzDelta.lean#L448), [`exists_separating`](../../Menger1927/PartI/Delta/Graph.lean#L482) |  |
-| `delta:K1-conn` | 102 | [`sideGraph_isNConnectedBetween`](../../Menger1927/PartI/Delta/Graph.lean#L608) |  |
-| `delta:K1-deg` | 102 | [`sideGraph_lt`](../../Menger1927/PartI/Delta/Graph.lean#L667) |  |
-| `delta:combine` | 102 | [`hasDisjointPaths_of_sides`](../../Menger1927/PartI/Delta/Graph.lean#L730) |  |
-| `beta:system` | 102–103 | [`exists_mengerSystem`](../../Menger1927/PartI/SatzEpsilon.lean#L164) | [`External.Menger1925.exists_finite_decomposition`](../../Menger1927/External/Menger1925/Decomposition.lean#L39) |
-| `beta:closure-open` | 103 | [`MengerSystem.closure_open`](../../Menger1927/PartI/SatzEpsilon.lean#L253) |  |
-| `beta:Ck` | 103 | [`MengerSystem.star_mem_nhds_and_diam_le`](../../Menger1927/PartI/SatzEpsilon.lean#L295) |  |
-| `beta:Ck-continuum` | 103 | [`MengerSystem.isCompact_star`](../../Menger1927/PartI/SatzEpsilon.lean#L437) |  |
-| `beta:ordinary-sub` | 103 | [`exists_ordinaryCurve_joining`](../../Menger1927/PartI/SatzEpsilon.lean#L335) |  |
-| `satz:epsilon` | 103 | [`satz_epsilon`](../../Menger1927/PartI/SatzEpsilon.lean#L465) |  |
+| `satz:delta` | 101 | [`satz_delta_arcGraph`](../../Menger1927/PartI/SatzDelta.lean#L129), [`satz_delta`](../../Menger1927/PartI/SatzDelta.lean#L139) |  |
+| `delta:base-ge` | 101 | [`n_le_degree`](../../Menger1927/PartI/SatzDelta.lean#L239), [`card_edgeFinset_ge`](../../Menger1927/PartI/Delta/Graph.lean#L268) |  |
+| `delta:base-eq` | 101 | [`eq_iUnion_arcs_of_degree_eq`](../../Menger1927/PartI/SatzDelta.lean#L253), [`exists_paths_of_card_edgeFinset_eq`](../../Menger1927/PartI/Delta/Graph.lean#L284) |  |
+| `delta:irreducible` | 101 | [`exists_irreducible_part`](../../Menger1927/PartI/SatzDelta.lean#L293), [`exists_irreducible`](../../Menger1927/PartI/Delta/Graph.lean#L347) |  |
+| `delta:s` | 102 | [`exists_pointPiece_not_mem`](../../Menger1927/PartI/SatzDelta.lean#L399), [`exists_vertex_not_mem`](../../Menger1927/PartI/Delta/Graph.lean#L396) |  |
+| `delta:S` | 102 | [`exists_separating_pointPieces`](../../Menger1927/PartI/SatzDelta.lean#L416), [`exists_separating`](../../Menger1927/PartI/Delta/Graph.lean#L437) |  |
+| `delta:K1-conn` | 102 | [`sideGraph_isNConnectedBetween`](../../Menger1927/PartI/Delta/Graph.lean#L558) |  |
+| `delta:K1-deg` | 102 | [`sideGraph_lt`](../../Menger1927/PartI/Delta/Graph.lean#L605) |  |
+| `delta:combine` | 102 | [`hasDisjointPaths_of_sides`](../../Menger1927/PartI/Delta/Graph.lean#L659) |  |
+| `beta:system` | 102–103 | [`exists_mengerSystem`](../../Menger1927/PartI/SatzEpsilon.lean#L162) | [`External.Menger1925.exists_finite_decomposition`](../../Menger1927/External/Menger1925/Decomposition.lean#L39) |
+| `beta:closure-open` | 103 | [`MengerSystem.closure_open`](../../Menger1927/PartI/SatzEpsilon.lean#L248) |  |
+| `beta:Ck` | 103 | [`MengerSystem.star_mem_nhds_and_diam_le`](../../Menger1927/PartI/SatzEpsilon.lean#L288) |  |
+| `beta:Ck-continuum` | 103 | [`MengerSystem.isCompact_star`](../../Menger1927/PartI/SatzEpsilon.lean#L421) |  |
+| `beta:ordinary-sub` | 103 | [`exists_ordinaryCurve_joining`](../../Menger1927/PartI/SatzEpsilon.lean#L326) |  |
+| `satz:epsilon` | 103 | [`satz_epsilon`](../../Menger1927/PartI/SatzEpsilon.lean#L449) |  |
 | `II:finite` | 105 | [`finite_not_universal`](../../Menger1927/PartII/Universal.lean#L33) |  |
-| `II:finite-dim` | 105 | [`finiteDimensional_not_universal`](../../Menger1927/PartII/Universal.lean#L50) |  |
-| `thm:II-sponge` | 106 | [`theorem_II_sponge`](../../Menger1927/PartII/Sponge.lean#L184) | [`External.HahnMazurkiewicz.locallyConnectedSpace_iff_isIntervalImage`](../../Menger1927/External/HahnMazurkiewicz/IntervalImage.lean#L29), [`External.Menger1926.exists_isEmbedding_universalCurve`](../../Menger1927/External/Menger1926/UniversalCurve.lean#L154) |
-| `II:sponge-universal` | 106 | [`mengerSponge_universal`](../../Menger1927/PartII/Sponge.lean#L167) | [`External.HahnMazurkiewicz.locallyConnectedSpace_iff_isIntervalImage`](../../Menger1927/External/HahnMazurkiewicz/IntervalImage.lean#L29), [`External.Menger1926.exists_isEmbedding_universalCurve`](../../Menger1927/External/Menger1926/UniversalCurve.lean#L154) |
+| `II:finite-dim` | 105 | [`finiteDimensional_not_universal`](../../Menger1927/PartII/Universal.lean#L49) |  |
+| `thm:II-sponge` | 106 | [`theorem_II_sponge`](../../Menger1927/PartII/Sponge.lean#L181) | [`External.HahnMazurkiewicz.locallyConnectedSpace_iff_isIntervalImage`](../../Menger1927/External/HahnMazurkiewicz/IntervalImage.lean#L29), [`External.Menger1926.exists_isEmbedding_universalCurve`](../../Menger1927/External/Menger1926/UniversalCurve.lean#L143) |
+| `II:sponge-universal` | 106 | [`mengerSponge_universal`](../../Menger1927/PartII/Sponge.lean#L164) | [`External.HahnMazurkiewicz.locallyConnectedSpace_iff_isIntervalImage`](../../Menger1927/External/HahnMazurkiewicz/IntervalImage.lean#L29), [`External.Menger1926.exists_isEmbedding_universalCurve`](../../Menger1927/External/Menger1926/UniversalCurve.lean#L143) |
 | `II:sponge-inner` | 106 | [`spongeDigits_iff`](../../Menger1927/PartII/Sponge.lean#L63) |  |
 | `II:sponge-inner-count` | 106 | [`card_compl_spongeDigits`](../../Menger1927/PartII/Sponge.lean#L71) |  |
 | `II:sponge-count` | 106 | [`ncard_spongeCubes`](../../Menger1927/PartII/Sponge.lean#L141) |  |
 | `II:sponge-construction` | 106 | [`spongeStepPaper_eq`](../../Menger1927/PartII/Sponge.lean#L102) |  |
-| `II:sponge-bridge` | 106 | [`mengerSponge_eq_universalCurve`](../../Menger1927/PartII/Sponge.lean#L159) |  |
-| `II:carpet-curves` | 106 | [`carpet_contains_plane_curves`](../../Menger1927/PartII/Carpet.lean#L199) | [`External.HahnMazurkiewicz.locallyConnectedSpace_iff_isIntervalImage`](../../Menger1927/External/HahnMazurkiewicz/IntervalImage.lean#L29), [`External.Sierpinski1916.carpet_universal`](../../Menger1927/External/Sierpinski1916/Carpet.lean#L398) |
-| `II:carpet` | 106–107 | [`theorem_II_carpet`](../../Menger1927/PartII/Carpet.lean#L463) | [`External.Frechet.nonempty_homeomorph_compl_of_countable_dense`](../../Menger1927/External/Frechet/PlaneSets.lean#L40), [`External.Moore1925.nonempty_decompositionSpace_homeomorph_plane`](../../Menger1927/External/Moore1925/Decomposition.lean#L155) |
-| `II:carpet-squares` | 106–107 | [`carpet_contains_of_no_square`](../../Menger1927/PartII/Carpet.lean#L475) | [`External.Frechet.nonempty_homeomorph_compl_of_countable_dense`](../../Menger1927/External/Frechet/PlaneSets.lean#L40), [`External.Moore1925.nonempty_decompositionSpace_homeomorph_plane`](../../Menger1927/External/Moore1925/Decomposition.lean#L155) |
-| `II:carpet-reduction` | 107 | [`carpet_reduction`](../../Menger1927/PartII/Carpet.lean#L216) |  |
-| `II:carpet-M` | 107 | [`carpetM_isGδ`](../../Menger1927/PartII/Carpet.lean#L227) |  |
-| `II:carpet-M-homeo` | 107 | [`carpetM_homeomorph`](../../Menger1927/PartII/Carpet.lean#L453) | [`External.Moore1925.nonempty_decompositionSpace_homeomorph_plane`](../../Menger1927/External/Moore1925/Decomposition.lean#L155) |
-| `II:carpet-moore` | 107 | [`carpetDecomposition_homeomorph_plane`](../../Menger1927/PartII/Carpet.lean#L348) | [`External.Moore1925.nonempty_decompositionSpace_homeomorph_plane`](../../Menger1927/External/Moore1925/Decomposition.lean#L155) |
-| `II:carpet-usc` | 107 | [`carpetDecomposition_isUpperSemicontinuous`](../../Menger1927/PartII/Carpet.lean#L324) |  |
-| `II:carpet-dense` | 107 | [`carpetSquareClasses_countable_dense`](../../Menger1927/PartII/Carpet.lean#L386) |  |
-| `II:carpet-M-image` | 107 | [`carpetM_embedding`](../../Menger1927/PartII/Carpet.lean#L414) |  |
-| `II:carpet-inner` | 106 | [`carpetDigits_iff`](../../Menger1927/PartII/Carpet.lean#L78) |  |
-| `II:carpet-bridge` | 106 | [`sierpinskiCarpet_eq_carpet`](../../Menger1927/PartII/Carpet.lean#L190) |  |
-| `II:carpet-construction` | 106 | [`carpetStepPaper_eq`](../../Menger1927/PartII/Carpet.lean#L145) |  |
+| `II:sponge-bridge` | 106 | [`mengerSponge_eq_universalCurve`](../../Menger1927/PartII/Sponge.lean#L156) |  |
+| `II:carpet-curves` | 106 | [`carpet_contains_plane_curves`](../../Menger1927/PartII/Carpet.lean#L186) | [`External.HahnMazurkiewicz.locallyConnectedSpace_iff_isIntervalImage`](../../Menger1927/External/HahnMazurkiewicz/IntervalImage.lean#L29), [`External.Sierpinski1916.carpet_universal`](../../Menger1927/External/Sierpinski1916/Carpet.lean#L128) |
+| `II:carpet` | 106–107 | [`theorem_II_carpet`](../../Menger1927/PartII/Carpet.lean#L444) | [`External.Frechet.nonempty_homeomorph_compl_of_countable_dense`](../../Menger1927/External/Frechet/PlaneSets.lean#L40), [`External.Moore1925.nonempty_decompositionSpace_homeomorph_plane`](../../Menger1927/External/Moore1925/Decomposition.lean#L154) |
+| `II:carpet-squares` | 106–107 | [`carpet_contains_of_no_square`](../../Menger1927/PartII/Carpet.lean#L456) | [`External.Frechet.nonempty_homeomorph_compl_of_countable_dense`](../../Menger1927/External/Frechet/PlaneSets.lean#L40), [`External.Moore1925.nonempty_decompositionSpace_homeomorph_plane`](../../Menger1927/External/Moore1925/Decomposition.lean#L154) |
+| `II:carpet-reduction` | 107 | [`carpet_reduction`](../../Menger1927/PartII/Carpet.lean#L203) |  |
+| `II:carpet-M` | 107 | [`carpetM_isGδ`](../../Menger1927/PartII/Carpet.lean#L214) |  |
+| `II:carpet-M-homeo` | 107 | [`carpetM_homeomorph`](../../Menger1927/PartII/Carpet.lean#L434) | [`External.Moore1925.nonempty_decompositionSpace_homeomorph_plane`](../../Menger1927/External/Moore1925/Decomposition.lean#L154) |
+| `II:carpet-moore` | 107 | [`carpetDecomposition_homeomorph_plane`](../../Menger1927/PartII/Carpet.lean#L331) | [`External.Moore1925.nonempty_decompositionSpace_homeomorph_plane`](../../Menger1927/External/Moore1925/Decomposition.lean#L154) |
+| `II:carpet-usc` | 107 | [`carpetDecomposition_isUpperSemicontinuous`](../../Menger1927/PartII/Carpet.lean#L307) |  |
+| `II:carpet-dense` | 107 | [`carpetSquareClasses_countable_dense`](../../Menger1927/PartII/Carpet.lean#L368) |  |
+| `II:carpet-M-image` | 107 | [`carpetM_embedding`](../../Menger1927/PartII/Carpet.lean#L396) |  |
+| `II:carpet-inner` | 106 | [`carpetDigits_iff`](../../Menger1927/PartII/Carpet.lean#L76) |  |
+| `II:carpet-bridge` | 106 | [`sierpinskiCarpet_eq_carpet`](../../Menger1927/PartII/Carpet.lean#L177) |  |
+| `II:carpet-construction` | 106 | [`carpetStepPaper_eq`](../../Menger1927/PartII/Carpet.lean#L134) |  |
 | `II:order2` | 107 | [`order2_finitely_many_types`](../../Menger1927/PartII/OrderTwo.lean#L36) | [`External.Menger1925.subsingleton_or_arc_or_circle_of_orderLE_two`](../../Menger1927/External/Menger1925/OrderTwo.lean#L42) |
 | `II:order2-circle` | 107 | [`circle_universal_order2`](../../Menger1927/PartII/OrderTwo.lean#L55) | [`External.Menger1925.subsingleton_or_arc_or_circle_of_orderLE_two`](../../Menger1927/External/Menger1925/OrderTwo.lean#L42) |
-| `II:tetrahedron` | 108 | [`tetrahedralCurve_order_six`](../../Menger1927/PartII/Tetrahedron.lean#L131) |  |
+| `II:tetrahedron` | 108 | [`tetrahedralCurve_order_six`](../../Menger1927/PartII/Tetrahedron.lean#L120) |  |
 | `II:tetra-split` | 107 | [`tetrahedron_eq_union`](../../Menger1927/PartII/Tetrahedron.lean#L46) |  |
-| `II:tetra-construction` | 107–108 | [`tetraStepPaper_eq`](../../Menger1927/PartII/Tetrahedron.lean#L89) |  |
-| `II:tetra-decomp` | 108 | [`tetrahedralCurve_decomposition`](../../Menger1927/PartII/Tetrahedron.lean#L160) |  |
+| `II:tetra-construction` | 107–108 | [`tetraStepPaper_eq`](../../Menger1927/PartII/Tetrahedron.lean#L78) |  |
+| `II:tetra-decomp` | 108 | [`tetrahedralCurve_decomposition`](../../Menger1927/PartII/Tetrahedron.lean#L149) |  |
 | `thm:II-trees` | 108 | [`theorem_II_trees_universal`](../../Menger1927/PartII/Trees.lean#L293) | [`External.Menger1925.subsingleton_or_arc_or_circle_of_orderLE_two`](../../Menger1927/External/Menger1925/OrderTwo.lean#L42) |
 | `thm:II-trees-segments` | 108 | [`theorem_II_trees_segments`](../../Menger1927/PartII/Trees.lean#L223) | [`External.Menger1925.subsingleton_or_arc_or_circle_of_orderLE_two`](../../Menger1927/External/Menger1925/OrderTwo.lean#L42) |
-| `thm:II-trees-iff` | 108 | [`theorem_II_trees_iff`](../../Menger1927/PartII/Trees.lean#L346), [`theorem_II_trees_iff_arcs`](../../Menger1927/PartII/Trees.lean#L418) | [`External.Menger1925.subsingleton_or_arc_or_circle_of_orderLE_two`](../../Menger1927/External/Menger1925/OrderTwo.lean#L42) |
+| `thm:II-trees-iff` | 108 | [`theorem_II_trees_iff`](../../Menger1927/PartII/Trees.lean#L346), [`theorem_II_trees_iff_arcs`](../../Menger1927/PartII/Trees.lean#L417) | [`External.Menger1925.subsingleton_or_arc_or_circle_of_orderLE_two`](../../Menger1927/External/Menger1925/OrderTwo.lean#L42) |
 | `II:trees-choices` | 108–109 | [`exists_isTreeSystem`](../../Menger1927/PartII/Trees.lean#L85) |  |
 | `II:trees-B-tree` | 109 | [`treeB_isTreeCurve`](../../Menger1927/PartII/Trees.lean#L141) |  |
 | `II:trees-B-lc` | 109 | [`treeB_locallyConnected`](../../Menger1927/PartII/Trees.lean#L99) |  |
@@ -508,26 +508,26 @@ Mathlib, the packages and the library.
 | `II:trees-embed` | 109–110 | [`treeB_universal`](../../Menger1927/PartII/Trees.lean#L198), [`IsTarget.exists_isEmbedding`](../../Menger1927/PartII/Trees/UniversalEmbedding.lean#L57) |  |
 | `II:trees-embed-arc` | 109 | [`exists_isArc_isEndPoint`](../../Menger1927/PartII/Trees/UniversalComponents.lean#L30) |  |
 | `II:trees-components` | 110 | [`isTreeCurve_closure_components`](../../Menger1927/PartII/Trees/UniversalComponents.lean#L50) |  |
-| `II:trees-unique` | 110–111 | [`nonempty_homeomorph_of_dense_branchPoints`](../../Menger1927/PartII/Trees.lean#L252), [`IsTreeSystem.nonempty_homeomorph`](../../Menger1927/PartII/Trees/UniversalTreeB.lean#L190) |  |
+| `II:trees-unique` | 110–111 | [`nonempty_homeomorph_of_dense_branchPoints`](../../Menger1927/PartII/Trees.lean#L252), [`IsTreeSystem.nonempty_homeomorph`](../../Menger1927/PartII/Trees/UniversalTreeB.lean#L188) |  |
 | `II:trees-universal-B` | 111 | [`treeB_embedding_of_universal`](../../Menger1927/PartII/Trees.lean#L273) |  |
-| `II:trees-literal` | 108 | [`TreesIffLiteral`](../../Menger1927/PartII/Trees.lean#L443), [`not_treesIffLiteral`](../../Menger1927/PartII/Trees.lean#L467), [`treesIffLiteral_iff`](../../Menger1927/PartII/Trees.lean#L500), [`not_treesIffLiteral_one`](../../Menger1927/PartII/Trees.lean#L522) | [`External.Menger1925.subsingleton_or_arc_or_circle_of_orderLE_two`](../../Menger1927/External/Menger1925/OrderTwo.lean#L42) |
-| `II:trees-no-omega` | 111 | [`exists_universal_noOmega`](../../Menger1927/PartII/Trees.lean#L567) |  |
-| `II:trees-no-omega-iff` | 111 | [`universal_noOmega_iff`](../../Menger1927/PartII/Trees.lean#L600) |  |
-| `II:trees-no-omega-literal` | 111 | [`UniversalNoOmegaIffLiteral`](../../Menger1927/PartII/Trees.lean#L636), [`not_universalNoOmegaIffLiteral`](../../Menger1927/PartII/Trees.lean#L648) |  |
+| `II:trees-literal` | 108 | [`TreesIffLiteral`](../../Menger1927/PartII/Trees.lean#L442), [`not_treesIffLiteral`](../../Menger1927/PartII/Trees.lean#L466), [`treesIffLiteral_iff`](../../Menger1927/PartII/Trees.lean#L499), [`not_treesIffLiteral_one`](../../Menger1927/PartII/Trees.lean#L521) | [`External.Menger1925.subsingleton_or_arc_or_circle_of_orderLE_two`](../../Menger1927/External/Menger1925/OrderTwo.lean#L42) |
+| `II:trees-no-omega` | 111 | [`exists_universal_noOmega`](../../Menger1927/PartII/Trees.lean#L566) |  |
+| `II:trees-no-omega-iff` | 111 | [`universal_noOmega_iff`](../../Menger1927/PartII/Trees.lean#L599) |  |
+| `II:trees-no-omega-literal` | 111 | [`UniversalNoOmegaIffLiteral`](../../Menger1927/PartII/Trees.lean#L635), [`not_universalNoOmegaIffLiteral`](../../Menger1927/PartII/Trees.lean#L647) |  |
 | `II:trees-sum` | 111 | [`isTreeCurve_eq_semicontinuum_union`](../../Menger1927/PartII/Trees/ArcSum.lean#L39) |  |
-| `II:semicontinuum` | 111 | [`theorem_II_semicontinuum`](../../Menger1927/PartII/Semicontinuum.lean#L94) |  |
-| `II:semicontinuum-regular` | 111 | [`semicontinuum_of_isRegularCurve`](../../Menger1927/PartII/Semicontinuum.lean#L368) | [`External.Menger1925.exists_finite_decomposition`](../../Menger1927/External/Menger1925/Decomposition.lean#L39) |
+| `II:semicontinuum` | 111 | [`theorem_II_semicontinuum`](../../Menger1927/PartII/Semicontinuum.lean#L93) |  |
+| `II:semicontinuum-regular` | 111 | [`semicontinuum_of_isRegularCurve`](../../Menger1927/PartII/Semicontinuum.lean#L363) | [`External.Menger1925.exists_finite_decomposition`](../../Menger1927/External/Menger1925/Decomposition.lean#L39) |
 | `III:genus1` | 112 | [`theorem_III_genus_one`](../../Menger1927/PartIII/Genus.lean#L80) |  |
 | `III:isolated-genus` | 112 | [`theorem_III_isolated_genus`](../../Menger1927/PartIII/Genus.lean#L93) |  |
 | `III:genus-countable` | 112 | [`theorem_III_genus_countable`](../../Menger1927/PartIII/Genus.lean#L63) | [`External.Cantor1883.exists_isLeast_iteratedDerivedSet_eq_empty`](../../Menger1927/External/Cantor1883/Rank.lean#L57) |
 | `III:boundary-rank` | 112 | [`theorem_III_boundary_rank`](../../Menger1927/PartIII/Genus.lean#L110) | [`External.Cantor1883.exists_isLeast_iteratedDerivedSet_eq_empty_of_isCompact`](../../Menger1927/External/Cantor1883/Rank.lean#L65) |
-| `III:type-exists` | 112 | [`theorem_III_type_exists`](../../Menger1927/PartIII/Examples.lean#L124) |  |
+| `III:type-exists` | 112 | [`theorem_III_type_exists`](../../Menger1927/PartIII/Examples.lean#L123) |  |
 | `III:type-exists-cone` | 112 | [`cone_hasType`](../../Menger1927/PartIII/Examples.lean#L87) |  |
-| `III:type-exists-omega` | 112 | [`theorem_III_type_exists_omega`](../../Menger1927/PartIII/Examples.lean#L183) |  |
-| `III:sine` | 112 | [`theorem_III_sine`](../../Menger1927/PartIII/Examples.lean#L411) |  |
-| `III:sine-graph` | 112 | [`sineCurve_graph`](../../Menger1927/PartIII/Examples.lean#L549) |  |
-| `III:limit-genus` | 112 | [`theorem_III_limit_genus`](../../Menger1927/PartIII/Examples.lean#L623) |  |
-| `III:limit-isolated` | 114 | [`theorem_III_limit_isolated`](../../Menger1927/PartIII/Examples.lean#L649) |  |
+| `III:type-exists-omega` | 112 | [`theorem_III_type_exists_omega`](../../Menger1927/PartIII/Examples.lean#L178) |  |
+| `III:sine` | 112 | [`theorem_III_sine`](../../Menger1927/PartIII/Examples.lean#L393) |  |
+| `III:sine-graph` | 112 | [`sineCurve_graph`](../../Menger1927/PartIII/Examples.lean#L526) |  |
+| `III:limit-genus` | 112 | [`theorem_III_limit_genus`](../../Menger1927/PartIII/Examples.lean#L600) |  |
+| `III:limit-isolated` | 114 | [`theorem_III_limit_isolated`](../../Menger1927/PartIII/Examples.lean#L626) |  |
 | `III:types` | 112 | [`theorem_III_types`](../../Menger1927/PartIII/Genus.lean#L130) |  |
 | `III:type-order` | 112 | [`theorem_III_type_order`](../../Menger1927/PartIII/Genus.lean#L157) |  |
 | `III:type-unique` | 112 | [`theorem_III_type_unique`](../../Menger1927/PartIII/Genus.lean#L164) | [`External.Cantor1883.exists_isLeast_iteratedDerivedSet_eq_empty`](../../Menger1927/External/Cantor1883/Rank.lean#L57) |
@@ -536,10 +536,10 @@ Mathlib, the packages and the library.
 | `III:condensed` | 113–114 | [`theorem_III_condensed`](../../Menger1927/PartIII/Genus.lean#L235) | [`External.Hurewicz1926.fundamentalsatz`](../../Menger1927/External/Hurewicz1926/Fundamentalsatz.lean#L87) |
 | `III:genus-continuum` | 114 | [`theorem_III_genus_continuum`](../../Menger1927/PartIII/Genus.lean#L247) | [`External.Hurewicz1926.fundamentalsatz`](../../Menger1927/External/Hurewicz1926/Fundamentalsatz.lean#L87) |
 | `III:genus-curves` | 114 | [`theorem_III_genus_curves`](../../Menger1927/PartIII/Genus.lean#L267), [`hasGenusDecomposition_of_forall_genusLE`](../../Menger1927/PartIII/GenusCurves.lean#L47), [`genusLE_of_hasGenusDecomposition`](../../Menger1927/PartIII/GenusCurves.lean#L120) |  |
-| `III:genus-curves-literal` | 114 | [`GenusCurvesLiteral`](../../Menger1927/PartIII/Genus.lean#L277), [`not_genusCurvesLiteral`](../../Menger1927/PartIII/Genus.lean#L285), [`not_genusCurves_open`](../../Menger1927/PartIII/Genus.lean#L295), [`unitInterval_genusCurvesLiteral_counterexample`](../../Menger1927/PartIII/GenusCurves.lean#L190) |  |
-| `thm:III-type` | 114 | [`theorem_III_type`](../../Menger1927/PartIII/Type.lean#L206), [`theorem_III_type_omega`](../../Menger1927/PartIII/Type.lean#L233) | [`External.Menger1924.exists_countable_cover`](../../Menger1927/External/Menger1924/Covering.lean#L64) |
-| `III:remark-type2` | 115 | [`theorem_III_remark_type2`](../../Menger1927/PartIII/Type.lean#L294) |  |
-| `III:remark-type2-literal` | 115 | [`RemarkType2Literal`](../../Menger1927/PartIII/Type.lean#L347), [`not_remarkType2Literal`](../../Menger1927/PartIII/Type.lean#L357), [`remarkType2Literal_iff`](../../Menger1927/PartIII/Type.lean#L379), [`TypeExample.exists_curve`](../../Menger1927/PartIII/TypeExample/Space.lean#L896) |  |
+| `III:genus-curves-literal` | 114 | [`GenusCurvesLiteral`](../../Menger1927/PartIII/Genus.lean#L277), [`not_genusCurvesLiteral`](../../Menger1927/PartIII/Genus.lean#L285), [`not_genusCurves_open`](../../Menger1927/PartIII/Genus.lean#L295), [`unitInterval_genusCurvesLiteral_counterexample`](../../Menger1927/PartIII/GenusCurves.lean#L187) |  |
+| `thm:III-type` | 114 | [`theorem_III_type`](../../Menger1927/PartIII/Type.lean#L204), [`theorem_III_type_omega`](../../Menger1927/PartIII/Type.lean#L230) | [`External.Menger1924.exists_countable_cover`](../../Menger1927/External/Menger1924/Covering.lean#L64) |
+| `III:remark-type2` | 115 | [`theorem_III_remark_type2`](../../Menger1927/PartIII/Type.lean#L290) |  |
+| `III:remark-type2-literal` | 115 | [`RemarkType2Literal`](../../Menger1927/PartIII/Type.lean#L342), [`not_remarkType2Literal`](../../Menger1927/PartIII/Type.lean#L352), [`remarkType2Literal_iff`](../../Menger1927/PartIII/Type.lean#L374), [`TypeExample.exists_curve`](../../Menger1927/PartIII/TypeExample/Space.lean#L860) |  |
 
 [`scripts/route_check.py`](../../scripts/route_check.py) compares these dependencies with the results that the paper's proofs cite
 ([`paper_routes.tsv`](paper_routes.tsv)). The differences, each with its reason, are in
@@ -729,7 +729,7 @@ the following was built or used here.
 - *The sponge* (Menger 1926). The embedding used here is shorter than Menger's: a general position
   argument puts a compact one-dimensional space in `ℝ³` with at most one rational coordinate at each point,
   and an increasing function of one variable, applied to the coordinates, carries it into the sponge.
-  It is formalized ([`External.Menger1926.exists_isEmbedding_universalCurve`](../../Menger1927/External/Menger1926/UniversalCurve.lean#L154)).
+  It is formalized ([`External.Menger1926.exists_isEmbedding_universalCurve`](../../Menger1927/External/Menger1926/UniversalCurve.lean#L143)).
 - *The curves of order at most two* need only the characterization of the arc, instead of the theory of
   ordinary points of *Kurven*. It is formalized
   ([`External.Menger1925.subsingleton_or_arc_or_circle_of_orderLE_two`](../../Menger1927/External/Menger1925/OrderTwo.lean#L42)).

@@ -32,5 +32,5 @@ which two different points of the set differ in both coordinates, comes first.
 In the proof sketch of the universality of the Sierpiński carpet (pp. 106-107): every plane set
 without interior points lies in the complement of a countable dense set, and all such complements
 are homeomorphic, so that it is enough to find in the carpet one subset homeomorphic to such a
-complement ([`Menger1927.theorem_II_carpet`](../../PartII/Carpet.lean#L463), from [`Menger1927.carpet_reduction`](../../PartII/Carpet.lean#L216) and
-[`Menger1927.carpetM_homeomorph`](../../PartII/Carpet.lean#L453), in [`Menger1927/PartII/Carpet.lean`](../../PartII/Carpet.lean)).
+complement ([`Menger1927.theorem_II_carpet`](../../PartII/Carpet.lean#L444), from [`Menger1927.carpet_reduction`](../../PartII/Carpet.lean#L203) and
+[`Menger1927.carpetM_homeomorph`](../../PartII/Carpet.lean#L434), in [`Menger1927/PartII/Carpet.lean`](../../PartII/Carpet.lean)).

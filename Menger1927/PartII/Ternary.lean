@@ -38,14 +38,8 @@ theorem ternaryCube_eq {n : ℕ} (w : Fin n → Fin d → Fin 3) :
 /-- The union of the cubes of the `n`-th step whose digits are in `D`. -/
 theorem iUnion_step_eq (D : Finset (Fin d → Fin 3)) (n : ℕ) :
     ⋃₀ {C | ∃ w : Fin n → Fin d → Fin 3, (∀ k, w k ∈ D) ∧ C = ternaryCube w} =
-      Ternary.step (D : Set (Fin d → Fin 3)) n := by
-  ext x
-  rw [Ternary.mem_step]
-  constructor
-  · rintro ⟨_, ⟨w, hw, rfl⟩, hx⟩
-    exact ⟨w, hw, hx⟩
-  · rintro ⟨w, hw, hx⟩
-    exact ⟨_, ⟨w, hw, rfl⟩, hx⟩
+      Ternary.step (D : Set (Fin d → Fin 3)) n :=
+  Ternary.sUnion_cubes_eq_step _ n
 
 /-- The set left in the limit, the intersection of the steps from the first on. -/
 theorem iInter_steps_eq (D : Finset (Fin d → Fin 3)) :

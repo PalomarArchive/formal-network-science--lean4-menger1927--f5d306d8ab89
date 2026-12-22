@@ -39,9 +39,7 @@ theorem slopeSegment_mono (s : ℝ) {r r' : ℝ} (h : r ≤ r') : slopeSegment s
 theorem slopeSegment_inter_subset {s s' r r' : ℝ} (hs : s ≠ s') :
     slopeSegment s r ∩ slopeSegment s' r' ⊆ {0} := by
   rintro z ⟨⟨-, -, h⟩, ⟨-, -, h'⟩⟩
-  have hre : z.re = 0 := by
-    have hm : (s - s') * z.re = 0 := by linear_combination h' - h
-    exact (mul_eq_zero.mp hm).resolve_left (sub_ne_zero.mpr hs)
+  have hre : z.re = 0 := by grind
   exact Complex.ext (by simp [hre]) (by simp [h, hre])
 
 /-- The segment from `0` to `r (1 + s i)`, for `r > 0`, is an arc: the path `t ↦ t r (1 + s i)` is
@@ -76,8 +74,7 @@ theorem isArc_slopeSegment (s : ℝ) {r : ℝ} (hr : 0 < r) :
       refine ⟨⟨z.re / r, div_nonneg h0 hr.le, (div_le_one hr).mpr h1⟩, ?_⟩
       rw [hγ]
       apply Complex.ext
-      · simp [he]
-        field_simp
+      · simp_all
       · simp [he, him]
         field_simp
   rw [← hrange]
@@ -118,8 +115,7 @@ theorem isRegularCurve_and_hasOrder_of_eq_iUnion {ι : Type*} [Fintype ι] [None
     have hx : (x : ℂ) ∈ Γ.space := by rw [hΓ]; exact x.2
     exact (isRegularPoint_iff_of_inter_eq isOpen_univ (mem_univ _) (by rw [hΓ]) hx x.2).mp
       (Γ.isRegularPoint ⟨x, hx⟩)
-  · intro i j hij
-    exact (hinter i j hij).trans (by simp)
+  · grind
   · exact Filter.Eventually.of_forall fun y hy => Or.inr (mem_iUnion.mp hy)
 
 /-- The curves of the example: the segments from `0` on the lines `Im z = (k + 1) Re z`,
@@ -147,12 +143,8 @@ theorem injective_brouwerSlope (n : ℕ) :
     Function.Injective fun i : Option (Fin (n - 1)) => i.elim (0 : ℝ) fun k => (k : ℕ) + 1 := by
   rintro (_ | k) (_ | l) h
   · rfl
-  · have : (0 : ℝ) < (l : ℕ) + 1 := by positivity
-    simp only [Option.elim] at h
-    linarith
-  · have : (0 : ℝ) < (k : ℕ) + 1 := by positivity
-    simp only [Option.elim] at h
-    linarith
+  · grind
+  · grind
   · simp only [Option.elim, add_left_inj, Nat.cast_inj, Fin.val_inj] at h
     rw [h]
 
@@ -201,8 +193,7 @@ theorem isRegularCurve_and_hasOrder_iInter_brouwerCurve {n : ℕ} (hn : 2 ≤ n)
   have h := isRegularCurve_and_hasOrder_of_eq_iUnion (s := fun k : Fin (n - 1) => (k : ℕ) + 1)
     (r := fun _ => 1) (fun k l hkl => Fin.ext (by simpa using hkl)) (fun _ => one_pos)
     (iInter_brouwerCurve hn)
-  rw [Fintype.card_fin] at h
-  exact h
+  simp_all
 
 theorem isCurve_iInter_brouwerCurve {n : ℕ} (hn : 2 ≤ n) : IsCurve (⋂ j, brouwerCurve n j) :=
   (isRegularCurve_and_hasOrder_iInter_brouwerCurve hn).1.1

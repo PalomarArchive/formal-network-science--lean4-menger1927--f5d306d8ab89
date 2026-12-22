@@ -143,15 +143,13 @@ private theorem ContinuaFamily.exists_refine (hreg : ∀ x : X, IsRegularPoint x
     obtain ⟨⟨i', a'⟩, rfl⟩ := e.surjective j'
     rw [Equiv.symm_apply_apply, Equiv.symm_apply_apply]
     by_cases hii : i = i'
-    · subst hii
-      exact hBf i a a' fun h => hjj' (h ▸ rfl)
+    · grind
     · exact (A.finite_inter i i' hii).subset (inter_subset_inter (hBA i a) (hBA i' a'))
   · refine Subset.antisymm ?_ (iUnion₂_subset fun j hj => hj ▸ hBA _ _)
     conv_lhs => rw [← hBU i]
     refine iUnion_subset fun a => ?_
     refine subset_iUnion₂_of_subset (e ⟨i, a⟩) (by simp) ?_
-    show B i a ⊆ B (e.symm (e ⟨i, a⟩)).1 (e.symm (e ⟨i, a⟩)).2
-    rw [Equiv.symm_apply_apply]
+    grind
 
 /-- (`beta:system`, pp. 102-103) "Nach kurventheoretischen Sätzen existiert sicher ein System ...":
 a compact space all of whose points are regular, with finitely many components, has a system of
@@ -213,8 +211,7 @@ theorem exists_mengerSystem [CompactSpace X] (hreg : ∀ x : X, IsRegularPoint x
       norm_num
     | succ k =>
       refine Real.iSup_le (fun i => (hdiam (seq k) k i).le) (by positivity) |>.trans ?_
-      push_cast
-      rw [add_assoc, one_add_one_eq_two]
+      grind
   refine ⟨{ m := fun k => (seq k).n
             C := fun k => (seq k).A
             parent := fun k => par (seq k) k
@@ -235,9 +232,7 @@ theorem exists_mengerSystem [CompactSpace X] (hreg : ∀ x : X, IsRegularPoint x
     by_contra hab
     have h₁ := hδF (a, b) ⟨ha.2, hb.2⟩ hab
     have h₂ := Metric.dist_le_diam_of_mem (A₀.isCompact i).isBounded ha.1 hb.1
-    have h₃ := (hdiam₀ i).trans_le (min_le_left _ _)
-    simp only at h₁
-    linarith
+    grind
   · exact squeeze_zero (fun k => Real.iSup_nonneg fun i => Metric.diam_nonneg) hmesh
       tendsto_one_div_add_atTop_nhds_zero_nat
 
@@ -264,13 +259,11 @@ theorem MengerSystem.closure_open {F : Set X} (S : MengerSystem F) (k : ℕ) (i 
     ext x
     simp only [Set.mem_sdiff, hbd, mem_inter_iff, not_and, mem_compl_iff]
     constructor
-    · rintro ⟨hx, h⟩
-      exact h hx
+    · grind
     · intro hx
       obtain ⟨j, hj⟩ := S.exists_mem k x
       by_cases hji : j = i
-      · subst hji
-        exact ⟨hj, fun _ => hx⟩
+      · grind
       · exact absurd (mem_iUnion₂.mpr ⟨j, hji, hj⟩) hx
   have hopen : IsOpen (S.C k i \ S.bd k i) := hdiff ▸ hUc.isOpen_compl
   have hfin : (S.bd k i).Finite := by
@@ -299,9 +292,7 @@ theorem MengerSystem.star_mem_nhds_and_diam_le {F : Set X} (S : MengerSystem F) 
   set N := ⋃ (i) (_ : p ∉ S.C k i), S.C k i with hN
   have hNc : IsClosed N :=
     isClosed_iUnion_of_finite fun i => isClosed_iUnion_of_finite fun _ => S.isClosed k i
-  have hpN : p ∉ N := fun h => by
-    obtain ⟨i, hi, hpi⟩ := mem_iUnion₂.mp h
-    exact hi hpi
+  have hpN : p ∉ N := fun h => by simp_all
   refine ⟨Filter.mem_of_superset (hNc.isOpen_compl.mem_nhds hpN) fun x hx => ?_, ?_⟩
   · obtain ⟨i, hi⟩ := S.exists_mem k x
     by_cases hpi : p ∈ S.C k i
@@ -354,8 +345,7 @@ theorem exists_ordinaryCurve_joining [Nontrivial X] (hX : IsRegularCurve X) {E :
       ((hE.insert y₀).insert x₀) ?_ ?_
     · obtain ⟨Γ, hΓ, -⟩ := ArcGraph.exists_space_eq (∅ : Finset X)
       refine ⟨Γ, empty_subset _, fun x hx => ?_⟩
-      rw [hΓ] at hx
-      simp at hx
+      grind
     · intro e E' _ _ ⟨Γ, hEΓ, hΓ⟩
       by_cases he : e ∈ Γ.space
       · -- `e` lies on the graph: make it a vertex.
@@ -378,11 +368,8 @@ theorem exists_ordinaryCurve_joining [Nontrivial X] (hX : IsRegularCurve X) {E :
         · rw [heV, Finset.coe_singleton]
           refine insert_subset_iff.mpr ⟨mem_singleton e, fun v hv => ?_⟩
           have : v ∈ Γ.space := Or.inl (hEΓ hv)
-          rw [hne] at this
-          exact absurd this (notMem_empty v)
-        · rw [hΓ', Finset.coe_singleton]
-          intro x hx y hy hxy
-          exact absurd ((mem_singleton_iff.mp hx).trans (mem_singleton_iff.mp hy).symm) hxy
+          grind
+        grind
   obtain ⟨Γ, hEΓ, hΓ⟩ := key
   have hx₀ : x₀ ∈ Γ.space := Or.inl (hEΓ (mem_insert _ _))
   have hy₀ : y₀ ∈ Γ.space := Or.inl (hEΓ (mem_insert_of_mem _ (mem_insert _ _)))
@@ -392,10 +379,7 @@ theorem exists_ordinaryCurve_joining [Nontrivial X] (hX : IsRegularCurve X) {E :
   -- the union of the edges; every point of the space is the end of an arc in it.
   have hedges : Γ.space = ⋃ i, Γ.edge i := by
     refine Subset.antisymm (fun x hx => ?_) (iUnion_subset Γ.edge_subset_space)
-    obtain ⟨y, hy, hxy⟩ : ∃ y ∈ Γ.space, x ≠ y := by
-      by_cases h : x = x₀
-      · exact ⟨y₀, hy₀, h ▸ hxy₀⟩
-      · exact ⟨x₀, hx₀, h⟩
+    obtain ⟨y, hy, hxy⟩ : ∃ y ∈ Γ.space, x ≠ y := by grind
     obtain ⟨A, hAΓ, hA⟩ := hΓ x hx y hy hxy
     have hcl : IsClosed (⋃ i, Γ.edge i) := isClosed_iUnion_of_finite fun i => (Γ.isArc i).isClosed
     refine (hA.isConnected.isPreconnected.subset_closure_sdiff
@@ -454,10 +438,10 @@ with `G'`, respectively with `G''`. If the closures of `K'` and `K''` had a comm
 would be in a continuum `C'` meeting `G'` and in a continuum `C''` meeting `G''`, both with a point
 outside `C(S)`, so that their interiors miss `C(S)`. A continuum is the closure of its interior
 (`beta:closure-open`), and every point of `S` is in the interior of `C(S)` (`beta:Ck`), so `C'` and
-`C''` have no point of `S`; a continuum of one point outside `C(S)` has none either. The curve of `C'` is connected and misses `S`, so it lies in `G'` ("nun
-ist `C' . G' = G_{i₁ ... i_k}`"), and the curve of `C''` lies in `G''`. So `C'` and `C''` are
-different, `a` is a boundary point of both, and it lies on both curves, in `G'` and in `G''`: a
-contradiction.
+`C''` have no point of `S`; a continuum of one point outside `C(S)` has none either. The curve of
+`C'` is connected and misses `S`, so it lies in `G'` ("nun ist `C' . G' = G_{i₁ ... i_k}`"), and the
+curve of `C''` lies in `G''`. So `C'` and `C''` are different, `a` is a boundary point of both, and
+it lies on both curves, in `G'` and in `G''`: a contradiction.
 
 The statement needs nothing of the space beyond the system of continua and the curves: it holds
 without Menger's standing assumptions (a compact space of regular points with finitely many

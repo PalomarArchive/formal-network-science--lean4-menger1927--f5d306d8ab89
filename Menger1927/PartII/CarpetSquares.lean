@@ -1,5 +1,6 @@
 module
 
+public import ContinuumTheory.Curve.TernaryDigits
 public import Menger1927.PartII.Defs
 public import Mathlib.Analysis.Convex.Topology
 public import Mathlib.Analysis.Normed.Module.Ball.Homeomorph
@@ -12,8 +13,8 @@ points of `carpetM` and the closed squares removed to form it (`Menger1927.PartI
 
 * `box c e`: the closed rectangle `[c 0, e 0] × [c 1, e 1]`, and `isConnected_diff_box`: a convex
   set that reaches beyond the corners of a rectangle stays connected without it.
-* `openCube w`: the open square with the address `w`; `eq_of_mem_openCube`: an open square meets no
-  other closed square of its step.
+* `interior_cube_subset_openUnitSquare`: the interiors of the ternary squares lie in the open unit
+  square.
 * `innerSquare w`: the closed innermost ninth of the square with the address `w`, and
   `carpetRemovedSquares_pairwiseDisjoint`: the removed squares are pairwise disjoint.
 * `exists_mem_ternaryCube`: a point of the open square outside the removed squares lies in a square
@@ -68,15 +69,7 @@ theorem isConnected_diff_box {U : Set ℝ²} (hU : Convex ℝ U) {c e l u : Fin 
       U ∩ {x : ℝ² | e 0 < x 0}) ∪ U ∩ {x : ℝ² | e 1 < x 1} := by
     ext x
     simp only [box, mem_sdiff, mem_ofPred_eq, Fin.forall_fin_two, mem_union, mem_inter_iff]
-    constructor
-    · rintro ⟨hx, hx'⟩
-      by_contra hcon
-      refine hx' ⟨⟨?_, ?_⟩, ?_, ?_⟩ <;> by_contra hlt <;> push Not at hlt <;> tauto
-    · rintro (((⟨hx, h⟩ | ⟨hx, h⟩) | ⟨hx, h⟩) | ⟨hx, h⟩) <;> refine ⟨hx, fun h' => ?_⟩
-      · exact h.not_ge h'.1.1
-      · exact h.not_ge h'.2.1
-      · exact h.not_ge h'.1.2
-      · exact h.not_ge h'.2.2
+    grind
   rw [h]
   refine ⟨⟨_, Or.inl (Or.inl (Or.inl ⟨h₁, hl 0⟩))⟩, ?_⟩
   have h₁₂ : IsPreconnected (U ∩ {x : ℝ² | x 0 < c 0} ∪ U ∩ {x : ℝ² | x 1 < c 1}) :=
@@ -134,110 +127,17 @@ theorem dist_le_two_mul {x y : ℝ²} {δ : ℝ} (hδ : 0 ≤ δ) (h : ∀ i, |x
   have h1 := pow_le_pow_left₀ (abs_nonneg _) (h 1) 2
   nlinarith
 
-/-! ### Addresses -/
-
-theorem ternaryCorner_eq_init {n : ℕ} (v : Fin (n + 1) → Fin 2 → Fin 3) (i : Fin 2) :
-    ternaryCorner v i =
-      ternaryCorner (Fin.init v) i + ((v (Fin.last n) i : ℕ) : ℝ) / 3 ^ (n + 1) := by
-  simp only [ternaryCorner, Fin.sum_univ_castSucc, Fin.init, Fin.val_castSucc, Fin.val_last]
-
-theorem inv_three_pow (n : ℕ) : (3 ^ n : ℝ)⁻¹ = 3 * (3 ^ (n + 1) : ℝ)⁻¹ := by
-  rw [pow_succ, mul_inv]
-  ring
-
-/-- The open square of side `3⁻ⁿ` with the address `w`. -/
-def openCube {n : ℕ} (w : Fin n → Fin 2 → Fin 3) : Set ℝ² :=
-  {x | ∀ i, ternaryCorner w i < x i ∧ x i < ternaryCorner w i + (3 ^ n : ℝ)⁻¹}
-
-theorem ternaryCube_subset_init {n : ℕ} (v : Fin (n + 1) → Fin 2 → Fin 3) :
-    ternaryCube v ⊆ ternaryCube (Fin.init v) := by
-  intro x hx i
-  have h := hx i
-  have hv : ((v (Fin.last n) i : ℕ) : ℝ) ≤ 2 := by exact_mod_cast Nat.le_of_lt_succ (v _ i).isLt
-  have hp : (0 : ℝ) < (3 ^ (n + 1) : ℝ)⁻¹ := by positivity
-  rw [ternaryCorner_eq_init, div_eq_mul_inv] at h
-  rw [inv_three_pow]
-  have h' := mul_le_mul_of_nonneg_right hv hp.le
-  have h'' : (0 : ℝ) ≤ ((v (Fin.last n) i : ℕ) : ℝ) * (3 ^ (n + 1) : ℝ)⁻¹ := by positivity
-  constructor <;> linarith
-
-theorem openCube_subset_init {n : ℕ} (v : Fin (n + 1) → Fin 2 → Fin 3) :
-    openCube v ⊆ openCube (Fin.init v) := by
-  intro x hx i
-  have h := hx i
-  have hv : ((v (Fin.last n) i : ℕ) : ℝ) ≤ 2 := by exact_mod_cast Nat.le_of_lt_succ (v _ i).isLt
-  have hp : (0 : ℝ) < (3 ^ (n + 1) : ℝ)⁻¹ := by positivity
-  rw [ternaryCorner_eq_init, div_eq_mul_inv] at h
-  rw [inv_three_pow]
-  have h' := mul_le_mul_of_nonneg_right hv hp.le
-  have h'' : (0 : ℝ) ≤ ((v (Fin.last n) i : ℕ) : ℝ) * (3 ^ (n + 1) : ℝ)⁻¹ := by positivity
-  constructor <;> linarith
-
-/-- An open square of a ternary subdivision meets no other closed square of the subdivision. -/
-theorem eq_of_mem_openCube {n : ℕ} {u v : Fin n → Fin 2 → Fin 3} {x : ℝ²} (hu : x ∈ openCube u)
-    (hv : x ∈ ternaryCube v) : u = v := by
-  induction n with
-  | zero => exact Subsingleton.elim _ _
-  | succ n ih =>
-    have h := ih (openCube_subset_init u hu) (ternaryCube_subset_init v hv)
-    rw [← Fin.snoc_init_self u, ← Fin.snoc_init_self v, h]
-    congr 1
-    funext i
-    have hu' := hu i
-    have hv' := hv i
-    rw [ternaryCorner_eq_init, h, div_eq_mul_inv] at hu'
-    rw [ternaryCorner_eq_init, div_eq_mul_inv] at hv'
-    have hp : (0 : ℝ) < (3 ^ (n + 1) : ℝ)⁻¹ := by positivity
-    have h₁ : ((u (Fin.last n) i : ℕ) : ℝ) < ((v (Fin.last n) i : ℕ) : ℝ) + 1 :=
-      lt_of_mul_lt_mul_right (by linarith) hp.le
-    have h₂ : ((v (Fin.last n) i : ℕ) : ℝ) < ((u (Fin.last n) i : ℕ) : ℝ) + 1 :=
-      lt_of_mul_lt_mul_right (by linarith) hp.le
-    have h₁' : (u (Fin.last n) i : ℕ) < (v (Fin.last n) i : ℕ) + 1 := by exact_mod_cast h₁
-    have h₂' : (v (Fin.last n) i : ℕ) < (u (Fin.last n) i : ℕ) + 1 := by exact_mod_cast h₂
-    exact Fin.ext (by lia)
-
-theorem ternaryCorner_nonneg {n : ℕ} (w : Fin n → Fin 2 → Fin 3) (i : Fin 2) :
-    0 ≤ ternaryCorner w i :=
-  Finset.sum_nonneg fun _ _ => by positivity
-
-theorem ternaryCorner_add_le_one {n : ℕ} (w : Fin n → Fin 2 → Fin 3) (i : Fin 2) :
-    ternaryCorner w i + (3 ^ n : ℝ)⁻¹ ≤ 1 := by
-  induction n with
-  | zero => simp [ternaryCorner]
-  | succ n ih =>
-    have hv : ((w (Fin.last n) i : ℕ) : ℝ) ≤ 2 := by
-      exact_mod_cast Nat.le_of_lt_succ (w _ i).isLt
-    have hp : (0 : ℝ) < (3 ^ (n + 1) : ℝ)⁻¹ := by positivity
-    have h := ih (Fin.init w)
-    rw [inv_three_pow] at h
-    rw [ternaryCorner_eq_init, div_eq_mul_inv]
-    linarith [mul_le_mul_of_nonneg_right hv hp.le]
-
-/-- The open squares of the ternary subdivisions lie in the open unit square. -/
-theorem openCube_subset_openUnitSquare {n : ℕ} (w : Fin n → Fin 2 → Fin 3) :
-    openCube w ⊆ openUnitSquare := fun _ hx i =>
-  ⟨(ternaryCorner_nonneg w i).trans_lt (hx i).1, (hx i).2.trans_le (ternaryCorner_add_le_one w i)⟩
-
-/-- A point of a closed square lies in one of its nine closed subsquares. -/
-theorem exists_mem_snoc {n : ℕ} {w : Fin n → Fin 2 → Fin 3} {x : ℝ²} (hx : x ∈ ternaryCube w) :
-    ∃ d : Fin 2 → Fin 3, x ∈ ternaryCube (Fin.snoc (α := fun _ => Fin 2 → Fin 3) w d) := by
-  have hp : (0 : ℝ) < (3 ^ (n + 1) : ℝ)⁻¹ := by positivity
-  have h : ∀ i, ∃ a : Fin 3, ternaryCorner w i + ((a : ℕ) : ℝ) * (3 ^ (n + 1) : ℝ)⁻¹ ≤ x i ∧
-      x i ≤ ternaryCorner w i + ((a : ℕ) : ℝ) * (3 ^ (n + 1) : ℝ)⁻¹ + (3 ^ (n + 1) : ℝ)⁻¹ := by
-    intro i
-    have hi := hx i
-    rw [inv_three_pow] at hi
-    rcases le_total (x i) (ternaryCorner w i + 1 * (3 ^ (n + 1) : ℝ)⁻¹) with h₁ | h₁
-    · refine ⟨0, ?_, ?_⟩ <;> simp only [Fin.val_zero, Nat.cast_zero] <;> linarith
-    rcases le_total (x i) (ternaryCorner w i + 2 * (3 ^ (n + 1) : ℝ)⁻¹) with h₂ | h₂
-    · refine ⟨1, ?_, ?_⟩ <;> simp only [Fin.val_one, Nat.cast_one] <;> linarith
-    · refine ⟨2, ?_, ?_⟩ <;> simp only [Fin.val_two, Nat.cast_ofNat] <;> linarith
-  choose d hd using h
-  refine ⟨d, fun i => ?_⟩
-  rw [ternaryCorner_eq_init, Fin.init_snoc, Fin.snoc_last, div_eq_mul_inv]
-  exact hd i
-
 /-! ### The removed squares -/
+
+/-- The interiors of the squares of the ternary subdivisions lie in the open unit square. -/
+theorem interior_cube_subset_openUnitSquare {n : ℕ} (w : Fin n → Fin 2 → Fin 3) :
+    interior (Ternary.cube w) ⊆ openUnitSquare := by
+  have h : openUnitSquare = interior (Ternary.cube (Fin.elim0 : Fin 0 → Fin 2 → Fin 3)) := by
+    simp [Ternary.interior_cube, Ternary.corner_zero, openUnitSquare]
+  rw [h]
+  refine interior_mono fun x hx i => ?_
+  simpa [Ternary.corner_zero] using Ternary.mem_step_zero.1 (Ternary.step_antitone (D := univ)
+    n.zero_le (Ternary.mem_step.2 ⟨w, fun _ => trivial, hx⟩)) i
 
 /-- The closed innermost ninth of the square with the address `w`. -/
 def innerSquare {n : ℕ} (w : Fin n → Fin 2 → Fin 3) : Set ℝ² :=
@@ -248,21 +148,21 @@ theorem innerSquare_eq_box {n : ℕ} (w : Fin n → Fin 2 → Fin 3) :
       (fun i => ternaryCorner w i + (3 ^ (n + 1) : ℝ)⁻¹ + (3 ^ (n + 1) : ℝ)⁻¹) := by
   ext x
   refine forall_congr' fun i => ?_
-  rw [ternaryCorner_eq_init, Fin.init_snoc, Fin.snoc_last, div_eq_mul_inv, Fin.val_one,
-    Nat.cast_one, one_mul]
+  rw [show ternaryCorner _ i = _ from Ternary.corner_init _ i, Fin.init_snoc, Fin.snoc_last,
+    Fin.val_one, Nat.cast_one, one_mul]
+  exact Iff.rfl
 
-theorem innerSquare_subset_openCube {n : ℕ} (w : Fin n → Fin 2 → Fin 3) :
-    innerSquare w ⊆ openCube w := by
-  rw [innerSquare_eq_box]
+theorem innerSquare_subset_interior {n : ℕ} (w : Fin n → Fin 2 → Fin 3) :
+    innerSquare w ⊆ interior (Ternary.cube w) := by
+  rw [innerSquare_eq_box, Ternary.interior_cube, Ternary.inv_three_pow_succ n]
   intro x hx i
-  have h := hx i
+  have h : Ternary.corner w i + _ ≤ x i ∧ x i ≤ Ternary.corner w i + _ + _ := hx i
   have hp : (0 : ℝ) < (3 ^ (n + 1) : ℝ)⁻¹ := by positivity
-  rw [inv_three_pow]
   constructor <;> linarith
 
 theorem innerSquare_subset_openUnitSquare {n : ℕ} (w : Fin n → Fin 2 → Fin 3) :
     innerSquare w ⊆ openUnitSquare :=
-  (innerSquare_subset_openCube w).trans (openCube_subset_openUnitSquare w)
+  (innerSquare_subset_interior w).trans (interior_cube_subset_openUnitSquare w)
 
 theorem isCompact_innerSquare {n : ℕ} (w : Fin n → Fin 2 → Fin 3) : IsCompact (innerSquare w) := by
   rw [innerSquare_eq_box]
@@ -280,14 +180,13 @@ theorem isConnected_compl_innerSquare {n : ℕ} (w : Fin n → Fin 2 → Fin 3) 
 
 theorem isConnected_openUnitSquare_diff_innerSquare {n : ℕ} (w : Fin n → Fin 2 → Fin 3) :
     IsConnected (openUnitSquare \ innerSquare w) := by
-  have hp : (0 : ℝ) < (3 ^ (n + 1) : ℝ)⁻¹ := by positivity
-  rw [innerSquare_eq_box]
-  refine isConnected_openUnitSquare_diff_box (fun i => ?_) (fun i => ?_) fun i => ?_
-  · linarith [ternaryCorner_nonneg w i]
-  · linarith
-  · have h := ternaryCorner_add_le_one w i
-    rw [inv_three_pow] at h
-    linarith
+  have h := innerSquare_subset_openUnitSquare w
+  rw [innerSquare_eq_box] at h ⊢
+  have hle : ∀ i, ternaryCorner w i + (3 ^ (n + 1) : ℝ)⁻¹ ≤ _ + (3 ^ (n + 1) : ℝ)⁻¹ :=
+    fun i => le_add_of_nonneg_right (by positivity)
+  exact isConnected_openUnitSquare_diff_box
+    (fun i => (@h (WithLp.toLp 2 _) (fun i => ⟨le_rfl, hle i⟩) i).1) hle
+    fun i => (@h (WithLp.toLp 2 _) (fun i => ⟨hle i, le_rfl⟩) i).2
 
 /-- Two points of a square of side `3⁻ⁿ` are at a distance of at most `2 / 3ⁿ`. -/
 theorem dist_le_of_mem_ternaryCube {n : ℕ} {w : Fin n → Fin 2 → Fin 3} {x y : ℝ²}
@@ -298,23 +197,23 @@ theorem dist_le_of_mem_ternaryCube {n : ℕ} {w : Fin n → Fin 2 → Fin 3} {x 
   constructor <;> linarith
 
 theorem innerSquare_subset_ternaryCube {n : ℕ} (w : Fin n → Fin 2 → Fin 3) :
-    innerSquare w ⊆ ternaryCube w := by
-  have h := ternaryCube_subset_init (Fin.snoc (α := fun _ => Fin 2 → Fin 3) w (fun _ => 1))
-  rwa [Fin.init_snoc] at h
+    innerSquare w ⊆ ternaryCube w :=
+  (innerSquare_subset_interior w).trans interior_subset
 
 /-- A square of a later step of the construction does not meet, in its interior, the innermost ninth
 of a square of an earlier step. -/
 theorem notMem_innerSquare_of_lt {n m : ℕ} (h : n < m) (w : Fin n → Fin 2 → Fin 3)
-    {v : Fin m → Fin 2 → Fin 3} (hv : ∀ k, v k ∈ carpetDigits) {x : ℝ²} (hx : x ∈ openCube v) :
-    x ∉ innerSquare w := by
+    {v : Fin m → Fin 2 → Fin 3} (hv : ∀ k, v k ∈ carpetDigits) {x : ℝ²}
+    (hx : x ∈ interior (Ternary.cube v)) : x ∉ innerSquare w := by
   induction m with
   | zero => exact absurd h (Nat.not_lt_zero n)
   | succ m ih =>
     rcases Nat.lt_succ_iff_lt_or_eq.1 h with h' | rfl
-    · exact ih h' (v := Fin.init v) (fun k => hv k.castSucc) (openCube_subset_init v hx)
-    · intro hxw
+    · exact ih h' (v := Fin.init v) (fun k => hv k.castSucc)
+        (interior_mono (Ternary.cube_subset_cube_init v) hx)
+    · refine disjoint_left.1 (Ternary.disjoint_interior_cube fun h => ?_) hx
       have hlast := hv (Fin.last n)
-      rw [eq_of_mem_openCube hx hxw, Fin.snoc_last] at hlast
+      rw [h, Fin.snoc_last] at hlast
       exact (Finset.mem_filter.1 hlast).2 rfl
 
 /-- Two removed squares with a common point are equal. -/
@@ -323,10 +222,11 @@ theorem innerSquare_eq_of_mem {n m : ℕ} {w : Fin n → Fin 2 → Fin 3}
     {x : ℝ²} (hxw : x ∈ innerSquare w) (hxv : x ∈ innerSquare v) :
     innerSquare w = innerSquare v := by
   rcases lt_trichotomy n m with h | rfl | h
-  · exact absurd hxw (notMem_innerSquare_of_lt h w hv (innerSquare_subset_openCube v hxv))
-  · rw [eq_of_mem_openCube (innerSquare_subset_openCube w hxw)
-      (innerSquare_subset_ternaryCube v hxv)]
-  · exact absurd hxv (notMem_innerSquare_of_lt h v hw (innerSquare_subset_openCube w hxw))
+  · exact absurd hxw (notMem_innerSquare_of_lt h w hv (innerSquare_subset_interior v hxv))
+  · by_contra hne
+    exact disjoint_left.1 (Ternary.disjoint_interior_cube fun h => hne (congrArg innerSquare h))
+      (innerSquare_subset_interior w hxw) (innerSquare_subset_ternaryCube v hxv)
+  · exact absurd hxv (notMem_innerSquare_of_lt h v hw (innerSquare_subset_interior w hxw))
 
 theorem mem_carpetRemovedSquares {Q : Set ℝ²} : Q ∈ carpetRemovedSquares ↔
     ∃ (n : ℕ) (w : Fin n → Fin 2 → Fin 3), (∀ k, w k ∈ carpetDigits) ∧ Q = innerSquare w :=
@@ -355,7 +255,7 @@ theorem exists_mem_ternaryCube {x : ℝ²} (hx : x ∈ carpetM) (n : ℕ) :
     exact ⟨h.1.le, h.2.le⟩
   | succ n ih =>
     obtain ⟨w, hw, hxw⟩ := ih
-    obtain ⟨d, hd⟩ := exists_mem_snoc hxw
+    obtain ⟨d, hd⟩ := Ternary.exists_mem_cube_snoc hxw
     refine ⟨Fin.snoc (α := fun _ => Fin 2 → Fin 3) w d, fun k => ?_, hd⟩
     induction k using Fin.lastCases with
     | last =>
@@ -364,8 +264,7 @@ theorem exists_mem_ternaryCube {x : ℝ²} (hx : x ∈ carpetM) (n : ℕ) :
       rintro rfl
       exact hx.2 ⟨_, ⟨n, w, hw, rfl⟩, hd⟩
     | cast k =>
-      rw [Fin.snoc_castSucc]
-      exact hw k
+      simp_all
 
 /-- There are removed squares near every point of the open unit square. -/
 theorem exists_mem_sUnion_dist_lt {x : ℝ²} (hx : x ∈ openUnitSquare) {ε : ℝ} (hε : 0 < ε) :

@@ -89,10 +89,7 @@ theorem IsTwig.exists_isDecomposition (hY : IsTreeCurve Y) {b : Set Y} {p y : Y}
   have hne : p' ≠ ⟨y, hy⟩ := fun h => hyp (congrArg Subtype.val h).symm
   obtain ⟨e', he', hye'⟩ := exists_cutNumber_eq_one_mem_cutInterval hne
   have hpe1 := isEndPoint_iff_cutNumber_eq_one.1 hpe
-  have hpe' : p' ≠ e' := by
-    intro h
-    rw [← h, cutInterval_self] at hye'
-    exact hne hye'.symm
+  have hpe' : p' ≠ e' := by aesop
   set s' : Set b := cutInterval p' e' with hs'
   have hs'arc : IsArc s' p' e' := isArc_cutInterval hpe'
   -- The components of `b - s`.
@@ -121,10 +118,7 @@ theorem IsTwig.exists_isDecomposition (hY : IsTreeCurve Y) {b : Set Y} {p y : Y}
     obtain ⟨r', hr', hcl', -⟩ := hdata C' hC'
     obtain ⟨z, hz⟩ := hCc.nonempty
     have hz' : z ∈ closure C' := hcl ▸ subset_closure hz
-    rw [hcl'] at hz'
-    rcases hz' with rfl | hz'
-    · exact absurd hr' (disjoint_left.1 hCs hz)
-    · exact hdisj C hC C' hC' z hz hz'
+    grind
   have hdiam : ∀ C, Metric.diam (ι C) = Metric.diam C := fun C =>
     (isometry_subtypeVal.diam_image _).trans (Metric.diam_closure C)
   -- The points of `b` other than `p` have the same order in `b` and in the whole curve.
@@ -137,12 +131,10 @@ theorem IsTwig.exists_isDecomposition (hY : IsTreeCurve Y) {b : Set Y} {p y : Y}
     exact absurd h3 (by norm_num)
   refine ⟨(↑) '' s', e', ι '' 𝒟, ⟨hs'arc.image_val, ?_, hcount.image _, fun ε hε => ?_, ?_, ?_, ?_,
     ?_, ?_⟩, ⟨_, hye', rfl⟩⟩
-  · rintro _ ⟨z, -, rfl⟩
-    exact z.2
+  · grind
   · refine ((hfin ε hε).image ι).subset ?_
     rintro _ ⟨⟨C, hC, rfl⟩, hε'⟩
-    rw [hdiam] at hε'
-    exact ⟨C, ⟨hC, hε'⟩, rfl⟩
+    grind
   · rintro _ ⟨C, hC, rfl⟩
     obtain ⟨r, hr, hcl, hinter, hrC, h3, hCc, hCo, hCs⟩ := hdata C hC
     have hrp : r ≠ p' := hne3 h3 hpe1
@@ -170,8 +162,7 @@ theorem IsTwig.exists_isDecomposition (hY : IsTreeCurve Y) {b : Set Y} {p y : Y}
           refine ⟨(hOC ▸ hw : w ∈ Subtype.val ⁻¹' O), w.2, fun hwp => ?_⟩
           have : w = p' := Subtype.ext hwp
           exact disjoint_left.1 hCs hw (this ▸ hs'arc.left_mem)
-        · rintro ⟨hwO, hwb, -⟩
-          exact ⟨⟨w, hwb⟩, (hOC ▸ hwO : (⟨w, hwb⟩ : b) ∈ C), rfl⟩
+        grind
       rw [this]
       exact hO.inter hb.isOpen_diff
     · have := (hY.subtype hBc hBconn).isDendrite
@@ -180,12 +171,10 @@ theorem IsTwig.exists_isDecomposition (hY : IsTreeCurve Y) {b : Set Y} {p y : Y}
       refine (cutNumber_eq_one_iff hzr').2 fun u v huv => ?_
       by_contra hcon
       rw [not_or] at hcon
-      have hmem : ∀ u : ι C, u ≠ ⟨r, hrB⟩ → (u : Y) ∈ ((↑) '' C : Set Y) := fun u hu =>
-        hBr ▸ ⟨u.2, fun h => hu (Subtype.ext h)⟩
+      have hmem : ∀ u : ι C, u ≠ ⟨r, hrB⟩ → (u : Y) ∈ ((↑) '' C : Set Y) := by grind
       have := hCY.cutInterval_subset (hmem u hcon.1) (hmem v hcon.2)
         (IsEmbedding.subtypeVal.mem_cutInterval_iff.2 huv)
-      rw [← hBr] at this
-      exact this.2 rfl
+      grind
   · rintro _ ⟨C, -, rfl⟩ _ ⟨z, -, rfl⟩
     exact z.2
   · rintro _ ⟨C, hC, rfl⟩ _ ⟨C', hC', rfl⟩ hne _ ⟨⟨z, hz, rfl⟩, ⟨z', hz', hzz'⟩⟩

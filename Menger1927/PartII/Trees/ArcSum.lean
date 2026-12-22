@@ -52,8 +52,7 @@ theorem isTreeCurve_eq_semicontinuum_union {Y : Type*} [MetricSpace Y] (hY : IsT
     hk.mono (hsys.cons_subset k w)
   have harc : ∀ w, (b w).Nonempty → IsArc (s w) (p w) (e w) := fun w hw => (h w hw).2.2.1
   set 𝒜 : Set (Set Y) := s '' {w | (b w).Nonempty} with h𝒜
-  have hsub : ∀ w, (b w).Nonempty → s w ⊆ ⋃₀ 𝒜 := fun w hw =>
-    subset_sUnion_of_mem (mem_image_of_mem s hw)
+  have hsub : ∀ w, (b w).Nonempty → s w ⊆ ⋃₀ 𝒜 := by grind
   -- An arc is joined to the first one by the arcs of the steps between them.
   have hchain : ∀ w, (b w).Nonempty →
       ∃ K ⊆ ⋃₀ 𝒜, IsCompact K ∧ IsConnected K ∧ p [] ∈ K ∧ s w ⊆ K := by
@@ -112,20 +111,15 @@ theorem isTreeCurve_eq_semicontinuum_union {Y : Type*} [MetricSpace Y] (hY : IsT
     exact ⟨K ∪ L, union_subset hK hL, hKc.union hLc, hKconn.union ⟨p [], hpK, hpL⟩ hLconn,
       Or.inl (hwK hx), Or.inr (hvL hy)⟩
   have hcount : 𝒜.Countable := (to_countable _).image s
-  have hA : ∀ A ∈ 𝒜, ∃ a b, IsArc A a b := by
-    rintro _ ⟨w, hw, rfl⟩
-    exact ⟨_, _, harc w hw⟩
+  have hA : ∀ A ∈ 𝒜, ∃ a b, IsArc A a b := by grind
   rcases (⋃₀ 𝒜)ᶜ.eq_empty_or_nonempty with hE | hE
   · -- The arcs fill the tree curve.
     obtain ⟨-, a, -, -, ha, -⟩ := exists_isArc_isEndPoint hY
     refine ⟨𝒜, {a}, hcount, hA, hsemi, ?_, hzero _ (singleton_nonempty a) inferInstance, ?_⟩
     · rw [compl_empty_iff.1 hE, univ_union]
-    · rintro z rfl
-      exact ha
+    grind
   · refine ⟨𝒜, _, hcount, hA, hsemi, union_compl_self _, hzero _ hE ?_, hend⟩
     refine zeroDimensionalSpace_of_forall_exists_frontier_disjoint fun x hx U hU => ?_
-    obtain ⟨V, hV, hxV, hVU, q, hqA, hq⟩ := hsmall x hx U hU
-    exact ⟨V, hV, hxV, hVU, disjoint_left.2 fun z hz hzA =>
-      hzA (mem_singleton_iff.1 (hq hz) ▸ hqA)⟩
+    grind
 
 end Menger1927

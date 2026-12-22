@@ -134,12 +134,9 @@ theorem genusLE_of_hasGenusDecomposition [CompactSpace X] {α : Ordinal.{u}}
     isClosed_iUnion_of_finite fun i => isClosed_iUnion_of_finite fun _ => hCc i
   have hPS : Pᶜ ⊆ S := fun y hy => by
     obtain ⟨i, hi⟩ := hcovC y
-    by_cases hxi : x ∈ C i
-    · exact mem_iUnion₂.2 ⟨i, hxi, hi⟩
-    · exact absurd (mem_iUnion₂.2 ⟨i, hxi, hi⟩) hy
+    grind [mem_iUnion]
   refine ⟨Pᶜ, hPc.isOpen_compl, fun hx => ?_, fun y hy => hrN ?_, ?_⟩
-  · obtain ⟨i, hi, hxi⟩ := mem_iUnion₂.1 hx
-    exact hi hxi
+  · simp_all
   · obtain ⟨i, hxi, hyi⟩ := mem_iUnion₂.1 (hPS hy)
     rw [Metric.mem_ball]
     calc dist y x ≤ Metric.diam (C i) :=

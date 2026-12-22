@@ -61,23 +61,12 @@ theorem tetrahedron_eq_union :
         x ∈ tetrahedron ∧ 1 / 2 ≤ tetraCoord i x := by
       intro i x
       have hi : (![i] : Fin 1 → Fin 4) = (Fin.snoc (![] : Fin 0 → Fin 4) i : Fin 1 → Fin 4) := by
-        funext k
-        obtain rfl : k = Fin.last 0 := Fin.eq_zero k
-        rw [Fin.snoc_last]
-        rfl
+        simp_all
       rw [hi, mem_tetraPiece_snoc_iff, tetraPiece_zero, tetraAddr_zero, Nat.cast_zero, zero_add,
         pow_zero, one_mul]
     ext x
     simp only [mem_union, mem_iUnion, hpiece, mem_tetraOctahedron_iff, mem_tetrahedron_iff]
-    constructor
-    · intro hx
-      by_cases h : ∃ i, 1 / 2 ≤ tetraCoord i x
-      · exact Or.inr (h.imp fun i hi => ⟨hx, hi⟩)
-      · push Not at h
-        exact Or.inl fun i => ⟨hx i, (h i).le⟩
-    · rintro (h | ⟨i, h, -⟩)
-      · exact fun i => (h i).1
-      · exact h
+    grind
 
 /-- (`II:tetra-construction`, pp. 107-108) "Wir tilgen nun aus einem solchen Tetraeder das Innere
 dieses eingeschriebenen Oktaeders, wiederholen dieses Verfahren in jedem der vier übrigbleibenden

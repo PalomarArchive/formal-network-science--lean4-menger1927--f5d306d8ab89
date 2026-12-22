@@ -162,8 +162,7 @@ theorem exists_finite_decomposition_of_nontrivial {X : Type*} [MetricSpace X]
         ext y
         simp only [mem_singleton_iff, mem_compl_iff, mem_iUnion, not_exists]
         constructor
-        · rintro rfl i hi hxi
-          exact hi hxi
+        · grind
         · intro hy
           obtain ⟨i, hi⟩ := mem_iUnion.1 (hcov ▸ mem_univ y : y ∈ ⋃ i, C i)
           by_contra hxy

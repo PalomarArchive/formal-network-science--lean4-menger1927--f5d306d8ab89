@@ -38,8 +38,7 @@ theorem hasOrderENat_of_isBranchPoint (hn : 3 ≤ n) {z : treeB x y} (hz : IsBra
     HasOrderENat z n := by
   obtain ⟨k, w, hzx⟩ := h.exists_mem_T hn hz
   have h1 := h.hasOrderENat hn k w (hzx ▸ z.2)
-  have h2 : z = ⟨x (k :: w), hzx ▸ z.2⟩ := Subtype.ext hzx
-  rwa [h2]
+  grind
 
 /-- The points of `B_n` are of order at most `n`. -/
 theorem orderLEENat (hn : 3 ≤ n) (hB : IsTreeCurve (treeB x y)) (z : treeB x y) :
@@ -65,20 +64,13 @@ theorem exists_segments (hn : 3 ≤ n) :
       (z : ℝ²) ∈ segment ℝ (x w) (y w) ↔ z ∈ range (γ w) := by
     intro w z
     rw [segment_eq_image_lineMap]
-    constructor
-    · rintro ⟨s, hs, hsz⟩
-      exact ⟨⟨s, hs⟩, Subtype.ext ((hγ w ⟨s, hs⟩).trans hsz)⟩
-    · rintro ⟨s, rfl⟩
-      exact ⟨s, s.2, (hγ w s).symm⟩
+    grind
   refine ⟨range fun w => segment ℝ (x w) (y w), Subtype.val '' (⋃ w, range (γ w))ᶜ,
     countable_range _, ?_, ?_, ?_, ?_⟩
   · rintro _ ⟨w, rfl⟩
     exact ⟨x w, y w, h.ne w, rfl⟩
   · refine Subset.antisymm (fun z hz => ?_) (union_subset ?_ (Subtype.coe_image_subset _ _))
-    · by_cases hzw : (⟨z, hz⟩ : treeB x y) ∈ ⋃ w, range (γ w)
-      · obtain ⟨w, hw⟩ := mem_iUnion.mp hzw
-        exact Or.inl ⟨_, mem_range_self w, (hseg w ⟨z, hz⟩).mpr hw⟩
-      · exact Or.inr ⟨⟨z, hz⟩, hzw, rfl⟩
+    · grind [mem_iUnion]
     · rintro z ⟨_, ⟨w, rfl⟩, hz⟩
       exact h.segment_subset_treeB hn w hz
   · rw [← (IsEmbedding.subtypeVal.homeomorphImage
@@ -106,8 +98,7 @@ theorem exists_homeomorph_segment {a b : ℝ²} (hab : a ≠ b) :
     rintro ⟨z, hz⟩
     have hz' := hz
     rw [segment_eq_image_lineMap] at hz'
-    obtain ⟨s, hs, hsz⟩ := hz'
-    exact ⟨⟨s, hs⟩, Subtype.ext hsz⟩
+    grind
   let e : I ≃ₜ segment ℝ a b :=
     Continuous.homeoOfEquivCompactToT2 (f := Equiv.ofBijective f ⟨hinj, hsurj⟩) hf
   exact ⟨e, AffineMap.lineMap_apply_zero a b, AffineMap.lineMap_apply_one a b⟩
@@ -130,11 +121,8 @@ theorem segment_exists_segments {a b : ℝ²} (hab : a ≠ b) :
       ∀ z : segment ℝ a b, (z : ℝ²) ∈ E → IsEndPoint z := by
   obtain ⟨e, he0, he1⟩ := exists_homeomorph_segment hab
   refine ⟨{segment ℝ a b}, {a, b}, countable_singleton _, ?_, ?_, ?_, ?_⟩
-  · rintro _ rfl
-    exact ⟨a, b, hab, rfl⟩
-  · rw [sUnion_singleton]
-    exact (union_eq_self_of_subset_right
-      (pair_subset (left_mem_segment ℝ a b) (right_mem_segment ℝ a b))).symm
+  · grind
+  · grind
   · have : Finite ({a, b} : Set ℝ²) := (toFinite {a, b}).to_subtype
     have : ZeroDimensionalSpace ({a, b} : Set ℝ²) := inferInstance
     have h1 := smallInductiveDimension_le (X := ({a, b} : Set ℝ²)) 0

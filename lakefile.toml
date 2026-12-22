@@ -13,27 +13,27 @@ maxSynthPendingDepth = 3
 [[require]]
 name = "NetworkScience"
 git = "https://github.com/formal-network-science/lean4-netsci"
-rev = "f30a273e667a811c7f18eae034a322fc6eee9eca"
+rev = "ac8322235ac11cc6cc045a5c32536273ccbc33b8"
 
 # The hub of this paper: Graph theory.
 [[require]]
 name = "NetSciGraphTheory"
 git = "https://github.com/formal-network-science/lean4-netsci-graph-theory"
-rev = "bcc2da4c0138577a195f6de7bec7565548db13ad"
+rev = "9398f76f922dfb7d16849725dc5824c87f5badb1"
 
 # The continuum theory the paper's proofs use: arcs, separation, the order of points, curves,
 # Peano continua, regular curves and finite topological graphs.
 [[require]]
 name = "ContinuumTheory"
 git = "https://github.com/vltanh/lean4-continuum-theory"
-rev = "a26c5b270e9056024bcc7347b0cf1199f499ad74"
+rev = "c3016646a5a7141e73d5a685b98130f06a20fd33"
 
 # The dimension theory the paper's proofs use: covering dimension, the dimension of Euclidean space,
 # Nöbeling's embedding theorem and the universality of the Menger sponge.
 [[require]]
 name = "DimensionTheory"
 git = "https://github.com/vltanh/lean4-dimension-theory"
-rev = "2be87ab87f27fbc5a54bfe0fa419f0c2a7640cf8"
+rev = "cb731e1d761bbcb59654c574a0f7b81c7d01bdc3"
 
 [[require]]
 name = "mathlib"

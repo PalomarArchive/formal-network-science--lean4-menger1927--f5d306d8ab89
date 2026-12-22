@@ -80,8 +80,7 @@ theorem exists_subarc_between [T2Space X] {A E F : Set X} {a b : X} (h : IsArc A
     hA₁.symm.exists_subarc_inter_eq_singleton hE (Set.disjoint_right.1 hEF hdF) ha
   refine ⟨c, hcE, d, hdF, A₂, hA₂A₁.trans hA₁A, hA₂.symm, hA₂E, ?_⟩
   refine Subset.antisymm ?_ (singleton_subset_iff.2 ⟨hA₂.left_mem, hdF⟩)
-  rw [← hA₁F]
-  exact fun x hx => ⟨hA₂A₁ hx.1, hx.2⟩
+  grind
 
 /-- Arcs `arc k x` from the points `x` of `B k` to points `next k x` of `B (k + 1)`, inside `R k`,
 meeting `B k` only in `x` and `B (k + 1)` only in `next k x`, the arcs of one step from distinct
@@ -134,8 +133,8 @@ theorem isArc_chainArc [T2Space X] (hS : ArcSystem p B R arc next) {k₀ : ℕ} 
       refine Subset.antisymm (fun z hz => ?_) (singleton_subset_iff.2 ⟨?_, ?_⟩)
       · have hzB : z ∈ B (k₀ + j + 1) :=
           hS.inter_succ _ ⟨hS.subset _ _ (hmem j) hz.1, hS.subset _ _ (hmem (j + 1)) hz.2⟩
-        have h : z ∈ arc (k₀ + (j + 1)) (chainPt next k₀ x (k₀ + (j + 1))) ∩ B (k₀ + (j + 1)) :=
-          ⟨hz.2, hzB⟩
+        have h : z ∈ arc (k₀ + (j + 1)) (chainPt next k₀ x (k₀ + (j + 1))) ∩ B (k₀ + (j + 1)) := by
+          grind
         rwa [hS.inter_left _ _ (hmem (j + 1))] at h
       · rw [hc j]
         exact (hS.isArc _ _ (hmem j)).right_mem
@@ -200,12 +199,10 @@ theorem chainArc_inter_chainArc (hS : ArcSystem p B R arc next) {k₀ k₁ : ℕ
     exact Set.disjoint_left.1 (hS.disjoint _ _ hc _ hd hne'') hi hj
   · refine hne' (k₀ + i + 1) (max_le (by omega) (by omega))
       (hS.chainPt_eq_of_mem hx hy (Nat.le_add_right _ _) (by omega) hi ?_)
-    rw [h]
-    exact hj
+    grind
   · refine hne' (k₁ + j + 1) (max_le (by omega) (by omega))
       (hS.chainPt_eq_of_mem hy hx (Nat.le_add_right _ _) (by omega) hj ?_).symm
-    rw [h]
-    exact hi
+    grind
   · exact Set.disjoint_left.1 (hS.disjoint_far _ _ h) hRi hRj
   · exact Set.disjoint_left.1 (hS.disjoint_far _ _ h) hRj hRi
 
@@ -400,9 +397,7 @@ theorem theorem_I_omega (hX : IsRegularCurve X) {p : X} (hp : HasOrderOmega p) :
       have := (encard_le_encard hcon).trans (encard_image_le (next k) (frontier (U k)))
       rw [hU.encard_frontier, hU.encard_frontier] at this
       exact absurd (by exact_mod_cast this) (not_le.2 hlt)
-    have hyS : (k + 1, y) ∈ S := ⟨hyB, fun j hj => by
-      obtain rfl : k = j := by omega
-      exact hy⟩
+    have hyS : (k + 1, y) ∈ S := by grind
     have : k + 1 ≤ K := hK ⟨_, hyS, rfl⟩
     omega
   set e := hSinf.natEmbedding S with hedef
@@ -412,13 +407,11 @@ theorem theorem_I_omega (hX : IsRegularCurve X) {p : X} (hp : HasOrderOmega p) :
     intro K
     have hT : {q : ℕ × X | q ∈ S ∧ q.1 < K}.Finite := by
       refine ((finite_lt_nat K).prod ((finite_lt_nat K).biUnion fun k _ => hBfin k)).subset ?_
-      rintro ⟨k, x⟩ ⟨⟨hx, -⟩, hk⟩
-      exact ⟨hk, mem_biUnion hk hx⟩
+      grind [mem_iUnion]
     have hfinK : {i | (e i : ℕ × X).1 < K}.Finite := by
       refine (hT.preimage (f := fun i => (e i : ℕ × X))
         (Subtype.val_injective.comp e.injective).injOn).subset ?_
-      intro i hi
-      exact ⟨(e i).2, hi⟩
+      grind
     rw [← Nat.cofinite_eq_atTop]
     filter_upwards [hfinK.compl_mem_cofinite] with i hi
     simpa using hi
@@ -461,9 +454,7 @@ theorem theorem_I_order (hX : IsRegularCurve X) (p : X) (m : ℕ) :
     by_cases hex : ∃ j, OrderLE p j
     · have hord : HasOrder p (Nat.find hex) :=
         ⟨Nat.find_spec hex, fun j hj => Nat.find_min hex hj⟩
-      have hm : m ≤ Nat.find hex := by
-        by_contra hlt
-        exact h _ (not_le.1 hlt) (Nat.find_spec hex)
+      have hm : m ≤ Nat.find hex := by grind
       obtain ⟨L, hL⟩ := theorem_I_leg hX hord
       exact ⟨L ∘ Fin.castLE hm, IsLeg.comp hL (Fin.castLE_injective hm)⟩
     · push Not at hex

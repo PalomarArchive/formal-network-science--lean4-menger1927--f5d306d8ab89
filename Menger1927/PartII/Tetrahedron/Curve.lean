@@ -64,13 +64,9 @@ theorem tetraAddr_cons {n : ℕ} (i : Fin 4) (w : Fin n → Fin 4) (j : Fin 4) :
   simp only [Fin.cons_zero, Fin.cons_succ, Fin.val_zero, Fin.val_succ, zero_add, pow_one,
     eq_comm (a := i), mul_add]
   have h : ∀ k : Fin n, (2 ^ ((k : ℕ) + 1 + 1) : ℝ)⁻¹ * (if w k = j then 1 else 0) =
-      2⁻¹ * ((2 ^ ((k : ℕ) + 1) : ℝ)⁻¹ * if w k = j then 1 else 0) := by
-    intro k
-    rw [pow_succ _ ((k : ℕ) + 1), mul_inv]
-    ring
+      2⁻¹ * ((2 ^ ((k : ℕ) + 1) : ℝ)⁻¹ * if w k = j then 1 else 0) := by grind
   simp only [h, ← Finset.mul_sum]
-  rw [pow_succ]
-  ring
+  grind
 
 /-- The homothety centered at the vertex `i` maps the tetrahedron with address `w` onto the one
 whose address is `w` with the first letter `i` added. -/
@@ -112,9 +108,7 @@ theorem tetraPiece_subset_init {n : ℕ} (w : Fin (n + 1) → Fin 4) :
   intro i
   have h := hx i
   rw [tetraAddr_succ, pow_succ] at h
-  push_cast at h
-  have h0 : (0 : ℝ) ≤ if w (Fin.last n) = i then 1 else 0 := by split_ifs <;> norm_num
-  linarith
+  grind
 
 theorem tetraStep_antitone : Antitone tetraStep := by
   refine antitone_nat_of_succ_le fun n => iUnion_subset fun w => ?_
@@ -228,8 +222,7 @@ theorem dist_le_of_mem_tetraPiece {n : ℕ} {w : Fin n → Fin 4} {x y : ℝ³} 
   have h : dist x y ≤ 1 :=
     (Metric.dist_le_diam_of_mem isCompact_tetrahedron.isBounded hx hy).trans hdiam
   simp only [dist_add_right, dist_smul₀, norm_inv, norm_pow, Real.norm_ofNat]
-  rw [one_div, inv_pow]
-  exact mul_le_of_le_one_right (by positivity) h
+  simp_all
 
 /-! ### Every point is of order at most six -/
 
@@ -266,8 +259,7 @@ theorem exists_finset_corners {n : ℕ} {x : ℝ³} (hx : ∃ w : Fin n → Fin 
       (Finset.univ.erase j₂).image (tetraCorner w₂), ?_, fun w w' y hxw hxw' hyw hyw' => ?_⟩
     · have hcard : ∀ (w : Fin n → Fin 4) (j : Fin 4),
           ((Finset.univ.erase j).image (tetraCorner w)).card ≤ 3 := fun w j =>
-        Finset.card_image_le.trans (by rw [Finset.card_erase_of_mem (Finset.mem_univ j),
-          Finset.card_univ, Fintype.card_fin])
+        Finset.card_image_le.trans (by simp_all)
       exact (Finset.card_union_le _ _).trans (Nat.add_le_add (hcard _ _) (hcard _ _))
     · have hww' : w ≠ w' := fun h => hxw' (h ▸ hxw)
       obtain ⟨j, hj⟩ := exists_eq_tetraCorner hww'
@@ -276,18 +268,11 @@ theorem exists_finset_corners {n : ℕ} {x : ℝ³} (hx : ∃ w : Fin n → Fin 
       have hw : w = w₁ ∨ w = w₂ := by
         by_contra! h
         exact not_three_tetraPiece h.1 h.2 hne.symm hxw h₁ h₂
-      rw [Finset.mem_union, Finset.mem_image, Finset.mem_image]
-      rcases hw with rfl | rfl
-      · refine Or.inl ⟨j, Finset.mem_erase.2 ⟨fun h => hyx ?_, Finset.mem_univ j⟩, hy.symm⟩
-        rw [hy, hx₁, h]
-      · refine Or.inr ⟨j, Finset.mem_erase.2 ⟨fun h => hyx ?_, Finset.mem_univ j⟩, hy.symm⟩
-        rw [hy, hx₂, h]
+      grind
   · push Not at hex
     refine ⟨Finset.univ.image (tetraCorner w₁), Finset.card_image_le.trans (by
       rw [Finset.card_univ, Fintype.card_fin]; norm_num), fun w w' y hxw hxw' hyw hyw' => ?_⟩
-    obtain rfl : w = w₁ := by
-      by_contra h
-      exact hex w h hxw
+    obtain rfl : w = w₁ := by grind
     have hww' : w ≠ w' := fun h => hxw' (h ▸ hxw)
     obtain ⟨j, hj⟩ := exists_eq_tetraCorner hww'
     exact Finset.mem_image.2 ⟨j, Finset.mem_univ j, (hj y hyw hyw').symm⟩
@@ -327,9 +312,7 @@ theorem orderLE_six (x : tetrahedralCurve) : OrderLE x 6 := by
       rw [hVo.frontier_eq] at hy
       obtain ⟨w, hxw, hyw⟩ := mem_iUnion₂.1 (closure_minimal hVD hDc hy.1)
       obtain ⟨w', hw'⟩ := not_forall.1 fun h => hy.2 (mem_iInter.2 h)
-      obtain ⟨hxw', hyw'⟩ : (x : ℝ³) ∉ tetraPiece w' ∧ (y : ℝ³) ∈ tetraPiece w' := by
-        simpa only [mem_iInter, mem_compl_iff, mem_ofPred_eq, not_forall, not_not,
-          exists_prop] using hw'
+      obtain ⟨hxw', hyw'⟩ : (x : ℝ³) ∉ tetraPiece w' ∧ (y : ℝ³) ∈ tetraPiece w' := by simp_all
       exact hFy w w' y hxw hxw' hyw hyw'
     calc (frontier V).encard = (Subtype.val '' frontier V).encard :=
           (Subtype.val_injective.encard_image _).symm
@@ -401,11 +384,9 @@ theorem exists_isLeg_tetrahedralCurve :
   rw [mem_singleton_iff, Subtype.mk.injEq]
   change _ = z at h h'
   rcases ha.eq_or_lt with rfl | ha
-  · rw [zero_add] at hab
-    rw [← h, hab, zero_smul, one_smul, zero_add]
+  · simp_all
   rcases ha'.eq_or_lt with rfl | ha'
-  · rw [zero_add] at hab'
-    rw [← h', hab', zero_smul, one_smul, zero_add]
+  · simp_all
   exfalso
   obtain ⟨⟨c, k⟩, hck⟩ := i
   obtain ⟨⟨d, l⟩, hdl⟩ := j
@@ -414,21 +395,16 @@ theorem exists_isLeg_tetrahedralCurve :
       a' * ((if m = d then 1 else 0) + if m = l then 1 else 0) / 2 +
         b' * ((if m = 0 then 1 else 0) + if m = 1 then 1 else 0) / 2 := fun m => by
     rw [← tetraCoord_leg c k m hab, ← tetraCoord_leg d l m hab', h, h']
-  have hite : ∀ m n : Fin 4, (0 : ℝ) ≤ if m = n then 1 else 0 := fun m n => by
-    split_ifs <;> norm_num
+  have hite : ∀ m n : Fin 4, (0 : ℝ) ≤ if m = n then 1 else 0 := by grind
   -- Edges of the same tetrahedron with the same corner are equal.
   have hsame : a = a' → c = d → b = b' → False := by
     rintro rfl rfl rfl
     have hk := key k
-    have hkl : k ≠ l := fun hkl => hij (Subtype.ext (Prod.ext rfl hkl))
-    rw [ite_eq_left rfl, ite_eq_right hkl] at hk
-    linarith
+    grind
   rcases hck with ⟨hc, hk⟩ | ⟨hc, hk⟩ <;> rcases hdl with ⟨hd, hl⟩ | ⟨hd, hl⟩ <;>
     simp only at hc hk hd hl <;> subst hc hd
   · have h1 := key 1
-    simp only [ite_eq_right hk.symm, ite_eq_right hl.symm] at h1
-    norm_num at h1
-    exact hsame (by linarith) rfl h1
+    grind
   · have h1 := key 1
     simp only [ite_eq_right hk.symm] at h1
     norm_num at h1
@@ -438,8 +414,6 @@ theorem exists_isLeg_tetrahedralCurve :
     norm_num at h1
     linarith [mul_nonneg ha.le (hite 1 k)]
   · have h1 := key 0
-    simp only [ite_eq_right hk.symm, ite_eq_right hl.symm] at h1
-    norm_num at h1
-    exact hsame (by linarith) rfl h1
+    grind
 
 end Menger1927

@@ -36,8 +36,7 @@ theorem finite_not_universal :
   rintro ⟨X, _, hX, h⟩
   obtain ⟨f, hf⟩ := h (Set.Iio (Nat.card X + 1)) inferInstance
   have hle := Nat.card_le_card_of_injective f hf.injective
-  have hcard : Nat.card (Set.Iio (Nat.card X + 1)) = Nat.card X + 1 := by simp
-  omega
+  simp_all
 
 /-- (`II:finite-dim`, p. 105) "Ebensowenig gibt es einen endlichdimensionalen Raum, welcher alle
 endlichdimensionalen Räume topologisch enthalten würde": for every metric space of finite (small

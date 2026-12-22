@@ -52,11 +52,6 @@ section Order
 
 variable {Y : Type*} [TopologicalSpace Y]
 
-private theorem orderLE_of_le {x : Y} {a b : ℕ} (h : OrderLE x a) (hab : a ≤ b) : OrderLE x b :=
-  fun U hU => by
-    obtain ⟨V, hVo, hxV, hVU, hcard⟩ := h U hU
-    exact ⟨V, hVo, hxV, hVU, hcard.trans (by exact_mod_cast hab)⟩
-
 private theorem eq_of_hasOrder {x : Y} {a b : ℕ} (ha : HasOrder x a) (hb : HasOrder x b) :
     a = b := by
   by_contra hne
@@ -80,22 +75,15 @@ theorem mem_pointPieces_iff (Γ : ArcGraph X) {P Q : Set X} {x : X} (hx : x ∈ 
     constructor
     · rintro (h | h)
       · exact Or.inl (eq_of_hasOrder hord h)
-      · exact Or.inr (lt_of_not_ge fun hle => h (orderLE_of_le hord.1 hle))
+      · exact Or.inr (lt_of_not_ge fun hle => h (hord.1.mono hle))
     · rintro (h | h)
-      · left
-        have h1 := hord
-        rw [h] at h1
-        exact h1
+      · aesop
       · exact Or.inr (hord.2 2 h)
   have hV : x ∉ Γ.V → Γ.degreeAt x = 2 := fun h => by rw [ArcGraph.degreeAt, ite_eq_right h]
   constructor
   · rintro (h | ⟨hx', h⟩)
     · exact Or.inl h
-    · have h' := key.1 h
-      by_cases hxV : x ∈ Γ.V
-      · exact Or.inr ⟨hxV, h'⟩
-      · rw [hV hxV] at h'
-        omega
+    grind
   · rintro (h | ⟨-, h⟩)
     · exact Or.inl h
     · exact Or.inr ⟨hx, key.2 h⟩
@@ -129,9 +117,7 @@ private theorem exists_arcGraph_of_arcs {P Q : Set X} (hP : P.Finite) (hQ : Q.Fi
     (fun i v hv hvi => hends i v hvi ((hFm v).1 hv))
   have hΓ : Γ.space = P ∪ Q ∪ ⋃ i, A i := by
     change ↑F ∪ ⋃ i, A i = P ∪ Q ∪ ⋃ i, A i
-    congr 1
-    ext x
-    exact hFm x
+    grind
   refine ⟨Γ, hΓ, hFm, fun i x hx hxPQ => ?_⟩
   rw [← hΓ]
   exact Γ.eventually_mem_edge (e := i) hx fun h => hxPQ ((hFm x).1 h)
@@ -189,8 +175,7 @@ private theorem exists_arcs_connectedPieces {K P Q : Set X} (hK : IsOrdinaryCurv
   have hnotW : ∀ x ∈ Γ.space \ W, x ∉ P ∪ Q ∧ (x ∈ Γ.V → Γ.degreeAt x ≤ 2) := by
     rintro x ⟨hx, hxW⟩
     rw [hW, mem_pointPieces_iff Γ hx] at hxW
-    push Not at hxW
-    exact ⟨hxW.1, fun hxV => by have := hxW.2 hxV; omega⟩
+    grind
   have hlocF : ∀ i, ∀ x ∈ Γ.space \ W, x ∈ A i → ∀ᶠ z in 𝓝 x, z ∈ Γ.space \ W → z ∈ A i := by
     intro i x hx hxA
     obtain ⟨hxPQ, hdeg⟩ := hnotW x hx
@@ -214,8 +199,7 @@ private theorem exists_arcs_connectedPieces {K P Q : Set X} (hK : IsOrdinaryCurv
     intro e
     ext x
     constructor
-    · rintro ⟨hx, hxW⟩
-      exact ⟨hx, fun h' => hxW h'.1⟩
+    · grind
     · rintro ⟨hx, hxW⟩
       refine ⟨hx, fun h' => hxW ⟨h', ?_⟩⟩
       rcases Γ.eq_of_mem_edge e x (hWV h') hx with h'' | h''
@@ -386,14 +370,7 @@ theorem IsIrreduciblyNPointConnected.degree_eq {K P Q : Set X}
         rcases h' with h' | h'
         · exact absurd (eq_of_hasOrder h' h2) (by norm_num)
         · exact h' h2.1
-  have hpiece : ∀ i, A i \ {a i, b i} ⊆ K \ pointPieces K P Q := by
-    rintro i x ⟨hxA, hxab⟩
-    refine (hF x).2 ⟨?_, fun hxPQ => hxab ?_⟩
-    · rw [hKeq]
-      exact Or.inr (mem_iUnion.2 ⟨i, hxA⟩)
-    · rcases hends i x hxA hxPQ with rfl | rfl
-      · exact Or.inl rfl
-      · exact Or.inr rfl
+  have hpiece : ∀ i, A i \ {a i, b i} ⊆ K \ pointPieces K P Q := by grind [mem_iUnion]
   have hy : ∀ i, (A i \ {a i, b i}).Nonempty := by
     intro i
     have harc := (hA i).2.2
@@ -408,16 +385,7 @@ theorem IsIrreduciblyNPointConnected.degree_eq {K P Q : Set X}
   have hsurj : Function.Surjective fun i => ConnectedComponents.mk (y i) := by
     refine surjective_connectedComponents_mk (S := fun i => A i \ {a i, b i})
       (fun i => (hA i).2.2.isPreconnected_diff_pair) hpiece ?_ fun i => (hy i).some_mem
-    intro x hx
-    obtain ⟨hxK, hxPQ⟩ := (hF x).1 hx
-    rw [hKeq] at hxK
-    rcases hxK with h' | h'
-    · exact absurd h' hxPQ
-    · obtain ⟨i, hxi⟩ := mem_iUnion.1 h'
-      refine mem_iUnion.2 ⟨i, hxi, ?_⟩
-      rintro (rfl | rfl)
-      · exact hxPQ (Or.inl (hA i).1)
-      · exact hxPQ (Or.inr (hA i).2.1)
+    grind [mem_iUnion]
   unfold degree
   rw [← Nat.card_eq_of_bijective _ ⟨hinj, hsurj⟩, Nat.card_fin]
 

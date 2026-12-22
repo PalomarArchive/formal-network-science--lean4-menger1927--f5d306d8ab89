@@ -46,7 +46,6 @@ semicontinuum, and the complement is zero-dimensional. -/
 private theorem exists_arcs_of_subsingleton (X : Type*) [TopologicalSpace X] [Subsingleton X] :
     ∃ 𝒜 : Set (Set X), 𝒜.Countable ∧ (∀ A ∈ 𝒜, ∃ a b, IsArc A a b) ∧
       IsSemicontinuum (⋃₀ 𝒜) ∧ smallInductiveDimension ↥(⋃₀ 𝒜)ᶜ ≤ 0 := by
-  have : DiscreteTopology ↥(⋃₀ (∅ : Set (Set X)))ᶜ := inferInstance
   exact ⟨∅, countable_empty, fun _ h => absurd h (notMem_empty _), fun _ h => absurd h (by simp),
     smallInductiveDimension_le_iff.2 (inferInstance : ZeroDimensionalSpace _)⟩
 
@@ -118,8 +117,7 @@ theorem theorem_II_semicontinuum {X : Type*} [MetricSpace X] (hX : IsCurve X)
     exact ⟨A, fun _ => hA⟩
   choose A hA using harc
   refine ⟨A '' (E \ {p}), (hEc.mono sdiff_subset).image A, ?_, ?_, ?_⟩
-  · rintro _ ⟨x, hx, rfl⟩
-    exact ⟨p, x, hA x hx.2⟩
+  · grind
   · refine isSemicontinuum_sUnion_of_mem (p := p) ?_
     rintro _ ⟨x, hx, rfl⟩
     exact ⟨(hA x hx.2).isCompact, (hA x hx.2).isConnected, (hA x hx.2).left_mem⟩
@@ -130,8 +128,7 @@ theorem theorem_II_semicontinuum {X : Type*} [MetricSpace X] (hX : IsCurve X)
         exact ⟨_, mem_image_of_mem A ⟨mem_insert _ _, hpq.symm⟩, (hA q hpq.symm).left_mem⟩
       · exact ⟨_, mem_image_of_mem A ⟨hx, hxp⟩, (hA x hxp).right_mem⟩
     refine smallInductiveDimension_le_iff.2 (hB.zeroDimensionalSpace_subtype fun V hV => ?_)
-    exact disjoint_compl_right_iff_subset.2
-      (((subset_biUnion_of_mem hV).trans (subset_insert q _)).trans hEsub)
+    grind [mem_iUnion]
 
 /-! ## Regular curves: the argument of the paper -/
 
@@ -233,9 +230,7 @@ theorem exists_countable_arcs (hreg : ∀ x : X, IsRegularPoint x) :
     {q | q.1 ∈ S.bd k i ∧ q.2 ∈ S.bd k i ∧ q.1 ≠ q.2}, ?_, ?_, ?_⟩
   · refine countable_iUnion fun k => countable_iUnion fun i => Finite.countable (Finite.image _ ?_)
     exact ((S.finite_bd k i).prod (S.finite_bd k i)).subset fun q hq => ⟨hq.1, hq.2.1⟩
-  · intro A hA
-    obtain ⟨k, i, ⟨a, b⟩, ⟨ha, hb, hab⟩, rfl⟩ := mem_iUnion₂.1 hA
-    exact ⟨k, i, (harc k i a b ha hb hab).1, a, ha, b, hb, (harc k i a b ha hb hab).2⟩
+  · grind [mem_iUnion]
   · intro k i a ha b hb hab
     exact ⟨_, mem_iUnion₂.2 ⟨k, i, (a, b), ⟨ha, hb, hab⟩, rfl⟩, (harc k i a b ha hb hab).2⟩
 
@@ -377,9 +372,7 @@ theorem semicontinuum_of_isRegularCurve {X : Type*} [MetricSpace X] (hX : IsRegu
   obtain ⟨𝒜, hc, harc, hjoin⟩ := S.exists_countable_arcs hreg
   refine ⟨𝒜, hc, fun A hA => ?_, MengerSystem.isSemicontinuum_sUnion (fun A hA => ?_) hjoin,
     smallInductiveDimension_le_iff.2 (MengerSystem.zeroDimensionalSpace_compl_sUnion hjoin)⟩
-  · obtain ⟨-, -, -, a, -, b, -, h⟩ := harc A hA
-    exact ⟨a, b, h⟩
-  · obtain ⟨k, i, -, h⟩ := harc A hA
-    exact ⟨k, i, h⟩
+  · grind
+  grind
 
 end Menger1927

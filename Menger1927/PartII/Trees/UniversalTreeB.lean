@@ -25,7 +25,6 @@ theorem isArc_segment {E : Type*} [AddCommGroup E] [Module ℝ E] [TopologicalSp
     [IsTopologicalAddGroup E] [ContinuousSMul ℝ E] [T2Space E] {a b : E} (hab : a ≠ b) :
     IsArc (segment ℝ a b) a b := by
   let γ : Path a b := ⟨⟨fun t => AffineMap.lineMap a b (t : ℝ), by
-    simp only [AffineMap.lineMap_apply_module]
     fun_prop⟩, by simp, by simp⟩
   have hγ : Function.Injective γ := fun s t hst =>
     Subtype.ext (AffineMap.lineMap_injective ℝ hab hst)
@@ -126,8 +125,7 @@ theorem isArcSystem : IsArcSystem (treeSet x y Δ) (fun w => segment ℝ (x w) (
     rw [zero_add]
     refine (Metric.dist_le_diam_of_mem (h.isCompact_Δ _ _).isBounded hz₁ hz₂).trans_lt
       (hK _ (List.cons_ne_nil _ _) ?_)
-    rw [List.length_cons, hlen]
-    exact Nat.le_succ K
+    grind
 
 /-- The segments and triangles of the construction of `B_n` form a system of arcs. -/
 theorem isTarget : IsTarget (treeSet x y Δ) (fun w => segment ℝ (x w) (y w)) x y := by
@@ -195,10 +193,7 @@ theorem nonempty_homeomorph (hn : 3 ≤ n) {Y : Type*} [MetricSpace Y] (hY : IsT
   have : Nontrivial Y := by
     obtain ⟨_, v, hv, -⟩ := one_le_encard_iff_nonempty.1 ((by norm_num : (1 : ℕ∞) ≤ 3).trans hz)
     exact ⟨v, z, hv⟩
-  have hle : ∀ z : Y, cutNumber z ≤ n := fun z => by
-    by_cases hz : 3 ≤ cutNumber z
-    · exact (hYn z hz).le
-    · exact (not_le.1 hz).le.trans hn
+  have hle : ∀ z : Y, cutNumber z ≤ n := fun z => by grind
   obtain ⟨f, hf, -, hfs⟩ := h.exists_isEmbedding hn hY hle (full := True) fun _ => ⟨hYd, hYn⟩
   exact ⟨hf.toHomeomorph.trans (Homeomorph.setCongr (hfs trivial))⟩
 

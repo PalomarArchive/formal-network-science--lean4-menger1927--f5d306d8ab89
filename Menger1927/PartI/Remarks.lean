@@ -48,8 +48,7 @@ theorem isArc_iff_not_isPreconnected_sdiff {K : Set X} (hK : IsCompact K) (hKc :
     have ha' : a ∈ M₁ := ha ⟨rfl, hxa.symm⟩
     have hb' : b ∈ M₂ := hb ⟨rfl, hxb.symm⟩
     rw [← hM] at hcon
-    have hsub : M₁ ∪ M₂ ⊆ (closure M₂)ᶜ ∪ (closure M₁)ᶜ :=
-      union_subset_union (fun _ hz => disjoint_left.1 h₂ hz) fun _ hz => disjoint_right.1 h₁ hz
+    have hsub : M₁ ∪ M₂ ⊆ (closure M₂)ᶜ ∪ (closure M₁)ᶜ := by grind
     have hdisj : (M₁ ∪ M₂) ∩ ((closure M₂)ᶜ ∩ (closure M₁)ᶜ) = ∅ := by
       refine eq_empty_iff_forall_notMem.2 ?_
       rintro z ⟨hz | hz, hz₂, hz₁⟩
@@ -68,9 +67,7 @@ theorem isArc_iff_not_isPreconnected_sdiff {K : Set X} (hK : IsCompact K) (hKc :
       by_contra hcon
       rw [not_or] at hcon
       refine h x x.2 (fun h => hcon.1 (Subtype.ext h)) (fun h => hcon.2 (Subtype.ext h)) ?_
-      have himage : ((↑) : K → X) '' {x}ᶜ = K \ {(x : X)} := by
-        rw [image_compl_eq_range_sdiff_image Subtype.val_injective, Subtype.range_coe,
-          image_singleton]
+      have himage : ((↑) : K → X) '' {x}ᶜ = K \ {(x : X)} := by grind
       rw [← himage]
       exact hx.image _ continuous_subtypeVal.continuousOn
     have := hKa.image_val

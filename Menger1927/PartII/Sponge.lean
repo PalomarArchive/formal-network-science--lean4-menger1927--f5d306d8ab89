@@ -139,10 +139,7 @@ theorem spongeStepPaper_eq (n : ℕ) : spongeStepPaper n = spongeStep n := by
 Seitenlänge `1 / 3ⁿ`, deren Summe wir mit `I_n` bezeichnen": the cubes of the `n`-th step, each of
 side `3⁻ⁿ` by its definition (`ternaryCube`), are `20ⁿ` distinct cubes. -/
 theorem ncard_spongeCubes (n : ℕ) : (spongeCubes n).ncard = 20 ^ n := by
-  have hcard : spongeDigits.card = 20 := by
-    have h := Finset.card_compl_add_card spongeDigits
-    rw [card_compl_spongeDigits, Fintype.card_fun, Fintype.card_fin] at h
-    omega
+  have hcard : spongeDigits.card = 20 := by aesop
   have himage : spongeCubes n =
       ternaryCube '' ((Fintype.piFinset fun _ : Fin n => spongeDigits :
         Finset (Fin n → Fin 3 → Fin 3)) : Set (Fin n → Fin 3 → Fin 3)) := by

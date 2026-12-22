@@ -56,18 +56,11 @@ theorem satz_gamma [CompactSpace X] [LocallyConnectedSpace X]
     obtain ⟨M₁, M₂, hM, h₁, h₂, hA₁, hB₂⟩ := hsep n
     have haM : a ∈ M₁ := hA₁ ⟨haA, disjoint_left.1 hn hL.left_mem⟩
     have hbM : b ∈ M₂ := hB₂ ⟨hbB, disjoint_left.1 hn hL.right_mem⟩
-    have hLsub : L ⊆ M₁ ∪ M₂ := by
-      rw [hM]
-      exact fun y hy => ⟨mem_univ y, disjoint_left.1 hn hy⟩
+    have hLsub : L ⊆ M₁ ∪ M₂ := by grind
     rcases isPreconnected_iff_subset_of_disjoint_closed.1 hL.isConnected.isPreconnected
         (closure M₁) (closure M₂) isClosed_closure isClosed_closure
         (hLsub.trans (union_subset_union subset_closure subset_closure)) (by
-          ext y
-          simp only [mem_inter_iff, mem_empty_iff_false, iff_false, not_and]
-          intro hy hy₁ hy₂
-          rcases hLsub hy with hy' | hy'
-          · exact disjoint_left.1 h₂ hy' hy₂
-          · exact disjoint_left.1 h₁ hy₁ hy') with hL₁ | hL₂
+          grind) with hL₁ | hL₂
     · exact disjoint_left.1 h₁ (hL₁ hL.right_mem) hbM
     · exact disjoint_left.1 h₂ haM (hL₂ hL.left_mem)
   -- `U`: the union of the components of `R - C` that meet `A`; `V`: the rest of `R - C`.

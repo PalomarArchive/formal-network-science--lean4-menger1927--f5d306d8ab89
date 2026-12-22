@@ -111,9 +111,7 @@ theorem finite_setOf_le {δ : ℝ} (hδ : 0 < δ) :
   by_contra hnN
   have h₁ : (1 / 3 : ℝ) ^ n ≤ (1 / 3) ^ N :=
     pow_le_pow_of_le_one (by norm_num) (by norm_num) (not_lt.1 hnN)
-  have h₂ : (0 : ℝ) < (1 / 3) ^ n := by positivity
-  rw [hn] at hst
-  linarith
+  grind
 
 theorem countable_setOf : {s : ℝ | ∃ t, Partner s t}.Countable := by
   have : {s : ℝ | ∃ t, Partner s t} ⊆ ⋃ n : ℕ, (Prod.fst '' {p : ℝ × ℝ | CrossingPair n p.1 p.2}) ∪
@@ -133,9 +131,7 @@ theorem isClosed_eq_or : IsClosed {q : ℝ × ℝ | q.1 = q.2 ∨ Partner q.1 q.
     simp only [mem_iInter, mem_union, mem_ofPred_eq]
     constructor
     · rintro (h | h) n
-      · right
-        rw [h, sub_self, abs_zero]
-        positivity
+      · simp_all
       · exact (le_total _ _).imp (fun h' => ⟨h, h'⟩) id
     · intro h
       by_cases hp : Partner s t
@@ -241,9 +237,7 @@ theorem proj_mem_inner {A : Set (Strands E)} {y : Strands E} (hy : y ∈ A) (h1 
   · exact hy
   · exact absurd h.symm (hp (h₂ ▸ h₂') _)
   · exact absurd h₂ h1
-  · have : y' = (0, y'.2) := Prod.ext (Subtype.ext h) rfl
-    rw [this]
-    exact h0 h₀ hT _ h'
+  grind
 
 /-- The strand of a point: the second coordinate of a point of its fibre. -/
 noncomputable def strandOf (z : TypeSpace T) : E := (Quotient.out z).2
@@ -370,9 +364,7 @@ theorem exists_countable_frontier (z : TypeSpace T) {U : Set (TypeSpace T)} (hU 
     rintro ⟨x, e⟩ hy
     obtain ⟨δ, hδ, Z, hZ, heZ, hbox⟩ := exists_box hO' (x := x) (C := {e}) isClosed_singleton
       (by
-        rw [singleton_prod_singleton, singleton_subset_iff, mem_preimage,
-          show proj T (x, e) = z from hy]
-        exact hzO)
+        grind)
     refine ⟨Metric.ball x δ ×ˢ Z, Metric.isOpen_ball.prod hZ.isOpen,
       ⟨Metric.mem_ball_self hδ, heZ rfl⟩, fun w hw => hbox w ?_ hw.2, ?_⟩
     · have hw' := hw.1
@@ -383,9 +375,7 @@ theorem exists_countable_frontier (z : TypeSpace T) {U : Set (TypeSpace T)} (hU 
       ((toFinite _).preimage Subtype.val_injective.injOn) fun t ht => ?_).countable
     have h' := frontier_lt_subset_eq (continuous_id.dist continuous_const) continuous_const ht
     have h'' : |(t : ℝ) - x| = δ := h'
-    rcases (abs_eq hδ.le).1 h'' with h | h
-    · exact Or.inr (by linarith : (t : ℝ) = x + δ)
-    · exact Or.inl (by linarith)
+    grind
   choose! B hB hyB hBO hBc using hbox
   obtain ⟨t, ht, htc⟩ := hK.elim_nhds_subcover B fun y hy => (hB y hy).mem_nhds (hyB y hy)
   have hA : IsOpen (⋃ y ∈ t, B y) := isOpen_biUnion fun y hy => hB y (ht y hy)
@@ -519,11 +509,9 @@ theorem frontier_inner_box_subset {a b : ℝ} (hb : b < 1) {Z : Set E} (hZ : IsC
     by_cases h₁ : a < y'.1
     · have h₃ : b ≤ y'.1 := not_lt.1 fun h₃ => hy' ⟨h₁, h₃, h₂ ▸ hyZ⟩
       refine Or.inr (Or.inr (subset_closure ⟨y, ⟨hyT, y'.1, h.symm, ?_⟩, rfl⟩))
-      rw [abs_of_nonpos (by linarith), abs_of_nonpos (by linarith)]
-      linarith
+      grind
     · refine Or.inl (Or.inr (subset_closure ⟨y, ⟨hyT, y'.1, h.symm, ?_⟩, rfl⟩))
-      rw [abs_of_nonneg (by linarith), abs_of_nonneg (by linarith [not_lt.1 h₁])]
-      linarith [not_lt.1 h₁]
+      grind [mem_iUnion]
   · linarith
   · refine hends ?_
     rcases hay.eq_or_lt with ha | ha
@@ -621,8 +609,7 @@ theorem derivedFrontierLE_origin (hβ : 1 ≤ β) (hT : iteratedDerivedSet (univ
   · have hempty : ends T (-1) Z = ∅ := by
       have h₁ : level T (-1) Z = ∅ := by
         refine image_eq_empty.2 (eq_empty_iff_forall_notMem.2 ?_)
-        rintro y ⟨hy, -⟩
-        linarith [y.1.2.1]
+        grind
       have h₂ : pairEnds T (-1) Z = ∅ := by
         refine image_eq_empty.2 (eq_empty_iff_forall_notMem.2 ?_)
         rintro y ⟨-, t, ht, hle⟩
@@ -661,16 +648,7 @@ theorem exists_nhds_card_le_encard (hT : iteratedDerivedSet (univ : Set E) β = 
       ⟨proj T '' (univ ×ˢ C), isClosedMap_proj _ (isClosed_univ.prod hC), ?_⟩
     ext z
     obtain ⟨y, rfl⟩ := proj_surjective z
-    constructor
-    · rintro ⟨h, hz⟩
-      rw [mem_preimage, hfr y hz] at h
-      exact ⟨⟨y, ⟨mem_univ _, h⟩, rfl⟩, hz⟩
-    · rintro ⟨⟨w, ⟨-, hw⟩, hwy⟩, hz⟩
-      refine ⟨?_, hz⟩
-      rw [mem_preimage]
-      rw [← hwy] at hz ⊢
-      rw [hfr w hz]
-      exact hw
+    grind
   obtain ⟨δ, hδ, Z, hZ, hTZ, hbox⟩ := exists_box (hV.preimage continuous_proj)
     T.finite_toSet.isClosed (singleton_zero_prod_subset he hpV)
   have hsub : Z ⊆ strandOf '' frontier V := by
@@ -687,8 +665,7 @@ theorem exists_nhds_card_le_encard (hT : iteratedDerivedSet (univ : Set E) β = 
     (isClosed_frontier.isCompact.encard_iteratedDerivedSet_le_of_subset_image hcont hsub β)
   rw [← univ_inter Z]
   refine (mem_iteratedDerivedSet_inter_isOpen_iff hZ.isOpen β e' (hTZ he')).2 ?_
-  rw [hT]
-  exact he'
+  grind
 
 /-! ### The points on the boundaries of the small neighbourhoods of `p` -/
 
@@ -702,8 +679,7 @@ theorem genusLE_of_notMem (hβ : 1 ≤ β) (hT : iteratedDerivedSet (univ : Set 
   obtain ⟨δ, hδ, Z, hZ, hyZ, hbox⟩ := exists_box (x := y.1) (C := {y.2})
     ((hO.preimage continuous_proj).inter
       (T.finite_toSet.isClosed.isOpen_compl.preimage continuous_snd)) isClosed_singleton (by
-      rw [singleton_prod_singleton, singleton_subset_iff]
-      exact ⟨hxO, hy⟩)
+      grind)
   have hTZ : (T : Set E) ∩ Z = ∅ := eq_empty_iff_forall_notMem.2 fun e he =>
     (hbox (y.1, e) (by simpa using hδ) he.2).2 he.1
   obtain ⟨ε, hε, hεδ, hε0, hε1⟩ :
@@ -722,8 +698,7 @@ theorem genusLE_of_notMem (hβ : 1 ≤ β) (hT : iteratedDerivedSet (univ : Set 
   · refine (hbox w ?_ hw.2.2).1
     have h₁ : (y.1 : ℝ) - ε < w.1 := hw.1
     have h₂ : (w.1 : ℝ) < y.1 + ε := hw.2.1
-    rw [abs_lt]
-    constructor <;> linarith
+    grind
   · have h := transfiniteDerivedSet_frontier_box_subset hβ hT (a := a) (b := b) hε1 hZ
     rw [hTZ, level_eq_image, level_eq_image, image_empty, image_empty, union_empty] at h
     exact subset_empty_iff.1 h
@@ -742,8 +717,7 @@ theorem derivedFrontierLE_of_pairs (hβ : 1 ≤ β) (hT : iteratedDerivedSet (un
   obtain ⟨δ, hδ, Z, hZ, heZ, hbox⟩ := exists_box (x := u) (C := {e})
     ((hO.preimage continuous_proj).inter (hTe.isClosed.isOpen_compl.preimage continuous_snd))
     isClosed_singleton (by
-      rw [singleton_prod_singleton, singleton_subset_iff]
-      exact ⟨hxO, fun h => h.2 rfl⟩)
+      grind)
   have hTZ : (T : Set E) ∩ Z ⊆ {e} := fun e' he' => by
     by_contra h
     exact (hbox (u, e') (by simpa using hδ) he'.2).2 ⟨he'.1, h⟩
@@ -764,20 +738,13 @@ theorem derivedFrontierLE_of_pairs (hβ : 1 ≤ β) (hT : iteratedDerivedSet (un
   · refine (hbox y ?_ hy.2.2).1
     have h₁ : s < y.1 := hy.1
     have h₂ : (y.1 : ℝ) < t := hy.2.1
-    rw [abs_lt]
-    constructor <;> linarith
+    grind
   · have heq : proj T (t', e) = proj T (s', e) :=
       proj_eq_iff.2 (Or.inr (Or.inl ⟨rfl, he, m, Or.inr h⟩))
     have hsub : transfiniteDerivedSet (frontier (inner T (box s' t' Z))) β ⊆ {proj T (s', e)} := by
       refine (transfiniteDerivedSet_frontier_box_subset hβ hT ht01.2 hZ).trans ?_
       rw [level_eq_image, level_eq_image]
-      refine union_subset ?_ ?_
-      · rintro _ ⟨e', he', rfl⟩
-        rw [mem_singleton_iff.1 (hTZ he')]
-        exact mem_singleton _
-      · rintro _ ⟨e', he', rfl⟩
-        rw [mem_singleton_iff.1 (hTZ he')]
-        exact heq
+      grind
     exact (encard_le_encard hsub).trans (by simp)
 
 /-- The levels `2/5 (2/3)^k` are not of the form `b / 3^m`. -/
@@ -850,11 +817,8 @@ theorem exists_neighbourhood_origin (hβ : 1 ≤ β) (hT : iteratedDerivedSet (u
         exact le_antisymm hyc (not_lt.1 fun h' => hy' ⟨heq ▸ h', h₂ ▸ hyZ⟩)
       · rw [h, hg.one 1 le_rfl] at hyc
         linarith
-      · have : y' = (0, y'.2) := Prod.ext (Subtype.ext h) rfl
-        exact absurd (this ▸ hmem _ hT') hy'
-    have h0 : (0 : ℝ) < y.1 := not_le.1 fun h => by
-      rw [hg.zero _ h] at hgy
-      exact hc0.ne hgy
+      grind
+    have h0 : (0 : ℝ) < y.1 := not_le.1 fun h => by grind
     have h1 : (y.1 : ℝ) < 1 := not_le.1 fun h => by
       rw [hg.one _ h] at hgy
       exact hc1.ne' hgy
