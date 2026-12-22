@@ -135,7 +135,8 @@ and `Q`, and treats it as a space of the same kind, a sum of finitely many arcs.
 `Q` by definition, so it can have isolated points: when `K` consists of two arcs from the two points of
 `P` to the one point of `Q` and `n = 1`, every irreducible part is one arc and an isolated point. The
 induction has to run over finite unions of arcs together with finitely many isolated points, and it does
-so without change ([`exists_irreducible_part`](../../Menger1927/PartI/SatzDelta.lean#L309), [`satz_delta_arcGraph`](../../Menger1927/PartI/SatzDelta.lean#L143)).
+so without change ([`exists_irreducible_part`](../../Menger1927/PartI/SatzDelta.lean#L309), [`satz_delta_arcGraph`](../../Menger1927/PartI/SatzDelta.lean#L143)). *Kurventheorie* (1932), p. 223,
+defines irreducibility so that the part need not contain all of `P` and `Q`.
 
 ### E5. The piece `s` outside `P + Q` (p. 102)
 
@@ -144,9 +145,12 @@ ist." D. Kőnig pointed out in print in 1933 that this step is a gap (Acta Sci. 
 footnote 20: "Der Beweis von Menger enthält eine Lücke"). When every point-like piece lies in
 `P ∪ Q`, the irreducible space is a bipartite graph between `P` and `Q`, and that it cannot have a degree
 greater than `n` is the theorem on bipartite graphs that Kőnig had proved in 1931. According to a
-note that he added in proof, Menger knew of the gap, and his book *Kurventheorie* (1932) has a
-complete proof. Satz δ holds. The formal proof uses Kőnig's theorem, derived from Hall's theorem, in
-this case ([`exists_vertex_not_mem`](../../Menger1927/PartI/Delta/Graph.lean#L440)).
+note that he added in proof, Menger knew of the gap. The proof in Menger's book *Kurventheorie* (1932),
+pp. 222–228, in Nöbeling's elaboration, is the same induction without this step: it splits the graph at a
+separating set of `n` elements that contains neither all of `P` nor all of `Q`, and that may lie in
+`P ∪ Q`. The choice of this set is on p. 225, which was not legible in the copy read; Kőnig's note calls the
+proof complete, on Menger's word. Satz δ holds. The formal proof uses Kőnig's theorem, derived from Hall's
+theorem, in this case ([`exists_vertex_not_mem`](../../Menger1927/PartI/Delta/Graph.lean#L440)).
 
 ### E6. The two sides of the separating set (p. 102)
 
@@ -159,7 +163,8 @@ fewer than `n` points that separates `P` and `Q`; the paper says "`P - P.S` und 
 a degree smaller than `g` needs an argument too: if the other side had no connected piece, `S` without
 `s` would separate `P` and `Q`. The formal proof does this on the graph of the space ([`sideGraph`](../../Menger1927/PartI/Delta/Graph.lean#L529),
 [`sideGraph_isNConnectedBetween`](../../Menger1927/PartI/Delta/Graph.lean#L608), [`sideGraph_lt`](../../Menger1927/PartI/Delta/Graph.lean#L667), [`hasDisjointPaths_of_sides`](../../Menger1927/PartI/Delta/Graph.lean#L730)). Kőnig's proof of 1933
-has the same corrections (pp. 175–176), without a comment on Menger's.
+(pp. 175–176) and the proof in *Kurventheorie* (pp. 226–228) have the same corrections, without a comment on
+the paper's text.
 
 ### E7. The nested separating sets (p. 105)
 
@@ -193,9 +198,10 @@ every arc of `B_n`, this subtree does not contain `B_n`.
 The theorem holds, for `n ≥ 2`, when `B'` has more than one point and the points of order `n` of `B'` are
 dense on every arc of `B'` ([`theorem_II_trees_iff_arcs`](../../Menger1927/PartII/Trees.lean#L418), the form of the Challenge). It holds as well when
 the branch points of `B'` are all of order `n` and dense in `B'` ([`theorem_II_trees_iff`](../../Menger1927/PartII/Trees.lean#L346)), which is what
-the derivation on p. 111 gives: a universal tree contains a copy of `B_n`, and `B_n` has this property. No
-publication was found that notes the error. Later definitions of the universal dendrites ask for density
-on every arc (Section 10).
+the derivation on p. 111 gives: a universal tree contains a copy of `B_n`, and `B_n` has this property. In
+*Kurventheorie* (1932), p. 322, Menger states the criterion with points that are dense "auf jedem Teilbogen",
+without a comment on the change. Later definitions of the universal dendrites also ask for density on every
+arc (Section 10).
 
 ### E9. The choices that make the trees `B_n` (pp. 108–109)
 
@@ -206,10 +212,14 @@ The conditions on `T` and on the triangles leave out three things that the argum
   `1`. If they do not shrink, `B_n` need not be locally connected, while the proof that it contains no
   circle ("Dann kann aber der Durchmesser von `K` nicht `> 0` sein") and the embedding of p. 110 use that
   they do.
-- `D_k` must meet the segment to which it is attached only in its vertex. Otherwise it can contain a
-  piece of that segment, and segments of later steps can close a circle with it.
+- `D_k` must meet the segment to which it is attached only in its vertex. Otherwise one of its sides can lie
+  along that segment, and segments of later steps, with a limit point of them, can close a circle with it.
 - The set `T` must not contain the end points of `S`. Otherwise `B_n`, for finite `n`, can have
   branch points of an order other than `n`, against the paper's statement on p. 109.
+
+The construction in *Kurventheorie*, pp. 318–319, has the first and the third of these conditions: the
+diameters of the triangles of the `m`-th step tend to `0` with `m`, and `T` does not contain the end points
+of `S`. The second is not among its conditions; the proof uses it as a fact (pp. 319 and 320).
 
 The choices can be made with these conditions ([`exists_isTreeSystem`](../../Menger1927/PartII/Trees.lean#L85)), and then `B_n` has the
 properties that the paper states.
@@ -224,7 +234,8 @@ along the segment to the next hair and out to its end. Then the points of `[1/2,
 the same trees, and all have the same image. The trees `b_{i₁}, b_{i₁ i₂}, …` of a branch must have only
 one common point. This can be reached by leading each arc through the first point, in a fixed sequence
 with points on every arc of `b`, that its tree contains apart from the point of attachment
-([`exists_isArcSystem`](../../Menger1927/PartII/Trees/UniversalSystem.lean#L85)). The embedding exists as stated ([`treeB_universal`](../../Menger1927/PartII/Trees.lean#L198)).
+([`exists_isArcSystem`](../../Menger1927/PartII/Trees/UniversalSystem.lean#L85)). *Kurventheorie*, pp. 321–322, leaves the same
+choice open. The embedding exists as stated ([`treeB_universal`](../../Menger1927/PartII/Trees.lean#L198)).
 
 ### E11. The trees without points of order `ω` (p. 111)
 
@@ -232,7 +243,8 @@ The trees without points of order `ω` that contain all such trees are said to b
 subtree "in dem für jedes `n` die Verzweigungspunkte von einer Ordnung `> n` dicht liegen". The
 condition is not sufficient, for the reason of E8 ([`not_universalNoOmegaIffLiteral`](../../Menger1927/PartII/Trees.lean#L648)). It is
 when the subtree has more than one point and these branch points are dense on every arc of it
-([`universal_noOmega_iff`](../../Menger1927/PartII/Trees.lean#L600)). The existence of such trees holds as stated ([`exists_universal_noOmega`](../../Menger1927/PartII/Trees.lean#L567)).
+([`universal_noOmega_iff`](../../Menger1927/PartII/Trees.lean#L600)), as in *Kurventheorie*, p. 322. The
+existence of such trees holds as stated ([`exists_universal_noOmega`](../../Menger1927/PartII/Trees.lean#L567)).
 
 ### E12. The order of the first empty derived set (p. 111)
 
@@ -243,7 +255,8 @@ disjoint intervals of the line that tends to infinity, the least `α` for `⋃ C
 ([`External.Cantor1883.exists_isLeast_eq_omega0`](../../Menger1927/External/Cantor1883/Rank.lean#L75)). It is an isolated number for nonempty compact sets, and
 the paper uses it only for boundaries in a compact curve. Menger's *Bericht* (p. 129), which the paper
 cites on p. 112, has the word "kompakt". Cantor's own proof is about bounded sets (Math. Ann. 23 (1884),
-pp. 468–469).
+pp. 468–469). *Kurventheorie*, pp. 293–294, states it again for the closed countable sets of a Euclidean
+space.
 
 ### E13. The curves of a genus (p. 114)
 
@@ -267,7 +280,9 @@ The proof chooses neighbourhoods `U(q)` "so dass die `α`-te Ableitung der Begre
 ist" and concludes `B^α(V) ⊆ A`. The type `(α, n)` is defined by the `(α - 1)`-th derived sets, and
 an `α`-th derived set of fewer than `n` points contradicts nothing. Read with `α - 1` throughout, which
 is possible because the points `q` have a genus less than the isolated number `α`, the argument gives the
-contradiction. The theorem holds as stated ([`theorem_III_type`](../../Menger1927/PartIII/Type.lean#L206)).
+contradiction. *Kurventheorie*, p. 302, states a more general form of the theorem and refers for its proof to
+the method of the theorem on the genus (pp. 301–302), where the derived sets have the right order for isolated
+`α`. The theorem holds as stated ([`theorem_III_type`](../../Menger1927/PartIII/Type.lean#L206)).
 
 ### E15. The choice of the neighbourhoods `U(q)` (p. 114)
 
@@ -279,7 +294,9 @@ cited theorem (Wiener Ber. 133, p. 423, Satz I a) assumes a system with arbitrar
 of each point, and property 2) is not part of it. The proof is free to choose the `U(q)` small. When `U(q)`
 lies in the ball about `q` whose radius is the distance of `q` from `A`, and in `Z(p)`, the covering of the
 parts of `B(U)` between two distances from `A` gives 1) and 2)
-([`External.Menger1924.exists_countable_cover`](../../Menger1927/External/Menger1924/Covering.lean#L64)).
+([`External.Menger1924.exists_countable_cover`](../../Menger1927/External/Menger1924/Covering.lean#L64)). *Kurventheorie* has a
+covering theorem with property 2) (p. 298), for systems with arbitrarily small neighbourhoods of each point, and
+applies it to such a system (p. 302).
 
 ### E16. The points of type `≧ (α, 2)` (p. 115)
 
@@ -295,7 +312,8 @@ The remark holds, for every isolated `α`, for the neighbourhoods whose boundari
 many points of genus `≧ α` ([`theorem_III_remark_type2`](../../Menger1927/PartIII/Type.lean#L294)). The method of the theorem, adding the `U(q)` to
 `U`, does not give this. A point `q` of type `(α, 1)` has neighbourhoods whose boundaries have one point
 in their `(α - 1)`-th derived sets, and infinitely many of these can remain on the new boundary. The formal
-proof adds some of the `U(q)` and removes others, one after the other.
+proof adds some of the `U(q)` and removes others, one after the other. Chapter IX of
+*Kurventheorie*, on the rational curves, does not have the remark.
 
 ### E17. Misprints and slips
 
@@ -541,10 +559,12 @@ Mathlib, the packages and the library.
 ## 10. The paper in the literature
 
 Searched on 21 December 2026: Crossref for the bibliographic records, GDZ, Numdam, EuDML, arXiv and the open
-archives of the journals for the texts, GitHub and the library sources for formalizations. zbMATH and
-MathSciNet were not available. The works marked † were not read: what is said of them comes from their
-titles and abstracts or from later works that cite them. Menger's book *Kurventheorie* (1932), which treats
-the paper's subject again, could not be read either.
+archives of the journals for the texts, GitHub and the library sources for formalizations. zbMATH
+was used for single records only, and MathSciNet was not available. The works marked † were not read: what is said of them comes from their
+titles, abstracts and reviews or from later works that cite them. Menger's book *Kurventheorie* (Leipzig
+1932), edited with Nöbeling, treats the paper's subject again. It was read in the second edition (Bronx, N.Y.,
+Chelsea, 1967), a reprint with "a number of minor revisions" by the author that it does not list, and in the
+parts that Section 3 and this section cite.
 
 ### Before the paper
 
@@ -560,7 +580,7 @@ the paper's subject again, could not be read either.
   Jordan ne renfermant aucune courbe simple fermée de Jordan*, constructs a universal dendrite, with
   infinite order at every branch point, proves that it contains every dendrite, and that any two such
   dendrites are homeomorphic. This is the case `n = ω` of the theorem on trees; the paper does not
-  cite it.
+  cite it, and *Kurventheorie* does (p. 322).
 - W. Sierpiński proved in 1916 that the carpet contains every plane curve. According to R. Engelking
   (*Dimension Theory*, 1978, p. 129), he observed in 1922
   ([Fund. Math. 3, 7–13](https://doi.org/10.4064/fm-3-1-7-13)†) that compactness is not needed,
@@ -582,8 +602,8 @@ The theorem on the `n` arcs:
 - D. Kőnig's theorem on bipartite graphs (Mat. Fiz. Lapok 38 (1931), 116–119) is the case missing in the
   proof of Satz δ. Kőnig's article cites Menger's theorem as related and does not mention the gap.
 - D. Kőnig, *Über trennende Knotenpunkte in Graphen*, Acta Sci. Math. Szeged 6 (1933), 155–179, points out
-  the gap in the proof of Satz δ and gives a complete proof; he reports that Menger's book of 1932 has
-  another (E5). R. Aharoni and E. Berger, [Invent. Math. 176 (2009),
+  the gap in the proof of Satz δ and gives a complete proof; by his note added in proof, Menger's book of 1932
+  has another (E5). R. Aharoni and E. Berger, [Invent. Math. 176 (2009),
   1–62](https://doi.org/10.1007/s00222-008-0157-3), also report the gap and that Kőnig filled it, and prove
   the form for infinite graphs that Erdős conjectured.
 - K. Menger, *On the origin of the n-arc theorem*, [J. Graph Theory 5 (1981),
@@ -611,10 +631,18 @@ Universal curves:
 - G. Nöbeling, *Über Universalkurven endlicher Ordnung*, Anzeiger Akad. Wiss. Wien, math.-naturw. Kl. 67
   (1930), 162–163, sketches a proof that for every `n` there is a regular curve that contains a topological
   image of every regular curve of order at most `n`. He says nothing of the order of this curve, except that
-  the circle is one for `n = 2`, so the question of p. 107 on curves of order `n` stays open there. According
+  the circle is one for `n = 2`, so the note does not settle the question of p. 107 on curves of order `n`. According
   to its review ([zbMATH 2557733](https://zbmath.org/2557733)), his note *Eine reguläre Kurve, die jede Kurve
   beschränkter Ordnung topologisch enthält*, Ergebnisse eines math. Kolloquiums 2 (1931), 20†, sketches the
   existence of a curve as in its title, a regular curve that contains all curves of bounded order.
+- K. Menger, *Kurventheorie* (1932), p. 369, lists as unsolved whether there are universal curves of order `n`,
+  for every `n` or for certain `n`. According to this page, Nöbeling's note of 1931 gives a function `f` such
+  that for every `n` a curve of order `f(n)` contains all curves of order at most `n`. The least such function
+  was not known, and Menger sees "eine gewisse Wahrscheinlichkeit" for `f(n) = 2n - 2`.
+- F. Sieczka, *Sur la courbe de M. Sierpiński*, Ann. Soc. Polon. Math. 9 (1931), 50–59†, answers the question of
+  p. 107 on the Sierpiński triangle in the negative: it does not contain all plane curves of order at most `3`
+  ([zbMATH 2557738](https://zbmath.org/2557738), and *Kurventheorie*, p. 369). The result was presented in
+  Warsaw in 1929 ([zbMATH 2564353](https://zbmath.org/2564353)).
 - J. H. Roberts, [Fund. Math. 14 (1929), 327–333](https://doi.org/10.4064/fm-14-1-327-333)†, answers the
   question of p. 108 on decompositions in the negative.
 - The sponge and the carpet have topological characterizations: R. D. Anderson, [Ann. of Math. 67
@@ -632,8 +660,9 @@ Genus and type:
   rational curves.
 - The notion "genus at most `α` at every point" is studied as *rim-type* by S. D. Iliadis, for example
   [Tsukuba J. Math. 16 (1992), 123–159](https://doi.org/10.21099/tkbjm/1496161835): there is no universal
-  compactum of rim-type at most `α`, and there is a universal space when compactness is not asked. No
-  later use of Menger's type `(α, n)` was found.
+  compactum of rim-type at most `α`, and there is a universal space when compactness is not asked.
+- The type `(α, n)` is used in Chapter IX of *Kurventheorie*, for the sum of two curves (p. 300) and in the
+  general form of the theorem of p. 114 (p. 302). No other later use was found.
 
 ### Formalizations
 
@@ -682,12 +711,11 @@ the following was built or used here.
   branching order `n` of a set with finite branching orders `n` arcs meet, and asks whether even `n` sets
   meet there that are simply branched at the point. No later work on it was found. A first case is that of
   the curves, where the order of Part I gives the arcs and the two orders can be compared.
-- *Universal curves of order `n`* (p. 107). The circle is one for `n = 2`. Whether there is one for `n ≥ 3`
-  was not settled by the literature found; Nöbeling's note of 1930 has a regular curve that contains them all,
-  without a bound on its order (Section 10).
-- *The Sierpiński triangle and the tetrahedral curve* (pp. 107–108). Menger asks whether the triangle
-  contains all plane curves of order `3`, and proposes to examine what the tetrahedral curve contains. No
-  publication on either was found.
+- *Universal curves of order `n`* (p. 107). The circle is one for `n = 2`. Menger lists the question as
+  unsolved in 1932, together with that of the least order of a curve that contains all curves of order at most
+  `n`, for which he suspects `2n - 2` (Section 10). No later work on either was found.
+- *The tetrahedral curve* (p. 108). Menger proposes to examine which curves it contains. No publication on it
+  was found. For the triangle and the plane curves of order `3`, Sieczka's paper has the answer (Section 10).
 - *The remark of p. 115 for plane curves.* The curves of E16 are built as abstract spaces. Whether
   the remark holds for the curves of the plane was not examined.
 
