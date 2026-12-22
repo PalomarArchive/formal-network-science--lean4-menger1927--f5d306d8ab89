@@ -641,10 +641,12 @@ Universal curves:
   of order `f(n)` contains all curves of order at most `n`, and refers for it to Nöbeling's note of 1931, which
   does not say this. The least such function was not known, and Menger sees "eine gewisse Wahrscheinlichkeit"
   for `f(n) = 2n - 2`.
-- F. Sieczka, *Sur la courbe de M. Sierpiński*, Ann. Soc. Polon. Math. 9 (1931), 50–59†, answers the question of
-  p. 107 on the Sierpiński triangle in the negative: it does not contain all plane curves of order at most `3`
-  ([zbMATH 2557738](https://zbmath.org/2557738), and *Kurventheorie*, p. 369). The result was presented in
-  Warsaw in 1929 ([zbMATH 2564353](https://zbmath.org/2564353)).
+- F. Sieczka, *Sur la courbe de M. Sierpiński*, [Ann. Soc. Polon. Math. 9 (1931),
+  50–59](https://archive.org/details/jbc.bj.uj.edu.pl.NDIGCZAS094234_1930_001), answers the
+  question of p. 107 on the Sierpiński triangle in the negative: it does not contain all plane curves of order at
+  most `3`. The example (Théorème 7) is a chain of more than four disjoint circles in which three disjoint arcs
+  join each two consecutive circles, with ends that alternate on the intermediate circles. *Kurventheorie*, p. 369,
+  cites the result, which was presented in Warsaw in 1929 ([zbMATH 2564353](https://zbmath.org/2564353)).
 - J. H. Roberts, [Fund. Math. 14 (1929), 327–333](https://doi.org/10.4064/fm-14-1-327-333)†, answers the
   question of p. 108 on decompositions in the negative.
 - The sponge and the carpet have topological characterizations: R. D. Anderson, [Ann. of Math. 67
