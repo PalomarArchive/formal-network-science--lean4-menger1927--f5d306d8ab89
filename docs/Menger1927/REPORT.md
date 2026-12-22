@@ -631,14 +631,16 @@ Universal curves:
 - G. Nöbeling, *Über Universalkurven endlicher Ordnung*, Anzeiger Akad. Wiss. Wien, math.-naturw. Kl. 67
   (1930), 162–163, sketches a proof that for every `n` there is a regular curve that contains a topological
   image of every regular curve of order at most `n`. He says nothing of the order of this curve, except that
-  the circle is one for `n = 2`, so the note does not settle the question of p. 107 on curves of order `n`. According
-  to its review ([zbMATH 2557733](https://zbmath.org/2557733)), his note *Eine reguläre Kurve, die jede Kurve
-  beschränkter Ordnung topologisch enthält*, Ergebnisse eines math. Kolloquiums 2 (1931), 20†, sketches the
-  existence of a curve as in its title, a regular curve that contains all curves of bounded order.
+  the circle is one for `n = 2`, so the note does not settle the question of p. 107 on curves of order `n`. His note
+  *Eine reguläre Kurve, die jede Kurve beschränkter Ordnung topologisch enthält*, Ergebnisse eines math.
+  Kolloquiums 2 (1931), 20 (read in the [reprint of 1998](https://doi.org/10.1007/978-3-7091-6470-9), p. 138),
+  sketches a proof of the same, and gives one regular curve that contains the curves of order at most `n` for all
+  `n` together. It states no order for these curves either.
 - K. Menger, *Kurventheorie* (1932), p. 369, lists as unsolved whether there are universal curves of order `n`,
-  for every `n` or for certain `n`. According to this page, Nöbeling's note of 1931 gives a function `f` such
-  that for every `n` a curve of order `f(n)` contains all curves of order at most `n`. The least such function
-  was not known, and Menger sees "eine gewisse Wahrscheinlichkeit" for `f(n) = 2n - 2`.
+  for every `n` or for certain `n`. The page states that there is a function `f` such that for every `n` a curve
+  of order `f(n)` contains all curves of order at most `n`, and refers for it to Nöbeling's note of 1931, which
+  does not say this. The least such function was not known, and Menger sees "eine gewisse Wahrscheinlichkeit"
+  for `f(n) = 2n - 2`.
 - F. Sieczka, *Sur la courbe de M. Sierpiński*, Ann. Soc. Polon. Math. 9 (1931), 50–59†, answers the question of
   p. 107 on the Sierpiński triangle in the negative: it does not contain all plane curves of order at most `3`
   ([zbMATH 2557738](https://zbmath.org/2557738), and *Kurventheorie*, p. 369). The result was presented in
